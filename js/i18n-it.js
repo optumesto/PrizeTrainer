@@ -2730,6 +2730,7 @@ Object.assign(I18N_MORE.it.dict, {
   "Daily games fixes": "Correzioni ai Giochi del giorno",
   "Daily games new look": "Nuovo aspetto dei Giochi del giorno",
   "Losing decks grade lower": "I mazzi che perdono hanno voti più bassi",
+  "Anonymous Usage Counts": "Conteggi d'uso anonimi",
   "1 day streak": "Serie di 1 giorno",
   "Card position": "Posizione della carta",
   "Did you mean this card?": "Intendevi questa carta?",

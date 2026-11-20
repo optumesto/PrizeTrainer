@@ -463,6 +463,12 @@ function checkOver() {
     if (!S.over) {
       const r = resultText(s), bare = t => String(t).replace(/\.$/, ''), said = s.log.slice(-8).some(t => bare(t) === bare(r.head));
       if (!said) s.log.push(r.head); if (r.sub) s.log.push(r.sub);
+      // 3.4.24: one anonymous count that a Sparring game was finished (js/anon-counts.js); nothing about the game goes with it.
+      // A finished game stays saved until the menu opens, so the save is marked and a reload does not count it again.
+      if (!(S.rec && S.rec.counted)) {
+        if (S.rec) { S.rec.counted = 1; save(); }
+        try { if (typeof window !== 'undefined' && typeof window.rdCount === 'function') window.rdCount('game', 'sparring'); } catch (_) {}
+      }
     }
     S.over = true; return true;
   }

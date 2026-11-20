@@ -55,6 +55,14 @@
 //
 // 3.5.7 adds GET /api/cards/tcgdex/... and /api/cards/ptcg/..., which pass card data reads on to the
 // two card databases for networks that block them (see cardApi). No new bindings.
+// 3.6.19 adds anonymous usage counts: POST /api/report with kind 'count' and
+// only an event (grade, game, share or back), a game or share name from a fixed
+// list, and src (web or play). Anything else in the body is refused. Only a
+// total per day for each (event, game, src) is kept, in the table counts: no
+// IP, user agent or other header, no id and no time beyond the day. Counts have
+// their own rate limit key and their own daily cap (COUNT_DAY_CAP), so they can
+// never crowd out error reports, and the totals are kept COUNT_KEEP_DAYS. They
+// show on /api/reports?key=... under Usage counts.
 //
 // Bindings this version expects: DB (D1 "rdydeck-reports"), LIMIT (rate limit,
 // 10 per 60 s), optionally FEEDBACK (send_email) with FEEDBACK_TO, and optionally the secret REPORTS_KEY. With no DB bound, reports
@@ -164,6 +172,34 @@ const REASONS = ['too-high', 'too-low', 'wrong-deck', 'card-misread', 'other'];
 const BROWSERS = ['Chrome', 'Safari', 'Firefox', 'Edge', 'Samsung', 'Opera', 'Other'];
 const SYSTEMS = ['Android', 'iOS', 'Windows', 'macOS', 'ChromeOS', 'Linux', 'Other'];
 
+// 3.6.19: anonymous usage counts. The same lists as js/anon-counts.js.
+export const COUNT_EVENTS = ['grade', 'game', 'share', 'back'];
+export const COUNT_GAMES = ['prize', 'daily-challenge', 'daily-puzzle', 'rare-pull', 'guess-the-grade', 'goldfish', 'sparring', 'resource-count', 'prize-read'];
+export const COUNT_SHARES = ['grade', 'daily-challenge', 'daily-puzzle', 'rare-pull', 'guess-the-grade'];
+const COUNT_SRC = ['web', 'play'];
+const COUNT_KEYS = ['kind', 'event', 'game', 'src'];
+const COUNT_DAY_CAP = 20000;    // counts kept per day, all visitors together (each one is two D1 row writes)
+const COUNT_KEEP_DAYS = 730;    // daily totals are kept two years
+
+/** The checked count from a posted body, or null when anything in it is off the lists. */
+export function cleanCount(b) {
+  if (!b || typeof b !== 'object' || Array.isArray(b) || b.kind !== 'count') return null;
+  if (Object.keys(b).some(k => !COUNT_KEYS.includes(k))) return null;
+  if (!COUNT_EVENTS.includes(b.event) || !COUNT_SRC.includes(b.src)) return null;
+  const list = b.event === 'game' ? COUNT_GAMES : b.event === 'share' ? COUNT_SHARES : null;
+  if (list ? !list.includes(b.game) : b.game !== undefined) return null;
+  return { event: b.event, game: list ? b.game : '', src: b.src };
+}
+
+/** Adds one to today's total for a checked count. Only the day, event, game, src and total are written. */
+export async function addCount(db, c, day) {
+  const cap = await db.prepare(`INSERT INTO days (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1 RETURNING n`).bind('count-' + day).first();
+  if (cap && cap.n > COUNT_DAY_CAP) return false;
+  await db.prepare(`INSERT INTO counts (day, event, game, src, n) VALUES (?,?,?,?,1)
+    ON CONFLICT(day, event, game, src) DO UPDATE SET n = n + 1`).bind(day, c.event, c.game, c.src).run();
+  return true;
+}
+
 const json = (o, status = 200) => new Response(JSON.stringify(o), {
   status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
 });
@@ -185,22 +221,34 @@ async function ensureTables(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS errors (sig TEXT PRIMARY KEY, msg TEXT, stack TEXT, v TEXT, page TEXT, br TEXT, os TEXT, play INTEGER, first TEXT, last TEXT, n INTEGER)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS flags (day TEXT, v TEXT, arch TEXT, grade REAL, reason TEXT, n INTEGER, PRIMARY KEY (day, v, arch, grade, reason))`),
     db.prepare(`CREATE TABLE IF NOT EXISTS days (day TEXT PRIMARY KEY, n INTEGER)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS counts (day TEXT, event TEXT, game TEXT, src TEXT, n INTEGER, PRIMARY KEY (day, event, game, src))`),
   ]);
 }
 
-async function takeReport(request, env, ctx) {
+export async function takeReport(request, env, ctx) {
   const len = Number(request.headers.get('Content-Length') || 0);
   if (len > 4096) return json({ ok: false }, 413);
-  if (env.LIMIT) {
-    // The IP is the rate limit key only; it is not stored anywhere.
-    const ip = request.headers.get('CF-Connecting-IP') || 'none';
-    const { success } = await env.LIMIT.limit({ key: 'report:' + ip });
-    if (!success) return json({ ok: false }, 429);
-  }
   let b;
   try { const t = await request.text(); if (t.length > 4096) return json({ ok: false }, 413); b = JSON.parse(t); }
   catch (_) { return json({ ok: false }, 400); }
+  if (env.LIMIT) {
+    // The IP is the rate limit key only; it is not stored anywhere. 3.6.19: counts have
+    // their own key, so a busy player's counts never block an error report.
+    const ip = request.headers.get('CF-Connecting-IP') || 'none';
+    const { success } = await env.LIMIT.limit({ key: (b && b.kind === 'count' ? 'count:' : 'report:') + ip });
+    if (!success) return json({ ok: false }, 429);
+  }
   if (!b || typeof b !== 'object') return json({ ok: false }, 400);
+  if (b.kind === 'count') {
+    // 3.6.19: a usage count. No version or anything else; see cleanCount.
+    const c = cleanCount(b);
+    if (!c) return json({ ok: false }, 400);
+    if (!env.DB) return json({ ok: true, kept: false });
+    await ensureTables(env.DB);
+    const kept = await addCount(env.DB, c, today());
+    if (kept && Math.random() < 0.005) ctx.waitUntil(prune(env.DB));   // counts come often, so they prune less often
+    return json({ ok: true, kept });
+  }
   const v = str(b.v, 16, /^v\d+\.\d+(\.\d+)?$/);
   if (!v) return json({ ok: false }, 400);
   const db = env.DB;
@@ -241,6 +289,8 @@ async function prune(db) {
     db.prepare(`DELETE FROM errors WHERE last < ?`).bind(cut),
     db.prepare(`DELETE FROM flags WHERE day < ?`).bind(cut),
     db.prepare(`DELETE FROM days WHERE day < ?`).bind(cut),
+    db.prepare(`DELETE FROM days WHERE day LIKE 'count-%' AND day < ?`).bind('count-' + cut),
+    db.prepare(`DELETE FROM counts WHERE day < ?`).bind(new Date(Date.now() - COUNT_KEEP_DAYS * 864e5).toISOString().slice(0, 10)),
   ]);
 }
 
@@ -349,6 +399,26 @@ async function takeFeedback(request, env) {
 
 const h = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+/** The Usage counts part of the reports page: a row a day, then each game and share over the period. */
+export function countsHtml(rows) {
+  if (!rows.length) return '<p>None yet.</p>';
+  const days = {}, games = {};
+  for (const r of rows) {
+    const d = days[r.day] = days[r.day] || { grade: [0, 0], game: [0, 0], share: [0, 0], back: [0, 0] };
+    const i = r.src === 'play' ? 1 : 0;
+    if (d[r.event]) d[r.event][i] += r.n;
+    if (r.game) { const k = r.event + '|' + r.game, g = games[k] = games[k] || [0, 0]; g[i] += r.n; }
+  }
+  const cell = ([w, p]) => `<td class="n">${w + p}${p ? `<br><small>${p} Play</small>` : ''}</td>`;
+  const order = Object.keys(days).sort().reverse();
+  return `<table><tr><th>Day (UTC)</th><th class="n">Grades</th><th class="n">Games</th><th class="n">Shares</th><th class="n">Back</th></tr>
+${order.map(day => `<tr><td>${h(day)}</td>${cell(days[day].grade)}${cell(days[day].game)}${cell(days[day].share)}${cell(days[day].back)}</tr>`).join('')}</table>
+<h3>By game and share</h3>
+<table><tr><th>What</th><th class="n">Times</th></tr>
+${Object.keys(games).sort((a, b) => (games[b][0] + games[b][1]) - (games[a][0] + games[a][1]))
+    .map(k => `<tr><td>${h(k.split('|')[0] === 'game' ? 'Finished: ' : 'Shared: ')}${h(k.split('|')[1])}</td>${cell(games[k])}</tr>`).join('')}</table>`;
+}
+
 async function showReports(url, env) {
   const key = url.searchParams.get('key') || '';
   if (!env.REPORTS_KEY || !env.DB || key.length < 16 || key !== env.REPORTS_KEY) return null;
@@ -358,6 +428,7 @@ async function showReports(url, env) {
   const errs = (await env.DB.prepare(`SELECT msg, stack, v, page, br, os, play, first, last, n FROM errors WHERE last >= ? ORDER BY n DESC, last DESC LIMIT 200`).bind(cut).all()).results || [];
   const flags = (await env.DB.prepare(`SELECT arch, reason, v, ROUND(AVG(grade), 1) AS grade, SUM(n) AS n FROM flags WHERE day >= ? GROUP BY arch, reason, v ORDER BY n DESC LIMIT 200`).bind(cut).all()).results || [];
   const perDay = (await env.DB.prepare(`SELECT day, n FROM days WHERE day >= ? ORDER BY day DESC`).bind(cut).all()).results || [];
+  const counts = (await env.DB.prepare(`SELECT day, event, game, src, SUM(n) AS n FROM counts WHERE day >= ? GROUP BY day, event, game, src`).bind(cut).all()).results || [];
   const reasonText = { 'too-high': 'Grade too high', 'too-low': 'Grade too low', 'wrong-deck': 'Wrong deck type', 'card-misread': 'A card is read wrong', other: 'Something else' };
   const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>RdyDeck reports</title>
@@ -372,6 +443,9 @@ ${flags.map(r => `<tr><td>${h(r.arch)}</td><td>${h(reasonText[r.reason] || r.rea
 <h2>Errors (${errs.reduce((a, r) => a + r.n, 0)})</h2>
 ${errs.length ? `<table><tr><th>Error</th><th>Where</th><th class="n">Times</th></tr>
 ${errs.map(r => `<tr><td>${h(r.msg)}<pre>${h(r.stack)}</pre></td><td>${h(r.v)}, ${h(r.page)}<br>${h(r.br)} on ${h(r.os)}${r.play ? ' (Play app)' : ''}<br>last ${h(String(r.last).slice(0, 16).replace('T', ' '))} UTC</td><td class="n">${r.n}</td></tr>`).join('')}</table>` : '<p>None yet.</p>'}
+<h2>Usage counts</h2>
+<p>Daily totals only, with no id. Back is a device that came back on a new day.</p>
+${countsHtml(counts)}
 <h2>Reports per day</h2>
 <p>${perDay.map(r => `${h(r.day)}: ${r.n}`).join('<br>') || 'None yet.'}</p>
 </body></html>`;

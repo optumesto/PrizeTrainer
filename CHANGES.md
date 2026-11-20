@@ -1,3 +1,13 @@
+# RdyDeck 3.6.19 (build 206): Anonymous usage counts (28 Nov 2026)
+
+- Mason, 28 Nov 2026: "Do the suggested things in the main channel pertaining to rdydeck", to the brief's offer to turn on the anonymous usage counts now that Google Play's public Data safety page lists App interactions for Analytics (checked Nov 27 and Nov 28).
+- The counts branch (first built Nov 20 as 3.4.26, last rebuilt Nov 21 as 3.4.33) moved onto 3.6.18 and renumbered 3.6.19, build 206. The 3.6.16 to 3.6.18 changes are kept, including the 3.6.18 Shared Event Results text.
+- js/anon-counts.js (new): counts a grade shown, a game finished, a share sheet opened and a return on a new day. A count holds only the event, the game or share name from a fixed list, and web or play. Only from rdydeck.com, online, at most 50 a page load. The only thing kept on the device is the last visit date (rd_last_visit); Clear all data deletes it.
+- worker/rdydeck-worker.js: kind 'count' at /api/report, the counts table (daily totals, no IP or header), its own rate limit and daily cap, Usage counts on the reports page. Deployed before the app.
+- privacy.html: Usage Counts section and the lines that name what is stored (effective date stays Nov 28, 2026). delete-data.html: usage counts under Visit Counts, all six languages.
+- opponent/play.html and play.js: a finished Sparring game counts once.
+- Also: What's new in all 6 languages ("Anonymous Usage Counts"), PT_VERSION v3.6.19, PT_BUILD 206, softwareVersion 3.6.19, sw.js cache v206, stamps, tests/anon-counts-check.mjs (new).
+
 # RdyDeck 3.6.18 (build 205): privacy policy ready for shared event results (28 Nov 2026)
 
 - Mason, 28 Nov 2026: "Do the suggested things in the main channel pertaining to rdydeck", answering the brief's offer to put the privacy policy update for player results live first. Player results themselves stay off (Worker and repo switches untouched, branch player-results not merged).
