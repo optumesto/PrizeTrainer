@@ -2855,3 +2855,4 @@ Object.assign(I18N_MORE.it.dict, {"Home Page: How RdyDeck Works Section": "Home:
 Object.assign(I18N_MORE.it.dict, {"Phones: Easier Links to Guides and FAQ": "Smartphone: link più comodi a guide e domande frequenti"});
 Object.assign(I18N_MORE.it.dict, {"Install App Button Translated": "Pulsante Installa l'app tradotto"});
 Object.assign(I18N_MORE.it.dict, {"Privacy Policy Updated": "Informativa sulla privacy aggiornata"});
+Object.assign(I18N_MORE.it.dict, {"Deck Guide Updated": "Guida al mazzo aggiornata"});

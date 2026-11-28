@@ -6827,6 +6827,8 @@ Object.assign(I18N_ES, { "Install App Button Translated": "Botón Instalar la ap
 Object.assign(I18N_PT, { "Install App Button Translated": "Botão Instalar o app traduzido" });
 Object.assign(I18N_ES, { "Privacy Policy Updated": "Política de privacidad actualizada" });
 Object.assign(I18N_PT, { "Privacy Policy Updated": "Política de privacidade atualizada" });
+Object.assign(I18N_ES, { "Deck Guide Updated": "Guía de baraja actualizada" });
+Object.assign(I18N_PT, { "Deck Guide Updated": "Guia de deck atualizado" });
 const rdI18n = (function () {
   const DICT = { es: I18N_ES, pt: I18N_PT };
   const PAT = { es: I18N_PAT.map(p => [p[0], p[1]]), pt: I18N_PAT.map(p => [p[0], p[2]]) };

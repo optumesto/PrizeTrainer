@@ -1,3 +1,11 @@
+# RdyDeck 3.6.20 (build 207): deck guide and rules record cleanup (28 Nov 2026)
+
+- Mason, 28 Nov 2026: "Remove both and push", after a check of the site, repo and drafts for sources other than TPCi behind any rules text.
+- deck-guides.json and deck-ogerpon-meganium-arboliva.html: the Game Plan no longer says how Wild Growth's extra Energy works with Myriad Leaf Shower, since no TPCi document is cited for it.
+- rulings-sources.md: removed the card rulings search section. The record now lists only the TPCi documents rulings.json cites.
+- Unchecked, left as is: the Ogerpon Meganium Hydrapple guide's 330 damage example rests on the same Wild Growth counting question.
+- Also: What's new in all 6 languages ("Deck Guide Updated"), PT_VERSION v3.6.20, PT_BUILD 207, softwareVersion 3.6.20, sw.js cache v207, stamps.
+
 # RdyDeck 3.6.19 (build 206): Anonymous usage counts (28 Nov 2026)
 
 - Mason, 28 Nov 2026: "Do the suggested things in the main channel pertaining to rdydeck", to the brief's offer to turn on the anonymous usage counts now that Google Play's public Data safety page lists App interactions for Analytics (checked Nov 27 and Nov 28).

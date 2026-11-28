@@ -17,12 +17,3 @@ Saved copies: none are kept in this repo, since the documents are TPCi's. To kee
 ## Known gap
 
 The rulebook cited (Twilight Masquerade, 2024) is the newest English edition that could be read on Nov 16, 2026. TPCi says a newer rulebook exists (February 2026, Ascended Heroes design), but no public link to it was found, and pokemon.com/us/pokemon-tcg/rules refused automated reads. When the current PDF link is known, recheck every page number in rulings.json. Rules the February update changed are cited from the rbu26 post, not the rulebook.
-
-## Card rulings searched for an official original (Nov 16, 2026)
-
-25 interactions from the Pokémon TCG Compendium were checked for a public original from The Pokémon Company.
-- Public TPCi original in English, added: Mega Zygarde ex Nullifying Zero vs Benched Tera (me3faq), "up to" choosing 0 (rbu26).
-- Official only in Japanese (pokemon-card.com Q&A, The Pokémon Company, not TPCi; its terms forbid reproducing the text), not added: Bastiodon Ancient Bulwark vs Banette Puppet Pull with Hide 'n' Sneak; Rampardos ex Destructive Headbutting vs Hide 'n' Sneak; Annihilape Destined Fight vs Mist Energy; Area Zero Underdepths Bench trim before promoting.
-- Only a partial or similar official answer, not added: Dusknoir Cursed Blast on Hide 'n' Sneak, Mega Gengar ex Shadowy Concealment with Legacy Energy, Ludicolo Excited Heal with Mega Heracross ex, Raging Bolt ex vs Bastiodon, Professor Turo's Scenario with Area Zero.
-- No public original found (TPCi Rules Team or set FAQs sent to organizers only): Hide 'n' Sneak vs Flutter Mane Midnight Fluttering (Rules Team, 16 Jul 2026), XY Mega cards vs Mega ex, Jacq vs Mega Absol ex, Mega Zeraora ex Zepto Turn, Mega Slowbro ex vs Mist Energy, Mega Lopunny ex vs Bastiodon, Rampardos ex Rowdy Hammer vs Hide 'n' Sneak, Unown extra Prize vs Mist Energy, Landorus vs own Benched Tera, Gloom vs Benched Teal Mask Ogerpon ex, Area Zero swapped for Sky Field, Gravity Mountain replacing Area Zero, Kieran with Festival Lead.
-- No ruling anywhere: Lucky Helmet when Resistance brings damage to 0.
