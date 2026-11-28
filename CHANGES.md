@@ -1,3 +1,11 @@
+# RdyDeck 3.6.18 (build 205): privacy policy ready for shared event results (28 Nov 2026)
+
+- Mason, 28 Nov 2026: "Do the suggested things in the main channel pertaining to rdydeck", answering the brief's offer to put the privacy policy update for player results live first. Player results themselves stay off (Worker and repo switches untouched, branch player-results not merged).
+- privacy.html (English only, as before): new Shared Event Results section, saying the feature is not turned on yet and what it will send, keep and delete (one-way IP codes 45 days, results 400 days, totals only from 5 results, half weight, 13 and older only, optional Turnstile). Lines added to The Short Version, the age group item, Children, Security and Retention, Google Play and Users in Brazil. Effective date November 28, 2026.
+- delete-data.html: Shared Event Results section in all 6 languages; effective date updated in all 6.
+- sitemap.xml lastmod for both pages.
+- Also: What's new in all 6 languages ("Privacy Policy Updated"), PT_VERSION v3.6.18, PT_BUILD 205, softwareVersion 3.6.18, sw.js cache v205, stamps.
+
 # RdyDeck 3.6.17 (build 204): Install App button translated (27 Nov 2026)
 
 - Mason, 27 Nov 2026: "Fix Install App text", after the 3.6.16 live check showed the Install app button in English on /es/.

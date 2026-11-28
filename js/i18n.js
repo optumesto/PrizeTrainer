@@ -6823,6 +6823,8 @@ Object.assign(I18N_ES, { "Phones: Easier Links to Guides and FAQ": "Móvil: enla
 Object.assign(I18N_PT, { "Phones: Easier Links to Guides and FAQ": "Celular: links mais fáceis para os guias e perguntas frequentes" });
 Object.assign(I18N_ES, { "Install App Button Translated": "Botón Instalar la app traducido" });
 Object.assign(I18N_PT, { "Install App Button Translated": "Botão Instalar o app traduzido" });
+Object.assign(I18N_ES, { "Privacy Policy Updated": "Política de privacidad actualizada" });
+Object.assign(I18N_PT, { "Privacy Policy Updated": "Política de privacidade atualizada" });
 const rdI18n = (function () {
   const DICT = { es: I18N_ES, pt: I18N_PT };
   const PAT = { es: I18N_PAT.map(p => [p[0], p[1]]), pt: I18N_PAT.map(p => [p[0], p[2]]) };

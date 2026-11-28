@@ -2921,3 +2921,4 @@ Object.assign(I18N_MORE.de.dict, {"Odds Tab: Brick Hand, Copy Counts and Going F
 Object.assign(I18N_MORE.de.dict, {"Home Page: How RdyDeck Works Section": "Startseite: neuer Abschnitt So funktioniert RdyDeck"});
 Object.assign(I18N_MORE.de.dict, {"Phones: Easier Links to Guides and FAQ": "Handy: einfachere Links zu Guides und FAQ"});
 Object.assign(I18N_MORE.de.dict, {"Install App Button Translated": "Schaltfläche App installieren übersetzt"});
+Object.assign(I18N_MORE.de.dict, {"Privacy Policy Updated": "Datenschutzerklärung aktualisiert"});
