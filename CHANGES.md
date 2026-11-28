@@ -1,3 +1,17 @@
+# RdyDeck 3.6.21 (build 208): audit text fixes, privacy policy in 6 languages, home intro (28 Nov 2026)
+
+- Mason, 28 Nov 2026: the 3.6.20 audit, asking to fix its clear bugs; then "Go with your plans" to translating the privacy policy, a short intro on the home page and redirecting /en/.
+- deck-guides.json and deck-ogerpon-meganium-hydrapple.html: removed the 330 damage total and the line that the deck can reach 330. The guide keeps only what the card text says.
+- how-grading-works.html: the worked example now matches the formula. The fit loss does not lower that grade, so Synergy counts as 10 and the card grade is 8.1.
+- privacy.html and delete-data.html: Shared Event Results now say it is a planned design, not yet turned on (delete-data in all 6 languages). German heading now "Geteilte Event-Ergebnisse".
+- contact.html: Send feedback is described as sent through rdydeck.com, with your email app or copy as the fallback.
+- What's new 3.6.20 entry renamed "Ogerpon Meganium Arboliva Guide Updated" in all 6 languages.
+- privacy.html: full policy in Spanish, Portuguese, French, German and Italian, with a language bar and a line that the English version governs. delete-data.html now links each language straight to its section.
+- index.html: short How RdyDeck Works paragraph above Your Decks, in all 6 languages, hidden once a deck is saved.
+- worker/rdydeck-worker.js: /en and /en/... redirect (301) to the same page without /en. Deploy before the app.
+- Skipped: the FAQ and How Grading Works reprint rule. No TPCi document in rulings.json states it, and the handbook could not be read from here, so the text is left as is.
+- Also: What's new in all 6 languages ("Ogerpon Meganium Hydrapple Guide Updated", "Privacy Policy in 6 Languages", "Home Page Intro Added", "Text Fixes"), PT_VERSION v3.6.21, PT_BUILD 208, softwareVersion 3.6.21, sw.js cache v208, sitemap lastmod, stamps, tests/seo-check.mjs /en cases.
+
 # RdyDeck 3.6.20 (build 207): deck guide and rules record cleanup (28 Nov 2026)
 
 - Mason, 28 Nov 2026: "Remove both and push", after a check of the site, repo and drafts for sources other than TPCi behind any rules text.

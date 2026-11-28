@@ -8,7 +8,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MIRROR_NOINDEX, forHome, cacheFor, langFile } from '../worker/rdydeck-worker.js';
+import { MIRROR_NOINDEX, forHome, cacheFor, langFile, enPath } from '../worker/rdydeck-worker.js';
 import { LANG_PAGES, checkPage } from '../lang-pages.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -65,6 +65,10 @@ const lf = [['/es/', null], ['/es/index.html', null], ['/es/js/core.js', { file:
   ['/de/cards.json', { file: '/cards.json' }], ['/es/rulings.html', { page: '/rulings.html' }], ['/fr/cards/', { page: '/cards/' }],
   ['/en/', null], ['/js/core.js', null], ['/esx/core.js', null]];
 for (const [p, want] of lf) if (JSON.stringify(langFile(p)) !== JSON.stringify(want)) fail(`langFile ${p}: ${JSON.stringify(langFile(p))}, want ${JSON.stringify(want)}`);
+// 3.6.21: /en moves to the root.
+const en = [['/en', '/'], ['/en/', '/'], ['/EN/', '/'], ['/en/index.html', '/'], ['/en/rulings.html', '/rulings.html'], ['/en/cards/', '/cards/'],
+  ['/', null], ['/english.html', null], ['/enx/', null], ['/es/', null]];
+for (const [p, want] of en) if (enPath(p) !== want) fail(`enPath ${p}: ${enPath(p)}, want ${want}`);
 
 console.log(bad ? `${bad} problems` : `seo-check: ${files.length} pages OK`);
 process.exit(bad ? 1 : 0);

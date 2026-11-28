@@ -117,7 +117,7 @@
       "plan": [
         "Hydrapple ex is the main attacker, and Teal Mask Ogerpon ex is the engine that can also attack early: Teal Dance attaches a Basic Grass Energy from your hand to it once a turn and draws a card. Its Myriad Leaf Shower does 30 plus 30 for each Energy attached to both Active Pokémon. Hydrapple ex's Ripening Charge attaches another Basic Grass Energy from your hand to one of your Pokémon each turn and heals 30 damage from it.",
         "Meganium and Hydrapple ex are Stage 2 Pokémon, and the list plays no Rare Candy. Forest of Vitality lets Grass Pokémon evolve during the turn they are played, except on a player's first turn, which saves time on both lines. Bug Catching Set looks at the top 7 cards of your deck and takes up to 2 Grass Pokémon or Basic Grass Energy, and Celebi's Traverse Time searches for up to 3 Grass Pokémon and Stadiums for one Grass Energy.",
-        "Once Meganium is in play, Wild Growth makes each Basic Grass Energy on your Pokémon provide two Grass Energy. Syrup Storm costs two Colorless and does 30 plus 30 for each Grass Energy attached to all of your Pokémon, so five Basic Grass Energy cards in play make 330 damage. Lana's Aid brings back Pokémon without a Rule Box and Basic Energy from your discard pile for the long game."
+        "Once Meganium is in play, Wild Growth makes each Basic Grass Energy on your Pokémon provide two Grass Energy. Syrup Storm costs two Colorless and does 30 plus 30 for each Grass Energy attached to all of your Pokémon. Lana's Aid brings back Pokémon without a Rule Box and Basic Energy from your discard pile for the long game."
       ],
       "keys": [
         ["Hydrapple ex", "The main attacker. Syrup Storm grows by 30 for each Grass Energy on your board, and Ripening Charge adds Energy and heals."],
@@ -127,7 +127,7 @@
         ["Bug Catching Set", "Finds Grass Pokémon and Grass Energy from the top 7 cards."],
         ["Celebi", "Traverse Time fetches up to 3 Grass Pokémon and Stadiums."]
       ],
-      "grade": "Damage is full marks for this deck, since Syrup Storm can reach 330 with five Grass Energy cards in play. Setup speed is where it loses points: both Stage 2 lines evolve the long way without Rare Candy, so RdyDeck expects them to attack from your third turn. The Setup speed check does not count Forest of Vitality yet, so it may undersell how fast real games go."
+      "grade": "Damage is full marks for this deck. Setup speed is where it loses points: both Stage 2 lines evolve the long way without Rare Candy, so RdyDeck expects them to attack from your third turn. The Setup speed check does not count Forest of Vitality yet, so it may undersell how fast real games go."
     },
     {
       "id": "dragapult-dudunsparce",

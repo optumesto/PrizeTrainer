@@ -107,6 +107,16 @@ export function langFile(pathname) {
   return { file: rest };
 }
 
+// 3.6.21: English is served from the root, so /en/ has no folder. /en, /en/ and anything under it move
+// to the same page at the root (/en/rulings.html to /rulings.html), so a guessed address does not 404.
+/** For a path under /en: the root path to move to, or null. */
+export function enPath(pathname) {
+  const m = /^\/en(\/.*)?$/i.exec(pathname);
+  if (!m) return null;
+  const rest = m[1] || '/';
+  return /^\/index\.html$/i.test(rest) ? '/' : rest;
+}
+
 // How long browsers keep each file. Files the app links with ?v=<hash> change
 // name when they change, so they keep for a year. Pages and data stay short, so
 // a new upload shows within minutes. Fonts and icons keep for a week.
@@ -537,6 +547,8 @@ export default {
     try { path = decodeURIComponent(url.pathname); } catch (_) { path = url.pathname; }
     if (isBlocked(path) || path.startsWith('/api/')) return notFound(request);
 
+    const en = enPath(url.pathname);
+    if (en) return Response.redirect('https://' + HOME + en + url.search, 301);
     const lf = langFile(url.pathname);
     if (lf && lf.page) return Response.redirect('https://' + HOME + lf.page + url.search, 301);
     if (lf) {
