@@ -9203,19 +9203,22 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.6.21',
-  date: 'Nov 28, 2026',
+  version: 'v3.6.22',
+  date: 'Nov 29, 2026',
   kind: 'small',
   items: [
-    { t: 'Ogerpon Meganium Hydrapple Guide Updated' },
-    { t: 'Privacy Policy in 6 Languages' },
-    { t: 'Home Page Intro Added' },
-    { t: 'Text Fixes' }
+    { t: 'Card Guides and Meta Decks Updated' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.6.21', date: 'Nov 28, 2026', kind: 'small', items: [
+    { t: 'Ogerpon Meganium Hydrapple Guide Updated' },
+    { t: 'Privacy Policy in 6 Languages' },
+    { t: 'Home Page Intro Added' },
+    { t: 'Text Fixes' }
+  ] },
   { version: 'v3.6.20', date: 'Nov 28, 2026', kind: 'small', items: [
     { t: 'Ogerpon Meganium Arboliva Guide Updated' }
   ] },
@@ -12353,8 +12356,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.6.21';
-const PT_BUILD = 208;
+const PT_VERSION = 'v3.6.22';
+const PT_BUILD = 209;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

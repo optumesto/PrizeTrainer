@@ -1,3 +1,10 @@
+# RdyDeck 3.6.22 (build 209): card guide and Meta Decks search titles (29 Nov 2026)
+
+- Mason, 29 Nov 2026: "I would like to see what we can do to make RDY deck easier to find on SEO and, well, basically rank higher on Google and on Bing." Then: "you have a go ahead, uh, full permission to do whatever necessary to get that to work best."
+- Search Console showed about 140 card guides at positions 5 to 10 with almost no clicks, so build-pages.mjs now gives each card guide a title that leads with the card name and "Pokémon Card: What It Does", and a snippet that names the deck that plays it most, the usual count, and the free grader.
+- Each card guide now has a line linking the Pokémon Deck Grader.
+- meta-decks.html: the title and heading carry the month (Nov 2026), the snippet names the top three decks by field share, and the table is sorted by field share.
+
 # RdyDeck 3.6.21 (build 208): audit text fixes, privacy policy in 6 languages, home intro (28 Nov 2026)
 
 - Mason, 28 Nov 2026: the 3.6.20 audit, asking to fix its clear bugs; then "Go with your plans" to translating the privacy policy, a short intro on the home page and redirecting /en/.

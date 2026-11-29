@@ -525,8 +525,21 @@ function guideDesc(g, s) {
   return opts.find(x => x.length <= 155) || g.desc || head;
 }
 
+function metaDesc(byShare) {
+  const names = byShare.map(([g]) => g.title);
+  const lead = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names.join('');
+  const when = MONTH_YEAR ? ` for ${MONTH_YEAR}` : ' right now';
+  const opts = [
+    lead && `The top Pokémon TCG meta decks${when}: ${lead} lead the field. Win rates, grades and a guide to each deck.`,
+    lead && `The top Pokémon TCG meta decks${when}, led by ${names[0]}. Win rates, grades and a guide to each deck.`,
+    'The top Pokémon TCG meta decks right now, with field share, win rates and grades, and a guide to each deck: core list, game plan and matchups.',
+  ].filter(Boolean);
+  return opts.find(x => [...x].length <= 155) || opts[opts.length - 1];
+}
+
+// 3.6.22 (SEO): the table lists the decks by field share, most played first.
 function indexPage() {
-  const rows = guides.decks.map(g => {
+  const rows = [...guides.decks].sort((a, b) => (stats(b).share ?? -1) - (stats(a).share ?? -1)).map(g => {
     const s = stats(g);
     return `    <tr><td><a href="deck-${g.slug}.html">${esc(g.title)}</a></td><td class="n">${s.share != null ? esc(s.share) + '%' : ''}</td><td class="n">${s.games ? pct(s.rec[0], s.games) : ''}</td><td class="n">${s.grade ? r1(s.grade.g) : ''}</td></tr>`;
   });
@@ -575,11 +588,12 @@ ${rows.join('\n')}
 `;
   return page({
     file: 'meta-decks.html', og: 'og/meta-decks.png', ogAlt: 'RdyDeck. Pokémon TCG meta decks.',
-    title: 'Pokémon TCG Meta Decks: Top Decks, Lists and Guides | RdyDeck',
-    desc: 'The top Pokémon TCG meta decks right now, with field share, win rates and grades, and a guide to each deck: core list, game plan and matchups.',
+    // 3.6.22 (SEO): the month in the title and heading, and the top decks by name in the snippet.
+    title: [`Pokémon TCG Meta Decks, ${MONTH_YEAR}: Top Lists | RdyDeck`, 'Pokémon TCG Meta Decks: Top Decks, Lists and Guides | RdyDeck'].find(t => MONTH_YEAR && [...t].length <= 60) || 'Pokémon TCG Meta Decks: Top Decks, Lists and Guides | RdyDeck',
+    desc: metaDesc(byShare),
     updated: mu.asOf,
     kicker: 'Deck guides',
-    h1: 'Pok&eacute;mon TCG meta decks',
+    h1: MONTH_YEAR ? `Pok&eacute;mon TCG Meta Decks, ${MONTH_YEAR}` : 'Pok&eacute;mon TCG Meta Decks',
     body,
     extraLd: [{ '@type': 'ItemList', '@id': 'https://rdydeck.com/meta-decks.html#decks', name: 'Pokémon TCG meta deck guides',
       itemListElement: guides.decks.filter(g => mcById[g.id]).map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title + ' deck guide', url: `https://rdydeck.com/deck-${g.slug}.html` })) }],
@@ -1012,6 +1026,7 @@ ${c.abilities.map(a => `  <dt>${esc(a.type || 'Ability')}: ${esc(a.name)}</dt><d
 ${glance.map(([k, v]) => `  <tr><th>${k}</th><td>${v}</td></tr>`).join('\n')}
 </tbody></table></div></div>
 <div class="cta-row"><a class="cta" href="${up}">Grade a deck with ${esc(c.name)}</a></div>
+<p class="note">The free <a href="${up}deck-grader.html">Pok&eacute;mon Deck Grader</a> rates a list with ${esc(c.name)} out of 10 and shows what to fix first.</p>
 
 <h2>Card Text</h2>
 ${text}
@@ -1033,15 +1048,21 @@ ${rules.map(r => `  <dt><a href="${up}rulings.html#${esc(r.id)}">${esc(r.q)}</a>
   const thin = thinCard(decks, body);
   if (thin) THIN_FILES.add(file);
   if (process.env.THIN_REPORT) console.log('words', pageWords(body), decks.length, file);
-  const say = top ? `played most in ${top.d.name}` : 'its official rules';
-  let desc = `${c.name}, ${/^[AEIOU]/.test(kind) ? 'an' : 'a'} ${kind} in the Pokémon TCG: what it does, ${say}, draw odds and win records.`;
-  if ([...desc].length > 155) desc = `${c.name}: what this ${kind} does, the decks that run it, draw odds and win records.`;
-  if ([...desc].length > 155) desc = `${c.name} in the Pokémon TCG: card text, decks that run it and official rules.`;
-  if ([...desc].length < 70) desc = desc.replace(' in the Pokémon TCG:', ' in the Pokémon TCG, as played today:');
+  // 3.6.22 (SEO): the snippet names the deck and the usual count, and ends on the free grader.
+  const a = /^[AEIOU]/.test(kind) ? 'an' : 'a';
+  const say = top ? `played most in ${top.d.name}, usually ${top.count} ${top.count === 1 ? 'copy' : 'copies'}` : 'its official rules';
+  const descs = [
+    `${c.name}, ${a} ${kind} in the Pokémon TCG: what it does, ${say}, draw odds and rulings. Grade your deck with it free.`,
+    `What ${c.name} does in the Pokémon TCG: ${say}, draw odds and rulings. Grade your deck free.`,
+    `What ${c.name} does in the Pokémon TCG: the decks that run it, draw odds and rulings. Grade your deck free.`,
+    `${c.name} in the Pokémon TCG: card text, decks that run it and official rules.`,
+  ];
+  const desc = descs.find(d => [...d].length <= 155) || descs[descs.length - 1];
   return page({
     file, desc, updated: mc.asOf, crumb: ['Card guides', 'cards/'], kicker: 'Card guide', h1: esc(c.name), body, index: !thin,
     og: 'og/card-guide.png', ogAlt: `RdyDeck. ${c.name} card guide.`,
-    title: [`${c.name}: Card Text, Decks and Rulings | RdyDeck`, `${c.name}: Card Text and Decks | RdyDeck`, `${c.name} Card Guide | RdyDeck`].find(t => t.length <= 60) || `${c.name} | RdyDeck`,
+    // 3.6.22 (SEO): titles lead with the words searchers type (the card name, Pokémon Card, what it does).
+    title: [`${c.name} Pokémon Card: What It Does and Decks | RdyDeck`, `${c.name} Pokémon Card: What It Does | RdyDeck`, `${c.name} Pokémon Card Guide | RdyDeck`, `${c.name} Card Guide | RdyDeck`].find(t => [...t].length <= 60) || `${c.name} | RdyDeck`,
   });
 }
 
