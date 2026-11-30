@@ -38,6 +38,10 @@
    "Applin is a Basic Grass Pokémon that evolves into Dipplin. Decks play it to get Dipplin into play, and both Ogerpon Meganium Hydrapple and Festival Lead run it in every top list.",
    "Its attack, Tumbling Attack, costs one Grass Energy and does 10 damage, or 30 if you flip heads. With 40 HP it is fragile, so its job is to evolve rather than to attack. Festival Lead usually plays four copies, while Ogerpon Meganium Hydrapple usually plays two."
   ],
+  "Arboliva ex": [
+   "Arboliva ex is a Stage 2 Grass Pokémon ex with 310 HP that evolves from Dolliv. Its Oil Salvo costs one Grass Energy and chooses 1 of your opponent's Pokémon 6 times, doing 20 damage each time, so its 120 damage can land on one Pokémon or be split across their board. That damage isn't affected by Weakness or Resistance. Ogerpon Meganium Arboliva plays 2 copies in every top list.",
+   "Its other attack, Aroma Shot, costs three Colorless Energy, does 160 and lets Arboliva ex recover from all Special Conditions. In Ogerpon Meganium Arboliva, Meganium's Wild Growth makes each Basic Grass Energy provide two Grass Energy, so two Basic Grass Energy pay for Aroma Shot. Mega Golisopod also runs 2 in about one in ten of its top lists. It gives up two Prize cards when Knocked Out."
+  ],
   "Area Zero Underdepths": [
    "Area Zero Underdepths is a Stadium that lets a player have up to 8 Pokémon on their Bench instead of 5, as long as they have a Tera Pokémon in play. More Bench space means more Pokémon set up at once, which is why Basic Box and Clefairy Ogerpon play it in every top list and Mew Box usually runs four.",
    "The extra space has a cost if things change. If your last Tera Pokémon leaves play, you discard down to 5 Benched Pokémon. When the Stadium leaves play, both players discard down to 5, and whoever played it discards first. Your opponent gets the extra space too if they have a Tera Pokémon."
@@ -304,11 +308,15 @@
   ],
   "Goldeen": [
    "Goldeen is a Basic Water Pokémon that evolves into Seaking, and decks play it partly to get there. Its Festival Lead Ability is the bigger reason: while Festival Grounds is in play, Goldeen can use its attack twice in one turn. Seaking Festival Lead plays 4 copies and Festival Lead plays 2.",
-   "The second attack only happens if the first one Knocks Out the Active Pokémon, after your opponent picks a new one. Its own attack, Whirlpool, does 10 damage for two Colorless Energy and may discard an Energy on heads. With 50 HP it needs Festival Grounds in play to do much."
+   "A Knock Out is not needed for the second attack: if the first one Knocks Out your opponent's Active Pokémon, the second comes after they choose a new one, so it hits the new Active Pokémon. Its own attack, Whirlpool, does 10 damage for two Colorless Energy and may discard an Energy on heads. With 50 HP it needs Festival Grounds in play to do much."
   ],
   "Gravity Mountain": [
    "Gravity Mountain is a Stadium that gives every Stage 2 Pokémon in play 30 less HP, yours and your opponent's. Decks play it to bring big Stage 2 attackers into easier Knock Out range. Lucario Hariyama plays it in 97% of top lists and Mega Lucario in 77%, usually 2 copies.",
    "It hits your own Stage 2 Pokémon as well, so it fits decks with few of them. Several other decks, including Sharpedo Toxtricity, Greninja and Mega Excadrill, play a single copy in about half their lists. Like any Stadium, it is discarded when another Stadium comes into play."
+  ],
+  "Greninja ex": [
+   "Greninja ex from Twilight Masquerade is a Stage 2 Tera Pokémon ex with 310 HP that evolves from Frogadier. Shinobi Blade costs one Water Energy, does 170 and lets you search your deck for any card and put it into your hand. The Greninja deck plays it in every top list, usually 2 or 3 copies.",
+   "Mirage Barrage costs Water and two Colorless Energy, discards 2 Energy from Greninja ex and does 120 damage to each of 2 of your opponent's Pokémon, with no Weakness or Resistance for Benched Pokémon. As a Tera Pokémon it takes no damage from attacks while it is on your Bench. Mega Greninja runs 1 or 2 in most of its top lists, and it gives up two Prize cards when Knocked Out."
   ],
   "Grookey": [
    "Grookey is a Basic Grass Pokémon that evolves into Thwackey. Decks play it to get to Thwackey, and Seaking Festival Lead and Festival Lead both play it in every top list, usually 4 and 3 copies.",
@@ -395,8 +403,8 @@
    "Since it is an ACE SPEC, it is the only ACE SPEC your deck can include. Decks play it to slow the Prize race by one card, which is why it is in almost every top list of Okidogi Barbaracle (98%) and Dhelmise (92%). Put it on a Pokémon your opponent is likely to Knock Out early to get the most from it."
   ],
   "Legendary Pyroduct": [
-   "Legendary Pyroduct is a Stadium that turns off the Abilities of every Evolution Pokémon in play, yours and your opponent's. Basic Pokémon keep their Abilities.",
-   "Two decks play it as 4 copies: Mega Rayquaza (94% of top lists) and Iron Thorns (100%). In Mega Rayquaza, the key Pokémon are Basic, including Mega Rayquaza ex, Mega Kangaskhan ex and Latias ex, so their Abilities keep working while your opponent's Evolution Pokémon lose theirs. Your opponent can remove it by playing a different Stadium."
+   "Legendary Pyroduct is a Stadium that turns off the Abilities of every Evolution Pokémon in play, yours and your opponent's. Basic Pokémon keep their Abilities. It comes as two halves, Delta Reign 94 and 95, played together from your hand as one Stadium, and when it leaves play both halves go to the discard pile.",
+   "The halves share one name, so they count together toward the 4 copy limit: 4 cards make 2 pairs. Mega Rayquaza (94% of top lists) and Iron Thorns (100%) play 4. In Mega Rayquaza the key Pokémon are Basic, including Mega Rayquaza ex, Mega Kangaskhan ex and Latias ex, so their Abilities keep working while your opponent's Evolution Pokémon lose theirs."
   ],
   "Lillie's Clefairy ex": [
    "Lillie's Clefairy ex is a Basic Psychic Pokémon. Its Ability, Fairy Zone, changes the Weakness of each of your opponent's Dragon Pokémon in play to Psychic, so your Psychic attacks do double damage to them. Its attack, Full Moon Rondo, does 20 plus 20 more for each Benched Pokémon on both sides.",

@@ -226,6 +226,54 @@
    "rules": []
   },
   {
+   "name": "Arboliva ex",
+   "slug": "arboliva-ex",
+   "set": "DRI",
+   "setName": "Destined Rivals",
+   "no": "23",
+   "released": "2025/05/30",
+   "supertype": "Pokémon",
+   "subtypes": [
+    "Stage 2",
+    "ex"
+   ],
+   "mark": "I",
+   "hp": 310,
+   "types": [
+    "Grass"
+   ],
+   "evolvesFrom": "Dolliv",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "Oil Salvo",
+     "cost": [
+      "Grass"
+     ],
+     "damage": "",
+     "text": "Choose 1 of your opponent's Pokémon 6 times. (You can choose the same Pokémon more than once.) For each time you chose a Pokémon, do 20 damage to it. This damage isn't affected by Weakness or Resistance."
+    },
+    {
+     "name": "Aroma Shot",
+     "cost": [
+      "Colorless",
+      "Colorless",
+      "Colorless"
+     ],
+     "damage": "160",
+     "text": "This Pokémon recovers from all Special Conditions."
+    }
+   ],
+   "weak": [
+    "Fire ×2"
+   ],
+   "resist": [],
+   "retreat": 2,
+   "rules": [
+    "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+   ]
+  },
+  {
    "name": "Area Zero Underdepths",
    "slug": "area-zero-underdepths",
    "set": "SCR",
@@ -2545,6 +2593,56 @@
    "rules": [
     "Each Stage 2 Pokémon in play (both yours and your opponent's) gets -30 HP.",
     "You may play only 1 Stadium card during your turn. Put it into the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+   ]
+  },
+  {
+   "name": "Greninja ex",
+   "slug": "greninja-ex",
+   "set": "TWM",
+   "setName": "Twilight Masquerade",
+   "no": "106",
+   "released": "2024/05/24",
+   "supertype": "Pokémon",
+   "subtypes": [
+    "Stage 2",
+    "Tera",
+    "ex"
+   ],
+   "mark": "H",
+   "hp": 310,
+   "types": [
+    "Fighting"
+   ],
+   "evolvesFrom": "Frogadier",
+   "abilities": [],
+   "attacks": [
+    {
+     "name": "Shinobi Blade",
+     "cost": [
+      "Water"
+     ],
+     "damage": "170",
+     "text": "You may search your deck for a card and put it into your hand. Then, shuffle your deck."
+    },
+    {
+     "name": "Mirage Barrage",
+     "cost": [
+      "Water",
+      "Colorless",
+      "Colorless"
+     ],
+     "damage": "",
+     "text": "Discard 2 Energy from this Pokémon. This attack does 120 damage to 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+    }
+   ],
+   "weak": [
+    "Psychic ×2"
+   ],
+   "resist": [],
+   "retreat": 1,
+   "rules": [
+    "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+    "Tera: As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent's)."
    ]
   },
   {

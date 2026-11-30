@@ -117,7 +117,7 @@
       "plan": [
         "Hydrapple ex is the main attacker, and Teal Mask Ogerpon ex is the engine that can also attack early: Teal Dance attaches a Basic Grass Energy from your hand to it once a turn and draws a card. Its Myriad Leaf Shower does 30 plus 30 for each Energy attached to both Active Pokémon. Hydrapple ex's Ripening Charge attaches another Basic Grass Energy from your hand to one of your Pokémon each turn and heals 30 damage from it.",
         "Meganium and Hydrapple ex are Stage 2 Pokémon, and the list plays no Rare Candy. Forest of Vitality lets Grass Pokémon evolve during the turn they are played, except on a player's first turn, which saves time on both lines. Bug Catching Set looks at the top 7 cards of your deck and takes up to 2 Grass Pokémon or Basic Grass Energy, and Celebi's Traverse Time searches for up to 3 Grass Pokémon and Stadiums for one Grass Energy.",
-        "Once Meganium is in play, Wild Growth makes each Basic Grass Energy on your Pokémon provide two Grass Energy. Syrup Storm costs two Colorless and does 30 plus 30 for each Grass Energy attached to all of your Pokémon, so five Basic Grass Energy under Wild Growth count as ten and Syrup Storm does 330. Lana's Aid brings back Pokémon without a Rule Box and Basic Energy from your discard pile for the long game."
+        "Once Meganium is in play, Wild Growth makes each Basic Grass Energy on your Pokémon provide two Grass Energy. Syrup Storm costs two Colorless and does 30 plus 30 for each Grass Energy attached to all of your Pokémon, so five Basic Grass Energy under Wild Growth count as ten and Syrup Storm does 330 (Advanced Player's Rulebook Ver. 3.4, C-10 and B-02). Lana's Aid brings back Pokémon without a Rule Box and Basic Energy from your discard pile for the long game."
       ],
       "keys": [
         ["Hydrapple ex", "The main attacker. Syrup Storm grows by 30 for each Grass Energy on your board, and Ripening Charge adds Energy and heals."],
@@ -464,6 +464,111 @@
         ["Battle Cage", "Stops your opponent's attack and Ability effects from putting damage counters on the Bench."]
       ],
       "grade": "RdyDeck expects this deck to need two hits for the biggest Pokémon in the format, with Bloodmoon Ursaluna's Mad Bite as its hardest single hit. Every Pokémon gives up one Prize card, so the trade stays even against decks of Pokémon ex. Synergy loses points for spreading the Pokémon over many lines with several single copies, and the deck's record above even since Delta Reign lifts its grade over what the cards alone earn."
+    },
+    {
+      "id": "alakazam-dusknoir",
+      "desc": "Alakazam Dusknoir deck guide: Powerful Hand places 2 damage counters per card in hand, and Cursed Blast adds 13. Core list, game plan and matchups.",
+      "slug": "alakazam-dusknoir",
+      "title": "Alakazam Dusknoir",
+      "lead": "Alakazam's Powerful Hand places 2 damage counters on your opponent's Active Pokémon for each card in your hand. This build pairs it with Dusknoir instead of Dudunsparce: Cursed Blast puts 13 damage counters on any of your opponent's Pokémon, which finishes what Alakazam starts.",
+      "plan": [
+        "Abra evolves into Kadabra and then Alakazam, and both draw when you play them from your hand to evolve: Kadabra's Psychic Draw draws 2 and Alakazam's draws 3. Rare Candy skips Kadabra, Dawn searches your deck for a Basic, a Stage 1 and a Stage 2 Pokémon at once, and Hilda finds an Evolution Pokémon and an Energy card. Strange Timepiece puts the Evolution cards on one of your evolved Psychic Pokémon back into your hand, so on a later turn you can evolve it again and draw again.",
+        "Powerful Hand costs a single Psychic Energy. With 11 cards in hand it places 22 damage counters, the same as 220 damage. Gwynn discards up to 2 Pokémon without a Rule Box from your hand and draws 3 cards for each one, and Telepathic Psychic Energy puts up to 2 Basic Psychic Pokémon from your deck onto your Bench when you attach it to a Psychic Pokémon, which finds Abra and Duskull.",
+        "Duskull evolves into Dusclops and then Dusknoir. Dusclops's Cursed Blast puts 5 damage counters, and Dusknoir's puts 13, on any 1 of your opponent's Pokémon, then Knocks Out the Pokémon that used it, which gives your opponent a Prize card. Duskull's Come and Get You puts up to 3 Duskull from your discard pile onto your Bench, and Sacred Ash shuffles up to 5 Pokémon from your discard pile back into your deck. Budew's Itchy Pollen stops your opponent from playing Items during their next turn."
+      ],
+      "keys": [
+        ["Alakazam", "Powerful Hand places 2 damage counters for each card in your hand, for one Psychic Energy."],
+        ["Dusknoir", "Cursed Blast puts 13 damage counters on any of your opponent's Pokémon."],
+        ["Kadabra", "Psychic Draw draws 2 when you evolve into it."],
+        ["Strange Timepiece", "Returns the Evolution cards on an evolved Psychic Pokémon to your hand, so they draw again."],
+        ["Telepathic Psychic Energy", "Benches up to 2 Basic Psychic Pokémon from your deck when you attach it to a Psychic Pokémon."],
+        ["Dawn", "Finds a Basic, a Stage 1 and a Stage 2 Pokémon with one card."]
+      ],
+      "grade": "Synergy reads as perfect for this deck: every evolution has its line and the deck draws every turn. RdyDeck counts Powerful Hand at about 220 from an 11 card hand, with Dusknoir's Cursed Blast added to it, and each Alakazam gives up only one prize. The deck's tournament record is below even, worst against Dragapult, and the grade counts that too."
+    },
+    {
+      "id": "lopunny-dusknoir",
+      "desc": "Lopunny Dusknoir deck guide: Gale Thrust does 230 when Mega Lopunny ex moves up from the Bench, and Cursed Blast adds 13 counters. Core list, matchups.",
+      "slug": "lopunny-dusknoir",
+      "title": "Lopunny Dusknoir",
+      "lead": "Mega Lopunny ex is the attacker and Dusknoir the finisher. Gale Thrust does 230 for a single Energy on a turn Lopunny moves from your Bench to the Active Spot, and Dusknoir's Cursed Blast puts 13 damage counters on any of your opponent's Pokémon.",
+      "plan": [
+        "Gale Thrust costs 1 Colorless Energy and does 60, plus 170 more if Mega Lopunny ex moved from your Bench to the Active Spot this turn. Switch does that, and so does retreating your Active Pokémon into Lopunny. Spiky Hopper does 160 for 2 Energy, and its damage isn't affected by any effects on your opponent's Active Pokémon. Both attacks cost only Colorless Energy, so any Energy powers them.",
+        "Mega Kangaskhan ex's Run Errand draws 2 cards once during your turn while it is in the Active Spot, and Latias ex's Skyliner gives your Basic Pokémon no Retreat Cost, so Kangaskhan can draw and then retreat into Lopunny for free. Rare Candy and Hilda, which searches for an Evolution Pokémon and an Energy card, bring out Dusknoir and Lopunny, and Telepathic Psychic Energy puts up to 2 Basic Psychic Pokémon from your deck onto your Bench when you attach it to a Psychic Pokémon.",
+        "Dusclops's Cursed Blast puts 5 damage counters, and Dusknoir's puts 13, on any 1 of your opponent's Pokémon, then Knocks Out the Pokémon that used it, which gives your opponent a Prize card. Bronzor evolves into Bronzong, whose Evolution Jammer stops your opponent from playing Pokémon from their hand to evolve during their next turn. Most lists also play Jamming Tower, which turns off every Pokémon Tool in play, and Meowth ex, whose Last-Ditch Catch finds a Supporter when you bench it."
+      ],
+      "keys": [
+        ["Mega Lopunny ex", "Gale Thrust does 230 for 1 Energy on the turn it moves up from your Bench."],
+        ["Dusknoir", "Cursed Blast puts 13 damage counters on any of your opponent's Pokémon."],
+        ["Mega Kangaskhan ex", "Run Errand draws 2 a turn from the Active Spot, then it retreats into Lopunny."],
+        ["Latias ex", "Skyliner gives your Basic Pokémon no Retreat Cost."],
+        ["Bronzong", "Evolution Jammer stops your opponent evolving from their hand for a turn."],
+        ["Telepathic Psychic Energy", "Benches up to 2 Basic Psychic Pokémon from your deck when you attach it to a Psychic Pokémon."]
+      ],
+      "grade": "RdyDeck's grade check has no Lopunny Dusknoir list in its test set yet, so this page has no grade summary for the deck. Its tournament record is below even over the whole window and close to even since Delta Reign, with its weakest results against Basic Box and N's Zoroark."
+    },
+    {
+      "id": "cynthia-garchomp-ex",
+      "desc": "Cynthia's Garchomp deck guide: Draconic Buster does 260, and Cynthia's Roserade adds 30 to every attack. Core list, Gabite search and matchups.",
+      "slug": "cynthias-garchomp",
+      "title": "Cynthia's Garchomp",
+      "lead": "Cynthia's Garchomp ex is a 330 HP Stage 2 attacker. Draconic Buster does 260 for two Fighting Energy, and Cynthia's Roserade makes every attack your Cynthia's Pokémon use do 30 more to your opponent's Active Pokémon.",
+      "plan": [
+        "Cynthia's Gible evolves into Cynthia's Gabite and then Cynthia's Garchomp ex. Gabite's Champion's Call searches your deck for a Cynthia's Pokémon once during your turn, so the line finds its own pieces. Corkscrew Dive does 100 and lets you draw until you have 6 cards in your hand, and Draconic Buster does 260 but discards all Energy from Garchomp ex. Fighting Gong searches for a Basic Fighting Energy card or a Basic Fighting Pokémon, which covers Gible and the Energy.",
+        "Cynthia's Roselia evolves into Cynthia's Roserade, whose Cheer On to Glory makes attacks used by your Cynthia's Pokémon do 30 more damage to your opponent's Active Pokémon. With 2 Roserade in play and Premium Power Pro, which adds 30 to your Fighting Pokémon's attacks that turn, Draconic Buster does 350 to the Active Pokémon. Cynthia's Power Weight gives the Cynthia's Pokémon it is attached to 70 more HP.",
+        "Rocky Fighting Energy provides Fighting Energy and prevents all effects of your opponent's attacks done to the Fighting Pokémon it is attached to. Cynthia's Spiritomb's Raging Curse does 10 damage for each damage counter on all of your Benched Cynthia's Pokémon, and its damage isn't affected by Weakness. Many lists add Team Rocket's Watchtower, which turns off the Abilities of every Colorless Pokémon in play, yours and your opponent's."
+      ],
+      "keys": [
+        ["Cynthia's Garchomp ex", "Draconic Buster does 260 for two Fighting Energy. Corkscrew Dive does 100 and draws up to 6."],
+        ["Cynthia's Roserade", "Cheer On to Glory adds 30 to your Cynthia's Pokémon's attacks on the Active Pokémon."],
+        ["Cynthia's Gabite", "Champion's Call searches your deck for a Cynthia's Pokémon every turn."],
+        ["Cynthia's Power Weight", "Gives a Cynthia's Pokémon 70 more HP."],
+        ["Rocky Fighting Energy", "Prevents the effects of your opponent's attacks on the Fighting Pokémon it is attached to."],
+        ["Premium Power Pro", "Fighting attacks do 30 more to the Active Pokémon this turn."]
+      ],
+      "grade": "RdyDeck counts Draconic Buster with Premium Power Pro and two Cynthia's Roserade as a 350 damage hit, and marks it down a little because the attack discards all of Garchomp ex's Energy. It still reads the biggest Pokémon in the format as a two hit job, while each Garchomp ex gives up 2 prizes. Gabite's search keeps the setup steady, and the deck's tournament record is close to even."
+    },
+    {
+      "id": "lucario-hariyama",
+      "desc": "Lucario Hariyama deck guide: Hariyama's Heave-Ho Catcher pulls up a target, then Mega Lucario ex's Mega Brave hits for 270. Core list and matchups.",
+      "slug": "lucario-hariyama",
+      "title": "Lucario Hariyama",
+      "lead": "Mega Lucario ex is the main attacker, and Hariyama picks its target. Hariyama's Heave-Ho Catcher switches one of your opponent's Benched Pokémon into the Active Spot when you evolve into it, and Mega Brave does 270 for two Fighting Energy.",
+      "plan": [
+        "Riolu evolves into Mega Lucario ex. Aura Jab costs 1 Fighting Energy, does 130 and attaches up to 3 Basic Fighting Energy cards from your discard pile to your Benched Pokémon in any way you like. Mega Brave costs 2 Fighting Energy and does 270, but Mega Lucario ex can't use it again during your next turn. Premium Power Pro adds 30 damage to your Fighting Pokémon's attacks on the Active Pokémon that turn, and every top list plays 4.",
+        "Makuhita evolves into Hariyama. Heave-Ho Catcher works once during your turn, when you play Hariyama from your hand to evolve, and switches in 1 of your opponent's Benched Pokémon to the Active Spot, so Lucario can attack the Pokémon you choose. Hariyama's own Wild Press does 210 for 3 Fighting Energy and also does 70 damage to itself.",
+        "Lunatone's Lunar Cycle draws 3 cards when Solrock is in play and you discard a Basic Fighting Energy card from your hand, which also stocks the discard pile for Aura Jab. Solrock's Cosmic Beam does 70, not affected by Weakness or Resistance, while Lunatone is on your Bench. Fighting Gong finds a Basic Fighting Energy card or a Basic Fighting Pokémon, and Gravity Mountain gives every Stage 2 Pokémon in play 30 less HP."
+      ],
+      "keys": [
+        ["Mega Lucario ex", "Aura Jab does 130 and reloads 3 Fighting Energy. Mega Brave does 270."],
+        ["Hariyama", "Heave-Ho Catcher brings up one of your opponent's Benched Pokémon when you evolve into it."],
+        ["Premium Power Pro", "Fighting attacks do 30 more to the Active Pokémon this turn."],
+        ["Lunatone", "Lunar Cycle draws 3 with Solrock in play, discarding a Fighting Energy for Aura Jab."],
+        ["Solrock", "Turns on Lunar Cycle. Cosmic Beam does 70 with Lunatone on the Bench."],
+        ["Fighting Gong", "Searches for a Basic Fighting Energy card or a Basic Fighting Pokémon."]
+      ],
+      "grade": "RdyDeck counts Mega Brave with Premium Power Pro as a 300 damage hit, which takes most Pokémon in one hit and the biggest in two, and marks it down a little because it can't be used two turns in a row. Mega Lucario ex gives up 3 prizes when it is Knocked Out, so the grade marks the trade as costly. The deck's tournament record is below even."
+    },
+    {
+      "id": "grimmsnarl-froslass",
+      "desc": "Grimmsnarl Froslass deck guide: Punk Up attaches 5 Darkness Energy at once, and Froslass and Munkidori spread damage counters. Core list and matchups.",
+      "slug": "grimmsnarl-froslass",
+      "title": "Grimmsnarl Froslass",
+      "lead": "Marnie's Grimmsnarl ex attacks, and Froslass wears the other side down. Punk Up attaches up to 5 Basic Darkness Energy from your deck when Grimmsnarl ex evolves, and Froslass's Freezing Shroud puts 1 damage counter on every Pokémon with an Ability during each Pokémon Checkup.",
+      "plan": [
+        "Marnie's Impidimp evolves into Marnie's Morgrem and then Marnie's Grimmsnarl ex, a 320 HP Stage 2 Pokémon. When you play it from your hand to evolve, Punk Up searches your deck for up to 5 Basic Darkness Energy cards and attaches them to your Marnie's Pokémon in any way you like. Shadow Bullet costs 2 Darkness Energy, does 180 and also does 30 damage to 1 of your opponent's Benched Pokémon. Spikemuth Gym lets each player search their deck for a Marnie's Pokémon once during their turn.",
+        "Snorunt evolves into Froslass. During Pokémon Checkup, Freezing Shroud puts 1 damage counter on each Pokémon that has an Ability, yours and your opponent's, except any Froslass. Munkidori's Adrena-Brain, once during your turn while it has Darkness Energy attached, moves up to 3 damage counters from 1 of your Pokémon to 1 of your opponent's Pokémon, so damage on your side can be moved across. Every top list plays Munkidori, most of them 4.",
+        "Budew's Itchy Pollen stops your opponent from playing Items during their next turn, and most lists add Yveltal, whose Dark Feather does 110. Team Rocket's Petrel searches your deck for any Trainer card, and Secret Box, the usual ACE SPEC, finds an Item, a Pokémon Tool, a Supporter and a Stadium at once when you discard 3 other cards from your hand."
+      ],
+      "keys": [
+        ["Marnie's Grimmsnarl ex", "Punk Up attaches up to 5 Darkness Energy when it evolves. Shadow Bullet does 180 plus 30 to the Bench."],
+        ["Froslass", "Freezing Shroud puts 1 damage counter on each Pokémon with an Ability during every Pokémon Checkup."],
+        ["Munkidori", "Adrena-Brain moves up to 3 damage counters from your Pokémon to your opponent's."],
+        ["Spikemuth Gym", "Searches your deck for a Marnie's Pokémon once a turn."],
+        ["Team Rocket's Petrel", "Searches your deck for any Trainer card."],
+        ["Budew", "Itchy Pollen stops your opponent's Items for a turn, for no Energy."]
+      ],
+      "grade": "RdyDeck grades its top list above the middle of its test set. It reads the deck as one that closes games through spread rather than one big hit: Shadow Bullet does 180, and Freezing Shroud, Adrena-Brain and the 30 to the Bench do the rest. Punk Up powers Grimmsnarl ex in one step, so the deck sets up on time, and its tournament record is a little above even."
     }
   ]
 }

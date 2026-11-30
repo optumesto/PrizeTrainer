@@ -7905,36 +7905,37 @@ function renderReadDrill(deck) {
 // ═══════════ DAILY CHALLENGE (v23) ═══════════
 // One built in list and a shuffle seeded from the date, so everyone on the
 // same day gets the same prizes. No server: your first try is your score.
-const DAILY_NAME = 'Charizard ex Pidgeot ex';
-const DAILY_LIST = `Pokémon: 18
-4 Charmander OBF 26
-2 Charmeleon OBF 27
-3 Charizard ex OBF 125
-2 Pidgey OBF 162
-2 Pidgeot ex OBF 164
-2 Bidoof CRZ 111
-1 Bibarel BRS 121
-1 Rotom V LOR 58
-1 Manaphy BRS 41
+// Nov 30 2026: the Charizard ex Pidgeot ex list that started the Daily challenge had rotated cards (G mark
+// Pokémon, Iono, Arven), so this slot now holds the best placed Lopunny Dusknoir list in top-lists.json
+// (2nd of 192, AOB's Team Challenge, 15 Nov 2026). It keeps its place at the end of each round of DAILY_POOL.
+const DAILY_NAME = 'Lopunny Dusknoir';
+const DAILY_LIST = `Pokémon: 26
+4 Duskull PRE 35
+2 Dusclops PRE 36
+4 Dusknoir PRE 37
+4 Mega Kangaskhan ex MEG 104
+2 Buneary PFL 83
+2 Mega Lopunny ex PFL 84
+2 Bronzor TEF 68
+2 Bronzong TEF 69
+2 Latias ex SSP 76
+1 Chien-Pao SSP 56
+1 Bloodmoon Ursaluna ex TWM 141
 
-Trainer: 34
-4 Rare Candy SVI 191
-4 Ultra Ball SVI 196
-3 Nest Ball SVI 181
-4 Buddy-Buddy Poffin TEF 144
-4 Arven SVI 166
-3 Iono PAL 185
-2 Professor's Research SVI 189
-2 Boss's Orders PAL 172
-2 Super Rod PAL 188
-1 Counter Catcher PAR 160
-2 Switch SVI 194
-1 Forest Seal Stone SIL 156
-2 Artazon PAL 171
+Trainer: 29
+4 Lillie's Determination MEG 119
+4 Hilda WHT 84
+3 Boss's Orders MEG 114
+4 Poké Pad POR 81
+4 Switch MEG 130
+4 Ultra Ball MEG 131
+4 Rare Candy MEG 125
+2 Special Red Card CRI 82
 
-Energy: 8
-8 Basic {R} Energy SVE 2`;
-// 2.5.2: the deck changes each day. Through #4 (12 Nov 2026) every day was the Charizard list
+Energy: 5
+4 Telepathic Psychic Energy POR 88
+1 Enriching Energy SSP 191`;
+// 2.5.2: the deck changes each day. Through #4 (12 Nov 2026) every day was the list
 // above; from then on each day takes the next deck from DAILY_POOL, the best placed list of each
 // archetype in the grade check's top lists (as of 11 Nov 2026), in a fixed mixed order.
 const DAILY_POOL = [

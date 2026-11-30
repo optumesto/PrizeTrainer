@@ -45,6 +45,11 @@ const TD90_GUIDES = {
   'greninja-ex': 'greninja',
   'ogerpon-meganium-arboliva': 'ogerpon-meganium-arboliva',
   'okidogi-barbaracle': 'okidogi-barbaracle',
+  'alakazam-dusknoir': 'alakazam-dusknoir',
+  'lopunny-dusknoir': 'lopunny-dusknoir',
+  'cynthia-garchomp-ex': 'cynthias-garchomp',
+  'lucario-hariyama': 'lucario-hariyama',
+  'grimmsnarl-froslass': 'grimmsnarl-froslass',
 };
 
 const td90Add = (a, b, k) => a.map((v, i) => v + k * ((b && b[i]) || 0));
