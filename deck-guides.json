@@ -127,7 +127,7 @@
         ["Bug Catching Set", "Finds Grass Pokémon and Grass Energy from the top 7 cards."],
         ["Celebi", "Traverse Time fetches up to 3 Grass Pokémon and Stadiums."]
       ],
-      "grade": "Damage is full marks for this deck. Setup speed is where it loses points: both Stage 2 lines evolve the long way without Rare Candy, so RdyDeck expects them to attack from your third turn. The Setup speed check does not count Forest of Vitality yet, so it may undersell how fast real games go."
+      "grade": "Damage is full marks for this deck. Both Stage 2 lines evolve the long way without Rare Candy, so RdyDeck scores Setup speed by your third turn, when most lists have Hydrapple ex in play with its Energy in about half of games. The Setup speed check does not count Forest of Vitality yet, so it may undersell how fast real games go."
     },
     {
       "id": "dragapult-dudunsparce",

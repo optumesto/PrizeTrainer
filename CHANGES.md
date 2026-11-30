@@ -1,3 +1,11 @@
+# RdyDeck 3.6.26 (build 213): Stage 2 setup speed counts turn 3 (30 Nov 2026)
+
+- Mason, 30 Nov 2026: "we have 2 grades for a reason", on whether to count turn 3 setup speed for Stage 2 attackers when it fit win rates worse. Card Strength reads the cards; Tournament Strength carries event results.
+- Grader (js/core.js): when the attacker setup speed is measured for is a Stage 2 Pokémon, Setup speed reads the better of turn 2 and turn 3. Power and Card Strength move; Tournament Strength does not.
+- 18 of 132 test lists moved (Card Strength, Overall): Ogerpon Meganium Hydrapple 9.1 to 9.5, 9.2 to 9.4 (four lists, Card Strength up 0.4 to 0.5); Alakazam Dusknoir 8.9 to 9.2, 7.8 to 8.0 (three lists); Mega Venusaur 9.0 to 9.3, 7.9 to 8.0; Grimmsnarl Froslass 9.2 to 9.5, 8.9 to 9.1; Alakazam Dudunsparce 8.1 to 8.3, 8.2 to 8.3 (four lists); Cynthia's Garchomp up 0.1 (two lists); Ethan's Typhlosion 7.8, 7.5; Archaludon 6.8 to 7.2 and Mega Chandelure 7.1 to 7.2 (no event results, so Overall is Card Strength).
+- Guides: grades rebuilt for Hydrapple, Alakazam Dudunsparce, Alakazam Dusknoir, Cynthia's Garchomp and Grimmsnarl Froslass, and the Hydrapple guide's grade note now says Setup speed is scored by the third turn.
+- Also: What's new in all 6 languages ("Stage 2 Setup Speed Counts Turn 3"), PT_VERSION v3.6.26, PT_BUILD 213, softwareVersion 3.6.26, sw.js cache v213, grade baseline, sitemap lastmod, stamps.
+
 # RdyDeck 3.6.25 (build 212): Sparring rules, Sparring decks, 5 new deck guides (29 Nov 2026)
 
 - Mason, 29 Nov 2026: "All 10" to the audit's 10 fixes, then "Push". Fix 9 (count turn 3 setup for Stage 2 attackers) was measured and held: it moved 10 to 18 lists up 0.1 to 0.4 and fit real win rates worse (correlation 0.869 now, 0.860 to 0.867 with it), so no grade moved.

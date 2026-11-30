@@ -2859,3 +2859,4 @@ Object.assign(I18N_MORE.it.dict, {"Ogerpon Meganium Arboliva Guide Updated": "Gu
 Object.assign(I18N_MORE.it.dict, {"Card Guides and Meta Decks Updated": "Guide alle carte e mazzi del meta aggiornati"});
 Object.assign(I18N_MORE.it.dict, {"Hydrapple Damage Fixed": "Danni di Hydrapple corretti", "Wild Growth Odds Updated": "Probabilità di Wild Growth aggiornate"});
 Object.assign(I18N_MORE.it.dict, {"Sparring Rules Fixed": "Regole dello Sparring corrette", "Sparring Decks Fixed": "Mazzi dello Sparring corretti", "5 New Deck Guides": "5 nuove guide ai mazzi"});
+Object.assign(I18N_MORE.it.dict, {"Stage 2 Setup Speed Counts Turn 3": "La velocità di preparazione delle Fase 2 conta il turno 3"});

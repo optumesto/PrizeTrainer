@@ -2474,7 +2474,10 @@ function gViability(deck, coh, main) {
     // 2.6.7: a toolbox deck is set up with a board, one Pokemon in play for each attacker it picks from (5 or 6).
     const board=tb.length>=4 ? Math.min(6, 1+tb.length) : 1;
     const sp=at&&!at.need?g80Speed(deck, cw, at, board):null;
-    if (sp) { const v=g80Clock(sp.t2);
+    // 3.6.26 (Mason, 30 Nov 2026: "we have 2 grades for a reason"): a Stage 2 attacker is on time when it attacks
+    // on your third turn, so its setup speed reads the better of turn 2 and turn 3. This is Power, so it moves
+    // Card Strength only; Tournament Strength still comes from event results alone.
+    if (sp) { const v=g80Clock(cw.stage==='stage2'?Math.max(sp.t2, sp.t3||0):sp.t2);
       speed={ ...sp, name:bestR.name, atk:at.name, n:(at.cost||[]).length, v, board, used:v>clockScore+0.005 };
       if (speed.used) clockScore=Math.min(1, v); } } catch (_) {} }
   const score=gClamp(0.5*closeScore+0.3*prizeScore+0.2*clockScore,0,1);
@@ -9237,19 +9240,22 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.6.25',
-  date: 'Nov 29, 2026',
+  version: 'v3.6.26',
+  date: 'Nov 30, 2026',
   kind: 'small',
   items: [
-    { t: 'Sparring Rules Fixed' },
-    { t: 'Sparring Decks Fixed' },
-    { t: '5 New Deck Guides' },
-    { t: 'Text Fixes' }
+    { t: 'Stage 2 Setup Speed Counts Turn 3' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.6.25', date: 'Nov 29, 2026', kind: 'small', items: [
+    { t: 'Sparring Rules Fixed' },
+    { t: 'Sparring Decks Fixed' },
+    { t: '5 New Deck Guides' },
+    { t: 'Text Fixes' }
+  ] },
   { version: 'v3.6.24', date: 'Nov 29, 2026', kind: 'small', items: [
     { t: 'Text Fixes' }
   ] },
@@ -12406,8 +12412,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.6.25';
-const PT_BUILD = 212;
+const PT_VERSION = 'v3.6.26';
+const PT_BUILD = 213;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.
