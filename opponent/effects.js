@@ -75,10 +75,10 @@ const ATK = [
   [/^(?:if heads, )?your opponent's active pokemon is now (asleep|burned|confused|paralyzed|poisoned)(?: and (asleep|burned|confused|paralyzed|poisoned))?$/,
     (m, R, s) => ({ t: 'cond', c: [m[1], m[2]].filter(Boolean), ifHeads: /^if heads/.test(s) })],
   [/^this attack does (\d+) more damage for each benched pokemon(?: \(both yours and your opponent's\))?$/, (m, R) => { addCalc(R, s => +m[1] * (s.players[0].bench.length + s.players[1].bench.length)); return true; }],
-  [/^this attack does (\d+) more damage for each energy attached to both active pokemon$/, (m, R) => { addCalc(R, s => +m[1] * s.players.reduce((a, p) => a + (p.active ? p.active.energy.length : 0), 0)); return true; }],
+  [/^this attack does (\d+) more damage for each energy attached to both active pokemon$/, (m, R) => { addCalc(R, s => +m[1] * s.players.reduce((a, p, k) => a + I.unitsOn(s, p.active, k), 0)); return true; }],
   [/^this attack does (\d+) (?:more )?damage for each of your opponent's pokemon ex in play$/, (m, R) => { addCalc(R, s => +m[1] * mons(oppOf(s)).filter(z => T.gfIsEx(topOf(z))).length); return true; }],
   [/^this attack does (\d+) (?:more )?damage for each (\w+) energy and each (\w+) energy attached to all of your pokemon$/, (m, R) => {
-    addCalc(R, s => +m[1] * mons(s.players[s.cur]).reduce((a, z) => a + z.energy.filter(e => [m[2], m[3]].includes(T.gfEType(e))).length, 0)); return true; }],
+    addCalc(R, s => +m[1] * mons(s.players[s.cur]).reduce((a, z) => a + I.unitsOn(s, z, s.cur, m[2]) + (m[3] === m[2] ? 0 : I.unitsOn(s, z, s.cur, m[3])), 0)); return true; }],
   [/^this attack does (\d+) (?:more )?damage for each card in your opponent's hand$/, (m, R) => { addCalc(R, s => +m[1] * oppOf(s).hand.length); return true; }],
   [/^this attack does (\d+) (?:more )?damage for each prize card your opponent has taken$/, (m, R) => { addCalc(R, s => +m[1] * (6 - oppOf(s).prizes.length)); return true; }],
   [/^this attack does (\d+) (?:more )?damage for each damage counter on this pokemon$/, (m, R) => { addCalc(R, (s, att) => +m[1] * att.dmg / 10); return true; }],
@@ -348,7 +348,7 @@ ATK.push(
   [/^if you don't have (.+?) on your bench, this attack does nothing$/, (m, R) => { gate(R, s => s.players[s.cur].bench.some(z => nm(z).toLowerCase() === m[1])); return true; }],
   [/^this attack's damage isn't affected by (?:weakness|resistance)(?: or (?:weakness|resistance))?$/, (m, R) => { R.noWR = true; return true; }],
   [/^if this pokemon has (any|\d+ or more) damage counters on it, this attack does (\d+) more damage$/, (m, R) => { const k = m[1] === 'any' ? 1 : parseInt(m[1]); addCalc(R, (s, att) => att.dmg / 10 >= k ? +m[2] : 0); return true; }],
-  [/^this attack does (\d+) more damage for each energy attached to your opponent's active pokemon$/, (m, R) => { addCalc(R, s => +m[1] * (oppOf(s).active ? oppOf(s).active.energy.length : 0)); return true; }],
+  [/^this attack does (\d+) more damage for each energy attached to your opponent's active pokemon$/, (m, R) => { addCalc(R, s => +m[1] * I.unitsOn(s, oppOf(s).active, 1 - s.cur)); return true; }],
   [/^if you have the same number of cards in your hand as your opponent, this attack does (\d+) more damage$/, (m, R) => { addCalc(R, s => s.players[s.cur].hand.length === oppOf(s).hand.length ? +m[1] : 0); return true; }],
   [/^this attack does (\d+) damage for each damage counter on all of your benched (.+?) pokemon$/, (m, R) => { addCalc(R, s => +m[1] * s.players[s.cur].bench.filter(z => nm(z).toLowerCase().startsWith(m[2])).reduce((a, z) => a + z.dmg / 10, 0)); return true; }],
   [/^this attack does (\d+) damage for each (\w+) card that has "(.+?)" in its name in your discard pile$/, (m, R) => { addCalc(R, s => +m[1] * s.players[s.cur].discard.filter(y => y.card.kind === m[2] && y.card.name.toLowerCase().includes(m[3])).length); return true; }],
@@ -443,6 +443,9 @@ H.cost.push((s, m, a, cost) => {
   }
   return cost;
 });
+// 3.6.23: Wild Growth makes each Basic Grass Energy on its owner's Pokemon provide 2 Grass Energy, for attacks that
+// count Energy (Syrup Storm, Myriad Leaf Shower) and for Retreat Costs. It doesn't stack. Attack costs are the hook above.
+H.units.push((s, ref, m, k, n) => k >= 0 && T.gfEType(ref) === 'grass' && anyOn(s, k, /^each basic grass energy attached to all of your pokemon provides grassgrass energy/).length ? 2 : n);
 H.trainerWhy.push((s, x) => T.gfSubs(x).includes('ace spec') && mons(oppOf(s)).some(m => m.tool && abilOn(s, m, 1 - s.cur, /your opponent can't play any ace spec cards/)) ? "Your opponent's Genesect stops ACE SPEC cards." : '');
 let inDamp = false;
 H.abilOff.push((s, m) => {
@@ -565,7 +568,7 @@ ATK.unshift(
   [/^discard up to (\d+) energy cards? from this pokemon, and this attack does (\d+) damage for each card you discarded in this way$/, (m, R) => { R.calc = () => 0; return { t: 'bolt', per: +m[2], max: +m[1], self: true, any: true }; }],
   [/^discard (\d+) energy from this pokemon, and this attack does (\d+) damage to 1 of your opponent's pokemon$/, m => ({ t: 'raid', n: +m[2], discardN: +m[1], any: true })],
   [/^you may discard all energy from this pokemon and have this attack do (\d+) more damage$/, (m, R) => { R.calc = (s, a, t, i, d) => R.base; return { t: 'optBoost', all: true, more: +m[1] }; }],
-  [/^this attack does (\d+) damage for each energy attached to all of your opponent's pokemon$/, (m, R) => { addCalc(R, s => +m[1] * mons(oppOf(s)).reduce((a, z) => a + z.energy.length, 0)); return true; }],
+  [/^this attack does (\d+) damage for each energy attached to all of your opponent's pokemon$/, (m, R) => { addCalc(R, s => +m[1] * mons(oppOf(s)).reduce((a, z) => a + I.unitsOn(s, z, 1 - s.cur), 0)); return true; }],
   [/^this attack does (\d+) more damage for each colorless in your opponent's active pokemon's retreat cost$/, (m, R) => { addCalc(R, s => { const O = oppOf(s); return O.active ? +m[1] * (E.retreatCost(s, O.active, 1 - s.cur) || 0) : 0; }); return true; }],
   [/^this attack does (\d+) more damage for each (.+?) card in your discard pile$/, (m, R) => { addCalc(R, s => +m[1] * s.players[s.cur].discard.filter(y => nameOf(y) === m[2]).length); return true; }],
   [/^if your opponent doesn't have exactly (\d+) or (\d+) prize cards remaining, this attack does nothing$/, (m, R) => { gate(R, s => [+m[1], +m[2]].includes(oppOf(s).prizes.length)); return true; }],

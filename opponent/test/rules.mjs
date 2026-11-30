@@ -160,5 +160,28 @@ const handPlay = (s, name) => acts(s).find(a => a.t === 'trainer' && s.players[s
   ok(E.cardProblems(s, { card: C.card('Boomerang Energy'), uid: -1 }, true).length === 0, 'Boomerang Energy plays in full');
   ok(E.cardProblems(s, { card: C.card('Spiky Energy'), uid: -1 }, true).length === 0, 'Spiky Energy plays in full'); }
 
+// 3.6.23: Wild Growth. Each Basic Grass Energy on its owner's Pokemon provides 2 Grass Energy (Advanced Player's
+// Rulebook Ver. 3.4, B-02 and C-10), so attacks count Energy provided, not cards, and so do Retreat Costs.
+{ const G = n => Array(n).fill('Grass Energy');
+  const hitBy = (s, name) => { const a = attackNamed(s, name); if (!a) return -1; s = play(s, a); const l = (s.log || []).map(String).reverse().find(x => /^\d+ damage to /.test(x)); return l ? +l.match(/^(\d+)/)[1] : -1; };
+  let s = board([{ active: ['Hydrapple ex', G(2)], bench: [['Meganium', G(3)]] }, { active: 'Mega Kangaskhan ex' }]);
+  ok(hitBy(s, 'Syrup Storm') === 330, 'Syrup Storm with Wild Growth on 5 Basic Grass does 330');
+  s = board([{ active: ['Hydrapple ex', G(2)], bench: [['Teal Mask Ogerpon ex', G(3)]] }, { active: 'Mega Kangaskhan ex' }]);
+  ok(hitBy(s, 'Syrup Storm') === 180, 'Syrup Storm without Wild Growth on 5 Basic Grass does 180');
+  s = board([{ active: ['Hydrapple ex', G(2)], bench: [['Meganium', G(3)], ['Meganium']] }, { active: 'Mega Kangaskhan ex' }]);
+  ok(hitBy(s, 'Syrup Storm') === 330, 'Two Wild Growth do not stack');
+  s = board([{ active: ['Teal Mask Ogerpon ex', G(3)], bench: ['Meganium'] }, { active: ['Mega Kangaskhan ex', ['Psychic Energy', 'Psychic Energy']] }]);
+  ok(hitBy(s, 'Myriad Leaf Shower') === 270, 'Myriad Leaf Shower counts 6 from Wild Growth plus the opponent\'s 2');
+  s = board([{ active: ['Teal Mask Ogerpon ex', G(3)] }, { active: ['Mega Kangaskhan ex', G(2)], bench: ['Meganium'] }]);
+  ok(hitBy(s, 'Myriad Leaf Shower') === 240, 'The opponent\'s Wild Growth doubles only their own Energy (3 + 4)');
+  s = board([{ active: ['Hydrapple ex', G(2)], bench: ['Meganium'] }, { active: 'Mega Kangaskhan ex' }]);
+  const r = acts(s).filter(a => a.t === 'retreat');
+  ok(r.length > 0 && r.every(a => a.pay.length === 2), 'Hydrapple ex retreats for 3 with 2 Basic Grass under Wild Growth');
+  s = board([{ active: ['Hydrapple ex', G(2)], bench: ['Teal Mask Ogerpon ex'] }, { active: 'Mega Kangaskhan ex' }]);
+  ok(!acts(s).some(a => a.t === 'retreat'), 'Without Wild Growth, 2 Basic Grass cannot pay a Retreat Cost of 3');
+  s = board([{ active: ['Hydrapple ex', G(4)], bench: ['Meganium'] }, { active: 'Mega Kangaskhan ex' }]);
+  ok(acts(s).filter(a => a.t === 'retreat').every(a => a.pay.length === 2), 'Wild Growth: Retreat discards only the cards it needs');
+}
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

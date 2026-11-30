@@ -1,3 +1,11 @@
+# RdyDeck 3.6.23 (build 210): Hydrapple damage, Wild Growth in Sparring and setup odds (30 Nov 2026)
+
+- Mason, 30 Nov 2026: a Syrup Storm resolution from the Advanced Player's Rulebook Ver. 3.4 (C-10, B-02): with Meganium's Wild Growth in play each Basic Grass Energy provides 2 Grass Energy, so 5 Basic Grass Energy make Syrup Storm 330 (180 without). Then "Both and for the guides", and "Once all of this, and the logic for the grades is also taken into account, push it".
+- Sparring (puzzle/engine.js, opponent/effects.js): attacks that count Energy now count the Energy each card provides. Syrup Storm with 5 Basic Grass Energy and Wild Growth does 330 (was 180), Myriad Leaf Shower counts both Active Pokémon the same way, and Retreat Costs can be paid with Wild Growth Energy (Hydrapple ex retreats with 2 Basic Grass Energy). Wild Growth does not stack, only doubles its owner's Energy, and moving or discarding Energy still counts cards.
+- Grader (js/core.js): damage already counted Wild Growth. The setup odds now count it too, so a Meganium line in play can pay attack costs with fewer Basic Grass Energy. No grade moved; turn 3 odds for Ogerpon Meganium Arboliva lists went up (about 0.40 to 0.57).
+- Guides: the Ogerpon Meganium Hydrapple guide again shows the worked 330 example, now from the rulebook, and the Meganium lines say each Basic Grass Energy on your Pokémon.
+- Also: What's new in all 6 languages ("Hydrapple Damage Fixed", "Wild Growth Odds Updated", "Ogerpon Meganium Hydrapple Guide Updated"), PT_VERSION v3.6.23, PT_BUILD 210, softwareVersion 3.6.23, sw.js cache v210, sitemap lastmod, stamps, opponent/test/rules.mjs Wild Growth cases.
+
 # RdyDeck 3.6.22 (build 209): card guide and Meta Decks search titles (29 Nov 2026)
 
 - Mason, 29 Nov 2026: "I would like to see what we can do to make RDY deck easier to find on SEO and, well, basically rank higher on Google and on Bing." Then: "you have a go ahead, uh, full permission to do whatever necessary to get that to work best."

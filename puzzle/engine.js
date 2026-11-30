@@ -54,6 +54,8 @@ const HOOKS = { passive: [], dmgPre: [], cost: [], opp: [], atk: [], step: {}, t
   // Full games only (opponent/effects.js): "only if" conditions, Prize counts, Knock Out triggers, evolving, Retreat Costs, attacks a
   // Pokemon can use besides its own, attacking twice, and what happens after an attack's damage.
   need: [], prize: [], ko: [], evoNow: [], evoFrom: [], retreat: [], attacks: [], twice: [], hit: [],
+  // 3.6.23: how many Energy one attached card provides (Wild Growth: each Basic Grass Energy provides 2).
+  units: [],
   // Every sentence a full game reads on a Special Energy card; any other sentence means the card doesn't play in full yet.
   energyText: [] };
 let REAL = false;
@@ -333,6 +335,17 @@ function provides(ref, m) {
   if (REAL) for (const h of HOOKS.provides) { const p = h(ref, m); if (p) return p; }
   return null;
 }
+/**
+ * 3.6.23: how many Energy an attached card provides. The rulebook counts Energy provided, not cards
+ * (Advanced Player's Rulebook Ver. 3.4, B-02 and C-10): with Meganium's Wild Growth in play each
+ * Basic Grass Energy provides 2, so attacks that count Energy and Retreat Costs count 2 for it.
+ */
+function energyUnits(s, ref, m, owner) {
+  const p = provides(ref, m); let n = p ? p.length : 1;
+  if (REAL && s) for (const h of HOOKS.units) n = h(s, ref, m, owner, n);
+  return n;
+}
+function unitsOn(s, m, owner, type) { return m ? m.energy.reduce((a, e) => a + (!type || T.gfEType(e) === type ? energyUnits(s, e, m, owner) : 0), 0) : 0; }
 /** Can these Energy pay this cost? Basic Energy only; anything else makes the answer unknown (null). */
 function costMet(energy, cost, m) {
   const pool = [];
@@ -513,7 +526,7 @@ function damageTo(s, att, R, target, isActive) {
   if (R.calc) d = R.calc(s, att, target, isActive, d);
   else if (R.per) {
     let n = 0;
-    if (R.per.what === 'energy') { const pool = R.per.where === 'this pokemon' ? att.energy : mons(me(s)).reduce((a, z) => a.concat(z.energy), []); n = pool.filter(e => !R.per.type || T.gfEType(e) === R.per.type).length; }
+    if (R.per.what === 'energy') n = (R.per.where === 'this pokemon' ? [att] : mons(me(s))).reduce((a, z) => a + unitsOn(s, z, s.cur, R.per.type), 0);
     else if (R.per.what === 'bench') n = me(s).bench.length;
     else if (R.per.what === 'oppCounters') n = foe(s).active ? foe(s).active.dmg / 10 : 0;
     d = (R.op === 'x' ? 0 : d) + R.per.n * n;
@@ -812,18 +825,30 @@ function legalActions(s, opts) {
   ms.forEach(m => readAbilities(topOf(m)).forEach((A, i) => { if (A.when !== 'passive' && !(REAL && A.when === 'hand')) add({ t: 'ability', mon: m.id, i }, abilWhy(s, m, A)); }));
   if (P.active && P.bench.length) {
     const cost = retreatCost(s, P.active, s.cur);
-    let why = P.used.retreat ? 'You already retreated this turn.' : cost == null ? 'Retreat Cost unknown.' : P.active.energy.length < cost ? 'Not enough Energy to retreat.' : '';
+    let why = P.used.retreat ? 'You already retreated this turn.' : cost == null ? 'Retreat Cost unknown.' : unitsOn(s, P.active, s.cur) < cost ? 'Not enough Energy to retreat.' : '';
     if (!why && REAL) for (const h of HOOKS.retreatWhy) { why = h(s, P.active) || ''; if (why) break; }
     if (why) add({ t: 'retreat' }, why);
-    else payOptions(P.active.energy, cost).forEach(pay => P.bench.forEach(m => out.push({ t: 'retreat', mon: m.id, pay })));
+    else payOptions(P.active.energy, cost, e => energyUnits(s, e, P.active, s.cur)).forEach(pay => P.bench.forEach(m => out.push({ t: 'retreat', mon: m.id, pay })));
   }
   if (P.active) attackList(s, P.active).forEach(x => add(x.act, attackWhy(s, P.active, x.a)));
   out.push({ t: 'end' });
   return out;
 }
 /** Which Energy to discard for a cost of n: one option per mix of Energy cards. */
-function payOptions(energy, n) {
+// 3.6.23: w(card) is how many Energy a card provides. A card that provides 2 pays 2 of a Retreat Cost,
+// so an option holds just enough cards: no card in it can be left out and still pay.
+function payOptions(energy, n, w) {
   if (!n) return [[]];
+  if (w && energy.some(e => w(e) !== 1)) {
+    const groups = new Map(); energy.forEach(e => { const k = e.card.key + '|' + w(e); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); });
+    const G = [...groups.values()], out = [];
+    const rec = (gi, picks, sum) => {
+      if (sum >= n) { if (picks.every(e => sum - w(e) < n)) out.push(picks.map(e => e.uid)); return; }
+      if (gi === G.length) return;
+      for (let k = G[gi].length; k >= 0; k--) rec(gi + 1, picks.concat(G[gi].slice(0, k)), sum + G[gi].slice(0, k).reduce((a, e) => a + w(e), 0)); };
+    rec(0, [], 0);
+    return out;
+  }
   const groups = new Map(); energy.forEach(e => { const k = e.card.key; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); });
   const G = [...groups.values()], out = [];
   const rec = (gi, picks) => { if (picks.length === n) { out.push(picks.map(e => e.uid)); return; } if (gi === G.length) return;
@@ -1156,7 +1181,7 @@ function key(s) {
     s.promote ? s.promote.join(',') : '', s.ended ? 'E' : '', s.gameOver == null ? '' : 'G' + s.gameOver].join('#');
 }
 
-const internals = { halfOf, halfMate, pairWhy, PAIRS, halfRecord, splitHalves, discardStadium, HALVES, provides, hitLine, logName, drawN, cardList, logDraw, theirView, attackList, clone, checkKOs, findMon, newMon, log, take, me, foe, benchMax, attackWhy, canEvolve, abilOff, abilTexts, ptext, toolOn, readBody, reshuffle, startRun, go, setReal: v => { REAL = !!v; } };
+const internals = { energyUnits, unitsOn, halfOf, halfMate, pairWhy, PAIRS, halfRecord, splitHalves, discardStadium, HALVES, provides, hitLine, logName, drawN, cardList, logDraw, theirView, attackList, clone, checkKOs, findMon, newMon, log, take, me, foe, benchMax, attackWhy, canEvolve, abilOff, abilTexts, ptext, toolOn, readBody, reshuffle, startRun, go, setReal: v => { REAL = !!v; } };
 const api = { HOOKS, internals, needWhy, targetWhy, abilWhy, cardProblems, HIDDEN, cardFromApi, legalActions, apply, fromPuzzle, goalMet, readCheck, key, winner, readAttack, readTrainer, readAbilities, retreatCost, costMet, damageTo, maxHp, prizeValue, mons, topOf, T };
 root.RdyPuzzle = Object.assign(root.RdyPuzzle || {}, api);
 if (typeof module !== 'undefined' && module.exports) module.exports = api;

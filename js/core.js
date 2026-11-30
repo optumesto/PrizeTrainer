@@ -4332,6 +4332,16 @@ function g80Speed(deck, att, at, board) {
     const m = deck.find(x => x.card && gk(x.card.key) === gk(c.from)); if (!m) break; line.unshift(m.card.key); c = m.card; }
   const stage = att.stage === 'stage2' ? 2 : att.stage === 'stage1' ? 1 : 0;
   const ty = cost.filter(t => t !== 'colorless');
+  // 3.6.23: an Ability like Meganium's Wild Growth makes each Basic Energy of its type provide 2 Energy, but only
+  // once that Pokemon is in play (Advanced Player's Rulebook Ver. 3.4, C-10). Its line is played out next to the
+  // attacker's (Basic down, evolve, Rare Candy), after the attacker's own pieces, and doubles the Energy from then on.
+  const wgSrc = deck.find(x => x.card && (x.card.edbl || []).length);
+  const wgType = wgSrc ? wgSrc.card.edbl[0].type : null;
+  const wgOn = wgSrc ? line.findIndex(k => gk(k) === gk(wgSrc.card.key)) : -1;
+  const wl = [];
+  if (wgSrc && wgOn < 0) { wl.push(wgSrc.card.key);
+    for (let c = wgSrc.card, g = 0; c && c.from && c.stage !== 'basic' && g < 3; g++) {
+      const m = deck.find(x => x.card && gk(x.card.key) === gk(c.from)); if (!m) break; wl.unshift(m.card.key); c = m.card; } }
   const stg = { 'basic': 'basic', 'stage 1': 'stage1', 'stage 2': 'stage2' };
   // Who an Energy names: "Basic", "Stage 2", "Evolution", or an owner like "Team Rocket's".
   const isX = x => x === 'evolution' ? stage > 0 : stg[x] ? String(att.stage || '').toLowerCase().replace(/\s+/g, '') === stg[x] : gtNorm(att.key || '').startsWith(x);
@@ -4345,13 +4355,15 @@ function g80Speed(deck, att, at, board) {
   deck.forEach(e => { if (!e.card) return;
     const c = e.card, pv = c.provides || [], li = line.findIndex(k => gk(k) === gk(c.key));
     const o = { line: li, basic: c.t === 'pkmn' && (c.stage === 'basic' || !c.from), sup: c.tt === 'supporter' };
+    if (li < 0 && wl.length) o.wl = wl.findIndex(k => gk(k) === gk(c.key));
     if (c.t === 'energy' && fits(c)) {
       const ts = c.etypes && c.etypes.length ? c.etypes : (c.etype ? [c.etype] : ['colorless']), et = gtNorm(c.et || ''), u = up(c);
       // 2.6.8: Neo Upper Energy gives 2 on a Stage 2, Ignition Energy 3 Colorless on an Evolution Pokemon, and
       // Ignition is discarded at the end of the turn, so it only counts on the turn the attack is used.
       o.en = u === false ? { n: 1, ts: ['colorless'] }
         : { n: /provides 2\b|provides only 2 energy/.test(et) ? 2 : u && /provides (?:colorless){3} energy instead/.test(et) ? 3 : 1, ts,
-            once: /discard it at the end of your turn/.test(et) || undefined }; }
+            once: /discard it at the end of your turn/.test(et) || undefined };
+      if (wgType && o.en.n === 1 && o.en.ts.length === 1 && o.en.ts[0] === wgType && /^(basic )?\w+ energy$/i.test(String(e.name || '').trim())) o.en.dbl = true; }
     if (c.t === 'trainer') {
       if (pv.includes('search_pokemon')) o.find = 'any'; else if (pv.includes('search_basic')) o.find = 'basic';
       // 2.6.7: how many Basics a search card puts down at once (Buddy-Buddy Poffin finds 2), for the bench of a toolbox deck.
@@ -4390,6 +4402,21 @@ function g80Speed(deck, att, at, board) {
       const isB = s === 0;
       return take(k => k.find === 'any' || (isB && k.find === 'basic')) >= 0; };
     let placed = [0, 0, 0].map(() => 0), units = [], abUsed = new Set(), others = 0;
+    // 3.6.23: the Wild Growth line, and the Energy it doubles while it is in play.
+    const wp = [0, 0, 0];
+    const wgUp = () => wgOn >= 0 ? !!placed[wgOn] : wl.length ? !!wp[wl.length - 1] : false;
+    const grow = us => wgUp() ? us.flatMap(u => u.dbl ? [u, u] : [u]) : us;
+    const unit = ts => ts.dbl ? ts : wgType && ts.length === 1 && ts[0] === wgType && ts === fromDeck ? Object.assign(ts.slice(), { dbl: 1 }) : ts;
+    const wLeft = s => ids.filter(i => K[i].wl === s).length > hand.filter(i => K[i].wl === s).length + inPrize.filter(i => K[i].wl === s).length;
+    const wGet = (s, search) => take(k => k.wl === s) >= 0 || (search && wLeft(s) && take(k => k.find === 'any' || (s === 0 && k.find === 'basic')) >= 0);
+    // The attacker comes first: the Wild Growth line takes a search card or Rare Candy only once the attacker is in play.
+    const wgStep = t => { if (!wl.length) return; const wt = wl.length - 1, wc = s => wp[s] && wp[s] < t && t >= 2, free = !!placed[top];
+      if (!wp[0]) { if (wGet(0, free)) { wp[0] = t; if (board > 1) others++; } return; }
+      if (wt === 1 && !wp[1] && wc(0) && wGet(1, free)) wp[1] = t;
+      if (wt === 2 && !wp[2]) {
+        if (wc(1) && wGet(2, free)) wp[2] = t;
+        else if (wc(0) && !wp[1] && (free || top < 2) && has(k => k.candy) && wGet(2, free)) { take(k => k.candy); wp[2] = t; }
+        else if (wc(0) && !wp[1] && wGet(1, free)) wp[1] = t; } };
     // 2.6.7: a toolbox deck is set up once it has its board, not one attacker: other Basics go to the Bench
     // from hand, or come from the deck with a search card, until board Pokemon are in play.
     const boardShort = () => board > 1 && (placed[0] ? 1 : 0) + others < board;
@@ -4402,14 +4429,14 @@ function g80Speed(deck, att, at, board) {
         // The search card brings Basics straight to the Bench (Nest Ball, Poffin) or to hand and down the same turn.
         const n = Math.min(pool, K[j].findN || 1, board - 1 - others); others += n; } };
     let curT = 0;
-    const payable = us => { if (us.length < cost.length) return false; const pool = us.slice();
+    const payable = us => { const pool = grow(us).slice(); if (pool.length < cost.length) return false;
       for (const x of ty) { const j = pool.findIndex(u => u.includes(x) || u.includes('any')); if (j < 0) return false; pool.splice(j, 1); } return true; };
     const attachHand = () => { let best = -1, bv = -1;
       hand.forEach((i, j) => { const e = K[i].en; if (!e || (e.once && curT < T)) return;
         // Energy that leaves at the end of the turn goes on only when it pays for the attack this turn.
         const v = e.once ? (payable(units.concat(Array(e.n).fill(e.ts))) ? 100 : -1) : e.n * 2 + (e.ts.some(x => ty.includes(x) || x === 'any') ? 1 : 0); if (v > bv) { bv = v; best = j; } });
-      if (best < 0) return false; const e = K[hand.splice(best, 1)[0]].en; for (let q = 0; q < e.n; q++) units.push(e.ts); return true; };
-    const short = () => units.length < cost.length;
+      if (best < 0) return false; const e = K[hand.splice(best, 1)[0]].en; for (let q = 0; q < e.n; q++) units.push(e.dbl ? Object.assign(e.ts.slice(), { dbl: 1 }) : e.ts); return true; };
+    const short = () => grow(units).length < cost.length;
     for (let t = 1; t <= T; t++) {
       curT = t;
       draw(1);
@@ -4423,21 +4450,23 @@ function g80Speed(deck, att, at, board) {
         if (can(1) && get(2)) placed[2] = t;
         else if (can(0) && has(k => k.candy) && get(2)) { take(k => k.candy); placed[2] = t; }
         else if (can(0) && !placed[1] && line.length === 3 && get(1)) placed[1] = t; }
+      wgStep(t);
       const supOk = !(first && t === 1);
       let supUsed = !supOk;
       // A Supporter that attaches Energy, when the attacker's Basic is down and still short.
       if (!supUsed && placed[0] && short() && has(k => k.acc && k.sup)) { const j = take(k => k.acc && k.sup); supUsed = true;
-        for (let q = 0; q < K[j].acc.n; q++) { if (K[j].acc.hand) attachHand(); else units.push(fromDeck); } }
+        for (let q = 0; q < K[j].acc.n; q++) { if (K[j].acc.hand) attachHand(); else units.push(unit(fromDeck)); } }
       // Else a Supporter that draws, when anything is still missing; then try the line again.
       if (!supUsed && (short() || !placed[top] || boardShort()) && has(k => k.draw)) { take(k => k.draw); supUsed = true; draw(G80_DRAW);
         if (!placed[0] && get(0)) placed[0] = t;
         if (top === 1 && placed[0] && !placed[1] && can(0) && get(1)) placed[1] = t;
-        if (top === 2 && placed[0] && !placed[2] && ((can(1) && get(2)) || (can(0) && has(k => k.candy) && get(2) && take(k => k.candy) >= 0))) placed[2] = t; }
+        if (top === 2 && placed[0] && !placed[2] && ((can(1) && get(2)) || (can(0) && has(k => k.candy) && get(2) && take(k => k.candy) >= 0))) placed[2] = t;
+        wgStep(t); }
       if (!placed[0]) continue;
       if (board > 1) benchUp();
       attachHand();
       // Items that attach Energy.
-      for (let j; short() && (j = take(k => k.acc && !k.sup)) >= 0;) for (let q = 0; q < K[j].acc.n; q++) { if (K[j].acc.hand) attachHand(); else units.push(fromDeck); }
+      for (let j; short() && (j = take(k => k.acc && !k.sup)) >= 0;) for (let q = 0; q < K[j].acc.n; q++) { if (K[j].acc.hand) attachHand(); else units.push(unit(fromDeck)); }
       // Pokemon whose Ability attaches Energy: a Basic one in hand goes down; the attacker's own line counts once it is in play.
       K.forEach((k, i) => { if (!k.ab || !short()) return;
         let on = false;
@@ -4446,12 +4475,12 @@ function g80Speed(deck, att, at, board) {
         else if (!k.ab.self && k.basic && abUsed.has(i)) on = k.ab.when === 'turn';
         if (!on || (k.ab.when !== 'turn' && abUsed.has('o' + i))) return;
         if (k.ab.when !== 'turn') abUsed.add('o' + i);
-        for (let q = 0; q < k.ab.n && short(); q++) { if (k.ab.hand) { if (!attachHand()) break; } else units.push(fromDeck); } });
+        for (let q = 0; q < k.ab.n && short(); q++) { if (k.ab.hand) { if (!attachHand()) break; } else units.push(unit(fromDeck)); } });
       // Ability Pokemon left in hand go to the Bench too once the attacker has its Energy.
       if (board > 1) { benchUp(); for (let j; boardShort() && (j = take(k => k.basic && k.line <= 0)) >= 0;) others++; }
     }
     if (!placed[top] || short() || boardShort()) return false;
-    const pool = units.slice();
+    const pool = grow(units).slice();
     for (const x of ty) { const j = pool.findIndex(u => u.includes(x) || u.includes('any')); if (j < 0) return false; pool.splice(j, 1); }
     return true; };
   const isB = K.map(k => k.basic);
@@ -9203,16 +9232,21 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.6.22',
-  date: 'Nov 29, 2026',
+  version: 'v3.6.23',
+  date: 'Nov 30, 2026',
   kind: 'small',
   items: [
-    { t: 'Card Guides and Meta Decks Updated' }
+    { t: 'Hydrapple Damage Fixed' },
+    { t: 'Wild Growth Odds Updated' },
+    { t: 'Ogerpon Meganium Hydrapple Guide Updated' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.6.22', date: 'Nov 29, 2026', kind: 'small', items: [
+    { t: 'Card Guides and Meta Decks Updated' }
+  ] },
   { version: 'v3.6.21', date: 'Nov 28, 2026', kind: 'small', items: [
     { t: 'Ogerpon Meganium Hydrapple Guide Updated' },
     { t: 'Privacy Policy in 6 Languages' },
@@ -12356,8 +12390,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.6.22';
-const PT_BUILD = 209;
+const PT_VERSION = 'v3.6.23';
+const PT_BUILD = 210;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.
