@@ -1,6 +1,12 @@
-# RdyDeck 3.6.23 (build 210): Hydrapple damage, Wild Growth in Sparring and setup odds (30 Nov 2026)
+# RdyDeck 3.6.24 (build 211): Goldfish text fix (29 Nov 2026)
 
-- Mason, 30 Nov 2026: a Syrup Storm resolution from the Advanced Player's Rulebook Ver. 3.4 (C-10, B-02): with Meganium's Wild Growth in play each Basic Grass Energy provides 2 Grass Energy, so 5 Basic Grass Energy make Syrup Storm 330 (180 without). Then "Both and for the guides", and "Once all of this, and the logic for the grades is also taken into account, push it".
+- Mason, 29 Nov 2026: "Yes, swap it" to taking the rotated Iono out of the Goldfish page, then "Push it".
+- goldfish.html: the hand disruption example now reads Judge and Unfair Stamp. The page is English only; the app's Goldfish screen and the 5 translations had no Iono line.
+- Also: What's new in all 6 languages ("Text Fixes"), PT_VERSION v3.6.24, PT_BUILD 211, softwareVersion 3.6.24, sw.js cache v211, sitemap lastmod, stamps.
+
+# RdyDeck 3.6.23 (build 210): Hydrapple damage, Wild Growth in Sparring and setup odds (29 Nov 2026)
+
+- Mason, 29 Nov 2026: a Syrup Storm resolution from the Advanced Player's Rulebook Ver. 3.4 (C-10, B-02): with Meganium's Wild Growth in play each Basic Grass Energy provides 2 Grass Energy, so 5 Basic Grass Energy make Syrup Storm 330 (180 without). Then "Both and for the guides", and "Once all of this, and the logic for the grades is also taken into account, push it".
 - Sparring (puzzle/engine.js, opponent/effects.js): attacks that count Energy now count the Energy each card provides. Syrup Storm with 5 Basic Grass Energy and Wild Growth does 330 (was 180), Myriad Leaf Shower counts both Active Pokémon the same way, and Retreat Costs can be paid with Wild Growth Energy (Hydrapple ex retreats with 2 Basic Grass Energy). Wild Growth does not stack, only doubles its owner's Energy, and moving or discarding Energy still counts cards.
 - Grader (js/core.js): damage already counted Wild Growth. The setup odds now count it too, so a Meganium line in play can pay attack costs with fewer Basic Grass Energy. No grade moved; turn 3 odds for Ogerpon Meganium Arboliva lists went up (about 0.40 to 0.57).
 - Guides: the Ogerpon Meganium Hydrapple guide again shows the worked 330 example, now from the rulebook, and the Meganium lines say each Basic Grass Energy on your Pokémon.
