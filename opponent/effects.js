@@ -110,6 +110,9 @@ H.atk.push((s, R, a) => { for (const [re, f] of ATK) { const m = s.match(re); if
 
 /* ---------- Steps ---------- */
 const self = (s, c) => { const f = I.findMon(s, c.mon); return f && f.m; };
+// 3.6.25: "up to" in a Trainer or an Ability means at least 1, so its first pick offers no "none" (null); an attack
+// may choose none (TPCi's February 2026 Rule Book Updates). done: how many were picked already.
+const upTo = (c, done, o) => !o.length ? null : c.atk || done ? o.concat([null]) : o;
 function hit(s, att, target, n, noWR) {
   const isA = s.players.some(p => p.active === target);
   const d = E.damageTo(s, att, { base: n, noWR: noWR || !isA }, target, isA && !noWR);
@@ -128,7 +131,7 @@ function setCond(m, c, s, owner) {
 const S = H.step;
 S.noop = { run() {} };
 S.headsFromPre = { run(s, st, c) { c.heads = (s.atkHeads || 0) > 0; } };
-S.bothShuffle = { run(s, st, c, P, O) { [P, O].forEach(Q => { Q.deck = Q.deck.concat(Q.hand.splice(0)); I.reshuffle(s, Q); }); I.log(s, 'Each player shuffled their hand into their deck'); } };
+S.bothShuffle = { run(s, st, c, P, O) { [P, O].forEach(Q => { const n = Q.hand.length; Q.deck = Q.deck.concat(Q.hand.splice(0)); I.reshuffle(s, Q, n); }); I.log(s, 'Each player shuffled their hand into their deck'); } };
 S.bothDraw = { run(s, st, c, P, O) { drawFor(s, P, st.me); drawFor(s, O, st.opp); c.drew += st.me; } };
 S.bothShuffleDraw = { run(s, st, c, P, O) { S.bothShuffle.run(s, st, c, P, O); drawFor(s, P, st.n); drawFor(s, O, st.n); c.drew += st.n; } };
 S.bothBottom = { run(s, st, c, P, O) { c.bottomed = P.hand.length + O.hand.length > 0; [P, O].forEach(Q => { const h = Q.hand.splice(0); I.reshuffle(s, { deck: h }); Q.deck = Q.deck.concat(h); }); } };
@@ -142,7 +145,7 @@ S.oppEnergyOff = {
 // Up to n cards from your deck to your discard pile, picked one at a time (Done stops early). The deck is shuffled after.
 S.deckDiscard = {
   run(s, st, c, P) { if ((c.dd || 0) >= st.n || !P.deck.length) return; const seen = new Set(), out = [];
-    P.deck.forEach(y => { if (seen.has(y.card.key)) return; seen.add(y.card.key); out.push(y.uid); }); out.sort((a, b) => cardOf(P, a).localeCompare(cardOf(P, b))); out.push(null); return out; },
+    P.deck.forEach(y => { if (seen.has(y.card.key)) return; seen.add(y.card.key); out.push(y.uid); }); out.sort((a, b) => cardOf(P, a).localeCompare(cardOf(P, b))); return upTo(c, c.dd, out); },
   answer(s, st, c, v, P) {
     if (v != null) { const x = I.take(P.deck, v); P.discard.push(x); c.dd = (c.dd || 0) + 1; I.log(s, 'Discarded ' + x.card.name + ' from your deck'); } else c.dd = st.n;
     const more = S.deckDiscard.run(s, st, c, P); if (!more) I.reshuffle(s, P); return more;
@@ -154,7 +157,7 @@ S.oppDiscardTo = {
   answer(s, st, c, v, P, O) { const x = I.take(O.hand, v); O.discard.push(x); I.log(s, 'Your opponent discarded ' + x.card.name); return S.oppDiscardTo.run(s, st, c, P, O); },
 };
 S.toolOff = {
-  run(s, st, c) { if ((c.tools || 0) >= st.n) return; const out = []; s.players.forEach(Q => mons(Q).forEach(m => { if (m.tool) out.push(m.id); })); return out.length ? out.concat([null]) : null; },
+  run(s, st, c) { if ((c.tools || 0) >= st.n) return; const out = []; s.players.forEach(Q => mons(Q).forEach(m => { if (m.tool) out.push(m.id); })); return upTo(c, c.tools, out); },
   answer(s, st, c, v) { if (v == null) return; const f = I.findMon(s, v); s.players[f.owner].discard.push(f.m.tool); I.log(s, 'Discarded ' + f.m.tool.card.name); f.m.tool = null; c.tools = (c.tools || 0) + 1; return S.toolOff.run(s, st, c); },
 };
 // Healing. Steps come from the app's own reader (puzzle/text.js: who is self, target, active, one,
@@ -170,10 +173,10 @@ S.heal = {
     if (st.who === 'each') { mons(P).forEach(m => healOne(s, st, c, P, m)); return; }
     if (st.who === 'self' || st.who === 'target' || st.who === 'active') {
       const m = st.who === 'self' ? self(s, c) : st.who === 'active' ? P.active : (c.target != null && (I.findMon(s, c.target) || {}).m);
-      if (m && m.energy.length >= (st.minE || 0)) healOne(s, st, c, P, m); return;
+      if (m && I.unitsOn(s, m, s.cur) >= (st.minE || 0)) healOne(s, st, c, P, m); return;
     }
     const pool = st.who === 'bench' ? P.bench : st.who === 'mega' ? mons(P).filter(m => T.gfIsMega(topOf(m)) && T.gfIsEx(topOf(m))) : mons(P);
-    return pool.filter(m => m && m.dmg > 0 && m.energy.length >= (st.minE || 0)).map(m => m.id);
+    return pool.filter(m => m && m.dmg > 0 && I.unitsOn(s, m, s.cur) >= (st.minE || 0)).map(m => m.id);
   },
   answer(s, st, c, v, P) { healOne(s, st, c, P, I.findMon(s, v).m); },
 };
@@ -183,7 +186,9 @@ S.wally = {
   answer(s, st, c, v, P) { const m = I.findMon(s, v).m; m.dmg = 0; P.hand.push.apply(P.hand, m.energy.splice(0)); I.log(s, 'Healed all damage from ' + ln(s, m)); },
 };
 S.typeBoost = { run(s, st) { s.mods.typeBoost = { type: st.type, n: st.n }; } };
-H.dmg.push((s, att, target, isA, d) => { const b = s.mods.typeBoost; return b && isA && d > 0 && T.gfTypes(topOf(att)).includes(b.type) ? d + b.n : d; });
+// 3.6.25: an effect on the attacking side, so it comes before Weakness and Resistance (Pokémon TCG Rulebook,
+// the order of damage): 100 plus 30 against Weakness x2 is 260.
+H.dmgPre.push((s, att, target, isA, d) => { const b = s.mods.typeBoost; return b && isA && d > 0 && T.gfTypes(topOf(att)).includes(b.type) ? d + b.n : d; });
 S.snipe = {
   run(s, st, c, P, O) { if (st.ifPumped && !c.pumped) return; const done = c.sniped || []; if (done.length >= st.k) return; const pool = (st.bench ? O.bench : mons(O)).filter(m => !done.includes(m.id)); return pool.map(m => m.id); },
   answer(s, st, c, v) { const att = self(s, c), t = I.findMon(s, v).m; if (att) hit(s, att, t, st.n, st.noWR); c.sniped = (c.sniped || []).concat(v); const more = S.snipe.run(s, st, c, s.players[s.cur], oppOf(s)); if (!more || !more.length) c.sniped = null; return more; },
@@ -316,11 +321,15 @@ G.HOOKS_END.push(s => {
   });
 });
 /** Special Conditions end when a Pokemon goes to the Bench or evolves (called by game.step). */
+// 3.6.25: so do the effects of attacks on it (Pokémon TCG Rulebook): "takes less damage" or "prevent all damage"
+// (guard), "can't use [attack]" from the opponent (torment), and "this Pokémon can't attack" next turn (lockAtk).
+// Trainer effects such as Acerola's Mischief and Iron Defender are not effects of attacks, so they stay.
+function clearAtkFx(m) { m.cond = null; m.poison = 0; m.burn = 0; m.guard = null; m.torment = null; m.lockAtk = null; }
 function clearConds(s0, s) {
   s.players.forEach((P, k) => {
-    P.bench.forEach(m => { if (m.cond || m.poison || m.burn) { m.cond = null; m.poison = 0; m.burn = 0; } });
+    P.bench.forEach(m => { if (m.cond || m.poison || m.burn || m.guard || m.torment || m.lockAtk) clearAtkFx(m); });
     const a = P.active, b = s0.players[k].active;
-    if (a && b && a.id === b.id && a.stack.length > b.stack.length) { a.cond = null; a.poison = 0; a.burn = 0; }
+    if (a && b && a.id === b.id && a.stack.length > b.stack.length) clearAtkFx(a);
   });
 }
 G.HOOKS_STEP = G.HOOKS_STEP || [];
@@ -343,6 +352,9 @@ SENT.push(
   [/^look at the top (\d+) cards of your deck and attach any number of basic (\w+) energy cards you find there to your pokemon in any way you like$/, m => ({ t: 'topAttach', n: +m[1], type: m[2] })],
 );
 ATK.push(
+  // 3.6.25: "During your next turn, this Pokémon can't attack" or "can't use Mega Brave" (Mega Lucario ex).
+  [/^during your next turn, this pokemon can't (?:attack|use attacks)$/, () => ({ t: 'lockNext', all: true })],
+  [/^during your next turn, this pokemon can't use (.+)$/, m => ({ t: 'lockNext', name: m[1] })],
   [/^this pokemon also does (\d+) damage to itself$/, m => ({ t: 'selfDmg', n: +m[1] })],
   [/^if there is no stadium in play, this attack does nothing$/, (m, R) => { gate(R, s => !!s.stadium); return true; }],
   [/^if you don't have (.+?) on your bench, this attack does nothing$/, (m, R) => { gate(R, s => s.players[s.cur].bench.some(z => nm(z).toLowerCase() === m[1])); return true; }],
@@ -369,7 +381,7 @@ S.poisonActive = { run(s, st, c, P) { if (c.swapped && P.active) setCond(P.activ
 S.gwynn = {
   run(s, st, c, P) { if ((c.tossed || 0) >= st.n) return S.gwynn.draw(s, st, c, P); const seen = new Set(), o = [];
     P.hand.forEach(y => { if (y.card.cat === 'pokemon' && !T.gfIsEx(y) && !/ ex$| v$| vstar$| vmax$/i.test(y.card.name) && !seen.has(y.card)) { seen.add(y.card); o.push(y.uid); } });
-    return o.length ? o.concat([null]) : S.gwynn.draw(s, st, c, P); },
+    return o.length ? upTo(c, c.tossed, o) : S.gwynn.draw(s, st, c, P); },
   draw(s, st, c, P) { drawFor(s, P, st.per * (c.tossed || 0)); c.tossed = 0; },
   answer(s, st, c, v, P) { if (v == null) return S.gwynn.draw(s, st, c, P); P.discard.push(I.take(P.hand, v)); c.tossed = (c.tossed || 0) + 1; return S.gwynn.run(s, st, c, P); },
 };
@@ -377,12 +389,12 @@ S.selfToDeck = { run(s, st, c, P) { const m = c.mon != null && I.findMon(s, c.mo
   P.active = null; P.deck = P.deck.concat(m.stack, m.energy, m.tool ? [m.tool] : []); I.reshuffle(s, P); if (P.bench.length) s.promote = (s.promote || []).concat(s.cur); I.log(s, nm(m) + ' was shuffled into the deck'); } };
 S.needDiscard = { run(s, st, c, P) { const ok = mons(P).some(m => nm(m).toLowerCase() === st.mon) && P.hand.find(y => T.gfEType(y) === st.type);
   if (!ok) { c.stop = true; s.pending && (s.pending.i = 1e9); return; } P.discard.push(I.take(P.hand, ok.uid)); I.log(s, 'Discarded ' + ok.card.name + ' from your hand to use ' + (c.name || 'the Ability')); } };
-S.toActive = { run(s, st, c, P) { if ((c.moved || 0) >= st.n || !P.active) return; const o = []; P.bench.forEach(m => m.energy.forEach(e => o.push({ mon: m.id, uid: e.uid }))); return o.length ? o.concat([null]) : null; },
+S.toActive = { run(s, st, c, P) { if ((c.moved || 0) >= st.n || !P.active) return; const o = []; P.bench.forEach(m => m.energy.forEach(e => o.push({ mon: m.id, uid: e.uid }))); return upTo(c, c.moved, o); },
   answer(s, st, c, v, P) { if (v == null) return; const m = I.findMon(s, v.mon).m; P.active.energy.push(I.take(m.energy, v.uid)); c.moved = (c.moved || 0) + 1; return S.toActive.run(s, st, c, P); } };
 S.kinds = { run(s, st, c, P) { if ((c.found || 0) >= st.n) { I.reshuffle(s, P); return; } const seen = new Set(), o = [];
     P.deck.forEach(y => { if (st.kinds.includes(y.card.kind) && !seen.has(y.card)) { seen.add(y.card); o.push(y.uid); } }); if (!o.length) { I.reshuffle(s, P); return; } return o.concat([null]); },
   answer(s, st, c, v, P) { if (v == null) { I.reshuffle(s, P); return; } P.hand.push(I.take(P.deck, v)); c.found = (c.found || 0) + 1; return S.kinds.run(s, st, c, P); } };
-S.eri = { run(s, st, c, P, O) { if ((c.eri || 0) >= st.n) return; const seen = new Set(), o = []; O.hand.forEach(y => { if (y.card.kind === st.kind && !seen.has(y.card)) { seen.add(y.card); o.push(y.uid); } }); return o.length ? o.concat([null]) : null; },
+S.eri = { run(s, st, c, P, O) { if ((c.eri || 0) >= st.n) return; const seen = new Set(), o = []; O.hand.forEach(y => { if (y.card.kind === st.kind && !seen.has(y.card)) { seen.add(y.card); o.push(y.uid); } }); return upTo(c, c.eri, o); },
   answer(s, st, c, v, P, O) { if (v == null) return; const x = I.take(O.hand, v); O.discard.push(x); I.log(s, 'Discarded ' + x.card.name + " from your opponent's hand"); c.eri = (c.eri || 0) + 1; return S.eri.run(s, st, c, P, O); } };
 S.blowtorch = { run(s, st, c, P, O) { const o = []; mons(O).forEach(m => { if (m.tool) o.push({ mon: m.id, tool: true }); m.energy.forEach(e => { if (!T.gfEType(e)) o.push({ mon: m.id, uid: e.uid }); }); }); if (s.stadium) o.push({ stadium: true }); return o; },
   answer(s, st, c, v, P, O) { if (v.stadium) { I.discardStadium(s); return; } const m = I.findMon(s, v.mon).m;
@@ -396,7 +408,7 @@ S.selfDmg = { run(s, st, c) { const m = st.who === 'target' ? (c.target != null 
 S.moveOff = {
   run(s, st, c, P, O) { if (c.moved) return; const out = []; mons(P).filter(m => m.dmg > 0).forEach(f => { const most = Math.min(st.n, f.dmg / 10);
     mons(O).forEach(t => { const toKo = Math.ceil((E.maxHp(s, t) - t.dmg) / 10); new Set([1, most, Math.min(most, toKo)]).forEach(n => { if (n >= 1 && n <= most) out.push({ from: f.id, to: t.id, n }); }); }); });
-    return out.length ? out.concat([null]) : null; },
+    return upTo(c, 0, out); },
   answer(s, st, c, v) { c.moved = true; if (v == null) return; const f = I.findMon(s, v.from).m, t = I.findMon(s, v.to).m; f.dmg -= 10 * v.n; t.dmg += 10 * v.n; I.log(s, 'Moved ' + v.n + ' damage counters from ' + ln(s, f) + ' to ' + ln(s, t)); },
 };
 S.perCounter = { run(s, st, c, P, O) { return mons(O).filter(m => m.dmg > 0).map(m => m.id); },
@@ -405,7 +417,7 @@ S.drawTo = { run(s, st, c, P) { drawFor(s, P, Math.max(0, st.n - P.hand.length))
 S.mill = { run(s, st, c, P, O) { O.discard.push.apply(O.discard, O.deck.splice(0, st.n)); } };
 S.pokeBack = { run(s, st, c, P) { const seen = new Set(), o = []; P.discard.forEach(y => { if (y.card.cat === 'pokemon' && !seen.has(y.card)) { seen.add(y.card); o.push(y.uid); } }); return o; },
   answer(s, st, c, v, P) { P.hand.push(I.take(P.discard, v)); } };
-S.raid = { run(s, st, c, P, O) { const m = self(s, c); if (m) { if (st.discard) P.discard.push.apply(P.discard, m.energy.splice(0)); if (st.shuffle) { P.deck = P.deck.concat(m.energy.splice(0)); I.reshuffle(s, P); } }
+S.raid = { run(s, st, c, P, O) { const m = self(s, c); if (m) { if (st.discard) P.discard.push.apply(P.discard, m.energy.splice(0)); if (st.shuffle) { const n = m.energy.length; P.deck = P.deck.concat(m.energy.splice(0)); I.reshuffle(s, P, n); } }
     return (st.any ? mons(O) : O.bench.filter(z => T.gfIsEx(topOf(z)))).map(z => z.id); },
   answer(s, st, c, v) { const att = self(s, c), t = I.findMon(s, v).m; if (att) hit(s, att, t, st.n, !s.players.some(p => p.active === t)); } };
 S.discardAttach = { run(s, st, c, P) { if ((c.att || 0) >= st.n || !P.bench.length || !P.discard.some(y => T.gfEType(y) === st.type)) return; return P.bench.map(m => m.id).concat([null]); },
@@ -546,9 +558,9 @@ const hereEnergy = (m, type) => m.energy.filter(e => !type || T.gfEType(e) === t
 ATK.unshift(
   [/^heal (\d+) damage from 1 of your pokemon$/, m => ({ t: 'heal', n: +m[1], who: 'one' })],
   [/^this pokemon recovers from all special conditions$/, () => ({ t: 'recover' })],
-  [/^(?:you may )?search your deck for a card and put it into your hand$/, () => ({ t: 'search', spec: { alts: [[{ n: 1, F: { any: true } }]] }, dest: 'hand' })],
+  [/^(?:you may )?search your deck for a card and put it into your hand$/, m => ({ t: 'search', spec: { alts: [[{ n: 1, F: { any: true } }]] }, dest: 'hand', min: /^you may /.test(m[0]) ? 0 : 1 })],
   [/^if this pokemon moved from your bench to the active spot this turn, this attack does (\d+) more damage$/, (m, R) => { addCalc(R, (s, att) => s.startAct && s.startAct[s.cur] !== att.id ? +m[1] : 0); return true; }],
-  [/^if this pokemon has at least (\d+) extra energy attached ?,? this attack does (\d+) more damage$/, (m, R, s, a) => { addCalc(R, (st, att) => att.energy.length >= (a.cost || []).length + +m[1] ? +m[2] : 0); return true; }],
+  [/^if this pokemon has at least (\d+) extra energy attached ?,? this attack does (\d+) more damage$/, (m, R, s, a) => { addCalc(R, (st, att) => I.unitsOn(st, att, st.cur) >= (a.cost || []).length + +m[1] ? +m[2] : 0); return true; }],
   [/^if any of your (?:(.+?)'s )?pokemon were knocked out by damage from an attack during your opponent's last turn, this attack does (\d+) more damage(, and your opponent's active pokemon is now paralyzed)?$/, (m, R) => {
     const re = m[1] ? new RegExp('^' + m[1] + "'s ") : null; addCalc(R, s => (re ? hopsKO(s, s.cur, re) : s.players[s.cur].koLastTurn) ? +m[2] : 0);
     return m[3] ? { t: 'cond', c: ['paralyzed'], ifKO: m[1] || true } : true; }],
@@ -612,7 +624,7 @@ S.zinnia = { run(s, st, c, P) { const f = c.out != null && I.findMon(s, c.out); 
 S.az = { run(s, st, c, P) { const f = c.out != null && I.findMon(s, c.out); if (f && T.gfIsEx(topOf(f.m))) f.m.dmg = Math.max(0, f.m.dmg - st.n); } };
 S.typeSwap = { run(s, st, c, P) { if (!P.active || !typesOf(P.active).includes(st.type)) return; return may(pickBench(P, m => typesOf(m).includes(st.type))); },
   answer(s, st, c, v, P) { if (v == null) return; const i = P.bench.findIndex(m => m.id === v), m = P.bench[i]; P.bench[i] = P.active; P.active = m; I.log(s, nm(m) + ' is now Active'); } };
-S.pickMine = { run(s, st, c, P) { if ((c.picked || []).length >= st.n) return; return may(mons(P).filter(m => typesOf(m).includes(st.type) && !(c.picked || []).includes(m.id)).map(m => m.id)); },
+S.pickMine = { run(s, st, c, P) { if ((c.picked || []).length >= st.n) return; return upTo(c, (c.picked || []).length, mons(P).filter(m => typesOf(m).includes(st.type) && !(c.picked || []).includes(m.id)).map(m => m.id)); },
   answer(s, st, c, v, P) { if (v == null) return; c.picked = (c.picked || []).concat(v); return S.pickMine.run(s, st, c, P); } };
 S.janine = { run(s, st, c, P) { (c.picked || []).forEach(id => { const f = I.findMon(s, id); if (f && attachFromDeck(s, P, f.m, basicE(st.type)) && P.active === f.m) c.toActive = true; }); I.reshuffle(s, P); } };
 S.janinePoison = { run(s, st, c, P) { if (c.toActive && P.active) setCond(P.active, 'poisoned', s, s.cur); } };
@@ -648,12 +660,12 @@ S.devolve = { run(s, st, c, P) { return mons(P).filter(m => m.stack.length > 1 &
 S.drawOppBench = { run(s, st, c, P, O) { drawFor(s, P, O.bench.length); } };
 S.flute = { run(s, st, c, P, O) { const top = O.deck.splice(0, st.n), room = () => O.bench.length < I.benchMax(s, O);
     top.filter(y => y.card.cat === 'pokemon' && y.card.stage === 'basic').forEach(y => { if (!room()) return; top.splice(top.indexOf(y), 1); O.bench.push(I.newMon(s, y, 1 - s.cur)); I.log(s, 'Put ' + y.card.name + " on your opponent's Bench"); });
-    O.deck = O.deck.concat(top); I.reshuffle(s, O); } };
+    O.deck = O.deck.concat(top); I.reshuffle(s, O, top.length); } };
 S.naveen = { run(s, st, c, P) { if (c.tossDone) return; const seen = new Set(), o = []; P.hand.forEach(y => { if (!seen.has(y.card)) { seen.add(y.card); o.push(y.uid); } }); return may(o); },
   answer(s, st, c, v, P) { if (v == null) { c.tossDone = true; return; } P.discard.push(I.take(P.hand, v)); return S.naveen.run(s, st, c, P); } };
 const naveenAfter = S.naveen.run;
 S.naveen.run = (s, st, c, P) => { const r = naveenAfter(s, st, c, P); if (!r) drawFor(s, P, Math.max(0, st.n - P.hand.length)); return r; };
-S.discardAttach.run = (s, st, c, P) => { if ((c.att || 0) >= st.n || !P.discard.some(y => T.gfEType(y) === st.type)) return; const to = (st.any ? mons(P) : P.bench).filter(m => !st.toType || typesOf(m).includes(st.toType)); return to.length ? may(ids(to)) : null; };
+S.discardAttach.run = (s, st, c, P) => { if ((c.att || 0) >= st.n || !P.discard.some(y => T.gfEType(y) === st.type)) return; const to = (st.any ? mons(P) : P.bench).filter(m => !st.toType || typesOf(m).includes(st.toType)); return upTo(c, c.att, ids(to)); };
 S.punkUp = { run(s, st, c, P) { if ((c.att || 0) >= st.n || !P.deck.some(y => T.gfEType(y) === st.type)) { I.reshuffle(s, P); return; }
     const to = mons(P).filter(m => nmL(m).startsWith(st.who + "'s ") || (st.who === 'marnie' && /^marnie's /.test(nmL(m)))); return to.length ? may(ids(to)) : (I.reshuffle(s, P), null); },
   answer(s, st, c, v, P) { if (v == null) { I.reshuffle(s, P); return; } attachFromDeck(s, P, I.findMon(s, v).m, basicE(st.type)); c.att = (c.att || 0) + 1; return S.punkUp.run(s, st, c, P); } };
@@ -679,9 +691,10 @@ const condRun = S.cond.run;
 S.cond.run = (s, st, c, P, O) => { if (st.ifKO && !(st.ifKO === true ? P.koLastTurn : hopsKO(s, s.cur, new RegExp('^' + st.ifKO + "'s ")))) return; if (O.active && shielded(s, O.active)) return; return condRun(s, st, c, P, O); };
 S.handPick = { run(s, st, c, P, O) { const seen = new Set(), o = []; O.hand.forEach(y => { if (!seen.has(y.card)) { seen.add(y.card); o.push(y.uid); } }); return o; },
   answer(s, st, c, v, P, O) { const x = I.take(O.hand, v); if (st.to === 'bottom') O.deck.push(x); else O.discard.push(x); I.log(s, (st.to === 'bottom' ? 'Put ' : 'Discarded ') + x.card.name + " from your opponent's hand" + (st.to === 'bottom' ? " on the bottom of your opponent's deck" : '')); } };
+S.lockNext = { run(s, st, c) { const m = self(s, c); if (m) m.lockAtk = { t: stTurn(s, s.cur) + 1, all: !!st.all, name: st.name || '' }; } };
 S.guard = { run(s, st, c) { const m = self(s, c); if (m) m.guard = { t: stTurn(s, 1 - s.cur) + 1, all: !!st.all, n: st.n || 0 }; } };
 S.exactKO = { run(s, st, c, P, O) { if (O.active && O.active.dmg === 10 * st.n && !shielded(s, O.active)) { O.active.dmg = E.maxHp(s, O.active); I.log(s, ln(s, O.active) + ' is Knocked Out by the effect'); } } };
-S.handToDeck = { run(s, st, c, P) { const n = P.hand.length; P.deck = P.deck.concat(P.hand.splice(0)); I.reshuffle(s, P); I.log(s, n === 1 ? 'Shuffled 1 card from your hand into your deck' : 'Shuffled ' + n + ' cards from your hand into your deck'); } };
+S.handToDeck = { run(s, st, c, P) { const n = P.hand.length; P.deck = P.deck.concat(P.hand.splice(0)); I.reshuffle(s, P, n); I.log(s, n === 1 ? 'Shuffled 1 card from your hand into your deck' : 'Shuffled ' + n + ' cards from your hand into your deck'); } };
 S.oppMoveE = { run(s, st, c, P, O) { const o = []; mons(O).filter(m => !shielded(s, m)).forEach(a => { const seen = new Set(); a.energy.forEach(e => { if (seen.has(e.card.key)) return; seen.add(e.card.key); mons(O).filter(b => b !== a).forEach(b => o.push({ from: a.id, uid: e.uid, to: b.id })); }); }); return o; },
   answer(s, st, c, v) { const a = I.findMon(s, v.from).m, b = I.findMon(s, v.to).m; b.energy.push(I.take(a.energy, v.uid)); I.log(s, "Moved an Energy on your opponent's side"); } };
 S.benchByName = { run(s, st, c, P) { const want = lc(st.name).replace(/s$/, ''); let k = 0;
@@ -822,6 +835,7 @@ H.attackWhy.push((s, m, a) => {
   if (R.notFirstSecond && s.turn === 1 && !s.first) return "Can't be used on your first turn when you go second.";
   if (R.notTwice && s.players[k].lastAtk && s.players[k].lastAtk.name === a.name && s.players[k].lastAtk.t === s.turn - 1) return 'It was used last turn.';
   if (m.torment && m.torment.name === a.name && m.torment.t === stTurn(s, k)) return "Your opponent's attack stops this attack this turn.";
+  if (m.lockAtk && m.lockAtk.t === stTurn(s, k) && (m.lockAtk.all || T.gfNorm(a.name).toLowerCase() === m.lockAtk.name)) return 'It cannot use this attack this turn, because of the attack it used last turn.';
   return '';
 });
 H.preAttack.push((s, att, a) => { const P = s.players[s.cur], O = oppOf(s); P.lastAtk = { name: a.name, t: s.turn }; s.mods.atkMon = att.id; s.mods.atkTarget = O.active && O.active.id; s.mods.prizePlus = (E.readAttack(a) || {}).prizePlus || 0; });

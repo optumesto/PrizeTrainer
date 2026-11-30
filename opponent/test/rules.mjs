@@ -13,7 +13,7 @@ const filler = Array.from({ length: 60 }, () => C.card('Psychic Energy'));
 function board(sides, opts = {}) {
   let s = G.newGame([filler.slice(0, 50).concat(Array(10).fill(C.card('Shuppet'))), filler.slice(0, 50).concat(Array(10).fill(C.card('Shuppet')))], { seed: 3, first: 0 });
   s.phase = 'play'; s.cur = 0; s.turns = [opts.turn || 3, opts.turn || 3]; s.turn = opts.turn || 3; s.first = true; s.mods = {};
-  const ref = n => ({ uid: ++s.uid, card: C.card(n) || (() => { throw new Error('No card ' + n); })() });
+  const ref = n => ({ uid: ++s.uid, card: typeof n === 'object' ? n : C.card(n) || (() => { throw new Error('No card ' + n); })() });
   const mon = (k, x) => { const [n, en, dmg] = Array.isArray(x) ? x : [x]; const m = I.newMon(s, ref(n), k); m.turnIn = 0; (en || []).forEach(e => m.energy.push(ref(e))); m.dmg = dmg || 0; return m; };
   sides.forEach((d, k) => { const P = s.players[k]; P.hand = []; P.deck = (d.deck || []).map(ref).concat(Array.from({ length: 10 }, () => ref('Psychic Energy'))); P.discard = (d.discard || []).map(ref); P.prizes = Array.from({ length: d.prizes || 6 }, () => ref('Psychic Energy'));
     P.active = d.active ? mon(k, d.active) : null; P.bench = (d.bench || []).map(x => mon(k, x)); (d.hand || []).forEach(n => P.hand.push(ref(n))); if (d.tool) P.active.tool = ref(d.tool); });
@@ -182,6 +182,69 @@ const handPlay = (s, name) => acts(s).find(a => a.t === 'trainer' && s.players[s
   s = board([{ active: ['Hydrapple ex', G(4)], bench: ['Meganium'] }, { active: 'Mega Kangaskhan ex' }]);
   ok(acts(s).filter(a => a.t === 'retreat').every(a => a.pay.length === 2), 'Wild Growth: Retreat discards only the cards it needs');
 }
+
+// 3.6.25: rule fixes in full games (REAL). Pokémon TCG Rulebook and the February 2026 Rule Book Updates.
+{ I.setReal(true);
+  const mk = o => Object.assign({ key: o.name, cat: 'pokemon', sub: ['basic'], types: ['fire'], hp: 100, stage: 'basic', from: null, p: 1, weak: null, res: null, retreat: 1, attacks: [], abil: [] }, o);
+  const tr = (name, rtext) => ({ key: name, name, cat: 'trainer', kind: 'item', sub: ['item'], types: [], rtext });
+  const atk = (s, name) => acts(s).find(a => a.t === 'attack' && a.via == null && E.topOf(s.players[s.cur].active).card.attacks[a.i].name === name);
+  // Damage order: an effect that adds damage for a type counts before Weakness, so 100 + 30 against Weakness x2 is 260.
+  { const A = mk({ name: 'Fire 100', attacks: [{ name: 'Hit', cost: [], dmg: '100', text: '' }] });
+    const s = board([{ active: [A] }, { active: [mk({ name: 'Grass Wall', types: ['grass'], hp: 400, weak: { type: 'fire', x: 2 } })] }]);
+    s.mods.typeBoost = { type: 'fire', n: 30 };
+    ok(E.damageTo(s, s.players[0].active, E.readAttack(A.attacks[0]), s.players[1].active, true) === 260, 'A type boost counts before Weakness (260)'); }
+  // Knock Outs are checked after the attack, before Checkup: a Poisoned attacker that takes its last Prize card wins.
+  { const A = mk({ name: 'Toxic 100', attacks: [{ name: 'Toxic', cost: [], dmg: '100', text: "Your opponent's Active Pokémon is now Poisoned." }] });
+    const s = board([{ active: [A, [], 90], prizes: 1 }, { active: [mk({ name: 'Target' })], bench: [mk({ name: 'Target Bench' })], prizes: 1 }]);
+    s.players[0].active.poison = 1;
+    ok(play(s, atk(s, 'Toxic')).gameOver === 0, 'The attacker takes the last Prize card before Checkup and wins'); }
+  // Both players win at once: more win conditions wins; the same number is a tie, never a draw by turns.
+  { let s = board([{ active: [mk({ name: 'Left' })], prizes: 1 }, { active: [mk({ name: 'Right' })], prizes: 1 }]);
+    s.players[0].active.dmg = 200; s.players[1].active.dmg = 200; I.checkKOs(s);
+    ok(s.gameOver === 'tie' && G.result(s).by === 'tie' && G.result(s).winner === -1, 'Two win conditions each is a tie');
+    s = board([{ active: [mk({ name: 'Left' })], bench: [mk({ name: 'Left Bench' })], prizes: 1 }, { active: [mk({ name: 'Right' })], prizes: 1 }]);
+    s.players[0].active.dmg = 200; s.players[1].active.dmg = 200; I.checkKOs(s);
+    ok(s.gameOver === 0, 'Two win conditions beat one'); }
+  // Mega Brave: this Pokemon can't use it during your next turn; going to the Bench ends that.
+  { let s = board([{ active: ['Mega Lucario ex', ['Fighting Energy', 'Fighting Energy', 'Fighting Energy']], bench: ['Shuppet'] }, { active: [mk({ name: 'Wall', hp: 9999 })] }]);
+    s = play(s, atk(s, 'Mega Brave')); s = play(s, acts(s).find(a => a.t === 'end'));
+    ok(s.cur === 0 && !atk(s, 'Mega Brave'), 'Mega Brave is not offered the next turn');
+    const P = s.players[0], b = P.bench[0]; P.bench[0] = P.active; P.active = b; G.HOOKS_STEP.forEach(h => h(s, s));
+    ok(!P.bench[0].lockAtk, 'Going to the Bench ends the Mega Brave lock'); }
+  // An attack's protection ends when the Pokemon goes to the Bench.
+  { const s = board([{ active: [mk({ name: 'Guarded', hp: 200 })], bench: [mk({ name: 'Other', hp: 200 })] }, { active: ['Shuppet'] }]);
+    const P = s.players[0]; P.active.guard = { t: 4, all: true, n: 0 };
+    const b = P.bench[0]; P.bench[0] = P.active; P.active = b; G.HOOKS_STEP.forEach(h => h(s, s));
+    ok(!P.bench[0].guard, 'Protection from an attack ends on the Bench'); }
+  // Shuffling 0 cards into the deck is not a shuffle.
+  { const s = board([{ active: ['Shuppet'], deck: Array.from({ length: 20 }, (_, i) => i % 2 ? 'Shuppet' : 'Psychic Energy') }, { active: ['Shuppet'] }]);
+    s.players[0].hand = []; const before = s.players[0].deck.map(x => x.uid).join();
+    s.pending = { who: 0, steps: [{ t: 'shuffleHand' }], i: 0, ctx: { drew: 0 }, ask: null }; I.go(s);
+    ok(s.players[0].deck.map(x => x.uid).join() === before, 'Shuffling an empty hand leaves the deck as it is'); }
+  // "Up to" on a Trainer: at least 1 when there is one to take.
+  { const s = board([{ active: ['Shuppet'], hand: [tr('Up To Two', 'Put up to 2 Supporter cards from your discard pile into your hand.')], discard: [Object.assign(tr('Some Supporter', 'Draw 3 cards.'), { kind: 'supporter', sub: ['supporter'] })] }, { active: ['Shuppet'] }]);
+    const t = G.step(s, acts(s).find(a => a.t === 'trainer'));
+    ok(acts(t).length > 0 && !acts(t).some(x => Array.isArray(x.v) && !x.v.length), 'A Trainer that takes up to 2 cards offers no empty pick'); }
+  // A Pokemon put onto the Bench by an effect was not played from the hand: no "when you play" Ability.
+  { const P1 = mk({ name: 'Hopper', hp: 60, abil: [['Hop In', 'When you play this Pokémon from your hand onto your Bench during your turn, you may draw 2 cards.']] });
+    const s = board([{ active: ['Shuppet'], hand: [tr('Bench Search', 'Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck.')], deck: [P1] }, { active: ['Shuppet'] }]);
+    const t = play(s, acts(s).find(a => a.t === 'trainer'), X => X.find(x => x.t === 'pick' && Array.isArray(x.v) && x.v.length) || X[0]);
+    ok(t.players[0].bench.length === 1 && !acts(t).some(a => a.t === 'ability'), 'A Pokemon benched by a search does not get its on-play Ability'); }
+  // Mulligans: the extra cards are drawn during setup, and the player picks how many (0 is allowed).
+  { const s = G.newGame([filler.slice(0, 50).concat(Array(10).fill(C.card('Shuppet'))), filler.slice(0, 50).concat(Array(10).fill(C.card('Shuppet')))], { seed: 3, first: 0 });
+    s.extraDraw = [2, 0];
+    ok(G.mullDraw(s, 0, 0).players[0].hand.length === 7, 'Drawing none for mulligans is allowed');
+    const t = G.mullDraw(s, 0, 2); ok(t.players[0].hand.length === 9 && G.mullDraw(t, 0, 2).players[0].hand.length === 9, 'Draws 2 for mulligans, once');
+    const u = G.setUp(s, 0, G.setupChoices(s, 0)[0].uid, []);
+    ok(u.players[0].hand.length === 8 && u.players[0].prizes.length === 0, 'Setting up without a choice draws them all, before Prize cards'); }
+  I.setReal(false); }
+// 3.6.25: a saved deck may hold 4 cards with the same name (Basic Energy aside) and 1 ACE SPEC (Pokémon TCG Rulebook).
+{ const { saved } = await import('./saved.mjs'); const O = require('../own.js');
+  const deck = list => ({ id: 'x', name: 'x', cards: list.map(([n, c]) => saved(n, c)) });
+  ok(O.build(deck([['Shuppet', 5], ['Psychic Energy', 55]])).block === 'copies', 'Five copies of one card blocks the deck');
+  ok(!O.build(deck([['Shuppet', 4], ['Psychic Energy', 56]])).block, 'Any number of Basic Energy is fine');
+  const a = O.build(deck([['Shuppet', 4], ['Unfair Stamp', 1], ['Secret Box', 1], ['Psychic Energy', 54]]));
+  ok(a.block === 'ace' && a.aces.length === 2, 'Two ACE SPEC cards block the deck'); }
 
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

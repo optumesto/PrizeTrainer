@@ -48,7 +48,7 @@ if (OWNDECKS) {
 }
 const run = () => { let n = 0; while (timers.length && n++ < 100000) timers.shift()(); };
 let rnd = 7; const r = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
-let multi = 0, setups = 0, sheets = 0, piles = 0, searches = 0, twins = 0; const N = +nArg, out = { win: 0, lose: 0, pressure: 0 }, labels = new Set(); let bad = 0;
+let multi = 0, mxs = 0, setups = 0, sheets = 0, piles = 0, searches = 0, twins = 0; const N = +nArg, out = { win: 0, lose: 0, pressure: 0 }, labels = new Set(); let bad = 0;
 for (let g = 0; g < N; g++) {
   const mode = modeArg || (g % 2 ? 'full' : '5turn'), level = levelArg || ['easy', 'contested', 'aggressive'][g % 3];
   const D = ctx.RdyOppDecks.decks;
@@ -94,6 +94,9 @@ for (let g = 0; g < N; g++) {
     }
     if (/class="result"/.test(h)) { const t = h.match(/<div class="q">([^<]*)/)[1]; if (/You win/.test(t)) out.win++; else if (/opponent wins/.test(t)) out.lose++; else out.pressure++; if (process.env.V) console.log(g, mode, level, t); break; }
     if (/RdyPlay\.go\(\)/.test(h)) { ctx.RdyPlay.go(); run(); continue; }
+    if (/RdyPlay\.mx\(/.test(h)) { // 3.6.25: draw for the opponent's mulligans first, any number up to the most
+      const mx = [...h.matchAll(/RdyPlay\.mx\((\d+)\)/g)].map(m => +m[1]); mxs++;
+      ctx.RdyPlay.mx(mx[Math.floor(r() * mx.length)]); if (/RdyPlay\.mx\(/.test(el('app').innerHTML)) { bad++; console.log('MULLIGAN DRAW STAYS', g); } continue; }
     if (/RdyPlay\.su\(/.test(h)) { // setup: an Active, then some of the other Basics on the Bench, then start
       const su = [...h.matchAll(/RdyPlay\.su\((\d+)\)/g)].map(m => +m[1]);
       if (!/RdyPlay\.sgo\(\)/.test(h)) { ctx.RdyPlay.su(su[Math.floor(r() * su.length)]); continue; }
@@ -122,5 +125,5 @@ for (let g = 0; g < N; g++) {
   }
 }
 bad += ownBad;
-console.log(`games ${N}: you won ${out.win}, opponent won ${out.lose}, five-turn results ${out.pressure}, problems ${bad}, multi-pick screens ${multi}, setups by hand ${setups}, card sheets ${sheets}, discard piles ${piles}, deck searches ${searches}, matching-Pokémon buttons ${twins}`);
+console.log(`games ${N}: you won ${out.win}, opponent won ${out.lose}, five-turn results ${out.pressure}, problems ${bad}, multi-pick screens ${multi}, setups by hand ${setups}, mulligan draws chosen ${mxs}, card sheets ${sheets}, discard piles ${piles}, deck searches ${searches}, matching-Pokémon buttons ${twins}`);
 if (process.env.LABELS) console.log([...labels].sort().join('\n'));

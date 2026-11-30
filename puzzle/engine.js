@@ -60,7 +60,9 @@ const HOOKS = { passive: [], dmgPre: [], cost: [], opp: [], atk: [], step: {}, t
   energyText: [] };
 let REAL = false;
 function modeMap(m) { let x = m.get(REAL); if (!x) { x = new Map(); m.set(REAL, x); } return x; }
-function reshuffle(s, P) { if (!REAL || !s.rng) return; const a = P.deck; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(s.rng() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } }
+// 3.6.25: n is how many cards were just shuffled in. With none, the deck is not shuffled (TPCi's February 2026
+// Rule Book Updates). A search, which always shuffles, leaves n out.
+function reshuffle(s, P, n) { if (!REAL || !s.rng || n === 0) return; const a = P.deck; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(s.rng() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } }
 
 function norm(s) { return T.gfNorm(s).toLowerCase(); }
 function isPokemon(x) { return x.card.cat === 'pokemon'; }
@@ -81,7 +83,7 @@ function logName(s, m) {
 
 /* ---------------- State ----------------
  * state = { turn, cur: 0|1, first: bool, players: [me, opp], stadium: { ref, owner } | null,
- *           mods: { exBoost, exvBoost }, pending, luck, unread: [], ended, gameOver (0 you won, 1 they won, 'sudden'), taken: [0,0],
+ *           mods: { exBoost, exvBoost }, pending, luck, unread: [], ended, gameOver (0 you won, 1 they won, 'tie'), taken: [0,0],
  *           koIds: [], log: [], uid, mid }
  * player = { active, bench, hand, deck, discard, prizes, used: { energy, supporter, stadium, retreat },
  *            lim: {}, koLastTurn }
@@ -386,7 +388,8 @@ function needWhy(s, need, selfUid) {
     return (m[3] ? n <= k : n === k) ? '' : `Needs you at ${k} Prize card${k !== 1 ? 's' : ''}${m[3] ? ' or fewer' : ''}.`; }
   if (/^you have more prize cards remaining than your opponent$/.test(need)) return P.prizes.length > O.prizes.length ? '' : 'Needs you behind on Prizes.';
   if (/^you have any tera pokemon in play$/.test(need)) return mons(P).some(z => T.gfSubs(topOf(z)).includes('tera')) ? '' : 'Needs a Tera Pokémon in play.';
-  if ((m = need.match(/^your active pokemon has (\d+) or more energy attached(?: to it)?$/))) return P.active && P.active.energy.length >= +m[1] ? '' : `Needs ${m[1]} or more Energy on your Active Pokémon${P.active ? ', which has ' + P.active.energy.length : ''}.`;
+  // 3.6.25: Energy is counted by what it provides, not by cards (unitsOn, as in 3.6.23).
+  if ((m = need.match(/^your active pokemon has (\d+) or more energy attached(?: to it)?$/))) { const n = unitsOn(s, P.active, s.cur); return P.active && n >= +m[1] ? '' : `Needs ${m[1]} or more Energy on your Active Pokémon${P.active ? ', which has ' + n : ''}.`; }
   if (/^your active pokemon has (?:any )?energy attached(?: to it)?$/.test(need)) return P.active && P.active.energy.length ? '' : 'Needs Energy on your Active Pokémon.';
   if (/^(?:there is a|a) stadium (?:is )?in play$/.test(need)) return s.stadium ? '' : 'Needs a Stadium in play.';
   if ((m = need.match(/^you have (\d+) or more cards in your discard pile$/))) return P.discard.length >= +m[1] ? '' : `Needs ${m[1]} or more cards in your discard pile, and you have ${P.discard.length}.`;
@@ -403,9 +406,9 @@ function targetWhy(s, ref, steps) {
   const P = me(s), O = foe(s);
   const t = T.gfSentences(ref.card.rtext || '').join('. ');
   let m;
-  if ((m = t.match(/your active pokemon that has (\d+) or more energy attached/))) { if (!P.active || P.active.energy.length < +m[1]) return `Needs ${m[1]} or more Energy on your Active Pokémon.`; }
+  if ((m = t.match(/your active pokemon that has (\d+) or more energy attached/))) { if (!P.active || unitsOn(s, P.active, s.cur) < +m[1]) return `Needs ${m[1]} or more Energy on your Active Pokémon.`; }
   else if ((m = t.match(/(?:1 of )?your (benched )?pokemon that (?:has|have) (\d+) or more energy attached/))) { const pool = m[1] ? P.bench : mons(P);
-    if (!pool.some(z => z.energy.length >= +m[2])) return `Needs a ${m[1] ? 'Benched ' : ''}Pokémon with ${m[2]} or more Energy.`; }
+    if (!pool.some(z => unitsOn(s, z, s.cur) >= +m[2])) return `Needs a ${m[1] ? 'Benched ' : ''}Pokémon with ${m[2]} or more Energy.`; }
   if (/^(?:switch your active pokemon with 1 of your benched pokemon|switch in 1 of your benched pokemon to the active spot)/.test(t) && !P.bench.length) return 'Needs a Benched Pokémon to switch in.';
   if (/^(?:attach|move) .* (?:from|to) 1 of your benched pokemon/.test(t) && !P.bench.length) return 'Needs a Benched Pokémon.';
   if (/^search your deck/.test(t) && !P.deck.length) return 'Your deck is empty.';
@@ -578,44 +581,58 @@ function hitLine(d, m, onBench, s) {
 }
 
 /* ---------------- Knock Outs and Prizes ---------------- */
+// 3.6.25: every Knocked Out Pokémon leaves play first, then its Knock Out effects happen, and only then are Prize
+// cards taken (Pokémon TCG Rulebook). An effect such as Maractus's can Knock Out the attacker, so that is checked again.
+// The number of Prize cards is read while the Pokémon still has its cards (Legacy Energy).
 function checkKOs(s) {
-  for (const k of [1 - s.cur, s.cur]) {
-    const P = s.players[k];
-    for (const m of mons(P)) {
-      if (m.dmg < maxHp(s, m)) continue;
-      const wasActive = P.active === m, who = logName(s, m);
-      if (wasActive) P.active = null; else P.bench = P.bench.filter(z => z !== m);
-      m.stack.concat(m.energy, m.tool ? [m.tool] : []).forEach(y => P.discard.push(y));
-      const n = prizeValue(s, m), taker = s.players[1 - k];
-      const got = taker.prizes.splice(0, Math.min(n, taker.prizes.length));
+  for (let round = 0; round < 10; round++) {
+    const out = [];
+    for (const k of [1 - s.cur, s.cur]) {
+      const P = s.players[k];
+      for (const m of mons(P)) {
+        if (m.dmg < maxHp(s, m)) continue;
+        const wasActive = P.active === m, who = logName(s, m);
+        if (wasActive) P.active = null; else P.bench = P.bench.filter(z => z !== m);
+        m.stack.concat(m.energy, m.tool ? [m.tool] : []).forEach(y => P.discard.push(y));
+        const n = prizeValue(s, m), taker = s.players[1 - k], got = Math.min(n, taker.prizes.length);
+        if (s.kos) s.kos[k]++;
+        if (k !== s.cur) s.koIds.push(m.id);
+        log(s, `${who} is Knocked Out (${got} Prize card${got !== 1 ? 's' : ''} taken)`);
+        if (wasActive && P.bench.length) s.promote = (s.promote || []).concat(k);
+        out.push({ m, k, wasActive, got });
+      }
+    }
+    if (!out.length) break;
+    if (REAL) out.forEach(x => HOOKS.ko.forEach(h => h(s, x.m, x.k, x.wasActive)));
+    out.forEach(({ k, got: n }) => {
+      const taker = s.players[1 - k], got = taker.prizes.splice(0, Math.min(n, taker.prizes.length));
       // Prizes are taken face down: what you take is luck, so in a puzzle it goes to your hand unusable.
       if (REAL) got.forEach(x => taker.hand.push(x)); else got.forEach(() => taker.hand.push({ uid: ++s.uid, card: HIDDEN }));
-      if (s.kos) s.kos[k]++;
       s.taken[1 - k] += got.length;
-      if (k !== s.cur) s.koIds.push(m.id);
-      log(s, `${who} is Knocked Out (${got.length} Prize card${got.length !== 1 ? 's' : ''} taken)`);
       // 3.4.12: the Prize cards you take are named (they go to your hand); your opponent's stay hidden.
       if (REAL && 1 - k === 0 && got.length) log(s, 'You took ' + cardList(got) + ' as ' + (got.length === 1 ? 'a Prize card' : 'Prize cards'), true);
-      if (wasActive && P.bench.length) s.promote = (s.promote || []).concat(k);
-      if (REAL) HOOKS.ko.forEach(h => h(s, m, k, wasActive));
-    }
+    });
+    // A new Active is chosen only from what is still in play.
+    if (s.promote) s.promote = s.promote.filter((k, i, a) => a.indexOf(k) === i && s.players[k].bench.length && !s.players[k].active);
   }
-  // The game ends the moment a player wins: they took their last Prize card, or the other side has no
-  // Pokémon left in play. When both happen at once the real game goes to Sudden Death, so no one wins
-  // here ('sudden') and that line never counts. Play stops either way, mid-turn included.
+  // The game ends the moment a player wins: they took their last Prize card, or the other side has no Pokémon
+  // left in play (running out of cards to draw is checked when a turn starts, in opponent/game.js). 3.6.25: when
+  // both players win at once, whoever meets more of those wins; the same number is a tie, and the rules then play
+  // a tiebreaker game (TPCi's February 2026 Rule Book Updates, which replaced Sudden Death). A tie ('tie') is no
+  // win for anyone here, so that line never counts. Play stops either way, mid-turn included.
   if (s.gameOver == null) {
-    const won = [0, 1].map(k => (s.players[k].prizes.length === 0 && s.taken[k] > 0) || !mons(s.players[1 - k]).length);
-    if (won[0] || won[1]) {
-      s.gameOver = won[0] && won[1] ? 'sudden' : won[0] ? 0 : 1;
+    const n = [0, 1].map(k => ((s.players[k].prizes.length === 0 && s.taken[k] > 0) ? 1 : 0) + (!mons(s.players[1 - k]).length ? 1 : 0));
+    if (n[0] || n[1]) {
+      s.gameOver = n[0] === n[1] ? 'tie' : n[0] > n[1] ? 0 : 1;
       s.promote = null;
-      log(s, s.gameOver === 'sudden' ? 'Both players won at once: that goes to Sudden Death' : s.gameOver === 0 ? 'You win' : 'Your opponent wins', true);
+      log(s, s.gameOver === 'tie' ? 'Both players won at once: a tiebreaker game decides it' : s.gameOver === 0 ? 'You win' : 'Your opponent wins', true);
       s.ended = true; // an effect still running stops at its next step (see go)
     }
   }
   return s;
 }
 function winner(s) {
-  if (s.gameOver != null) return s.gameOver === 'sudden' ? -1 : s.gameOver;
+  if (s.gameOver != null) return s.gameOver === 'tie' ? -1 : s.gameOver;
   for (const k of [s.cur, 1 - s.cur]) {
     const O = s.players[1 - k];
     if (s.players[k].prizes.length === 0 && s.taken[k] > 0) return k;
@@ -636,8 +653,11 @@ function finishRun(s) {
   const R = s.pending; s.pending = null;
   if (!R) return s;
   if (R.ctx.card) me(s).discard.push(R.ctx.card);
+  // 3.6.25: Knock Outs are checked once the whole card or attack is done, not between its steps (TPCi's February
+  // 2026 Rule Book Updates: finish the effect first). After an attack that is still before Pokémon Checkup.
+  checkKOs(s);
   if (R.ctx.endTurn === 'again') { if (s.gameOver == null) { s.mods.again = R.ctx.mon; log(s, 'It can attack again'); } }
-  else if (R.ctx.endTurn) endTurn(s, REAL && R.ctx.atk ? '' : 'Your turn ends');
+  else if (R.ctx.endTurn) endTurn(s, (REAL && R.ctx.atk) || s.gameOver != null ? '' : 'Your turn ends');
   return s;
 }
 function ask(s, kind, data) { s.pending.ask = Object.assign({ kind }, data); return s; }
@@ -667,7 +687,7 @@ function go(s) {
   while (R.i < R.steps.length) {
     if (s.gameOver != null) { s.pending = null; return s; } // the game is over: nothing more happens
     // 3.4.12: an Ability that Knocks Out its own Pokemon (Cursed Blast) finishes that before anyone chooses a new Active.
-    if (s.promote && s.promote.length && R.steps[R.i] && R.steps[R.i].t === 'koSelf') { const f = findMon(s, R.ctx.mon); if (f) { f.m.dmg = 99999; checkKOs(s); } R.i++; continue; }
+    if (s.promote && s.promote.length && R.steps[R.i] && R.steps[R.i].t === 'koSelf') { const f = findMon(s, R.ctx.mon); if (f) f.m.dmg = 99999; R.i++; continue; }
     if (s.promote && s.promote.length) return s; // wait for a new Active
     const st = R.steps[R.i], c = R.ctx;
     if ((st.ifHeads && !c.heads) || (st.ifAttached && !c.attached) || (st.ifDrew && !c.drew) || (st.ifSwitched && !c.switched) || (REAL && st.ifHealed && c.healed == null)) { R.i++; continue; }
@@ -677,13 +697,13 @@ function go(s) {
       case 'drawTo': c.drew += drawN(s, P, Math.max(0, st.n - P.hand.length)); break;
       case 'drawPrizes': c.drew += drawN(s, P, P.prizes.length); break;
       case 'discardHand': P.hand.splice(0).forEach(y => P.discard.push(y)); break;
-      case 'shuffleHand': case 'bottomHand': { const n = P.hand.length; P.deck = P.deck.concat(P.hand.splice(0)); if (st.t === 'shuffleHand') reshuffle(s, P);
+      case 'shuffleHand': case 'bottomHand': { const n = P.hand.length; P.deck = P.deck.concat(P.hand.splice(0)); if (st.t === 'shuffleHand') reshuffle(s, P, n);
         if (REAL && st.t === 'shuffleHand') log(s, n === 1 ? 'Shuffled 1 card from your hand into your deck' : 'Shuffled ' + n + ' cards from your hand into your deck'); break; }
       case 'coin': if (REAL && s.rng) { c.heads = s.rng() < 0.5; log(s, c.heads ? 'Heads' : 'Tails'); } else { s.luck = true; c.heads = true; } break;
       case 'endTurn': c.endTurn = true; break;
       case 'look': if (REAL) { c.looked = st.from === 'bottom' ? P.deck.splice(Math.max(0, P.deck.length - st.n)) : P.deck.splice(0, st.n); if (c.looked.length) return ask(s, 'look', { step: R.i }); break; }
         s.luck = true; break; // the top of the deck is unknown in a puzzle
-      case 'koSelf': { const f = findMon(s, c.mon); if (f) { f.m.dmg = 99999; checkKOs(s); } break; }
+      case 'koSelf': { const f = findMon(s, c.mon); if (f) f.m.dmg = 99999; break; }
       case 'selfShuffle': { const f = findMon(s, c.mon); if (!f) break; const m = f.m;
         if (P.active === m) { P.active = null; if (P.bench.length) s.promote = [s.cur]; } else P.bench = P.bench.filter(z => z !== m);
         P.deck = P.deck.concat(m.stack, m.energy, m.tool ? [m.tool] : []); reshuffle(s, P); if (REAL) log(s, topOf(m).card.name + ' and all attached cards were shuffled into your deck'); break; }
@@ -696,7 +716,7 @@ function go(s) {
       case 'switch': if (!P.active || !P.bench.length) break; return ask(s, 'benchMon', { step: R.i });
       case 'gust': if (!O.active || !O.bench.length) break; return ask(s, 'oppBench', { step: R.i });
       case 'counters': return ask(s, 'oppMon', { step: R.i });
-      case 'benchHit': if (c.left <= 0 || !O.bench.some(m => !c.done.includes(m.id))) { checkKOs(s); break; } return ask(s, 'benchHit', { step: R.i });
+      case 'benchHit': if (c.left <= 0 || !O.bench.some(m => !c.done.includes(m.id))) break; return ask(s, 'benchHit', { step: R.i });
       case 'moveCounters': if (!mons(P).some(z => z.dmg > 0)) break; return ask(s, 'moveCounters', { step: R.i });
       case 'moveEnergy': if (mons(P).length < 2 || !mons(P).some(z => z.energy.some(e => T.gfEType(e)))) break; return ask(s, 'moveEnergy', { step: R.i });
       case 'moveToSelf': { const f = findMon(s, c.mon); if (!f || !mons(P).some(z => z !== f.m && z.energy.length)) break; return ask(s, 'moveToSelf', { step: R.i }); }
@@ -871,14 +891,22 @@ function answers(s) {
       mons(P).filter(b => b !== a).forEach(b => pick({ from: a.id, uid: e.uid, to: b.id })); }); }); break;
     case 'moveToSelf': mons(P).filter(a => a.id !== c.mon).forEach(a => { const seen = new Set(); a.energy.forEach(e => { if (seen.has(e.card.key)) return; seen.add(e.card.key); pick({ from: a.id, uid: e.uid }); }); }); pick(null); break;
     case 'pickUp': mons(P).filter(z => !st.basic || T.gfIsBasic(topOf(z))).forEach(m => pick(m.id)); break;
-    case 'attach': attachChoices(s).forEach(pick); pick(null); break;
+    // 3.6.25: "up to" in a Trainer or an Ability means at least 1; an attack may choose none (TPCi's February 2026
+    // Rule Book Updates). "Any number" may still be none. So the first pick of a Trainer or Ability can't be nothing.
+    case 'attach': attachChoices(s).forEach(pick); if (!(REAL && !c.atk && out.length && c.left === st.n)) pick(null); break;
     case 'cost': picksFor(P.hand.filter(y => y.uid !== (c.card && c.card.uid) && T.gfFit(y, st.F || { any: true })), { alts: [[{ n: st.n, F: st.F || { any: true } }]] }, st.n, st.n).forEach(pick); break;
     case 'search': {
       const max = Math.max(0, Math.min(T.gfMaxOf(st.spec), st.dest === 'bench' ? benchMax(s, P) - P.bench.length : 99));
-      picksFor(P.deck.filter(y => y.card.cat !== 'hidden' && (s.play || !y.unsure)), st.spec, max).forEach(pick); // the solver can't count on a face-down card
+      let ps = picksFor(P.deck.filter(y => y.card.cat !== 'hidden' && (s.play || !y.unsure)), st.spec, max); // the solver can't count on a face-down card
+      // 3.6.25: a search for any card, with no kind named, has to take at least 1 (or st.min) when it can.
+      if (REAL && ps.some(x => x.length) && (st.min || (!c.atk && st.spec.alts.every(a => a.every(x => x.F.any))))) ps = ps.filter(x => x.length >= Math.min(st.min || 1, max));
+      ps.forEach(pick);
       break;
     }
-    case 'recover': picksFor(P.discard.filter(y => y.card.cat !== 'hidden'), st.spec, T.gfMaxOf(st.spec)).forEach(pick); break;
+    case 'recover': { let ps = picksFor(P.discard.filter(y => y.card.cat !== 'hidden'), st.spec, T.gfMaxOf(st.spec));
+      // 3.6.25: from the discard pile a Trainer or an Ability takes at least 1 when it can, unless it says "any number".
+      if (REAL && !c.atk && T.gfMaxOf(st.spec) < 99 && ps.some(x => x.length)) ps = ps.filter(x => x.length);
+      ps.forEach(pick); break; }
     case 'topFromHand': { const seen = new Set(); P.hand.forEach(y => { if (seen.has(y.card)) return; seen.add(y.card); pick(y.uid); }); break; }
     case 'splitHand': c.splitPair.forEach(x => pick({ uid: x.uid })); break;
     case 'splitAttach': mons(P).forEach(m => pick(m.id)); break;
@@ -960,7 +988,7 @@ function answer(s, v) {
       const f = findMon(s, v), m = f.m, isBench = O.active !== m;
       const cage = s.stadium && PASSIVE.battleCage.test(ptext(s.stadium.ref));
       if (!(isBench && cage)) m.dmg += 10 * st.n;
-      log(s, `Put ${st.n} damage counters on ${logName(s, m)}`); checkKOs(s); return next();
+      log(s, `Put ${st.n} damage counters on ${logName(s, m)}`); return next();
     }
     case 'benchHit': {
       const att = findMon(s, c.mon).m, m = findMon(s, v).m;
@@ -968,13 +996,13 @@ function answer(s, v) {
       log(s, REAL ? hitLine(d, m, true, s) : `${st.dmg} damage to ${monName(m)} on the Bench`);
       R.i = A.step;
       if (c.left > 0 && O.bench.some(z => !c.done.includes(z.id))) return ask(s, 'benchHit', { step: A.step });
-      checkKOs(s); return next();
+      return next();
     }
     case 'moveCounters': {
       const a = findMon(s, v.from).m, b = findMon(s, v.to).m;
       const cage = s.stadium && PASSIVE.battleCage.test(ptext(s.stadium.ref));
       a.dmg -= 10 * v.n; if (!(O.active !== b && cage)) b.dmg += 10 * v.n;
-      log(s, `Moved ${v.n} damage counters from ${logName(s, a)} to ${logName(s, b)}`); checkKOs(s); return next();
+      log(s, `Moved ${v.n} damage counters from ${logName(s, a)} to ${logName(s, b)}`); return next();
     }
     case 'moveEnergy': { const a = findMon(s, v.from).m, b = findMon(s, v.to).m, x = take(a.energy, v.uid); b.energy.push(x); log(s, `Moved ${x.card.name} from ${logName(s, a)} to ${logName(s, b)}`); return next(); }
     case 'moveToSelf': { if (v == null) return next(); const a = findMon(s, v.from).m, b = findMon(s, c.mon).m, x = take(a.energy, v.uid); b.energy.push(x); log(s, `Moved ${x.card.name} from ${logName(s, a)} to ${logName(s, b)}`); R.ask = null; return ask(s, 'moveToSelf', { step: A.step }); }
@@ -990,7 +1018,9 @@ function answer(s, v) {
     case 'cost': { const got = v.map(uid => take(P.hand, uid)); got.forEach(x => P.discard.push(x)); if (got.length) log(s, 'Discarded ' + got.map(x => x.card.name).join(', ')); return next(); }
     case 'search': {
       const got = v.map(uid => take(P.deck, uid));
-      if (st.dest === 'bench') got.forEach(x => { const m = newMon(s, x, s.cur); m.trig = true; m.benchTurn = s.turn; P.bench.push(m); benchRuins(s, m); });
+      // 3.6.25: a Pokémon an effect puts onto the Bench was not played from your hand, so its "when you play this
+      // Pokémon from your hand onto your Bench" Ability doesn't trigger (Pokémon TCG Rulebook).
+      if (st.dest === 'bench') got.forEach(x => { const m = newMon(s, x, s.cur); P.bench.push(m); benchRuins(s, m); });
       else if (st.dest === 'top') { s.luck = true; P.deck = got.concat(P.deck); }
       else if (st.split && got.length === 2) {
         log(s, 'Searched for ' + got.map(x => x.card.name).join(', '));
@@ -1002,19 +1032,19 @@ function answer(s, v) {
       reshuffle(s, P);
       const to = !REAL ? '' : st.dest === 'bench' ? ' onto your Bench' : st.dest === 'top' ? ' on top of your deck' : ' into your hand';
       log(s, got.length ? 'Searched for ' + got.map(x => x.card.name).join(', ') + to : 'Searched and took nothing');
-      checkKOs(s); return next();
+      return next();
     }
     case 'splitHand': { const [a, b] = c.splitPair, keep = a.uid === v.uid ? a : b; P.hand.push(keep); c.splitRef = keep === a ? b : a; c.splitPair = null;
       log(s, 'Put ' + keep.card.name + ' into your hand'); R.i = A.step; return ask(s, 'splitAttach', { step: A.step }); }
     case 'splitAttach': { const m = findMon(s, v).m; m.energy.push(c.splitRef); log(s, 'Attached ' + c.splitRef.card.name + ' to ' + logName(s, m)); c.splitRef = null; return next(); }
-    case 'recover': { const got = v.map(uid => take(P.discard, uid)); if (st.dest === 'deck') { P.deck = P.deck.concat(got); reshuffle(s, P); } else got.forEach(x => P.hand.push(x));
+    case 'recover': { const got = v.map(uid => take(P.discard, uid)); if (st.dest === 'deck') { P.deck = P.deck.concat(got); reshuffle(s, P, got.length); } else got.forEach(x => P.hand.push(x));
       log(s, got.length ? 'Took back ' + got.map(x => x.card.name).join(', ') + (st.dest === 'deck' ? ' into your deck' : REAL ? ' into your hand' : '') : REAL ? 'Took back nothing, no card fit' : 'Took back nothing'); return next(); }
     case 'topFromHand': { const x = take(P.hand, v); P.deck.unshift(x); log(s, 'Put ' + x.card.name + ' on top of your deck'); return next(); }
     case 'look': {
       const got = v.map(uid => take(c.looked, uid)), rest = c.looked; c.looked = null;
       if (st.dest === 'self') { const f = findMon(s, c.mon); got.forEach(x => (f ? f.m.energy : P.discard).push(x)); } else got.forEach(x => P.hand.push(x));
       if (st.rest === 'discard') rest.forEach(x => P.discard.push(x));
-      else if (st.rest === 'shuffle') { P.deck = P.deck.concat(rest); reshuffle(s, P); }
+      else if (st.rest === 'shuffle') { P.deck = P.deck.concat(rest); reshuffle(s, P, rest.length); }
       else { if (st.rest === 'shuffleBottom') { const t = { deck: rest }; reshuffle(s, t); } P.deck = P.deck.concat(rest); }
       if (!REAL) log(s, got.length ? 'Took ' + got.map(x => x.card.name).join(', ') : 'Took nothing');
       else {
@@ -1024,7 +1054,7 @@ function answer(s, v) {
       }
       return next();
     }
-    case 'hook': { const r = HOOKS.step[st.t].answer(s, st, c, v, P, O); if (r && (r.length || (r.choices && r.choices.length))) { R.i = A.step; return ask(s, 'hook', { step: A.step, choices: r.choices || r, who: r.who }); } checkKOs(s); return next(); }
+    case 'hook': { const r = HOOKS.step[st.t].answer(s, st, c, v, P, O); if (r && (r.length || (r.choices && r.choices.length))) { R.i = A.step; return ask(s, 'hook', { step: A.step, choices: r.choices || r, who: r.who }); } return next(); }
   }
   throw new Error('Unknown choice ' + A.kind);
 }
@@ -1130,7 +1160,7 @@ function goalMet(s) {
   const g = s.goal || { t: 'prizes' };
   if (s.luck || s.unread.length) return false;
   const you = s.real ? s.cur : 0; // a full game (opponent/game.js) asks for whoever is playing the turn
-  if (s.gameOver != null && s.gameOver !== you) return false; // the opponent won, or Sudden Death
+  if (s.gameOver != null && s.gameOver !== you) return false; // the opponent won, or a tie
   if (g.t === 'prizes') return winner(s) === you;
   if (g.t === 'koActive') return s.koIds.includes(s.start.oppActive);
   if (g.t === 'take') return s.taken[you] >= g.n;
