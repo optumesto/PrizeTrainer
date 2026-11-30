@@ -61,9 +61,10 @@ function rollPre(R) {
 const nEnergy = (m, type) => m.energy.reduce((a, e) => { const p = E.internals ? (T.gfEType(e) ? [T.gfEType(e)] : null) : null; return a + (!type || (p && p[0] === type) ? 1 : 0); }, 0);
 const ATK = [
   [/^this attack does (\d+) damage to 1 of your opponent's pokemon$/, m => ({ t: 'snipe', n: +m[1], k: 1 })],
-  [/^this attack does (\d+) damage to (\d+) of your opponent's pokemon$/, m => ({ t: 'snipe', n: +m[1], k: +m[2], noWR: true })],
+  // Weakness and Resistance still apply to the Active Pokemon (the card says not to apply them for Benched Pokemon).
+  [/^this attack does (\d+) damage to (\d+) of your opponent's pokemon$/, m => ({ t: 'snipe', n: +m[1], k: +m[2] })],
   [/^this attack does (\d+) damage to 1 of your opponent's benched pokemon$/, m => ({ t: 'snipe', n: +m[1], k: 1, bench: true })],
-  [/^this attack's damage isn't affected by weakness or resistance, or by any effects on those pokemon$/, () => true],
+  [/^this attack's damage isn't affected by weakness or resistance, or by any effects on those pokemon$/, (m, R) => { (R.fx || []).forEach(x => { if (x.t === 'snipe') x.noWR = true; }); return true; }],
   [/^\(?don't apply weakness and resistance for benched pokemon\)?$/, () => true],
   [/^put this pokemon and all attached cards into your hand$/, () => ({ t: 'selfToHand' })],
   [/^flip a coin until you get tails$/, (m, R) => { R.untilTails = true; rollPre(R); return true; }],
@@ -888,6 +889,36 @@ G.HOOKS_END.push(s => {
   if (fro) s.players.forEach((Q, j) => mons(Q).forEach(m => { if (!/^froslass/.test(nmL(m)) && I.abilTexts(m).length && !shielded(s, m, true)) m.dmg += 10 * fro; }));
 });
 
+
+// Printings the Sparring lists now play by set and number (opponent/build-decks.mjs used to give some cards another
+// print's text). Chi-Yu TWM 39, Passimian SSP 111, Enamorus TWM 93, Paldean Tauros SSP 18, Comfey SCR 63, Annihilape SSP 100,
+// Chandelure TWM 38 and Victini SSP 21.
+const ATK2 = [
+  [/^if a stadium is in play, this attack does (\d+) more damage$/, (m, R) => { addCalc(R, s => s.stadium ? +m[1] : 0); return true; }],
+  [/^discard that stadium$/, () => ({ t: 'stadiumOff' })],
+  [/^this attack does (\d+) (?:more )?damage for each of your basic pokemon in play$/, (m, R) => { addCalc(R, s => +m[1] * mons(s.players[s.cur]).filter(z => topOf(z).card.stage === 'basic').length); return true; }],
+  [/^if any of your pokemon in play are the same type as any of your opponent's pokemon in play, this attack does (\d+) more damage$/, (m, R) => {
+    addCalc(R, s => { const mine = new Set(mons(s.players[s.cur]).flatMap(typesOf)); return mons(oppOf(s)).some(z => typesOf(z).some(t => mine.has(t))) ? +m[1] : 0; }); return true; }],
+  [/^if your opponent's active pokemon is a (basic|stage 1|stage 2) pokemon, this attack does (\d+) more damage$/, (m, R) => {
+    const st = m[1].replace(/ /g, ''); addCalc(R, s => { const o = oppOf(s).active; return o && topOf(o).card.stage === st ? +m[2] : 0; }); return true; }],
+  [/^each player draws (a|\d+) cards?$/, m => { const n = m[1] === 'a' ? 1 : +m[1]; return { t: 'bothDraw', me: n, opp: n }; }],
+  [/^this pokemon is now (asleep|burned|confused|paralyzed|poisoned)$/, m => ({ t: 'selfCond', c: m[1] })],
+  [/^both active pokemon are knocked out$/, () => ({ t: 'bothKO' })],
+];
+H.atk.push((s, R, a) => { for (const [re, f] of ATK2) { const m = s.match(re); if (m) { const r = f(m, R, s, a); if (r) return r; } } return null; });
+// Alluring Light: "Once during your turn, you may have each player draw a card."
+SENT.push([/^(?:have )?each player draws? (a|\d+) cards?$/, m => { const n = m[1] === 'a' ? 1 : +m[1]; return { t: 'bothDraw', me: n, opp: n }; }]);
+S.stadiumOff = { run(s) { if (!s.stadium) return; const n = s.stadium.ref.card.name; I.discardStadium(s); I.log(s, n + ' was discarded'); } };
+S.selfCond = { run(s, st, c) { const m = self(s, c); if (m) setCond(m, st.c, s, s.cur); } };
+S.bothKO = { run(s, st, c, P, O) { [P.active, O.active].forEach(m => { if (!m || (m === O.active && shielded(s, m))) return; m.dmg = E.maxHp(s, m); I.log(s, ln(s, m) + ' is Knocked Out by the effect'); }); } };
+// Victory Cheer: each Victini adds 10 to the attacks of your Evolution Fire Pokemon.
+H.passive.push(/^attacks used by your evolution (\w+) pokemon do (\d+) more damage to your opponent's active pokemon/);
+H.dmgPre.push((s, att, t, isA, d) => {
+  if (!isA || d <= 0 || topOf(att).card.stage === 'basic') return d;
+  const k = s.cur;
+  mons(s.players[k]).forEach(z => { if (I.abilOff(s, z, k)) return; I.abilTexts(z).forEach(a => { const q = a.t.match(/^attacks used by your evolution (\w+) pokemon do (\d+) more damage to your opponent's active pokemon/); if (q && typesOf(att).includes(q[1])) d += +q[2]; }); });
+  return d;
+});
 
 const api = { clearConds };
 root.RdyEffects = api;

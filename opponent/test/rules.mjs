@@ -183,6 +183,48 @@ const handPlay = (s, name) => acts(s).find(a => a.t === 'trainer' && s.players[s
   ok(acts(s).filter(a => a.t === 'retreat').every(a => a.pay.length === 2), 'Wild Growth: Retreat discards only the cards it needs');
 }
 
+// Printings the Sparring lists play by set and number: Greninja ex TWM 106, Frogadier CRI 21 and the cards whose
+// text came from another printing before (Chi-Yu TWM 39, Passimian SSP 111, Annihilape SSP 100, Comfey SCR 63,
+// Victini SSP 21, Chandelure TWM 38).
+{ const W = n => Array(n).fill('Water Energy'), pickIt = X => X.find(x => x.t === 'pick' && !(Array.isArray(x.v) && !x.v.length));
+  const g = C.card('Greninja ex');
+  ok(g.hp === 310 && g.attacks.map(a => a.name).join() === 'Shinobi Blade,Mirage Barrage', 'Greninja ex is TWM 106 (310 HP, Shinobi Blade, Mirage Barrage)');
+  ok(C.card('Frogadier').attacks[0].name === 'Summoning Jutsu', 'Frogadier is CRI 21 (Summoning Jutsu)');
+  let s = board([{ active: ['Greninja ex', W(1)], deck: ['Froakie'] }, { active: 'Greninja ex' }]);
+  const h0 = s.players[0].hand.length; s = play(s, attackNamed(s, 'Shinobi Blade'), pickIt);
+  ok(s.players[1].active.dmg === 170 && s.players[0].hand.length === h0 + 1, 'Shinobi Blade does 170 and puts a card from the deck into the hand');
+  s = board([{ active: ['Greninja ex', W(3)] }, { active: 'Greninja ex', bench: ['Mega Kangaskhan ex'] }]);
+  s = play(s, attackNamed(s, 'Mirage Barrage'), pickIt);
+  ok(s.players[1].active.dmg === 120 && s.players[1].bench[0].dmg === 120 && s.players[0].active.energy.length === 1, 'Mirage Barrage: discard 2 Energy, 120 to 2 of the opponent\'s Pokemon');
+  s = board([{ active: ['Frogadier', W(1)], deck: ['Froakie', 'Froakie', 'Greninja ex'] }, { active: 'Mega Kangaskhan ex' }]);
+  s = play(s, attackNamed(s, 'Summoning Jutsu'), X => X.filter(x => x.t === 'pick' && Array.isArray(x.v)).sort((a, b) => b.v.length - a.v.length)[0]);
+  ok(s.players[0].hand.filter(y => y.card.cat === 'pokemon').length === 3, 'Summoning Jutsu puts 3 Pokemon from the deck into the hand');
+  s = board([{ active: ['Chi-Yu', ['Fire Energy', 'Fire Energy']] }, { active: 'Mega Kangaskhan ex' }], { stadium: 'Festival Grounds' });
+  s = play(s, attackNamed(s, 'Ground Melter'));
+  ok(s.players[1].active.dmg === 120 && !s.stadium, 'Ground Melter: 60 more with a Stadium in play, then the Stadium is discarded');
+  s = board([{ active: ['Chi-Yu', ['Fire Energy', 'Fire Energy']] }, { active: 'Mega Kangaskhan ex' }]);
+  s = play(s, attackNamed(s, 'Ground Melter'));
+  ok(s.players[1].active.dmg === 60, 'Ground Melter with no Stadium does 60');
+  s = board([{ active: ['Passimian', ['Fighting Energy', 'Fighting Energy']], bench: ['Froakie', 'Froakie', 'Frogadier'] }, { active: 'Greninja ex' }]);
+  s = play(s, attackNamed(s, 'Coordinated Throwing'));
+  ok(s.players[1].active.dmg === 60, 'Coordinated Throwing: 20 for each of your Basic Pokemon (3)');
+  s = board([{ active: ['Annihilape', ['Fighting Energy']] }, { active: 'Greninja ex' }]);
+  s = play(s, attackNamed(s, 'Tantrum'));
+  ok(s.players[0].active.cond === 'confused', 'Tantrum: this Pokemon is now Confused');
+  s = board([{ active: ['Annihilape', ['Fighting Energy', 'Fighting Energy']], bench: ['Froakie'] }, { active: 'Greninja ex', bench: ['Froakie'] }]);
+  s = play(s, attackNamed(s, 'Destined Fight'));
+  ok((s.log || []).map(String).filter(x => / is Knocked Out by the effect$/.test(x)).length === 2, 'Destined Fight: both Active Pokemon are Knocked Out');
+  s = board([{ active: ['Comfey', ['Psychic Energy']] }, { active: 'Mega Kangaskhan ex' }]);
+  const a0 = s.players[0].hand.length, b0 = s.players[1].hand.length; s = play(s, attackNamed(s, 'Flower Shower'));
+  ok(s.players[0].hand.length === a0 + 3 && (s.log || []).map(String).includes('Your opponent drew 3 cards'), 'Flower Shower: each player draws 3 cards');
+  const mind = bench => { let t = board([{ active: ['Chandelure', ['Fire Energy']], bench }, { active: 'Mega Kangaskhan ex', hand: ['Psychic Energy', 'Psychic Energy', 'Psychic Energy'] }]);
+    t = play(t, attackNamed(t, 'Mind Ruler')); return t.players[1].active.dmg; };
+  ok(mind([]) === 90 && mind(['Victini']) === 100, 'Victory Cheer: an Evolution Fire Pokemon\'s attack does 10 more');
+  s = board([{ active: 'Chandelure' }, { active: 'Mega Kangaskhan ex' }]);
+  const c0 = s.players[0].hand.length, d0 = s.players[1].hand.length, ab = acts(s).find(a => a.t === 'ability');
+  ok(!!ab, 'Alluring Light can be used'); if (ab) { s = play(s, ab); ok(s.players[0].hand.length === c0 + 1 && s.players[1].hand.length === d0 + 1, 'Alluring Light: each player draws a card'); }
+}
+
 // 3.6.25: rule fixes in full games (REAL). Pokémon TCG Rulebook and the February 2026 Rule Book Updates.
 { I.setReal(true);
   const mk = o => Object.assign({ key: o.name, cat: 'pokemon', sub: ['basic'], types: ['fire'], hp: 100, stage: 'basic', from: null, p: 1, weak: null, res: null, retreat: 1, attacks: [], abil: [] }, o);

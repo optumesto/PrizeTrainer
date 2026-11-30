@@ -14,8 +14,9 @@ for (const v of Object.values(cache)) {
   for (const c of [].concat(d || [])) if (c && c.supertype) { const k = C.normName(c.name); if (!raw.has(k) || (c.attacks || c.rules || c.abilities)) raw.set(k, c); }
 }
 // The fields js/core.js keeps on a saved card after a read (applyEnrich, "c.supertype = e.supertype" onward).
-export function saved(name, count) {
-  const e = TE.enrichCard(raw.get(name));
+// row: the list row ({ name, set, number }) when the deck names its printing, as the app reads it by set and number.
+export function saved(name, count, row) {
+  const e = TE.enrichCard((row && C.record(row)) || raw.get(name));
   const st = (e.subtypes || []).map(s => String(s).toLowerCase());
   return { name, count, supertype: e.supertype, hp: e.hp, stage: e.stage, evolvesFrom: e.from, prizeValue: e.p, types: e.types, weak: e.weak,
     retreat: e.retreat != null ? e.retreat : undefined, ace: e.ace, abilities: e.abilities || [],
@@ -27,6 +28,6 @@ export function saved(name, count) {
 /** Every tournament list in tests/grade-lists.json that comes to 60 cards, as saved decks. */
 export function savedDecks() {
   const grade = JSON.parse(readFileSync(new URL('../../tests/grade-lists.json', import.meta.url), 'utf8'));
-  return grade.map((l, i) => ({ id: 'd' + i, name: l.deckName || l.deck, cards: l.cards.map(c => saved(C.normName(c.name), c.count)).filter(c => c.supertype) }))
+  return grade.map((l, i) => ({ id: 'd' + i, name: l.deckName || l.deck, cards: l.cards.map(c => saved(C.normName(c.name), c.count, c)).filter(c => c.supertype) }))
     .filter(d => d.cards.reduce((a, c) => a + c.count, 0) === 60);
 }

@@ -18,7 +18,7 @@ let fails = 0; const fail = m => { fails++; if (fails <= 25) console.log('FAIL',
 const L = C.lists(); const meta = new Map(); L.forEach(l => l.cards.forEach(c => meta.set(c.key, c)));
 let same = 0; const diffs = new Map();
 for (const [k, want] of meta) {
-  const got = O.fromSaved(saved(k, 1));
+  const got = O.fromSaved(saved(want.name, 1, C.rowOf(k)));
   if (!got) { fail('no record for ' + k); continue; }
   const pick = r => ({ cat: r.cat, hp: r.hp, stage: r.stage, from: r.from, p: r.p, retreat: r.retreat, weak: r.weak && r.weak.type, kind: r.kind, rtext: String(r.rtext || '').replace(/\s+/g, ' ').trim(), ace: !!r.ace,
     attacks: (r.attacks || []).map(a => [a.name, a.cost.join(','), String(a.dmg).replace(/×/g, 'x'), a.text]), abil: (r.abil || []).map(a => a.join(': ')),
