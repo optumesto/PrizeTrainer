@@ -407,8 +407,11 @@ function multiHTML(s, X, deck) {
 function resultText(s) {
   const R = G.result(s) || { winner: -1, took: [6 - s.players[0].prizes.length, 6 - s.players[1].prizes.length], by: 'game' }, t = R.took;
   const head = R.by === 'prizes' ? (R.winner === 0 ? 'You win on Prize cards.' : R.winner === 1 ? 'Your opponent wins on Prize cards.' : "It's a draw.")
-    : R.winner === 0 ? 'You win.' : R.winner === 1 ? 'Your opponent wins.' : 'Game over.';
-  const sub = R.by === 'prizes' ? `After ${PRESS_TURNS} turns each, you took ${t[0]} Prize card${t[0] === 1 ? '' : 's'} and your opponent took ${t[1]}.` : '';
+    : R.by === 'tie' ? 'Tie: a tiebreaker game decides it.' : R.winner === 0 ? 'You win.' : R.winner === 1 ? 'Your opponent wins.' : 'Game over.';
+  // 3.6.25: a tie (both players won at once, the same number of ways) is settled by a tiebreaker game: a new game,
+  // and the first player to take a Prize card wins. Play again starts it.
+  const sub = R.by === 'prizes' ? `After ${PRESS_TURNS} turns each, you took ${t[0]} Prize card${t[0] === 1 ? '' : 's'} and your opponent took ${t[1]}.`
+    : R.by === 'tie' ? 'You both won at the same moment. In a tiebreaker game, the first player to take a Prize card wins. Play again to start one.' : '';
   return { head, sub };
 }
 function resultHTML() {
@@ -422,8 +425,13 @@ function setupHTML(s) {
   const nm = r => cn(r.card.name);
   const notes = [s.firstPlayer === 0 ? 'You won the coin flip, so you go first.' : 'Your opponent won the coin flip, so they go first.'];
   if (s.mulls[0]) notes.push(s.mulls[0] === 1 ? 'You took 1 mulligan.' : `You took ${s.mulls[0]} mulligans.`);
-  if (s.mulls[1]) notes.push(s.mulls[1] === 1 ? 'Your opponent took 1 mulligan, so you draw 1 more card after setup.' : `Your opponent took ${s.mulls[1]} mulligans, so you draw ${s.mulls[1]} more cards after setup.`);
+  if (s.mulls[1]) notes.push(s.mulls[1] === 1 ? 'Your opponent took 1 mulligan.' : `Your opponent took ${s.mulls[1]} mulligans.`);
   let h = `<div class="turn"><span>Game setup</span> · <span>${esc(S.levelName)}</span></div>` + notes.map(x => `<p class="note">${x}</p>`).join('') + (S.deckA.own ? deckNote(S.deckA, false) : '') + handHTML(s);
+  // 3.6.25: for each mulligan more that your opponent took, you may draw 1 more card now, during setup, so a Basic
+  // you draw can still go on your Bench. You choose how many (G.mullDraw); start without choosing and you draw them all.
+  const ex = s.extraDraw[0];
+  if (ex > 0 && !(s.mullDone && s.mullDone[0])) h += `<div class="acts"><div class="q">${ex === 1 ? 'You may draw up to 1 more card. How many do you draw?' : `You may draw up to ${ex} more cards. How many do you draw?`}</div><div class="btns">` +
+    Array.from({ length: ex + 1 }, (_, n) => `<button class="btn${n === ex ? ' primary' : ''}" onclick="RdyPlay.mx(${n})">${n === 0 ? 'Draw none' : n === 1 ? 'Draw 1 card' : `Draw ${n} cards`}</button>`).join('') + '</div></div>';
   // 3.4.12: copies of one Pokémon are the same card, so each name shows once. On the Bench a name with copies says
   // how many are on it ("1 of 2"); tapping adds the next copy, and tapping when all are on takes them off.
   const byName = list => { const g = new Map(); list.forEach(r => { const n = r.card.name; if (!g.has(n)) g.set(n, []); g.get(n).push(r); }); return [...g.values()]; };
@@ -519,7 +527,11 @@ function resume() {
   if (!a || !b || !AI.LEVELS[R.level]) { drop(); return false; }
   try {
     let s = G.newGame([deckCards(a), deckCards(b)], { seed: R.seed, maxTurns: R.mode === '5turn' ? PRESS_TURNS : 0 });
+    // 3.6.25: a game saved before the extra mulligan draws moved into setup deals differently, so it can't come back.
+    if (!R.mv && (s.extraDraw[0] || s.extraDraw[1])) { drop(); return false; }
+    s = G.mullDraw(s, 1, s.extraDraw[1]);
     s = G.setUp(s, 1, R.opp.active, R.opp.bench);
+    if (R.md != null) s = G.mullDraw(s, 0, R.md);
     const opts = { mode: R.mode, level: R.level, deckA: a, deckB: b };
     S = { s, mode: R.mode, level: R.level, levelName: AI.LEVELS[R.level].name, ai: new AI.Player(R.level, (R.seed + 1 + R.acts.length) >>> 0), deckA: a, deckB: b, busy: false, oppLog: null, over: false, opts, rec: R };
     if (!R.me) { S.setup = { active: null, bench: [] }; render(); return true; }
@@ -563,13 +575,17 @@ const api = {
     let s = G.newGame([deckCards(opts.deckA), deckCards(opts.deckB)], { seed, maxTurns: opts.mode === '5turn' ? PRESS_TURNS : 0 });
     S = { s, mode: opts.mode, level: opts.level, levelName: AI.LEVELS[opts.level].name, ai: new AI.Player(opts.level, seed + 1), deckA: opts.deckA, deckB: opts.deckB, busy: false, oppLog: null, over: false, opts };
     // The opponent sets up first, out of sight; then you pick your own Active and Bench from your opening hand.
+    // 3.6.25: it draws all the extra cards your mulligans give it first, so it can bench a Basic it draws.
+    s = G.mullDraw(s, 1, s.extraDraw[1]);
     const them = AI.setupPick(s, 1, opts.level, G.rngFrom(seed + 3));
     S.s = G.setUp(s, 1, them.active, them.bench);
     S.setup = { active: null, bench: [] };
-    S.rec = { v: SAVE_V, seed, mode: opts.mode, level: opts.level, a: deckRef(opts.deckA), b: deckRef(opts.deckB), opp: them, me: null, acts: [] };
+    S.rec = { v: SAVE_V, mv: 1, seed, mode: opts.mode, level: opts.level, a: deckRef(opts.deckA), b: deckRef(opts.deckB), opp: them, me: null, md: null, acts: [] };
     save();
     render();
   },
+  // Setup: how many extra cards to draw for your opponent's mulligans (0 allowed).
+  mx(n) { if (!S || !S.setup) return; S.s = G.mullDraw(S.s, 0, n); S.rec.md = n; save(); render(); },
   // Setup: tap a Basic to make it your Active, then tap Basics to put them on your Bench.
   su(uid) { if (!S || !S.setup) return; const U = S.setup; if (U.active === uid) { U.active = null; U.bench = []; } else { U.active = uid; U.bench = U.bench.filter(u => u !== uid); } render(); },
   sb(uid) {
@@ -599,6 +615,8 @@ function deckNote(d, who) {
   if (d.block === 'count') return p(`<span>This deck has ${d.n} cards. Sparring needs 60.</span>`);
   if (d.block === 'data') return p(`<span>RdyDeck has no card data for these cards yet:</span> ${cn(d.missing.join(', '))}. <span>Open the deck in RdyDeck while online, then come back.</span>`);
   if (d.block === 'basic') return p('<span>This deck has no Basic Pokémon.</span>');
+  if (d.block === 'copies') return p(`<span>A deck can have only 4 cards with the same name, except Basic Energy. This one has more of:</span> ${cn(d.over.join(', '))}.`);
+  if (d.block === 'ace') return p(`<span>A deck can have only 1 ACE SPEC card. This one has:</span> ${cn(d.aces.join(', '))}.`);
   let h = '';
   if (d.plain.length) h += p(`<span>Not every card does all of its text yet:</span> ${cn(d.plain.join(', '))}. <span>They still play, and the parts Sparring can't do yet are skipped.</span>`);
   if (d.colorless.length) h += p(`<span>Sparring can't read this Energy yet, so each one counts as 1 Colorless Energy:</span> ${cn(d.colorless.join(', '))}.`);

@@ -6490,10 +6490,13 @@ function gfDeal(first) {
   cards.forEach(c => { const i = gid[String(c.name || '').toLowerCase()]; for (let k = 0; k < c.count; k++) pool.push({ uid: ++uid, card: c, g: i }); });
   gfSplitHalves(pool);
   const anyBasic = groups.some(g => g.basic);
+  // 3.6.25: mulligan until the hand has a Basic Pokémon, however long it takes (Pokémon TCG Rulebook). It used to stop
+  // after 30 and could deal a hand with none. A deck whose cards hold no Basic deals once, as before.
+  const canDeal = anyBasic && pool.some(gfIsBasic);
   let mulls = 0;
   for (;;) {
     shuffle(pool);
-    if (!anyBasic || pool.slice(0, 7).some(gfIsBasic) || mulls >= 30) break;
+    if (!canDeal || pool.slice(0, 7).some(gfIsBasic)) break;
     mulls++;
   }
   gfNew(deck, groups, pool, mulls, first, anyBasic);
@@ -6798,7 +6801,8 @@ function gfSwitch(id) {
   const i = gf.bench.findIndex(z => z.id === id); if (i < 0 || !gf.active || gfRetreatWhy()) return;
   const old = gf.active, c = gfRetreatCost(old) || 0;
   const paid = old.energy.splice(old.energy.length - c, c); paid.forEach(e => gf.discard.push(e));
-  const m = gf.bench[i]; gf.bench[i] = old; gf.active = m; gf.used.retreat = true;
+  // 3.6.25: an attack's "can't attack next turn" ends when the Pokémon goes to the Bench (Pokémon TCG Rulebook).
+  const m = gf.bench[i]; old.lock = null; gf.bench[i] = old; gf.active = m; gf.used.retreat = true;
   gfLog('Retreated ' + gfMonNm(old) + (c ? ', discarding ' + paid.map(gfNm).join(', ') : ' for free') + '. ' + gfMonNm(m) + ' is now Active');
   gf.selMon = null; renderHand();
 }
@@ -7022,7 +7026,7 @@ function gfDoAttach(uid, id) {
 function gfDoSwitch(id) {
   const R = gf.run; if (!R || !R.wait || R.wait.t !== 'switch') return;
   const i = gf.bench.findIndex(z => z.id === id); if (i < 0) return;
-  const m = gf.bench[i]; gf.bench[i] = gf.active; gf.active = m;
+  const m = gf.bench[i]; if (gf.active) gf.active.lock = null; gf.bench[i] = gf.active; gf.active = m;
   gfLog('Switched ' + gfMonNm(m) + ' into the Active Spot');
   gfGo();
 }
@@ -7037,7 +7041,7 @@ function gfDoSwitchSelf(yes) {
   const R = gf.run; if (!R || !R.wait || R.wait.t !== 'switchSelf') return;
   const m = gfMon(R.mon);
   if (yes && m && gf.active && gf.active !== m) {
-    const i = gf.bench.indexOf(m); gf.bench[i] = gf.active; gf.active = m; R.switched = true;
+    const i = gf.bench.indexOf(m); gf.active.lock = null; gf.bench[i] = gf.active; gf.active = m; R.switched = true;
     gfLog('Switched ' + gfMonNm(m) + ' into the Active Spot');
   }
   gfGo();
@@ -9762,7 +9766,9 @@ function pzFinish() {
 }
 function pzResult() {
   const { E, s, p } = pzS, won = E.goalMet(s), r = puzzleStore().results[pzS.key];
-  const why = won ? '' : s.gameOver === 'sudden' ? 'You both took your last Prize card at the same time. That goes to Sudden Death, so it is not a win.'
+  // 3.6.25: both players winning at once with the same number of win conditions is a tie, settled by a tiebreaker
+  // game (TPCi's February 2026 Rule Book Updates; Sudden Death is gone).
+  const why = won ? '' : s.gameOver === 'tie' ? 'You both won at the same time. That is a tie, and a tiebreaker game decides it, so it is not a win.'
     : s.gameOver === 1 ? (s.players[1].prizes.length ? 'You have no Pokémon left in play, so your opponent wins.' : 'Your opponent took their last Prize card first, so they win.')
     : s.luck ? 'The line used a draw, a flip or a card you couldn\'t see, so it can\'t count as a sure win.'
     : s.unread.length ? 'The line used something RdyDeck can\'t read yet.' : 'Your turn ended before you took your last Prize card.';

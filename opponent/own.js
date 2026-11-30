@@ -118,6 +118,12 @@ function build(d, known) {
     if (s1 && s1.from) recs.set(name, Object.assign({}, r, { base: s1.from }));
   });
   if (![...recs.values()].some(r => r.cat === 'pokemon' && r.stage === 'basic')) { out.block = 'basic'; return out; }
+  // 3.6.25: no more than 4 cards with the same English name, except Basic Energy, and 1 ACE SPEC card in a deck
+  // (Pokémon TCG Rulebook, building a deck). The two halves of a Legendary Stadium share one name, so they count together.
+  const over = [...by].filter(([name, g]) => g.n > 4 && !E.T.gfEType({ card: recs.get(name) })).map(([name]) => name);
+  if (over.length) { out.block = 'copies'; out.over = over; return out; }
+  const aces = [...by].filter(([name]) => { const r = recs.get(name); return r.ace || (r.sub || []).includes('ace spec'); });
+  if (aces.reduce((n, [, g]) => n + g.n, 0) > 1) { out.block = 'ace'; out.aces = aces.map(([name]) => name); return out; }
   // What a game can't fully play, the same check the coverage test uses (opponent/test/coverage.mjs).
   const was = E.internals && E.internals.setReal;
   if (was) E.internals.setReal(true);

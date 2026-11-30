@@ -37,7 +37,8 @@ function newGame(decks, opts) {
     const deck = shuffle(I.splitHalves(cards).map(c => ({ uid: ++s.uid, card: c })), s.rng);
     return { active: null, bench: [], hand: [], deck, discard: [], prizes: [], used: { energy: false, supporter: false, stadium: false, retreat: false }, lim: {}, koLastTurn: false };
   });
-  // Opening hands: 7 cards, again until there is a Basic Pokemon. Each mulligan lets the other player draw 1 more.
+  // Opening hands: 7 cards, again until there is a Basic Pokemon. Each mulligan lets the other player draw up to 1 more
+  // (mullDraw, during setup).
   s.players.forEach((P, k) => {
     if (!P.deck.some(isBasic)) throw new Error('Deck ' + k + ' has no Basic Pokemon.');
     for (;;) { P.hand = P.deck.splice(0, 7); if (P.hand.some(isBasic)) break; P.deck = shuffle(P.deck.concat(P.hand), s.rng); s.mulls[k]++; }
@@ -52,15 +53,29 @@ function newGame(decks, opts) {
 
 /** Ways to set up: the Active is one Basic, the Bench any of the rest (the controller picks; listed per Active). */
 function setupChoices(s, k) { return s.players[k].hand.filter(isBasic); }
+/**
+ * 3.6.25: the player whose opponent took more mulligans may draw up to that many more cards, and does it during setup,
+ * so a Basic drawn this way can go on the Bench (Pokémon TCG Rulebook, setup). n: how many (0 is allowed). Call it
+ * before setUp; a player who never chose draws them all when setting up.
+ */
+function mullDraw(s0, k, n) {
+  const s = I.clone(s0), P = s.players[k];
+  s.mullDone = (s.mullDone || [false, false]).slice();
+  if (s.mullDone[k]) return s;
+  s.mullDone[k] = true;
+  n = Math.max(0, Math.min(+n || 0, s.extraDraw[k], P.deck.length));
+  if (n) { P.hand.push.apply(P.hand, P.deck.splice(0, n)); I.log(s, (k ? 'Your opponent' : 'You') + ' drew ' + n + ' for mulligans', true); }
+  return s;
+}
 /** Set up one player's side: active = a hand uid, bench = hand uids (Basics, up to 5). */
 function setUp(s0, k, active, bench) {
-  const s = I.clone(s0), P = s.players[k];
+  const s = mullDraw(s0, k, s0.extraDraw[k]), P = s.players[k];
   const a = I.take(P.hand, active); if (!a || !isBasic(a)) throw new Error('The Active has to be a Basic Pokemon from the hand.');
   P.active = Object.assign(I.newMon(s, a, k), { turnIn: 0 });
   (bench || []).slice(0, 5).forEach(uid => { const x = I.take(P.hand, uid); if (x && isBasic(x)) P.bench.push(Object.assign(I.newMon(s, x, k), { turnIn: 0 })); });
   s.ready = s.ready.slice(); s.ready[k] = true;
   if (s.ready[0] && s.ready[1]) {
-    s.players.forEach((Q, j) => { Q.prizes = Q.deck.splice(0, 6); const n = Math.min(s.extraDraw[j], Q.deck.length); if (n) { Q.hand.push.apply(Q.hand, Q.deck.splice(0, n)); I.log(s, (j ? 'Your opponent' : 'You') + ' drew ' + n + ' for mulligans', true); } });
+    s.players.forEach(Q => { Q.prizes = Q.deck.splice(0, 6); });
     s.phase = 'play';
     s.cur = s.firstPlayer;
     startTurn(s);
@@ -118,16 +133,19 @@ function passTurn(s) {
 function winner(s) { return s.gameOver == null ? -1 : s.gameOver; }
 /**
  * The result once the game stops. A turn limit ends it with whoever took more Prize cards ahead, and a draw on a tie.
- * { winner: 0 | 1 | -1 (a draw), took: [yours, theirs], by: 'game' | 'prizes' }, or null while the game goes on.
+ * 3.6.25: both players winning at once with the same number of win conditions is a tie ('tie'): the rules then play a
+ * tiebreaker game, which Sparring leaves to a new game.
+ * { winner: 0 | 1 | -1 (a draw or a tie), took: [yours, theirs], by: 'game' | 'prizes' | 'tie' }, or null while the game goes on.
  */
 function result(s) {
   const took = s.players.map(P => 6 - P.prizes.length);
-  if (s.gameOver != null) return { winner: s.gameOver === 'sudden' ? -1 : s.gameOver, took, by: 'game' };
+  if (s.gameOver === 'tie') return { winner: -1, took, by: 'tie' };
+  if (s.gameOver != null) return { winner: s.gameOver, took, by: 'game' };
   if (!s.timeUp) return null;
   return { winner: took[0] > took[1] ? 0 : took[1] > took[0] ? 1 : -1, took, by: 'prizes' };
 }
 
-const api = { HOOKS_STEP: [], newGame, setupChoices, setUp, next, step, passTurn, winner, result, rngFrom, shuffle, HOOKS_START, HOOKS_END, E };
+const api = { HOOKS_STEP: [], newGame, setupChoices, mullDraw, setUp, next, step, passTurn, winner, result, rngFrom, shuffle, HOOKS_START, HOOKS_END, E };
 root.RdyGame = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
