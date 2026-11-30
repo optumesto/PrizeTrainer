@@ -2,12 +2,11 @@
 // records, for the hidden play page (opponent/play.html). Built from the saved test data only.
 // node opponent/build-decks.mjs
 import { writeFileSync } from 'node:fs';
-import { readFileSync } from 'node:fs';
-import { lists, normName } from './test/cards.mjs';
+import { lists, prints } from './test/cards.mjs';
+// Each list row plays its own printing (test/cards.mjs): the most-played version of a name is keyed by the name,
+// a printing that plays differently (Greninja ex 30C 21 beside TWM 106) by "Name (SET NUM)", so no list's
+// printing overwrites another's. prints: each key's set code and number, so Sparring can show the card's picture.
 const L = lists();
-// Each card's printing in the lists (Limitless set code and number), so Sparring can show the card's picture.
-const prints = new Map();
-for (const l of JSON.parse(readFileSync(new URL('../tests/grade-lists.json', import.meta.url), 'utf8'))) for (const c of l.cards) { const k = normName(c.name); if (!prints.has(k) && c.set && c.number) prints.set(k, [c.set, String(c.number)]); }
 const withPrint = c => { const p = prints.get(c.key); return p ? Object.assign({}, c, { set: p[0], num: p[1] }) : c; };
 const by = new Map();
 for (const l of L) { const k = l.deck || l.name; const cur = by.get(k); if (!cur) by.set(k, { n: 1, best: l }); else { cur.n++; if ((l.place || 999) < (cur.best.place || 999)) cur.best = l; } }
