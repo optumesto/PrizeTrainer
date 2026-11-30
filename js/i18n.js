@@ -6861,6 +6861,8 @@ Object.assign(I18N_ES, {"Card Guides and Meta Decks Updated": "Guías de cartas 
 Object.assign(I18N_ES, {"Hydrapple Damage Fixed": "Daño de Hydrapple corregido", "Wild Growth Odds Updated": "Probabilidades de Wild Growth actualizadas"});
 Object.assign(I18N_PT, {"Card Guides and Meta Decks Updated": "Guias de cartas e decks do meta atualizados"});
 Object.assign(I18N_PT, {"Hydrapple Damage Fixed": "Dano de Hydrapple corrigido", "Wild Growth Odds Updated": "Probabilidades de Wild Growth atualizadas"});
+Object.assign(I18N_ES, {"Sparring Rules Fixed": "Reglas de Sparring corregidas", "Sparring Decks Fixed": "Barajas de Sparring corregidas", "5 New Deck Guides": "5 nuevas guías de barajas"});
+Object.assign(I18N_PT, {"Sparring Rules Fixed": "Regras do Sparring corrigidas", "Sparring Decks Fixed": "Decks do Sparring corrigidos", "5 New Deck Guides": "5 novos guias de decks"});
 const rdI18n = (function () {
   const DICT = { es: I18N_ES, pt: I18N_PT };
   const PAT = { es: I18N_PAT.map(p => [p[0], p[1]]), pt: I18N_PAT.map(p => [p[0], p[2]]) };
