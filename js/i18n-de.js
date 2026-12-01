@@ -808,6 +808,7 @@ I18N_MORE.de = {
     'A Supporter on every turn': 'Ein Unterstützer in jedem Zug',
     'How often your attacker is in play with the Energy its attack needs by your third turn.': 'Wie oft dein Angreifer bis zu deinem dritten Zug mit der Energie im Spiel ist, die seine Attacke braucht.',
     'It cannot be ready sooner.': 'Früher kann er nicht bereit sein.',
+    'Draw Supporters, search cards and Energy are played out.': 'Zieh-Unterstützer, Suchkarten und Energie werden ausgespielt.',
     'Draw Supporters, search cards and Energy are played out, as in the setup speed part of your grade.': 'Zieh-Unterstützer, Suchkarten und Energie werden ausgespielt, wie beim Aufbautempo in deiner Note.',
     'Copy Counts': 'Anzahl der Kopien',
     'Try more or fewer copies of a card': 'Probiere mehr oder weniger Kopien einer Karte',
@@ -1582,6 +1583,11 @@ I18N_MORE.de = {
   },
   // The I18N_PAT patterns in the same order, each [regex, German]. deI18nWrap fills in $1 and puts dates into German.
   pat: [
+    // 3.6.27: the going first or second panel names the attacker and the attack it measures (card names stay English).
+    [/^How often (.+) is in play with the Energy for (.+) by your second turn\.$/, "Wie oft $1 bis zu deinem zweiten Zug mit der Energie für $2 im Spiel ist."],
+    [/^How often (.+) is in play with the Energy for (.+) by your third turn\.$/, "Wie oft $1 bis zu deinem dritten Zug mit der Energie für $2 im Spiel ist."],
+    [/^(.+) at full damage also needs (\d+) Pokémon with (.+) in your discard pile, which this does not count\.$/, "Für vollen Schaden braucht $1 außerdem $2 Pokémon mit $3 in deinem Ablagestapel, und das wird hier nicht gezählt."],
+    [/^(.+) at full damage also needs more than Energy, which this does not count\.$/, "Für vollen Schaden braucht $1 außerdem mehr als Energie, und das wird hier nicht gezählt."],
     // Rare Pull
     [/^(\d+) cards fit$/, "$1 Karten passen"],
     [/^(\d+) day streak$/, "$1 Tage in Folge"],

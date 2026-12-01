@@ -812,6 +812,7 @@ I18N_MORE.fr = {
     "A Supporter on every turn": "Un Supporter à chaque tour",
     "How often your attacker is in play with the Energy its attack needs by your third turn.": "À quelle fréquence votre attaquant est en jeu avec l'Énergie que demande son attaque à votre troisième tour.",
     "It cannot be ready sooner.": "Il ne peut pas être prêt plus tôt.",
+    "Draw Supporters, search cards and Energy are played out.": "Les Supporters de pioche, les cartes de recherche et l'Énergie sont joués.",
     "Draw Supporters, search cards and Energy are played out, as in the setup speed part of your grade.": "Les Supporters de pioche, les cartes de recherche et l'Énergie sont joués, comme dans la partie vitesse de mise en place de votre note.",
     "Copy Counts": "Nombre d'exemplaires",
     "Try more or fewer copies of a card": "Essayez plus ou moins d'exemplaires d'une carte",
@@ -1575,6 +1576,11 @@ I18N_MORE.fr = {
     "Picture size": "Taille de l'image",
   },
   pat: [
+    // 3.6.27: the going first or second panel names the attacker and the attack it measures (card names stay English).
+    [/^How often (.+) is in play with the Energy for (.+) by your second turn\.$/, "À quelle fréquence $1 est en jeu avec l'Énergie pour $2 à votre deuxième tour."],
+    [/^How often (.+) is in play with the Energy for (.+) by your third turn\.$/, "À quelle fréquence $1 est en jeu avec l'Énergie pour $2 à votre troisième tour."],
+    [/^(.+) at full damage also needs (\d+) Pokémon with (.+) in your discard pile, which this does not count\.$/, "Pour infliger tous ses dégâts, $1 a aussi besoin de $2 Pokémon avec $3 dans votre défausse, ce qui n'est pas compté ici."],
+    [/^(.+) at full damage also needs more than Energy, which this does not count\.$/, "Pour infliger tous ses dégâts, $1 a aussi besoin de plus que de l'Énergie, ce qui n'est pas compté ici."],
     // Rare Pull
     [/^(\d+) cards fit$/, "$1 cartes conviennent"],
     [/^(\d+) day streak$/, "Série de $1 jours"],
