@@ -151,7 +151,7 @@ function askText(s) {
 const TYPE_L = { grass: 'G', fire: 'R', water: 'W', lightning: 'L', psychic: 'P', fighting: 'F', darkness: 'D', metal: 'M', fairy: 'Y', dragon: 'N', colorless: 'C' };
 const tname = t => t ? t[0].toUpperCase() + t.slice(1) : '';
 const pip = (t, ring) => { const k = TYPE_L[t] ? t : 'colorless'; return `<i class="pip t-${k}${ring ? ' ring' : ''}" title="${tname(k)}" data-no-tr>${TYPE_L[k]}</i>`; };
-const costPips = cost => (cost && cost.length ? cost.map(t => pip(t)).join('') : '<i class="pip t-none" title="No Energy" data-no-tr>0</i>');
+const costPips = cost => (cost && cost.length ? cost.map(t => pip(t)).join('') : '<span class="vh">No Energy</span>');
 // The type an attached Energy gives: its basic type, else the card's own type, else Colorless (shown with a ring: a Special Energy).
 function eType(ref) { const t = E.T.gfEType(ref); if (t) return { t, sp: false }; const c = ref.card; return { t: c.types && c.types[0] && TYPE_L[c.types[0]] ? c.types[0] : 'colorless', sp: true }; }
 // Attached Energy, grouped: a mark per kind with its count ("G 3"), so three Grass Energy read at a glance.

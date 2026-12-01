@@ -22,7 +22,10 @@
   .note.fd { margin:6px 0 0; font-size:.8rem; }
   .lk { background:none; border:0; padding:0; font:inherit; color:var(--text); text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
   .game { display:block; }
-  @media (min-width:900px) { .game { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:16px; align-items:start; } .play { position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto; } }
+  @media (min-width:900px) { .game { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:16px; align-items:start; } .play { position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto; scrollbar-width:thin; } }
+  /* Wide screens: the page grows with the window (up to a point), so the board isn't a narrow strip in the middle. */
+  @media (min-width:1280px) { body { max-width:1240px; } .game { grid-template-columns:minmax(0,1fr) 380px; gap:20px; } }
+  @media (min-width:1600px) { body { max-width:1440px; } .game { grid-template-columns:minmax(0,1fr) 420px; } }
   .side { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin-bottom:10px; }
   .side.opp { border-left:3px solid var(--red); } .side.me { border-left:3px solid var(--text); }
   .sh { display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:700; margin-bottom:6px; } .pr { color:var(--amber); font-weight:600; font-size:.9rem; }
@@ -31,12 +34,14 @@
   .tiles.pile { flex-wrap:wrap; overflow:visible; } .sheet .note { margin:0 0 10px; }
   .hc.off { opacity:.35; cursor:default; } .hc.on .art { box-shadow:0 0 0 2px var(--amber); } .hx.pk { background:var(--amber); color:#131210; font-weight:700; }
   .tiles.deck { max-height:52vh; overflow-y:auto; } .acts > .note { margin:6px 0 8px; }
-  .pz { display:inline-flex; gap:4px; align-items:center; } .pz i { display:block; width:10px; height:15px; box-sizing:border-box; border:2px solid var(--text); border-radius:2px; } .pz i.gone { border-color:var(--line); border-width:1.5px; }
+  .pz { display:inline-flex; gap:4px; align-items:center; } .pz i { display:block; width:10px; height:15px; box-sizing:border-box; border:2px solid var(--text); border-radius:2px; } .pz i.gone { border-color:#4a463f; }
   .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   /* A Pokémon: its picture, then name, HP and Energy, then its attacks. Tap for the full card. */
   .mon { display:flex; gap:10px; padding:8px 0; border-top:1px solid var(--line); cursor:pointer; border-radius:4px; }
   .mon:hover .mn b, .mon:focus-visible .mn b { text-decoration:underline; text-underline-offset:2px; } .mon:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
   .mb { flex:1; min-width:0; }
+  /* The Bench: one Pokémon a row on a phone, then as many side by side as fit (2 or 3 on a computer). */
+  .bench { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr)); column-gap:16px; }
   .mn { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; } .mon.act .mn b { font-size:1.05rem; } .pv { font-size:.75rem; color:var(--amber); font-weight:500; } .pv.sp { color:var(--mute); }
   .hp { font-size:.85rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:2px; } .en { display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap; }
   .bar { display:inline-block; width:72px; height:6px; background:#2c2924; border-radius:3px; overflow:hidden; } .bar i { display:block; height:100%; background:#7fb36a; } .bar.low i { background:var(--red); }
@@ -60,7 +65,8 @@
   @media (prefers-reduced-motion: reduce) { .art img { transition:none; } }
   .art .ph { position:absolute; inset:0; display:flex; align-items:flex-end; padding:4px; font-size:.6rem; line-height:1.15; color:var(--mute); border-top:3px solid; background:#22201b; box-sizing:border-box; overflow:hidden; }
   .art .ph.t-grass, .art .ph.t-fire, .art .ph.t-water, .art .ph.t-lightning, .art .ph.t-psychic, .art .ph.t-fighting, .art .ph.t-darkness, .art .ph.t-metal, .art .ph.t-fairy, .art .ph.t-dragon, .art .ph.t-colorless { background:#22201b; }
-  .art.a { width:64px; } .art.b { width:46px; } .art.h { width:100%; } .art.big { width:100%; max-width:250px; margin:0 auto; }
+  .art.a { width:64px; } .art.b { width:46px; }
+  @media (min-width:900px) { .art.a { width:92px; } .art.b { width:58px; } } .art.h { width:100%; } .art.big { width:100%; max-width:250px; margin:0 auto; }
   .bad { color:var(--red); } .empty { color:var(--mute); font-size:.85rem; }
   /* Your hand: a row of cards (scrolls sideways on a phone). Tap a card for its text. */
   .hand { margin:4px 0 12px; }
@@ -69,7 +75,7 @@
   .hc:focus-visible { outline:2px solid var(--amber); outline-offset:2px; border-radius:5px; }
   .hn { display:block; font-size:.72rem; line-height:1.2; margin-top:4px; color:var(--mute); overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
   .hx { position:absolute; top:4px; right:4px; background:var(--bg); color:var(--text); font-size:.72rem; border-radius:8px; padding:1px 6px; }
-  @media (min-width:900px) { .tiles { flex-wrap:wrap; overflow:visible; } }
+  @media (min-width:900px) { .tiles { flex-wrap:wrap; overflow:visible; } .hand .tiles { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px 8px; } .hand .hc { width:auto; } }
   .acts { margin-bottom:14px; } .q { font-weight:700; margin:6px 0 8px; } .gt { font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:10px 0 4px; }
   .btns { display:flex; flex-wrap:wrap; gap:6px; }
   .btn { min-height:44px; padding:0 14px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:4px; font:inherit; font-size:.9rem; cursor:pointer; text-align:left; }
@@ -81,6 +87,7 @@
   /* Numbered lists: room for three digits, so "10." and "100." never get cut off on a phone. */
   .log ol { padding-left:2.8em; margin:6px 0 0; max-height:260px; overflow:auto; }
   .oppturn ol, .result { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px 10px 2.8em; }
+  .oppturn ol { margin:0; font-size:.85rem; line-height:1.45; } .oppturn li + li { margin-top:2px; }
   .result { padding:12px; } .oppturn .btn { margin-top:10px; }
   .back { display:inline-flex; align-items:center; min-height:44px; color:var(--mute); font-size:.9rem; text-decoration:none; margin:-8px 0 4px; } .back:hover { color:var(--text); }
   /* The card sheet: rises from the bottom on a phone, a centered panel on a wide screen. */
