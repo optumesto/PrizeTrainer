@@ -1,3 +1,9 @@
+# RdyDeck 3.6.27 (build 214): Sparring layout for desktop (1 Dec 2026)
+
+- Mason, 1 Dec 2026: "Sparring also looks awkward still on deskop" (with a screenshot), then "Push Sparring".
+- Sparring (opponent/play.html, opponent/play.js): the page grows on wide screens (1240px from 1280, 1440px from 1600) and the side column widens (380px, then 420px). Once a side of the board is 600px wide, the Bench shows two Pokémon side by side, so both Active Pokémon fit on a 1280 screen; phones still show one per row. Card art is bigger on a computer (Active 92px, Bench 58px), your hand is a grid four cards wide that fills its column, and the opponent's turn list uses the game log's text size. Free attacks (Budew's Itchy Pollen) show no "0" mark, and taken Prize card slots are full dim outlines instead of a thin sliver.
+- Also: What's new in all 6 languages ("Sparring Layout for Desktop"), PT_VERSION v3.6.27, PT_BUILD 214, softwareVersion 3.6.27, sw.js cache v214, sitemap lastmod, stamps.
+
 # RdyDeck 3.6.26 (build 213): Stage 2 setup speed counts turn 3 (30 Nov 2026)
 
 - Mason, 30 Nov 2026: "we have 2 grades for a reason", on whether to count turn 3 setup speed for Stage 2 attackers when it fit win rates worse. Card Strength reads the cards; Tournament Strength carries event results.

@@ -2928,3 +2928,4 @@ Object.assign(I18N_MORE.de.dict, {"Card Guides and Meta Decks Updated": "Karteng
 Object.assign(I18N_MORE.de.dict, {"Hydrapple Damage Fixed": "Schaden von Hydrapple behoben", "Wild Growth Odds Updated": "Wahrscheinlichkeiten für Wild Growth aktualisiert"});
 Object.assign(I18N_MORE.de.dict, {"Sparring Rules Fixed": "Sparring-Regeln behoben", "Sparring Decks Fixed": "Sparring-Decks behoben", "5 New Deck Guides": "5 neue Deck-Guides"});
 Object.assign(I18N_MORE.de.dict, {"Stage 2 Setup Speed Counts Turn 3": "Aufbautempo von Phase-2-Pokémon zählt Zug 3"});
+Object.assign(I18N_MORE.de.dict, {"Sparring Layout for Desktop": "Sparring-Layout für Desktop"});
