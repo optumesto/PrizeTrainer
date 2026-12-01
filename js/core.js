@@ -4395,13 +4395,17 @@ function g80Base(dsig, ids, isB) {
 // deck (never the hand). The key card is picked first, each one as likely as the next, then one of its copies, so a
 // 1 or 2 copy piece is prized as often as a 4 copy one. n is how often each comes up in a plain deal (none, one, two
 // or more key cards prized), for the grade's weighting.
-function g80Scen(id, base, N, isKey) {
+// 3.6.28 (Mason, 1 Dec 2026: "Add scenarios first"): sh[3] is No Supporter, the same deals with every Supporter in
+// the opening hand swapped for a card from the deck that is not one; ns is how often an opening hand has none.
+function g80Scen(id, base, N, isKey, isSup) {
   if (_g80Shuf.has(id)) return _g80Shuf.get(id);
-  const sh = [0, 1, 2].map(() => new Int16Array(G80_SCN * N)), nn = [0, 0, 0];
+  const sh = [0, 1, 2, 3].map(() => new Int16Array(G80_SCN * N)), nn = [0, 0, 0];
+  let ns = 0;
   let h = 2166136261; for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); }
   const rng = simRng(h >>> 0), pick = a => a[Math.floor(rng() * a.length)], a = new Int32Array(N);
   for (let tr = 0; tr < G80_BASE; tr++) {
-    let kp = 0; for (let i = 7; i < 13; i++) if (isKey[base[tr * N + i]]) kp++; nn[kp > 2 ? 2 : kp]++; }
+    let kp = 0; for (let i = 7; i < 13; i++) if (isKey[base[tr * N + i]]) kp++; nn[kp > 2 ? 2 : kp]++;
+    let sp = false; for (let i = 0; i < 7; i++) if (isSup[base[tr * N + i]]) { sp = true; break; } if (!sp) ns++; }
   for (let tr = 0; tr < G80_SCN; tr++) [0, 1, 2].forEach(c => { a.set(base.subarray(tr * N, (tr + 1) * N));
     const sw = (x, y) => { const t = a[x]; a[x] = a[y]; a[y] = t; };
     for (let p = 7; p < 13; p++) if (isKey[a[p]]) { const o = []; for (let j = 13; j < N; j++) if (!isKey[a[j]]) o.push(j); if (o.length) sw(p, pick(o)); }
@@ -4410,12 +4414,19 @@ function g80Scen(id, base, N, isKey) {
       for (let p = 7; p < 13; p++) if (!isKey[a[p]]) ps.push(p);
       if (!ks.size || !ps.length) break; sw(pick(ps), pick(pick([...ks.values()]))); }
     sh[c].set(a, tr * N); });
-  const out = { sh, n: nn.map(v => v / G80_BASE) };
+  for (let tr = 0; tr < G80_SCN; tr++) { a.set(base.subarray(tr * N, (tr + 1) * N));
+    for (let p = 0; p < 7; p++) if (isSup[a[p]]) { const o = []; for (let j = 13; j < N; j++) if (!isSup[a[j]]) o.push(j); if (o.length) { const j = pick(o), t = a[p]; a[p] = a[j]; a[j] = t; } }
+    sh[3].set(a, tr * N); }
+  const out = { sh, n: nn.map(v => v / G80_BASE), ns: ns / G80_BASE };
   if (_g80Shuf.size > 60) _g80Shuf.clear();
   _g80Shuf.set(id, out);
   return out;
 }
-const G80_SC = ['Best Case', 'Slight Deviation', 'Catastrophic'];
+const G80_SC = ['Best Case', 'Slight Deviation', 'Catastrophic', 'No Supporter', 'Iono or Judge', 'Main Attacker Knocked Out'];
+// 3.6.28: Card Strength's setup speed counts the three prize scenarios as often as they come up, for 8 parts in 10,
+// and No Supporter and Main Attacker Knocked Out for 1 part each. Iono or Judge is shown but not counted: this early
+// it swaps a hand of cards you could not use yet for fresh ones, so in these games it speeds most lists up.
+const G80_XW = [0, 0, 0, 0.1, 0, 0.1];
 // 3.6.27: which cards are key is read from the games themselves: the main attacker is played on the plain deals,
 // and a card is key when its being prized costs that attacker at least 3 games in 100 on time (and clearly more
 // than chance). Up to 6, the costliest first. When none does, the attacker lines the grade names are used (roleKeys).
@@ -4436,17 +4447,18 @@ function g80All(deck, rows, roleKeys) {
   imp.sort((p, q) => q.d - p.d);
   const pickd = imp.slice(0, 6), byData = pickd.length > 0;
   const key = new Set(byData ? pickd.map(x => x.key) : (roleKeys || [])), ksig = [...key].sort().join(',');
-  pre.forEach(o => { const sp = g80Speed(deck, o.cw, o.at, 1, { turn: o.turn, key, ksig }); if (!sp || !sp.bits) return;
+  pre.forEach(o => { const sp = g80Speed(deck, o.cw, o.at, 1, { turn: o.turn, key, ksig, main: o === m0, ko: m0.turn }); if (!sp || !sp.bits) return;
     out.push({ name: o.x.r.name, atk: o.at.name, main: !!o.x.main, w: o.x.w, stage: o.cw.stage, need: !!o.at.need, turn: o.turn, sp }); });
   if (!out.length) return null;
-  const n = out[0].sp.n, wt = (v, k) => v.reduce((t, x, c) => t + n[c] * x[k], 0);
+  const n = out[0].sp.n, ns = out[0].sp.ns, natW = (v, k) => v.slice(0, 3).reduce((t, x, c) => t + n[c] * x[k], 0);
+  const xw = G80_XW.reduce((t, x) => t + x, 0), wt = (v, k) => (1 - xw) * natW(v, k) + v.reduce((t, x, c) => t + G80_XW[c] * x[k], 0);
   // The whole deck, game by game: the hardest hitter ready on time, as a share of the best hit.
-  const dk = [0, 1, 2].map(c => { const r = { f: 0, s: 0 };
+  const dk = [0, 1, 2, 3, 4, 5].map(c => { const r = { f: 0, s: 0 };
     for (let tr = 0; tr < G80_SCN; tr++) [0, 1].forEach(m => { let best = 0;
       out.forEach(o => { if (o.sp.bits[c][m][tr] && o.w > best) best = o.w; }); r[m ? 's' : 'f'] += best; });
     return { f: r.f / G80_SCN, s: r.s / G80_SCN }; });
-  out.forEach(o => { o.sc = o.sp.sc; o.all = { f: wt(o.sc, 'f'), s: wt(o.sc, 's') }; delete o.sp; });
-  return { rows: out, deck: { sc: dk, all: { f: wt(dk, 'f'), s: wt(dk, 's') } }, n, byData,
+  out.forEach(o => { o.sc = o.sp.sc; o.nat = { f: natW(o.sc, 'f'), s: natW(o.sc, 's') }; o.all = { f: wt(o.sc, 'f'), s: wt(o.sc, 's') }; delete o.sp; });
+  return { rows: out, deck: { sc: dk, nat: { f: natW(dk, 'f'), s: natW(dk, 's') }, all: { f: wt(dk, 'f'), s: wt(dk, 's') } }, n, ns, koT: m0.turn, byData,
     key: byData ? pickd.map(x => ({ name: x.name, d: x.d })) : E.filter(e => key.has(e.card.key)).map(e => ({ name: e.name, d: null })),
     keyN: E.reduce((t, e) => t + (key.has(e.card.key) ? e.qty : 0), 0) };
 }
@@ -4457,7 +4469,7 @@ function g80Speed(deck, att, at, board, keep) {
   const cost = at.cost || [];
   // 3.6.27: keep ({ turn, key, ksig }) is g80All's call: every attacker on the same games, each game's result kept.
   const dsig = deck.filter(e => e.card).map(e => e.qty + 'x' + e.card.key).join('|');
-  const sig = dsig + '#' + att.key + '#' + at.name + (board > 1 ? '#b' + board : '') + (keep ? '#k' + keep.turn + '#' + (keep.nat ? 'nat' : keep.ksig) : '');
+  const sig = dsig + '#' + att.key + '#' + at.name + (board > 1 ? '#b' + board : '') + (keep ? '#k' + keep.turn + '#' + (keep.nat ? 'nat' : keep.ksig + '#ko' + keep.ko + (keep.main ? 'm' : '')) : '');
   if (_g80Cache.has(sig)) return _g80Cache.get(sig);
   const gk = k => gtNorm(normalizeCardName(k || ''));
   // The attacker's line, Basic first. A missing Stage 1 leaves Basic to Stage 2 by Rare Candy.
@@ -4526,12 +4538,18 @@ function g80Speed(deck, att, at, board, keep) {
   // Copies of each line piece in the list, counted once (3.6.27: g80All plays many attackers).
   const lineN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].line === s).length), wlN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].wl === s).length);
   // One game: true when the attack can be paid on turn T.
-  const play = (T, first) => {
-    const hand = Array.from(arr.slice(0, 7)), inPrize = Array.from(arr.slice(7, 13));
-    let pos = 13; const draw = n => { for (let q = 0; q < n && pos < DEPTH; q++) hand.push(arr[pos++]); };
+  // 3.6.28: opt.dis is Iono or Judge played on you before your second turn (the game's number picks which, and seeds
+  // the shuffle, so every attacker meets the same one); opt.ko is the turn whose end the main attacker is Knocked Out.
+  const play = (T, first, opt) => {
+    const hand = Array.from(arr.slice(0, 7)), inPrize = Array.from(arr.slice(7, 13)), gone = [0, 0, 0];
+    // 3.6.28: in Main Attacker Knocked Out, a second copy of the main attacker's line goes on the Bench and evolves
+    // there (bk), from cards in hand, or a search card once the main attacker is up; it takes over when the first is Knocked Out.
+    let bk = [0, 0, 0], bkU = [];
+    const bkOn = opt && opt.ko && opt.main;
+    let D = arr, lim = opt && opt.ko ? N : DEPTH, pos = 13; const draw = n => { for (let q = 0; q < n && pos < lim; q++) hand.push(D[pos++]); };
     const take = pred => { const j = hand.findIndex(i => pred(K[i])); return j < 0 ? -1 : hand.splice(j, 1)[0]; };
     const has = pred => hand.some(i => pred(K[i]));
-    const left = s => { const inDeck = N - hand.length - 6; return inDeck > 0 && lineN[s] > hand.filter(i => K[i].line === s).length + inPrize.filter(i => K[i].line === s).length; };
+    const left = s => { const inDeck = N - hand.length - 6; return inDeck > 0 && lineN[s] > hand.filter(i => K[i].line === s).length + inPrize.filter(i => K[i].line === s).length + gone[s] + (bk[s] ? 1 : 0); };
     // Fetch a line piece: from hand, else with a search card (Basic search finds only Basics).
     const get = s => { if (take(k => k.line === s) >= 0) return true;
       if (!left(s)) return false;
@@ -4573,8 +4591,26 @@ function g80Speed(deck, att, at, board, keep) {
         const v = e.once ? (payable(units.concat(Array(e.n).fill(e.ts))) ? 100 : -1) : e.n * 2 + (e.ts.some(x => ty.includes(x) || x === 'any') ? 1 : 0); if (v > bv) { bv = v; best = j; } });
       if (best < 0) return false; const e = K[hand.splice(best, 1)[0]].en; for (let q = 0; q < e.n; q++) units.push(e.dbl ? Object.assign(e.ts.slice(), { dbl: 1 }) : e.ts); return true; };
     const short = () => grow(units).length < cost.length;
+    const bkStep = t => { if (!bkOn || t > opt.ko || !placed[0]) return;
+      const sr = !!placed[top], bget = q => take(k => k.line === q) >= 0 || (sr && left(q) && lineN[q] > (placed[q] ? 1 : 0) + hand.filter(i => K[i].line === q).length + inPrize.filter(i => K[i].line === q).length + (bk[q] ? 1 : 0) && take(k => k.find === 'any' || (q === 0 && k.find === 'basic')) >= 0);
+      const bc = q => bk[q] && bk[q] < t && t >= 2;
+      if (!bk[0]) { if (bget(0)) bk[0] = t; return; }
+      if (top === 1 && !bk[1] && bc(0) && bget(1)) bk[1] = t;
+      if (top === 2 && !bk[2]) { if (bc(1) && bget(2)) bk[2] = t;
+        else if (bc(0) && has(k => k.candy) && bget(2)) { take(k => k.candy); bk[2] = t; }
+        else if (bc(0) && !bk[1] && line.length === 3 && bget(1)) bk[1] = t; } };
     for (let t = 1; t <= T; t++) {
       curT = t;
+      // 3.6.28: Iono puts your hand on the bottom of your deck and you draw 6 (no prizes taken yet); Judge shuffles it in and you draw 4.
+      if (opt && opt.dis != null && t === 2) {
+        const r2 = simRng((Math.imul(opt.dis + 1, 2654435761) ^ dH) >>> 0), sh = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r2() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+        const iono = opt.dis % 2 === 0, h2 = sh(hand.filter(i => i >= 0)), rest = Array.from(D.slice(pos));
+        hand.length = 0; D = Int32Array.from(iono ? rest.concat(h2) : sh(rest.concat(h2))); pos = 0; lim = Math.min(D.length, 6 + 3 + 3 * G80_DRAW); draw(iono ? 6 : 4); }
+      // 3.6.28: the main attacker is Knocked Out on your opponent's turn: it goes to the discard pile with its line and
+      // its Energy. Any other attacker loses its Energy too, since that Energy went on the main attacker.
+      if (opt && opt.ko && t === opt.ko + 1) { units = [];
+        if (opt.main) { for (let q = 0; q < 3; q++) if (placed[q]) gone[q]++; placed = bk; bk = [0, 0, 0]; units = bkU; bkU = [];
+          K.forEach((k, i) => { if (k.line >= 0) abUsed.delete('o' + i); }); } }
       draw(1);
       // Energy fetched to hand (Earthen Vessel and the like) comes as soon as it is drawn.
       for (let j; (j = take(k => k.fetch)) >= 0;) for (let q = 0; q < K[j].fetch; q++) hand.push(-1);
@@ -4598,9 +4634,11 @@ function g80Speed(deck, att, at, board, keep) {
         if (top === 1 && placed[0] && !placed[1] && can(0) && get(1)) placed[1] = t;
         if (top === 2 && placed[0] && !placed[2] && ((can(1) && get(2)) || (can(0) && has(k => k.candy) && get(2) && take(k => k.candy) >= 0))) placed[2] = t;
         wgStep(t); }
+      bkStep(t);
       if (!placed[0]) continue;
       if (board > 1) benchUp();
-      attachHand();
+      // 3.6.28: once the main attacker has its Energy, the turn's attachment goes on the backup on the Bench.
+      if (bkOn && t <= opt.ko && bk[0] && !short()) { const u = units; units = bkU; attachHand(); bkU = units; units = u; } else attachHand();
       // Items that attach Energy.
       for (let j; short() && (j = take(k => k.acc && !k.sup)) >= 0;) for (let q = 0; q < K[j].acc.n; q++) { if (K[j].acc.hand) attachHand(); else units.push(unit(fromDeck)); }
       // Pokemon whose Ability attaches Energy: a Basic one in hand goes down; the attacker's own line counts once it is in play.
@@ -4619,7 +4657,8 @@ function g80Speed(deck, att, at, board, keep) {
     const pool = grow(units).slice();
     for (const x of ty) { const j = pool.findIndex(u => u.includes(x) || u.includes('any')); if (j < 0) return false; pool.splice(j, 1); }
     return true; };
-  const isB = K.map(k => k.basic);
+  const isB = K.map(k => k.basic), isSup = K.map(k => k.sup);
+  let dH = 2166136261; for (let i = 0; i < dsig.length; i++) { dH ^= dsig.charCodeAt(i); dH = Math.imul(dH, 16777619); }
   // 3.6.27: g80All plays each attacker on its own turn (keep.turn) in the three named scenarios (g80Scen), on
   // shuffles made once for the list, so every attacker meets the same games.
   if (keep && keep.nat) {
@@ -4629,12 +4668,14 @@ function g80Speed(deck, att, at, board, keep) {
     _g80Cache.set(sig, r);
     return r; }
   if (keep) {
-    const isKey = K.map(k => keep.key.has(k.ck)), sc = g80Scen(dsig + '#' + keep.ksig, g80Base(dsig, ids, isB), N, isKey), T = keep.turn;
-    const bits = sc.sh.map(() => [new Uint8Array(G80_SCN), new Uint8Array(G80_SCN)]), cnt = sc.sh.map(() => [0, 0]);
-    sc.sh.forEach((sh, c) => { for (let tr = 0; tr < G80_SCN; tr++) { arr.set(sh.subarray(tr * N, (tr + 1) * N));
-      const a = play(T, true), b = play(T, false);
+    const base = g80Base(dsig, ids, isB), isKey = K.map(k => keep.key.has(k.ck)), sc = g80Scen(dsig + '#' + keep.ksig, base, N, isKey, isSup), T = keep.turn;
+    // 3.6.28: scenarios 4 (Iono or Judge) and 5 (Main Attacker Knocked Out, a backup ready 2 turns later) are played on the plain deals.
+    const deals = sc.sh.concat([base, base]), turnOf = c => c === 5 ? keep.ko + 2 : T, optOf = (c, tr) => c === 4 ? { dis: tr } : c === 5 ? { ko: keep.ko, main: keep.main } : null;
+    const bits = deals.map(() => [new Uint8Array(G80_SCN), new Uint8Array(G80_SCN)]), cnt = deals.map(() => [0, 0]);
+    deals.forEach((sh, c) => { for (let tr = 0; tr < G80_SCN; tr++) { arr.set(sh.subarray(tr * N, (tr + 1) * N));
+      const a = play(turnOf(c), true, optOf(c, tr)), b = play(turnOf(c), false, optOf(c, tr));
       bits[c][0][tr] = a ? 1 : 0; bits[c][1][tr] = b ? 1 : 0; if (a) cnt[c][0]++; if (b) cnt[c][1]++; } });
-    const r = { turn: T, bits, sc: cnt.map(x => ({ f: x[0] / G80_SCN, s: x[1] / G80_SCN })), n: sc.n };
+    const r = { turn: T, bits, sc: cnt.map(x => ({ f: x[0] / G80_SCN, s: x[1] / G80_SCN })), n: sc.n, ns: sc.ns };
     _g80Cache.set(sig, r);
     return r; }
   let f2 = 0, s2 = 0, f3 = 0, s3 = 0;
@@ -4798,8 +4839,8 @@ function renderOdds() {
   let sp = null, all = null;
   try { const GR = gradeDeck(deck); all = GR && GR.via && GR.via.parts && GR.via.parts.speed; if (all && !all.rows) all = null; sp = g80MainSpeed(GR); } catch (_) {}
   const mrow = all ? (all.rows.find(o => o.main) || null) : null;
-  if (sp && mrow && mrow.name === sp.name && (mrow.all.f + mrow.all.s) > 0) sp = Object.assign({}, sp, mrow.turn === 3
-    ? { first3: mrow.all.f, second3: mrow.all.s, stage: 'stage2' } : { first2: mrow.all.f, second2: mrow.all.s });
+  if (sp && mrow && mrow.name === sp.name && (mrow.nat.f + mrow.nat.s) > 0) sp = Object.assign({}, sp, mrow.turn === 3
+    ? { first3: mrow.nat.f, second3: mrow.nat.s, stage: 'stage2' } : { first2: mrow.nat.f, second2: mrow.nat.s });
   if (sp && sp.first2 != null && sp.second2 != null) {
     // A deck that cannot be ready by its second turn (a Stage 2 with no Rare Candy, a three Energy attack) shows its third.
     // 3.6.27: so does any Stage 2 attacker, which is on time when it attacks on your third turn (3.6.26).
@@ -4816,17 +4857,23 @@ function renderOdds() {
   }
   if (all && all.rows.length) {
     const fs = x => x && x.f != null ? `${esc(oOf(x.f))} / ${esc(oOf(x.s))}` : '?';
-    const scTxt = ['No key card prized', '1 key card prized', '2 or more key cards prized'];
+    const subTxt = ['No key card prized', '1 key card prized', '2 or more key cards prized', 'None in your opening hand', 'Played on you before your second turn', 'A backup ready 2 turns later'];
+    const nOf = c => c < 3 ? all.n[c] : c === 3 ? all.ns : null;
     const rows = all.rows.slice().sort((a, b) => b.w - a.w || (b.all.f + b.all.s) - (a.all.f + a.all.s));
     const anyNeed = rows.some(o => o.need);
+    // 3.6.28: two tables of three, so each fits a phone: the prize scenarios, then the bad start and the two your opponent causes.
+    const tbl = cs => `<div class="o-table-wrap"><table class="o-table o-sc"><thead><tr><th>Attacker</th>${cs.map(c => `<th>${esc(G80_SC[c])}<span class="o-sub">${esc(subTxt[c])}</span>${nOf(c) != null ? `<span class="o-sub">${esc(oOf(nOf(c)))} of 100 games</span>` : ''}</th>`).join('')}</tr></thead><tbody>
+      <tr class="o-all"><td>Whole Deck</td>${cs.map(c => `<td>${fs(all.deck.sc[c])}</td>`).join('')}</tr>
+      ${rows.map(o => `<tr><td><span data-no-tr>${esc(gCap(o.name))}${o.need ? ' *' : ''}</span>${o.main ? '<span class="o-sub">Main attacker</span>' : ''}<span class="o-sub"><span data-no-tr>${esc(o.atk)}</span>, by turn ${o.turn}</span></td>${cs.map(c => `<td>${fs(o.sc[c])}</td>`).join('')}</tr>`).join('')}
+      </tbody></table></div>`;
     h += `<div class="g-sec"><div class="g-sec-t">Every Attacker by Scenario</div>
       <div class="g-sec-i">How often each attacker is in play with the Energy for its attack on time, going first / going second, out of 100 games.</div>
-      <div class="o-table-wrap"><table class="o-table o-sc"><thead><tr><th>Attacker</th>${G80_SC.map((t, c) => `<th>${esc(t)}<span class="o-sub">${esc(scTxt[c])}</span><span class="o-sub">${esc(oOf(all.n[c]))} of 100 games</span></th>`).join('')}</tr></thead><tbody>
-      <tr class="o-all"><td>Whole Deck</td>${all.deck.sc.map(x => `<td>${fs(x)}</td>`).join('')}</tr>
-      ${rows.map(o => `<tr><td><span data-no-tr>${esc(gCap(o.name))}${o.need ? ' *' : ''}</span>${o.main ? '<span class="o-sub">Main attacker</span>' : ''}<span class="o-sub"><span data-no-tr>${esc(o.atk)}</span>, by turn ${o.turn}</span></td>${o.sc.map(x => `<td>${fs(x)}</td>`).join('')}</tr>`).join('')}
-      </tbody></table></div>
-      <p class="o-cc-note">On time is your second turn, or your third for a Stage 2. Whole Deck counts each game by the hardest hitter ready on time, so a weaker attacker counts for part of a game. Card Strength's setup speed reads Whole Deck, with each scenario counted as often as it comes up.${anyNeed ? ' <span>* Also needs more than Energy for full damage, which this does not count.</span>' : ''}</p>
-      <p class="o-cc-note"><span>${all.byData ? 'Key cards, and the games in 100 a prized copy costs:' : 'No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:'}</span> <span data-no-tr>${all.key.map(k => esc(k.name) + (k.d != null ? ' ' + Math.round(100 * k.d) : '')).join(', ')}</span></p></div>`;
+      ${tbl([0, 1, 2])}
+      <p class="o-cc-note">On time is your second turn, or your third for a Stage 2. Whole Deck counts each game by the hardest hitter ready on time, so a weaker attacker counts for part of a game.${anyNeed ? ' <span>* Also needs more than Energy for full damage, which this does not count.</span>' : ''}</p>
+      <p class="o-cc-note"><span>${all.byData ? 'Key cards, and the games in 100 a prized copy costs:' : 'No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:'}</span> <span data-no-tr>${all.key.map(k => esc(k.name) + (k.d != null ? ' ' + Math.round(100 * k.d) : '')).join(', ')}</span></p>
+      <div class="g-sec-i">Bad starts and what your opponent does to you.</div>
+      ${tbl([3, 4, 5])}
+      <p class="o-cc-note">Iono or Judge is each played in half the games. In Main Attacker Knocked Out, your main attacker and its Energy go to the discard pile on your opponent's turn after it is due, and this counts an attacker with its Energy 2 turns later. Card Strength's setup speed reads Whole Deck: the prize scenarios as often as they come up, for 8 parts in 10, and No Supporter and Main Attacker Knocked Out for 1 part each. Iono or Judge this early mostly swaps cards you could not use yet for fresh ones, so it is shown but not counted.</p></div>`;
   }
 
   if (lineOk) {
