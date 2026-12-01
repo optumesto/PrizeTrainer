@@ -380,7 +380,7 @@ const CARD_IMG_FALLBACK = `<script>document.addEventListener('error', function (
 function deckHero(g, c) {
   for (const [k] of g.keys) {
     const cp1 = cardByName[k];
-    const x = c.cards.filter(y => y[0] === k && y[3] === 'P').sort((a, b) => b[6] - a[6])[0];
+    const x = c.cards.map(legalRow).filter(y => y[0] === k && y[3] === 'P').sort((a, b) => b[6] - a[6])[0];
     if (!(cp1 ? /Pok/.test(cp1.supertype) : x)) continue;
     const set = cp1 ? cp1.set : x[1], no = cp1 ? cp1.no : x[2];
     const label = `${k}, ${set} ${no}`;
@@ -390,8 +390,20 @@ function deckHero(g, c) {
   return '';
 }
 
+// 3.6.29: a row whose print is not Standard legal (Pokégear 3.0 SVI 186) shows the card's plainest
+// legal print from prints.json, so a guide never points players at a rotated printing.
+// Keyed by an older (rotated) print, as prints.json's "o" lists them: the same card's legal prints.
+const legalPrints = new Map();
+if (existsSync(path.join(ROOT, 'prints.json'))) for (const r of read('prints.json').rows) for (const o of r.o || []) if ((r.p || []).length) legalPrints.set(`${r.n}|${o}`, r.p[0]);
+function legalRow(x) {
+  const p = legalPrints.get(`${x[0]}|${x[1]} ${x[2]}`);
+  if (!p) return x;
+  const [set, no] = p.split(' ');
+  const y = x.slice(); y[1] = set; y[2] = no; return y;
+}
 function coreTables(c) {
-  const core = c.cards.filter(x => x[6] >= 0.9), flex = c.cards.filter(x => x[6] >= 0.25 && x[6] < 0.9);
+  const rows0 = c.cards.map(legalRow);
+  const core = rows0.filter(x => x[6] >= 0.9), flex = rows0.filter(x => x[6] >= 0.25 && x[6] < 0.9);
   let h = '';
   for (const part of ['P', 'T', 'E']) {
     const rows = core.filter(x => x[3] === part);
