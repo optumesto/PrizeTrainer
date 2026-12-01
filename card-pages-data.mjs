@@ -4,7 +4,9 @@
 //
 // Which cards: every card in at least half of the top lists of a deck with a guide
 // (deck-guides.json) or of one of the 20 most played decks (meta-cards.json). Basic Energy is
-// left out. Each card uses its most played print.
+// left out. Each card uses its most played print that is legal in Standard now (3.6.29: a Trainer
+// whose most played print has an old regulation mark, like Pokegear 3.0 SVI 186, shows its legal
+// reprint from cards.json instead, so the guide never reads as a rotated card).
 //
 // Source: pokemon-tcg-data (github.com/PokemonTCG/pokemon-tcg-data), the same card data
 // build-cards.mjs reads: one set list and one file per set, about 20 requests.
@@ -35,6 +37,9 @@ export const slugOf = name => String(name).normalize('NFD').replace(/[̀-ͯ]/g, 
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const mc = read('meta-cards.json'), guides = read('deck-guides.json');
+const FIRST = String(((read('data.json').rotation) || {}).firstLegal || 'H').toUpperCase();
+const legalPrint = Object.fromEntries(read('cards.json').cards.map(c => [c.n, c.s + ' ' + c.no]));
+const oldMark = m => !m || m.toUpperCase() < FIRST;
 const keep = new Set([...guides.decks.map(g => g.id), ...mc.decks.slice().sort((a, b) => b.lists - a.lists).slice(0, TOP_DECKS).map(d => d.id)]);
 const want = new Map();   // name -> Map(print -> weight)
 for (const d of mc.decks) {
@@ -70,6 +75,11 @@ for (const [name, prints] of [...want].sort((a, b) => a[0].localeCompare(b[0])))
     hit = await cardAt(code, no);
     if (hit && hit.c.name === name) break;
     hit = null;
+  }
+  if (hit && hit.c.supertype !== 'Pokémon' && oldMark(hit.c.regulationMark) && legalPrint[name]) {
+    const [code, no] = legalPrint[name].split(' ');
+    const re = await cardAt(code, no);
+    if (re && re.c.name === name) hit = re;
   }
   if (!hit) { missing.push(name); continue; }
   const { c, s } = hit;

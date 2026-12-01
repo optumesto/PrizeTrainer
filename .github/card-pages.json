@@ -4518,15 +4518,15 @@
   {
    "name": "Pokégear 3.0",
    "slug": "pokegear-30",
-   "set": "SVI",
-   "setName": "Scarlet & Violet",
-   "no": "186",
-   "released": "2023/03/31",
+   "set": "BLK",
+   "setName": "Black Bolt",
+   "no": "84",
+   "released": "2025/07/18",
    "supertype": "Trainer",
    "subtypes": [
     "Item"
    ],
-   "mark": "G",
+   "mark": "I",
    "abilities": [],
    "attacks": [],
    "weak": [],

@@ -470,7 +470,7 @@ I18N_MORE.it = {
     "Read the grade": "Leggi il voto",
     "Tap a deck to open its grade. Fix first lists what costs you the most, and Rotation shows which cards leave Standard next.": "Tocca un mazzo per aprire il suo voto. Da sistemare elenca ciò che ti costa di più, e Rotazione mostra quali carte escono dallo Standard alla prossima rotazione.",
     "Check the odds": "Controlla le probabilità",
-    "Odds answers your own question, like Arven and a Ball by turn 2, and shows your opening Basics.": "Probabilità risponde alla tua domanda, come Arven e una Ball entro il turno 2, e mostra i tuoi Pokémon Base di apertura.",
+    "Odds answers your own question, like Lillie's Determination and a Ball by turn 2, and shows your opening Basics.": "Probabilità risponde alla tua domanda, come Lillie's Determination e una Ball entro il turno 2, e mostra i tuoi Pokémon Base di apertura.",
     "Practice": "Allenamento",
     "Learn": "Imparare",
     "Prizes on a deck starts a prize game: six cards go face down and you name them. The Hand, Drills and Notes tabs hold opening hands, goldfish turns, drills and matchup notes.": "Premi su un mazzo avvia una partita dei Premi: sei carte vanno coperte e tu le indovini. Le schede Mano, Esercizi e Note contengono mani iniziali, turni di goldfish, esercizi e note sui matchup.",
