@@ -2467,7 +2467,7 @@ function gViability(deck, coh, main) {
   // and 2.6.7 lets the fastest lists go on to a 10 (g80Clock). When that reads faster than the rules above, it
   // sets the score; it never lowers it. The rules alone still top out at 9.5: only a measured fast setup gets a 10.
   let speed=null;
-  // 3.6.27 (Mason, 1 Dec 2026: "we need to grade/rank everything that a deck has, in different scenrios"):
+  // 3.6.28 (Mason, 1 Dec 2026: "we need to grade/rank everything that a deck has, in different scenrios"):
   // setup speed reads every attacker in the list, not only the hardest hitter (g80All). Each game counts the
   // hardest hitter that is ready on time, as a share of the best hit, so a toolbox needs no board of its own.
   // Games are sorted into Best Case, Slight Deviation and Catastrophic by how many key cards are prized: the main
@@ -4334,7 +4334,7 @@ function g80Clock(t2) {
   return t <= 0.5 ? 0.7 + 0.25 * t / 0.5 : Math.min(1, 0.95 + 0.05 * (t - 0.5) / (G80_TOP - 0.5));
 }
 const _g80Cache = new Map(), _g80Shuf = new Map(), G80_SCN = 1000, G80_BASE = 2000;
-// 3.6.27: the card and the attack a reach row is measured on: its own attack, or the one it copies
+// 3.6.28: the card and the attack a reach row is measured on: its own attack, or the one it copies
 // (from a Benched Pokemon, or another Pokemon's attack it uses).
 function g80Row(deck, r) {
   if (!r) return {};
@@ -4343,7 +4343,7 @@ function g80Row(deck, r) {
   const at = src && (src.attacks || []).find(x => x.name === (r.copy && !bench ? r.copy.via : r.atk));
   return { cw, at };
 }
-// 3.6.27 (Mason, 1 Dec 2026: a Dhelmise deck read 0 of 100 going first and second): the Going First or
+// 3.6.28 (Mason, 1 Dec 2026: a Dhelmise deck read 0 of 100 going first and second): the Going First or
 // Second panel measures the main attacker the deck tab names (the player's pick, else the grade's own read),
 // not the hardest hitter Power counts (a single Bloodmoon Ursaluna ex in a Dhelmise list). One Pokemon in
 // play, as the panel says. An attack with a condition (Vengeful Anchor's 4 Hide 'n' Sneak Pokemon in the
@@ -4364,14 +4364,14 @@ function g80MainSpeed(R) {
   return sp ? Object.assign({}, sp, { name: r.name, atk: at.name, need, stage: cw.stage }) : null;
 }
 
-// 3.6.27 (Mason, 1 Dec 2026: "we need to grade/rank everything that a deck has, in different scenrios" and
+// 3.6.28 (Mason, 1 Dec 2026: "we need to grade/rank everything that a deck has, in different scenrios" and
 // "We go for typical situations, like the: Best Case, Slight Deviation (important card prized), Catastrophic
 // (2 or more important cards prized)"): every attacker is played out on the same shuffles (g80Speed keep), and
 // each game is sorted by how many key cards went to the prizes: none is Best Case, one is Slight Deviation, two
 // or more is Catastrophic. An attacker is on time on your second turn, or your third for a Stage 2 (3.6.26).
 // The whole deck counts each game by the hardest hitter that is ready on time (w, its hit against the best one),
 // so a weaker attacker counts for part of a game.
-// 3.6.27: the list's own deals, made once and shared by every attacker: each is dealt as a real game (a hand with
+// 3.6.28: the list's own deals, made once and shared by every attacker: each is dealt as a real game (a hand with
 // no Basic is reshuffled). G80_BASE of them read which cards hurt most when prized (g80All); the first G80_SCN are
 // the games the three scenarios start from.
 function g80Base(dsig, ids, isB) {
@@ -4390,7 +4390,7 @@ function g80Base(dsig, ids, isB) {
   _g80Shuf.set(id, sh);
   return sh;
 }
-// 3.6.27: the three scenarios on those deals. Best Case moves every key card out of the prizes, Slight Deviation then
+// 3.6.28: the three scenarios on those deals. Best Case moves every key card out of the prizes, Slight Deviation then
 // puts 1 key card there and Catastrophic 2 (the same card twice, or two cards), each swapped with a card from the
 // deck (never the hand). The key card is picked first, each one as likely as the next, then one of its copies, so a
 // 1 or 2 copy piece is prized as often as a 4 copy one. n is how often each comes up in a plain deal (none, one, two
@@ -4426,7 +4426,7 @@ const G80_SC = ['Best Case', 'Slight Deviation', 'Catastrophic', 'No Supporter',
 // 3.6.28: Card Strength's setup speed counts the three prize scenarios as often as they come up, for 7 parts in 10,
 // and No Supporter, Hand Disruption and Main Attacker Knocked Out for 1 part each.
 const G80_XW = [0, 0, 0, 0.1, 0.1, 0.1];
-// 3.6.27: which cards are key is read from the games themselves: the main attacker is played on the plain deals,
+// 3.6.28: which cards are key is read from the games themselves: the main attacker is played on the plain deals,
 // and a card is key when its being prized costs that attacker at least 3 games in 100 on time (and clearly more
 // than chance). Up to 6, the costliest first. When none does, the attacker lines the grade names are used (roleKeys).
 function g80All(deck, rows, roleKeys) {
@@ -4466,7 +4466,7 @@ function g80Speed(deck, att, at, board, keep) {
   if (!att || !at) return null;
   board = Math.max(1, Math.min(6, board || 1));
   const cost = at.cost || [];
-  // 3.6.27: keep ({ turn, key, ksig }) is g80All's call: every attacker on the same games, each game's result kept.
+  // 3.6.28: keep ({ turn, key, ksig }) is g80All's call: every attacker on the same games, each game's result kept.
   const dsig = deck.filter(e => e.card).map(e => e.qty + 'x' + e.card.key).join('|');
   const sig = dsig + '#' + att.key + '#' + at.name + (board > 1 ? '#b' + board : '') + (keep ? '#k' + keep.turn + '#' + (keep.nat ? 'nat' : keep.ksig + '#ko' + keep.ko + (keep.main ? 'm' : '')) : '');
   if (_g80Cache.has(sig)) return _g80Cache.get(sig);
@@ -4534,7 +4534,7 @@ function g80Speed(deck, att, at, board, keep) {
   let h = 2166136261; for (let i = 0; i < sig.length; i++) { h ^= sig.charCodeAt(i); h = Math.imul(h, 16777619); }
   const rng = simRng(h >>> 0);
   const arr = Int32Array.from(ids), DEPTH = Math.min(N, 13 + 3 + 3 * G80_DRAW);
-  // Copies of each line piece in the list, counted once (3.6.27: g80All plays many attackers).
+  // Copies of each line piece in the list, counted once (3.6.28: g80All plays many attackers).
   const lineN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].line === s).length), wlN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].wl === s).length);
   // One game: true when the attack can be paid on turn T.
   // 3.6.28: opt.dis is hand disruption played on you before your second turn (the game's number picks which card, and
@@ -4677,7 +4677,7 @@ function g80Speed(deck, att, at, board, keep) {
     return true; };
   const isB = K.map(k => k.basic), isSup = K.map(k => k.sup);
   let dH = 2166136261; for (let i = 0; i < dsig.length; i++) { dH ^= dsig.charCodeAt(i); dH = Math.imul(dH, 16777619); }
-  // 3.6.27: g80All plays each attacker on its own turn (keep.turn) in the three named scenarios (g80Scen), on
+  // 3.6.28: g80All plays each attacker on its own turn (keep.turn) in the three named scenarios (g80Scen), on
   // shuffles made once for the list, so every attacker meets the same games.
   if (keep && keep.nat) {
     const base = g80Base(dsig, ids, isB), T = keep.turn, bits = [new Uint8Array(G80_BASE), new Uint8Array(G80_BASE)];
@@ -4848,10 +4848,10 @@ function renderOdds() {
 
   // 3.6.14: going first and going second, played out the way setup speed is (g80Speed): the attacker in
   // play with the Energy its attack needs, with draw Supporters, search cards and Energy played out.
-  // 3.6.27: measured on the deck's main attacker (g80MainSpeed), the one Main Attacker names, and the panel
+  // 3.6.28: measured on the deck's main attacker (g80MainSpeed), the one Main Attacker names, and the panel
   // says which. It used to show the grade's own setup speed, which is read for the hardest hitter: a Dhelmise
   // deck showed a single Bloodmoon Ursaluna ex's five Energy Blood Moon, 0 of 100 both ways.
-  // 3.6.27 (Mason, 1 Dec 2026): the tiles read the main attacker from the same games as the table under them
+  // 3.6.28 (Mason, 1 Dec 2026): the tiles read the main attacker from the same games as the table under them
   // (Power's setup speed, g80All), and the table grades every attacker in Best Case, Slight Deviation and
   // Catastrophic, with the whole deck on top. A main attacker never ready on time shows its third turn (g80MainSpeed).
   let sp = null, all = null;
@@ -4861,7 +4861,7 @@ function renderOdds() {
     ? { first3: mrow.nat.f, second3: mrow.nat.s, stage: 'stage2' } : { first2: mrow.nat.f, second2: mrow.nat.s });
   if (sp && sp.first2 != null && sp.second2 != null) {
     // A deck that cannot be ready by its second turn (a Stage 2 with no Rare Candy, a three Energy attack) shows its third.
-    // 3.6.27: so does any Stage 2 attacker, which is on time when it attacks on your third turn (3.6.26).
+    // 3.6.28: so does any Stage 2 attacker, which is on time when it attacks on your third turn (3.6.26).
     const late = !(sp.first2 + sp.second2), t3 = (late || sp.stage === 'stage2') && sp.first3 != null;
     const f = t3 ? sp.first3 : sp.first2, s2 = t3 ? sp.second3 : sp.second2;
     const nd = sp.need && sp.need.k === 'discab' && sp.need.abilName ? `${sp.need.n} Pokémon with ${sp.need.abilName} in your discard pile` : '';
@@ -9479,16 +9479,20 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.6.27',
+  version: 'v3.6.28',
   date: 'Dec 1, 2026',
   kind: 'small',
   items: [
-    { t: 'Sparring Layout for Desktop' }
+    { t: 'Every Attacker Graded in 6 Scenarios' },
+    { t: 'Going First or Second Fixed' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.6.27', date: 'Dec 1, 2026', kind: 'small', items: [
+    { t: 'Sparring Layout for Desktop' }
+  ] },
   { version: 'v3.6.26', date: 'Nov 30, 2026', kind: 'small', items: [
     { t: 'Stage 2 Setup Speed Counts Turn 3' }
   ] },
@@ -9601,7 +9605,7 @@ const WHATS_PREV = [
   ] },
   { version: 'v3.5.8', date: 'Nov 24, 2026', kind: 'small', items: [
     { t: 'Daily games renamed: Prize Check and Quickest Win' }
-  ] },
+  ] }
 ];
 const WN_KEY = 'rd_seen_version';
 function wnName(w) { return (w || WHATS_NEW).version.replace(/^v/, 'RdyDeck '); }
@@ -12654,8 +12658,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.6.27';
-const PT_BUILD = 214;
+const PT_VERSION = 'v3.6.28';
+const PT_BUILD = 215;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

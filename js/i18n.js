@@ -749,7 +749,7 @@ const I18N_ES = {
   "A Supporter on every turn": "Un Partidario en cada turno",
   "How often your attacker is in play with the Energy its attack needs by your third turn.": "Con qué frecuencia tu atacante está en juego con la Energía que pide su ataque para tu tercer turno.",
   "It cannot be ready sooner.": "No puede estar listo antes.",
-  // 3.6.27: the going first or second panel names the attacker it measures.
+  // 3.6.28: the going first or second panel names the attacker it measures.
   "Draw Supporters, search cards and Energy are played out.": "Los Partidarios de robo, las cartas de búsqueda y la Energía se juegan.",
   "Draw Supporters, search cards and Energy are played out, as in the setup speed part of your grade.": "Los Partidarios de robo, las cartas de búsqueda y la Energía se juegan, como en la parte de velocidad de preparación de tu calificación.",
   "Copy Counts": "Número de copias",
@@ -2002,7 +2002,7 @@ const I18N_PT = {
   "A Supporter on every turn": "Um Apoiador em todo turno",
   "How often your attacker is in play with the Energy its attack needs by your third turn.": "Com que frequência seu atacante está em jogo com a Energia que o ataque pede até o seu terceiro turno.",
   "It cannot be ready sooner.": "Ele não fica pronto antes disso.",
-  // 3.6.27: the going first or second panel names the attacker it measures.
+  // 3.6.28: the going first or second panel names the attacker it measures.
   "Draw Supporters, search cards and Energy are played out.": "Apoiadores de compra, cartas de busca e Energia são jogados.",
   "Draw Supporters, search cards and Energy are played out, as in the setup speed part of your grade.": "Apoiadores de compra, cartas de busca e Energia são jogados, como na parte de velocidade de montagem da sua nota.",
   "Copy Counts": "Número de cópias",
@@ -2862,7 +2862,7 @@ const I18N_PAT = [
   [/^Heal (?!all )([^.\d][^.]*)$/, "Curar a $1", "Curar $1"],
   [/^Move (\d+) damage counters? from ([^.]+)$/, (m, n, x) => 'Mover ' + (n === '1' ? '1 contador' : n + ' contadores') + ' de daño de ' + x, (m, n, x) => 'Mover ' + (n === '1' ? '1 contador' : n + ' contadores') + ' de dano de ' + x],
   [/^(\d+) turns behind$/, "$1 turnos tarde", "$1 turnos atrasado"],
-  // 3.6.27: the going first or second panel names the attacker and the attack it measures (card names stay English).
+  // 3.6.28: the going first or second panel names the attacker and the attack it measures (card names stay English).
   [/^How often (.+) is in play with the Energy for (.+) by your second turn\.$/, "Con qué frecuencia $1 está en juego con la Energía para $2 para tu segundo turno.", "Com que frequência $1 está em jogo com a Energia para $2 até o seu segundo turno."],
   [/^How often (.+) is in play with the Energy for (.+) by your third turn\.$/, "Con qué frecuencia $1 está en juego con la Energía para $2 para tu tercer turno.", "Com que frequência $1 está em jogo com a Energia para $2 até o seu terceiro turno."],
   [/^(.+) at full damage also needs (\d+) Pokémon with (.+) in your discard pile, which this does not count\.$/, "Para hacer todo su daño, $1 también necesita $2 Pokémon con $3 en tu pila de descartes, y esto no lo cuenta.", "Para causar todo o dano, $1 também precisa de $2 Pokémon com $3 na sua pilha de descarte, e isso não entra na conta."],
@@ -6876,6 +6876,8 @@ Object.assign(I18N_ES, {"Stage 2 Setup Speed Counts Turn 3": "La velocidad de pr
 Object.assign(I18N_PT, {"Stage 2 Setup Speed Counts Turn 3": "Velocidade de montagem de Estágio 2 conta o turno 3"});
 Object.assign(I18N_ES, {"Sparring Layout for Desktop": "Diseño de Sparring para escritorio"});
 Object.assign(I18N_PT, {"Sparring Layout for Desktop": "Layout do Sparring para computador"});
+Object.assign(I18N_ES, {"Every Attacker Graded in 6 Scenarios": "Cada atacante calificado en 6 escenarios", "Going First or Second Fixed": "Ir primero o segundo corregido"});
+Object.assign(I18N_PT, {"Every Attacker Graded in 6 Scenarios": "Cada atacante avaliado em 6 cenários", "Going First or Second Fixed": "Jogar primeiro ou segundo corrigido"});
 // 3.6.28: Odds tab, Every Attacker by Scenario, and the setup speed line that reads it.
 Object.assign(I18N_ES, {
   "Every Attacker by Scenario": "Cada atacante por escenario",

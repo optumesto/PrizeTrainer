@@ -18,7 +18,7 @@
    "grade": 9.4,
    "results": "Ogerpon Meganium Hydrapple 50%",
    "synergy": 8.72,
-   "power": 9.32,
+   "power": 9.38,
    "read": "23/23"
   },
   "102": {
@@ -28,7 +28,7 @@
    "grade": 7.3,
    "results": "Talonflame Dusknoir 50%",
    "synergy": 8.9,
-   "power": 8,
+   "power": 8.11,
    "read": "25/25"
   },
   "103": {
@@ -38,17 +38,17 @@
    "grade": 6.7,
    "results": "Mew Box 50%",
    "synergy": 7.05,
-   "power": 8.22,
+   "power": 8.28,
    "read": "35/35"
   },
   "104": {
    "deck": "Dhelmise",
    "event": "SEASAC League Challenge #24 (SEASON 6) [50 CODES]",
    "place": 8,
-   "grade": 8.5,
+   "grade": 8.6,
    "results": "Dhelmise 50%",
    "synergy": 9.15,
-   "power": 8.54,
+   "power": 8.84,
    "read": "23/23"
   },
   "105": {
@@ -65,10 +65,10 @@
    "deck": "Rocket's Honchkrow",
    "event": "SEASAC League Challenge #24 (SEASON 6) [50 CODES]",
    "place": 10,
-   "grade": 9,
+   "grade": 9.1,
    "results": "Rocket's Honchkrow 50%",
    "synergy": 9.55,
-   "power": 8.08,
+   "power": 8.25,
    "read": "21/21"
   },
   "107": {
@@ -78,7 +78,7 @@
    "grade": 8,
    "results": "Cynthia's Garchomp 50%",
    "synergy": 9.47,
-   "power": 8.05,
+   "power": 8.12,
    "read": "25/25"
   },
   "108": {
@@ -108,7 +108,7 @@
    "grade": 8.1,
    "results": "Festival Lead 50%",
    "synergy": 8.39,
-   "power": 8.93,
+   "power": 8.94,
    "read": "27/27"
   },
   "111": {
@@ -128,27 +128,27 @@
    "grade": 7.4,
    "results": "Mega Rayquaza 50%",
    "synergy": 6.75,
-   "power": 8.23,
+   "power": 8.25,
    "read": "26/26"
   },
   "113": {
    "deck": "Ogerpon Meganium Arboliva",
    "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
    "place": 1,
-   "grade": 9.4,
+   "grade": 9.5,
    "results": "Ogerpon Meganium Arboliva 50%",
    "synergy": 7.75,
-   "power": 8.89,
+   "power": 9,
    "read": "25/25"
   },
   "114": {
    "deck": "Mega Lucario",
    "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
    "place": 2,
-   "grade": 7.4,
+   "grade": 7.5,
    "results": "Mega Lucario 50%",
    "synergy": 9.22,
-   "power": 7.78,
+   "power": 7.83,
    "read": "22/22"
   },
   "115": {
@@ -165,10 +165,10 @@
    "deck": "N's Zoroark",
    "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
    "place": 4,
-   "grade": 8.3,
+   "grade": 8.4,
    "results": "N's Zoroark 50%",
    "synergy": 8.05,
-   "power": 8.17,
+   "power": 8.29,
    "read": "27/27"
   },
   "117": {
@@ -178,7 +178,7 @@
    "grade": 6.1,
    "results": "Iron Thorns 50%",
    "synergy": 9.45,
-   "power": 7.39,
+   "power": 7.34,
    "read": "22/22"
   },
   "118": {
@@ -205,20 +205,20 @@
    "deck": "Starmie Dusknoir",
    "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
    "place": 8,
-   "grade": 7.4,
+   "grade": 7.5,
    "results": "Starmie Dusknoir 50%",
    "synergy": 7.39,
-   "power": 8.25,
+   "power": 8.48,
    "read": "29/29"
   },
   "121": {
    "deck": "Rocket's Honchkrow",
    "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
    "place": 9,
-   "grade": 9,
+   "grade": 9.1,
    "results": "Rocket's Honchkrow 50%",
    "synergy": 9.55,
-   "power": 8.07,
+   "power": 8.25,
    "read": "21/21"
   },
   "122": {
@@ -245,20 +245,20 @@
    "deck": "Mega Venusaur",
    "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
    "place": 12,
-   "grade": 8,
+   "grade": 8.1,
    "results": "Mega Venusaur 50%",
    "synergy": 8.38,
-   "power": 9.03,
+   "power": 9.26,
    "read": "23/23"
   },
   "125": {
    "deck": "Talonflame Dusknoir",
    "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
    "place": 13,
-   "grade": 7.2,
+   "grade": 7.3,
    "results": "Talonflame Dusknoir 50%",
    "synergy": 9.07,
-   "power": 7.96,
+   "power": 8.05,
    "read": "23/23"
   },
   "126": {
@@ -268,7 +268,7 @@
    "grade": 7.6,
    "results": "Mega Rayquaza 50%",
    "synergy": 8.14,
-   "power": 8.39,
+   "power": 8.41,
    "read": "22/22"
   },
   "127": {
@@ -285,10 +285,10 @@
    "deck": "Sharpedo Toxtricity",
    "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
    "place": 16,
-   "grade": 8.2,
+   "grade": 8.3,
    "results": "Sharpedo Toxtricity 50%",
    "synergy": 8.44,
-   "power": 8.39,
+   "power": 8.52,
    "read": "23/23"
   },
   "129": {
@@ -328,7 +328,7 @@
    "grade": 8.1,
    "results": "N's Zoroark 50%",
    "synergy": 8.25,
-   "power": 8.16,
+   "power": 8.27,
    "read": "26/26"
   },
   "001": {
@@ -358,7 +358,7 @@
    "grade": 7.7,
    "results": "Mega Lucario 50%",
    "synergy": 9.29,
-   "power": 7.83,
+   "power": 7.87,
    "read": "21/21"
   },
   "004": {
@@ -378,17 +378,17 @@
    "grade": 7.5,
    "results": "Mega Rayquaza 38%",
    "synergy": 8.05,
-   "power": 8.22,
+   "power": 8.24,
    "read": "21/21"
   },
   "006": {
    "deck": "Lopunny Dudunsparce",
    "event": "CHAMPIONSHIP OF DOOM! TEN!",
    "place": 6,
-   "grade": 7.4,
+   "grade": 7.5,
    "results": "Lopunny Dudunsparce 50%",
    "synergy": 9.36,
-   "power": 7.05,
+   "power": 7.24,
    "read": "21/21"
   },
   "007": {
@@ -398,7 +398,7 @@
    "grade": 9.3,
    "results": "Dragapult 50%",
    "synergy": 8.48,
-   "power": 8.83,
+   "power": 8.85,
    "read": "26/26"
   },
   "008": {
@@ -408,7 +408,7 @@
    "grade": 7.6,
    "results": "Mega Rayquaza 50%",
    "synergy": 7.35,
-   "power": 8.32,
+   "power": 8.34,
    "read": "24/24"
   },
   "009": {
@@ -448,7 +448,7 @@
    "grade": 9.3,
    "results": "Dragapult Blaziken 50%",
    "synergy": 8.95,
-   "power": 8.84,
+   "power": 8.85,
    "read": "27/27"
   },
   "013": {
@@ -465,10 +465,10 @@
    "deck": "Rocket's Honchkrow",
    "event": "CHAMPIONSHIP OF DOOM! TEN!",
    "place": 14,
-   "grade": 9,
+   "grade": 9.1,
    "results": "Rocket's Honchkrow 50%",
    "synergy": 10,
-   "power": 7.94,
+   "power": 8.08,
    "read": "20/20"
   },
   "015": {
@@ -508,7 +508,7 @@
    "grade": 7.5,
    "results": "Mega Rayquaza 50%",
    "synergy": 7.19,
-   "power": 8.16,
+   "power": 8.18,
    "read": "24/24"
   },
   "019": {
@@ -537,17 +537,17 @@
    "grade": 8.1,
    "results": "N's Zoroark 50%",
    "synergy": 8.25,
-   "power": 8.16,
+   "power": 8.27,
    "read": "26/26"
   },
   "022": {
    "deck": "Sharpedo Toxtricity",
    "event": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
    "place": 6,
-   "grade": 8.4,
+   "grade": 8.5,
    "results": "Sharpedo Toxtricity 50%",
    "synergy": 8.64,
-   "power": 8.36,
+   "power": 8.44,
    "read": "22/22"
   },
   "023": {
@@ -557,17 +557,17 @@
    "grade": 9.3,
    "results": "Dragapult Blaziken 50%",
    "synergy": 9.24,
-   "power": 8.79,
+   "power": 8.87,
    "read": "26/26"
   },
   "024": {
    "deck": "Lopunny Dudunsparce",
    "event": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
    "place": 8,
-   "grade": 7.3,
+   "grade": 7.4,
    "results": "Lopunny Dudunsparce 50%",
    "synergy": 8.2,
-   "power": 7.04,
+   "power": 7.24,
    "read": "24/24"
   },
   "025": {
@@ -587,7 +587,7 @@
    "grade": 8.6,
    "results": "Dragapult Dusknoir 50%",
    "synergy": 7.97,
-   "power": 8.86,
+   "power": 8.99,
    "read": "27/27"
   },
   "027": {
@@ -607,7 +607,7 @@
    "grade": 8.1,
    "results": "N's Zoroark 50%",
    "synergy": 8.58,
-   "power": 8.16,
+   "power": 8.28,
    "read": "25/25"
   },
   "029": {
@@ -644,20 +644,20 @@
    "deck": "Ogerpon Meganium Hydrapple",
    "event": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
    "place": 16,
-   "grade": 9.4,
+   "grade": 9.5,
    "results": "Ogerpon Meganium Hydrapple 50%",
    "synergy": 7.66,
-   "power": 9.28,
+   "power": 9.38,
    "read": "25/25"
   },
   "033": {
    "deck": "Ogerpon Meganium Hydrapple",
    "event": "Sunny's Weekly #281 My Friend Rayquaza :D",
    "place": 1,
-   "grade": 9.4,
+   "grade": 9.5,
    "results": "Ogerpon Meganium Hydrapple 50%",
    "synergy": 7.79,
-   "power": 9.2,
+   "power": 9.34,
    "read": "24/24"
   },
   "034": {
@@ -684,20 +684,20 @@
    "deck": "Rocket's Honchkrow",
    "event": "Sunny's Weekly #281 My Friend Rayquaza :D",
    "place": 4,
-   "grade": 9,
+   "grade": 9.1,
    "results": "Rocket's Honchkrow 50%",
    "synergy": 10,
-   "power": 7.91,
+   "power": 8.07,
    "read": "20/20"
   },
   "037": {
    "deck": "Ogerpon Meganium Hydrapple",
    "event": "Sunny's Weekly #281 My Friend Rayquaza :D",
    "place": 5,
-   "grade": 9.5,
+   "grade": 9.7,
    "results": "Ogerpon Meganium Hydrapple 50%",
    "synergy": 8.83,
-   "power": 9.15,
+   "power": 9.58,
    "read": "23/23"
   },
   "038": {
@@ -714,10 +714,10 @@
    "deck": "Cynthia's Garchomp",
    "event": "Sunny's Weekly #281 My Friend Rayquaza :D",
    "place": 7,
-   "grade": 7.9,
+   "grade": 8,
    "results": "Cynthia's Garchomp 50%",
    "synergy": 8.84,
-   "power": 8.04,
+   "power": 8.11,
    "read": "25/25"
   },
   "040": {
@@ -737,7 +737,7 @@
    "grade": 8.9,
    "results": "Basic Box 50%",
    "synergy": 7.14,
-   "power": 8.14,
+   "power": 8.18,
    "read": "28/28"
   },
   "042": {
@@ -767,7 +767,7 @@
    "grade": 7.3,
    "results": "Lucario Hariyama 50%",
    "synergy": 8.66,
-   "power": 8.1,
+   "power": 8.17,
    "read": "22/22"
   },
   "045": {
@@ -787,7 +787,7 @@
    "grade": 8.6,
    "results": "Hop's Trevenant 50%",
    "synergy": 8.21,
-   "power": 8.09,
+   "power": 8.15,
    "read": "25/25"
   },
   "047": {
@@ -797,7 +797,7 @@
    "grade": 8.9,
    "results": "Basic Box 50%",
    "synergy": 7.86,
-   "power": 8.51,
+   "power": 8.54,
    "read": "31/31"
   },
   "048": {
@@ -807,17 +807,17 @@
    "grade": 9.3,
    "results": "Dragapult 50%",
    "synergy": 8.56,
-   "power": 8.85,
+   "power": 8.87,
    "read": "25/25"
   },
   "049": {
    "deck": "N's Zoroark",
    "event": "🪎Vault Of Games #10🪙|REGIONAL FORMAT🏆|WEEKLY📅",
    "place": 1,
-   "grade": 8.3,
+   "grade": 8.4,
    "results": "N's Zoroark 50%",
    "synergy": 8.72,
-   "power": 8.16,
+   "power": 8.25,
    "read": "24/24"
   },
   "050": {
@@ -837,7 +837,7 @@
    "grade": 8,
    "results": "Mega Rayquaza 50%",
    "synergy": 7.42,
-   "power": 8.42,
+   "power": 8.43,
    "read": "24/24"
   },
   "052": {
@@ -854,10 +854,10 @@
    "deck": "Lopunny Dudunsparce",
    "event": "🪎Vault Of Games #10🪙|REGIONAL FORMAT🏆|WEEKLY📅",
    "place": 5,
-   "grade": 7.3,
+   "grade": 7.4,
    "results": "Lopunny Dudunsparce 50%",
    "synergy": 7.93,
-   "power": 6.99,
+   "power": 7.25,
    "read": "24/24"
   },
   "054": {
@@ -877,17 +877,17 @@
    "grade": 8.6,
    "results": "Dragapult Dusknoir 50%",
    "synergy": 8.86,
-   "power": 8.86,
+   "power": 8.98,
    "read": "27/27"
   },
   "056": {
    "deck": "Cynthia's Garchomp",
    "event": "🪎Vault Of Games #10🪙|REGIONAL FORMAT🏆|WEEKLY📅",
    "place": 8,
-   "grade": 8,
+   "grade": 8.1,
    "results": "Cynthia's Garchomp 50%",
    "synergy": 10,
-   "power": 7.99,
+   "power": 8.09,
    "read": "21/21"
   },
   "057": {
@@ -904,20 +904,20 @@
    "deck": "Okidogi Barbaracle",
    "event": "🪎Vault Of Games #10🪙|REGIONAL FORMAT🏆|WEEKLY📅",
    "place": 10,
-   "grade": 9,
+   "grade": 9.1,
    "results": "Okidogi Barbaracle 50%",
    "synergy": 7.2,
-   "power": 8.11,
+   "power": 8.35,
    "read": "26/26"
   },
   "059": {
    "deck": "Mega Charizard X",
    "event": "🪎Vault Of Games #10🪙|REGIONAL FORMAT🏆|WEEKLY📅",
    "place": 11,
-   "grade": 6.1,
+   "grade": 6.2,
    "results": "Mega Charizard X 50%",
    "synergy": 8.39,
-   "power": 7.99,
+   "power": 8.11,
    "read": "28/28"
   },
   "060": {
@@ -927,7 +927,7 @@
    "grade": 8.3,
    "results": "Alakazam Dudunsparce 50%",
    "synergy": 9.78,
-   "power": 8.33,
+   "power": 8.32,
    "read": "24/24"
   },
   "061": {
@@ -947,7 +947,7 @@
    "grade": 7.3,
    "results": "Talonflame Dusknoir 50%",
    "synergy": 8.93,
-   "power": 8.03,
+   "power": 8.12,
    "read": "24/24"
   },
   "063": {
@@ -984,10 +984,10 @@
    "deck": "Greninja",
    "event": "Rare Candy Club Showdown #51 DELTA REIGN LEGAL",
    "place": 2,
-   "grade": 7.7,
+   "grade": 7.8,
    "results": "Greninja 50%",
    "synergy": 7.55,
-   "power": 8.45,
+   "power": 8.77,
    "read": "32/32"
   },
   "067": {
@@ -997,7 +997,7 @@
    "grade": 8.1,
    "results": "Festival Lead 50%",
    "synergy": 7.95,
-   "power": 8.89,
+   "power": 8.88,
    "read": "29/29"
   },
   "068": {
@@ -1017,7 +1017,7 @@
    "grade": 7.7,
    "results": "Mega Rayquaza 50%",
    "synergy": 7.86,
-   "power": 8.22,
+   "power": 8.25,
    "read": "23/23"
   },
   "070": {
@@ -1034,10 +1034,10 @@
    "deck": "Rocket's Honchkrow",
    "event": "Rare Candy Club Showdown #51 DELTA REIGN LEGAL",
    "place": 7,
-   "grade": 9,
+   "grade": 9.1,
    "results": "Rocket's Honchkrow 50%",
    "synergy": 10,
-   "power": 7.91,
+   "power": 8.07,
    "read": "20/20"
   },
   "072": {
@@ -1047,17 +1047,17 @@
    "grade": 7.9,
    "results": "Alakazam Dusknoir 50%",
    "synergy": 10,
-   "power": 9.18,
+   "power": 9.23,
    "read": "25/25"
   },
   "073": {
    "deck": "Greninja",
    "event": "Rare Candy Club Showdown #51 DELTA REIGN LEGAL",
    "place": 9,
-   "grade": 7.6,
+   "grade": 7.8,
    "results": "Greninja 50%",
    "synergy": 8.13,
-   "power": 8.48,
+   "power": 8.79,
    "read": "29/29"
   },
   "074": {
@@ -1067,7 +1067,7 @@
    "grade": 6.7,
    "results": "Mega Starmie 50%",
    "synergy": 8.45,
-   "power": 6.77,
+   "power": 6.81,
    "read": "25/25"
   },
   "075": {
@@ -1076,7 +1076,7 @@
    "place": 11,
    "grade": 7.2,
    "synergy": 9.3,
-   "power": 7.79,
+   "power": 7.84,
    "read": "26/26"
   },
   "076": {
@@ -1096,7 +1096,7 @@
    "grade": 8.3,
    "results": "Alakazam Dudunsparce 50%",
    "synergy": 9.78,
-   "power": 8.33,
+   "power": 8.32,
    "read": "24/24"
   },
   "078": {
@@ -1113,10 +1113,10 @@
    "deck": "Greninja",
    "event": "Rare Candy Club Showdown #51 DELTA REIGN LEGAL",
    "place": 15,
-   "grade": 7.6,
+   "grade": 7.8,
    "results": "Greninja 50%",
    "synergy": 7.36,
-   "power": 8.43,
+   "power": 8.77,
    "read": "33/33"
   },
   "080": {
@@ -1126,7 +1126,7 @@
    "grade": 9.4,
    "results": "Ogerpon Meganium Arboliva 50%",
    "synergy": 8.17,
-   "power": 8.85,
+   "power": 8.99,
    "read": "25/25"
   },
   "081": {
@@ -1136,17 +1136,17 @@
    "grade": 8.1,
    "results": "Festival Lead 50%",
    "synergy": 8.75,
-   "power": 8.91,
+   "power": 8.93,
    "read": "25/25"
   },
   "082": {
    "deck": "Mega Excadrill",
    "event": "Pumpkaweekly",
    "place": 2,
-   "grade": 8.4,
+   "grade": 8.5,
    "results": "Mega Excadrill 50%",
    "synergy": 8.63,
-   "power": 9.22,
+   "power": 9.38,
    "read": "22/22"
   },
   "083": {
@@ -1163,20 +1163,20 @@
    "deck": "N's Zoroark",
    "event": "Pumpkaweekly",
    "place": 4,
-   "grade": 7.8,
+   "grade": 7.9,
    "results": "N's Zoroark 50%",
    "synergy": 7.28,
-   "power": 8.16,
+   "power": 8.24,
    "read": "29/29"
   },
   "085": {
    "deck": "Sharpedo Toxtricity",
    "event": "Pumpkaweekly",
    "place": 5,
-   "grade": 8.4,
+   "grade": 8.5,
    "results": "Sharpedo Toxtricity 50%",
    "synergy": 8.57,
-   "power": 8.34,
+   "power": 8.43,
    "read": "23/23"
   },
   "086": {
@@ -1186,7 +1186,7 @@
    "grade": 9.5,
    "results": "Ogerpon Meganium Hydrapple 50%",
    "synergy": 8.13,
-   "power": 9.31,
+   "power": 9.38,
    "read": "24/24"
   },
   "087": {
@@ -1196,7 +1196,7 @@
    "grade": 8.6,
    "results": "Dragapult Dusknoir 50%",
    "synergy": 8.4,
-   "power": 8.87,
+   "power": 9.01,
    "read": "27/27"
   },
   "088": {
@@ -1213,10 +1213,10 @@
    "deck": "Lopunny Dudunsparce",
    "event": "Pumpkaweekly",
    "place": 9,
-   "grade": 7.4,
+   "grade": 7.5,
    "results": "Lopunny Dudunsparce 50%",
    "synergy": 7.66,
-   "power": 7.04,
+   "power": 7.25,
    "read": "25/25"
   },
   "090": {
@@ -1233,10 +1233,10 @@
    "deck": "Dhelmise",
    "event": "Pumpkaweekly",
    "place": 11,
-   "grade": 8.3,
+   "grade": 8.5,
    "results": "Dhelmise 50%",
    "synergy": 9.06,
-   "power": 7.98,
+   "power": 8.28,
    "read": "22/22"
   },
   "092": {
@@ -1246,7 +1246,7 @@
    "grade": 7.7,
    "results": "Mega Lucario 50%",
    "synergy": 9.29,
-   "power": 7.83,
+   "power": 7.88,
    "read": "21/21"
   },
   "093": {
@@ -1273,10 +1273,10 @@
    "deck": "Dragapult Blaziken",
    "event": "Pumpkaweekly",
    "place": 15,
-   "grade": 9.4,
+   "grade": 9.5,
    "results": "Dragapult Blaziken 50%",
    "synergy": 9.15,
-   "power": 8.84,
+   "power": 8.9,
    "read": "27/27"
   },
   "096": {
@@ -1286,7 +1286,7 @@
    "grade": 7.5,
    "results": "Ethan's Typhlosion 50%",
    "synergy": 9.13,
-   "power": 8.69,
+   "power": 8.68,
    "read": "27/27"
   },
   "097": {
@@ -1296,7 +1296,7 @@
    "grade": 9.4,
    "results": "Dragapult Blaziken 50%",
    "synergy": 9.46,
-   "power": 8.83,
+   "power": 8.9,
    "read": "25/25"
   },
   "098": {
@@ -1306,17 +1306,17 @@
    "grade": 9.5,
    "results": "Ogerpon Meganium Arboliva 50%",
    "synergy": 8.41,
-   "power": 8.95,
+   "power": 9.05,
    "read": "22/22"
   },
   "099": {
    "deck": "Dhelmise",
    "event": "SEASAC League Challenge #24 (SEASON 6) [50 CODES]",
    "place": 3,
-   "grade": 8.5,
+   "grade": 8.7,
    "results": "Dhelmise 50%",
    "synergy": 9.6,
-   "power": 8.49,
+   "power": 8.85,
    "read": "21/21"
   }
  }

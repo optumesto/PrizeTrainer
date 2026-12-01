@@ -1,3 +1,11 @@
+# RdyDeck 3.6.28 (build 215): Every attacker graded in 6 scenarios (1 Dec 2026)
+
+- Mason, 1 Dec 2026: "I dont understand how Dhelmise is at 0 and Dragapult is at 24", then "we need to grade/rank everything that a deck has, in different scenrios", "We go for typical situations, like the: Best Case, Slight Deviation (important card prized), Catastrophic (2 or more important cards prized), etc", "Add scenarios first", "Iono isnt in the format", then "Push both".
+- Going First or Second (js/core.js): the panel measured the hardest hitter in the list (a single Bloodmoon Ursaluna ex in the HnS Dhelmise list, so it read 0); it now measures the deck's main attacker and names it.
+- Odds tab: Every Attacker by Scenario, going first / going second out of 100 games, in two tables. Best Case (no key card prized), Slight Deviation (1), Catastrophic (2 or more), then No Supporter (none in the opening hand), Hand Disruption (Judge, Xerosic's Machinations or Unfair Stamp before your second turn; Unfair Stamp only when you go second) and Main Attacker Knocked Out (a backup ready 2 turns later). Key cards are read from the games: a card is key when a prized copy costs the main attacker 3 or more games in 100.
+- Card Strength's setup speed reads the whole deck across the scenarios: the prize scenarios as often as they come up for 7 parts in 10, and the other three for 1 part each. It only ever raises Power. Grade check: 35 of 132 lists rise 0.1 or 0.2, none drop (Dhelmise 8.3 to 8.5, Hydrapple 9.5 to 9.7).
+- Also: What's new in all 6 languages ("Every Attacker Graded in 6 Scenarios", "Going First or Second Fixed"), PT_VERSION v3.6.28, PT_BUILD 215, softwareVersion 3.6.28, sw.js cache v215, sitemap lastmod (already Dec 1), stamps, grade baseline.
+
 # RdyDeck 3.6.27 (build 214): Sparring layout for desktop (1 Dec 2026)
 
 - Mason, 1 Dec 2026: "Sparring also looks awkward still on deskop" (with a screenshot), then "Push Sparring".
