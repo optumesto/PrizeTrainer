@@ -13,7 +13,7 @@ Reviewed in the 3.0.2 audit. "Tu" throughout. Card, attack and Ability names sta
 - Prerelease product: "Build and Battle Box" kept in English. Italian shops sell it as "Build & Battle Kit"; check the name on the Italian box.
 - Tournament log result buttons show W, L, T (raw letters from core, no translation hook). V, S, P would be the Italian letters; needs a core scoped entry if wanted.
 - Session history date shows the browser's own locale format (11/12/2026 in an English browser). Fine in an Italian browser.
-- Odds deck tab: "Probabilità" is cut off in the 52 px tab. The Italian file has a scoped "Odds": "Probab." ready; it takes effect once core adds an "Odds" entry to I18N_SCOPED for .rv-tab.
+- Odds deck tab: "Probabilità" is cut off in the 52 px tab, so the tab says "Probab." (the "Odds" entry in I18N_SCOPED for .rv-tab).
 - Player jargon kept in English: goldfish, matchup, mirror, bye, toolbox, meta, top 16, Flex, round. Check that Italian players use these.
 - "Costruttore di mazzi" for Deck builder: understandable but a calque; "Editor di mazzi" or "Crea mazzo" may read better.
 - Grade tiers in masculine (agreeing with "mazzo"): Pronto per i tornei, Solido, Migliorabile, Va rivisto, Non funziona.

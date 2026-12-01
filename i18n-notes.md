@@ -11,7 +11,8 @@ The app text can show in English, Spanish (es) or Brazilian Portuguese (pt-BR). 
 - `I18N_PAT` holds strings with numbers or names in them, as `[regex, es, pt]`.
 - Anything marked `data-no-tr`, and card elements listed in `I18N_SKIP`, are never translated.
 - A guard reads cards.json and the saved decks, and never changes a card name.
-- `tests/i18n-check.mjs` opens 60 screens in each language (Spanish, then Portuguese) and fails on a changed card name, a dictionary key that is also a card name, a string left behind after switching back to English, a script error, or English app text still showing on any screen.
+- `I18N_A29` holds the regexes for strings built in code (tournament log, prerelease, Opening hand, rules check, matchup lines). The Spanish and Portuguese texts are in `I18N_A29_ES` and `I18N_A29_PT`; the French, German and Italian files pass their own texts to `i18nA29Pats`, so one regex serves all five languages.
+- `tests/i18n-check.mjs` opens 98 screens in each language (Spanish, Portuguese, French, German, then Italian) and fails on a changed card name, a dictionary key that is also a card name, a string left behind after switching back to English, a script error, English app text still showing on any screen, or a number left in English form (51.8, 5,885, 52% where the language writes 52 %).
 
 ## The leftover English check
 
@@ -48,7 +49,7 @@ Still open:
 - Prerelease as Pré-lançamento, and Build and Battle Box kept in English (the Brazilian product name was not checked).
 - "Not legal yet" (a deck that breaks a deck building rule) as Ainda não é legal: correct, but legal also means "cool" in Brazil.
 - puzzle kept as puzzle (Seu puzzle, Modo puzzle).
-- Numbers keep the English decimal point and thousands comma (8.3, 1,597); Brazilian style is 8,3 and 1.597.
+- Numbers show in the local form (8,3 and 1.597); `i18nNums` rewrites them and the check fails on one left in English form.
 
 ## Spanish terms (3.0.2 audit)
 

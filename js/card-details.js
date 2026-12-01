@@ -133,7 +133,7 @@ function cd31Source(R, id) { return ((R && R.sources) || []).find(s => s.id === 
 const cd31Dot = t => { const k = String(t || '').toLowerCase(), v = CD31_TYPES[k]; return `<i class="cd31-e${v ? '' : ' c'}"${v ? ` style="--t:var(--${v})"` : ''} title="${esc(t)}"></i>`; };
 function cd31Cost(cost) {
   const a = (cost || []).filter(Boolean);
-  if (!a.length) return '<span class="cd31-cost" data-no-tr aria-label="No Energy cost"></span>';
+  if (!a.length) return '<span class="cd31-cost" aria-label="No Energy cost"></span>';   // no data-no-tr, so the label is translated
   return `<span class="cd31-cost" data-no-tr role="img" aria-label="${esc(a.join(', '))}">${a.map(cd31Dot).join('')}</span>`;
 }
 const cd31Cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
