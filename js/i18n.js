@@ -6879,6 +6879,8 @@ Object.assign(I18N_ES, {"Sparring Layout for Desktop": "Diseño de Sparring para
 Object.assign(I18N_PT, {"Sparring Layout for Desktop": "Layout do Sparring para computador"});
 Object.assign(I18N_ES, {"Every Attacker Graded in 6 Scenarios": "Cada atacante calificado en 6 escenarios", "Going First or Second Fixed": "Ir primero o segundo corregido"});
 Object.assign(I18N_PT, {"Every Attacker Graded in 6 Scenarios": "Cada atacante avaliado em 6 cenários", "Going First or Second Fixed": "Jogar primeiro ou segundo corrigido"});
+Object.assign(I18N_ES, {"Rotated Cards Fixed": "Cartas rotadas corregidas", "Guide Fixes": "Correcciones en las guías", "More Translations": "Más traducciones"});
+Object.assign(I18N_PT, {"Rotated Cards Fixed": "Cartas rotacionadas corrigidas", "Guide Fixes": "Correções nos guias", "More Translations": "Mais traduções"});
 // 3.6.28: Odds tab, Every Attacker by Scenario, and the setup speed line that reads it.
 Object.assign(I18N_ES, {
   "Every Attacker by Scenario": "Cada atacante por escenario",

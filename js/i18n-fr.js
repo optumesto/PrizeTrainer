@@ -3056,3 +3056,4 @@ Object.assign(I18N_MORE.fr.dict, {
   "No Energy cost": "Aucun coût en Énergie",
   "Cards that work together, which the grade found in the list.": "Cartes qui fonctionnent ensemble, trouvées par la note dans la liste.",
 });
+Object.assign(I18N_MORE.fr.dict, {"Rotated Cards Fixed": "Cartes sorties du format corrigées", "Guide Fixes": "Corrections des guides", "More Translations": "Plus de traductions"});
