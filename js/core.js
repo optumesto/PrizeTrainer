@@ -4422,11 +4422,10 @@ function g80Scen(id, base, N, isKey, isSup) {
   _g80Shuf.set(id, out);
   return out;
 }
-const G80_SC = ['Best Case', 'Slight Deviation', 'Catastrophic', 'No Supporter', 'Iono or Judge', 'Main Attacker Knocked Out'];
-// 3.6.28: Card Strength's setup speed counts the three prize scenarios as often as they come up, for 8 parts in 10,
-// and No Supporter and Main Attacker Knocked Out for 1 part each. Iono or Judge is shown but not counted: this early
-// it swaps a hand of cards you could not use yet for fresh ones, so in these games it speeds most lists up.
-const G80_XW = [0, 0, 0, 0.1, 0, 0.1];
+const G80_SC = ['Best Case', 'Slight Deviation', 'Catastrophic', 'No Supporter', 'Hand Disruption', 'Main Attacker Knocked Out'];
+// 3.6.28: Card Strength's setup speed counts the three prize scenarios as often as they come up, for 7 parts in 10,
+// and No Supporter, Hand Disruption and Main Attacker Knocked Out for 1 part each.
+const G80_XW = [0, 0, 0, 0.1, 0.1, 0.1];
 // 3.6.27: which cards are key is read from the games themselves: the main attacker is played on the plain deals,
 // and a card is key when its being prized costs that attacker at least 3 games in 100 on time (and clearly more
 // than chance). Up to 6, the costliest first. When none does, the attacker lines the grade names are used (roleKeys).
@@ -4538,8 +4537,8 @@ function g80Speed(deck, att, at, board, keep) {
   // Copies of each line piece in the list, counted once (3.6.27: g80All plays many attackers).
   const lineN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].line === s).length), wlN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].wl === s).length);
   // One game: true when the attack can be paid on turn T.
-  // 3.6.28: opt.dis is Iono or Judge played on you before your second turn (the game's number picks which, and seeds
-  // the shuffle, so every attacker meets the same one); opt.ko is the turn whose end the main attacker is Knocked Out.
+  // 3.6.28: opt.dis is hand disruption played on you before your second turn (the game's number picks which card, and
+  // seeds the shuffle, so every attacker meets the same one); opt.ko is the turn whose end the main attacker is Knocked Out.
   const play = (T, first, opt) => {
     const hand = Array.from(arr.slice(0, 7)), inPrize = Array.from(arr.slice(7, 13)), gone = [0, 0, 0];
     // 3.6.28: in Main Attacker Knocked Out, a second copy of the main attacker's line goes on the Bench and evolves
@@ -4601,11 +4600,30 @@ function g80Speed(deck, att, at, board, keep) {
         else if (bc(0) && !bk[1] && line.length === 3 && bget(1)) bk[1] = t; } };
     for (let t = 1; t <= T; t++) {
       curT = t;
-      // 3.6.28: Iono puts your hand on the bottom of your deck and you draw 6 (no prizes taken yet); Judge shuffles it in and you draw 4.
+      // 3.6.28: the hand disruption Standard decks play, before your second turn, a third of the games each. Judge: shuffle
+      // your hand in and draw 4. Unfair Stamp: shuffle it in and draw 2; it needs one of their Pokemon Knocked Out on your
+      // last turn, so it only comes when you go second, and going first those games are Judge. Xerosic's Machinations:
+      // discard down to 3 cards, keeping the 3 that help this attacker most.
       if (opt && opt.dis != null && t === 2) {
         const r2 = simRng((Math.imul(opt.dis + 1, 2654435761) ^ dH) >>> 0), sh = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r2() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
-        const iono = opt.dis % 2 === 0, h2 = sh(hand.filter(i => i >= 0)), rest = Array.from(D.slice(pos));
-        hand.length = 0; D = Int32Array.from(iono ? rest.concat(h2) : sh(rest.concat(h2))); pos = 0; lim = Math.min(D.length, 6 + 3 + 3 * G80_DRAW); draw(iono ? 6 : 4); }
+        const kd = opt.dis % 3 === 2 && first ? 0 : opt.dis % 3;
+        if (kd === 1) {
+          const sc = i => { if (i < 0) return 3; const k = K[i];
+            if (k.line >= 0) return !placed[k.line] ? (k.line === 0 ? 7 : 6) : 1;
+            if (k.candy) return top === 2 && !placed[2] ? 5 : 1;
+            if (k.find === 'any' || (k.find === 'basic' && !placed[0])) return 5;
+            if (k.draw) return 4;
+            if (k.en) return k.en.ts.some(x => ty.includes(x) || x === 'any') ? 3 : 2;
+            if (k.acc || k.ab || k.fetch) return 3;
+            return 1; };
+          const keepH = [];
+          while (keepH.length < 3 && hand.length) { let bj = 0, bv = -99;
+            hand.forEach((i, j) => { const v = sc(i) - 2 * keepH.filter(x => x === i).length; if (v > bv) { bv = v; bj = j; } });
+            keepH.push(hand.splice(bj, 1)[0]); }
+          hand.forEach(i => { if (i >= 0 && K[i].line >= 0) gone[K[i].line]++; });
+          hand.length = 0; keepH.forEach(i => hand.push(i)); }
+        else { const n = kd === 2 ? 2 : 4, h2 = hand.filter(i => i >= 0);
+          hand.length = 0; D = Int32Array.from(sh(Array.from(D.slice(pos)).concat(h2))); pos = 0; lim = Math.min(D.length, n + 3 + 3 * G80_DRAW); draw(n); } }
       // 3.6.28: the main attacker is Knocked Out on your opponent's turn: it goes to the discard pile with its line and
       // its Energy. Any other attacker loses its Energy too, since that Energy went on the main attacker.
       if (opt && opt.ko && t === opt.ko + 1) { units = [];
@@ -4669,7 +4687,7 @@ function g80Speed(deck, att, at, board, keep) {
     return r; }
   if (keep) {
     const base = g80Base(dsig, ids, isB), isKey = K.map(k => keep.key.has(k.ck)), sc = g80Scen(dsig + '#' + keep.ksig, base, N, isKey, isSup), T = keep.turn;
-    // 3.6.28: scenarios 4 (Iono or Judge) and 5 (Main Attacker Knocked Out, a backup ready 2 turns later) are played on the plain deals.
+    // 3.6.28: scenarios 4 (Hand Disruption) and 5 (Main Attacker Knocked Out, a backup ready 2 turns later) are played on the plain deals.
     const deals = sc.sh.concat([base, base]), turnOf = c => c === 5 ? keep.ko + 2 : T, optOf = (c, tr) => c === 4 ? { dis: tr } : c === 5 ? { ko: keep.ko, main: keep.main } : null;
     const bits = deals.map(() => [new Uint8Array(G80_SCN), new Uint8Array(G80_SCN)]), cnt = deals.map(() => [0, 0]);
     deals.forEach((sh, c) => { for (let tr = 0; tr < G80_SCN; tr++) { arr.set(sh.subarray(tr * N, (tr + 1) * N));
@@ -4873,7 +4891,7 @@ function renderOdds() {
       <p class="o-cc-note"><span>${all.byData ? 'Key cards, and the games in 100 a prized copy costs:' : 'No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:'}</span> <span data-no-tr>${all.key.map(k => esc(k.name) + (k.d != null ? ' ' + Math.round(100 * k.d) : '')).join(', ')}</span></p>
       <div class="g-sec-i">Bad starts and what your opponent does to you.</div>
       ${tbl([3, 4, 5])}
-      <p class="o-cc-note">Iono or Judge is each played in half the games. In Main Attacker Knocked Out, your main attacker and its Energy go to the discard pile on your opponent's turn after it is due, and this counts an attacker with its Energy 2 turns later. Card Strength's setup speed reads Whole Deck: the prize scenarios as often as they come up, for 8 parts in 10, and No Supporter and Main Attacker Knocked Out for 1 part each. Iono or Judge this early mostly swaps cards you could not use yet for fresh ones, so it is shown but not counted.</p></div>`;
+      <p class="o-cc-note">Hand Disruption is Judge, Xerosic's Machinations or Unfair Stamp, each in a third of the games. Unfair Stamp needs a Knock Out first, so it only comes when you go second, and going first those games are Judge. In Main Attacker Knocked Out, your main attacker and its Energy go to the discard pile on your opponent's turn after it is due, and this counts an attacker with its Energy 2 turns later. Card Strength's setup speed reads Whole Deck: the prize scenarios as often as they come up, for 7 parts in 10, and No Supporter, Hand Disruption and Main Attacker Knocked Out for 1 part each.</p></div>`;
   }
 
   if (lineOk) {
