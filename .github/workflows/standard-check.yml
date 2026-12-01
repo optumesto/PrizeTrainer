@@ -1,0 +1,24 @@
+# Standard check: fails when any guide, mode, tip, note or app string in any of the 6 languages
+# names a card that is not legal in Standard now (tests/standard-check.mjs). Runs on every push
+# and pull request, and from the Actions tab. Takes about 15 seconds and needs nothing installed.
+name: Standard check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: No cards outside Standard
+        run: node tests/standard-check.mjs

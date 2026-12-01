@@ -62,6 +62,12 @@ jobs:
         continue-on-error: true
         run: node build-cards.mjs cards.json data.json
 
+      - name: Add newly rotated cards to rotated-cards.json
+        if: ${{ !inputs.cards_only && !inputs.slow }}
+        # Names that just left cards.json go on the list tests/standard-check.mjs reads.
+        continue-on-error: true
+        run: node rotated-cards.mjs rotated-cards.json cards.json
+
       - name: Check card facts
         if: ${{ !inputs.cards_only && !inputs.slow }}
         # A failed check never blocks the refresh; card-check.md says what happened.
@@ -130,7 +136,7 @@ jobs:
 
       - name: Commit if it changed
         run: |
-          FILES="top-lists.json .github/top-lists-cache.json data.json builder.json cards.json prints.json card-check.md matchups.json .github/matchups-cache.json meta-cards.json .github/cards-cache.json sitemap.xml grade-results.md accuracy.json how-grading-works.html js/v83-watch-out.js index.html"
+          FILES="top-lists.json .github/top-lists-cache.json data.json builder.json cards.json rotated-cards.json prints.json card-check.md matchups.json .github/matchups-cache.json meta-cards.json .github/cards-cache.json sitemap.xml grade-results.md accuracy.json how-grading-works.html js/v83-watch-out.js index.html"
           if git diff --quiet -- $FILES && [ -z "$(git ls-files --others --exclude-standard $FILES)" ]; then
             echo "No change this week."
             exit 0
@@ -142,3 +148,8 @@ jobs:
           # Someone may have pushed while the job ran; put this commit on top first.
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
+
+      - name: Standard check
+        # Runs after the commit, so new data is never held back. It turns this run red when a guide,
+        # mode or tip names a card that is no longer legal (for example on rotation day), and lists each one.
+        run: node tests/standard-check.mjs

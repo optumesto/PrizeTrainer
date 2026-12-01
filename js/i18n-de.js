@@ -471,7 +471,7 @@ I18N_MORE.de = {
     'Read the grade': 'Lies die Note',
     'Tap a deck to open its grade. Fix first lists what costs you the most, and Rotation shows which cards leave Standard next.': 'Tippe auf ein Deck, um seine Note zu öffnen. Zuerst beheben zeigt, was dich am meisten kostet, und Rotation zeigt, welche Karten als Nächstes das Standardformat verlassen.',
     'Check the odds': 'Prüfe die Chancen',
-    'Odds answers your own question, like Arven and a Ball by turn 2, and shows your opening Basics.': 'Chancen beantwortet deine eigene Frage, etwa Arven und ein Ball bis Zug 2, und zeigt deine Basis-Pokémon zum Start.',
+    'Odds answers your own question, like Lillie\'s Determination and a Ball by turn 2, and shows your opening Basics.': 'Chancen beantwortet deine eigene Frage, etwa Lillie\'s Determination und ein Ball bis Zug 2, und zeigt deine Basis-Pokémon zum Start.',
     'Practice': 'Üben',
     'Learn': 'Lernen',
     'Prizes on a deck starts a prize game: six cards go face down and you name them. The Hand, Drills and Notes tabs hold opening hands, goldfish turns, drills and matchup notes.': 'Preiskarten an einem Deck startet ein Preiskartenspiel: Sechs Karten liegen verdeckt und du nennst sie. Die Tabs Hand, Übungen und Notizen enthalten Starthände, Goldfish-Züge, Übungen und Matchup-Notizen.',

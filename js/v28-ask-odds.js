@@ -1,7 +1,7 @@
 
 // ═══════════ v28: Ask the odds (Odds tab) ═══════════
-// A question you build yourself: "at least 1 Arven, and 1 Ultra Ball or Nest
-// Ball, by my turn 2". Exact counting, not shuffles, for this exact list:
+// A question you build yourself: "at least 1 Lillie's Determination, and 1 Ultra Ball or
+// Buddy-Buddy Poffin, by my turn 2". Exact counting, not shuffles, for this exact list:
 // an opening 7 with no Basic is redrawn (so only hands you keep count), the
 // six prizes come from the 53 cards left, and each turn draws one card
 // (both players draw on their first turn). Prizes do not change what you
@@ -380,7 +380,7 @@ function olOpenPick(i) {
 function olModeHint() {
   return _olPick && _olPick.all
     ? `Every card you tick has to be there (Rare Candy and Ultra Ball). Up to ${Math.max(1, _olPick.room)} cards this way.`
-    : 'Any one of the cards you tick counts (Ultra Ball or Nest Ball). For an Energy and a draw card on top, add another card after this.';
+    : 'Any one of the cards you tick counts (Ultra Ball or Buddy-Buddy Poffin). For an Energy and a draw card on top, add another card after this.';
 }
 function olSetMode(all) {
   if (!_olPick) return;
