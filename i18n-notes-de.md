@@ -11,7 +11,7 @@ Settled in the 3.0.2 audit (checked against German card text on Limitless TCG's 
 - "Erster" / "Zweiter" (going first or second) use the generic masculine, as German game texts usually do. Fine, or should it be neutral?
 - Loan words kept in English: Goldfish, Toolbox, Matchup, Match, Flex, Checks, Upgrades, Credits, Regionals, Byes, Best of Three. Is "Checks" (deck builder tab) better as "Prüfung"?
 - Guess is `Tipp` (noun) and `Raten` (the button); a tap is `Fingertipp`. Puzzle "plays" are `Aktionen`. Turn abbreviations are `Z1` to `Z4`.
-- Numbers keep the English dot and comma ("8.3", "1,597 Spiele"); German would write "8,3" and "1.597". This is an app wide convention.
+- Numbers show in German form ("8,3", "1.597 Spiele", "56 %"); the check fails on one left in English form.
 
 ## Needs a change outside js/i18n-de.js
 

@@ -18,4 +18,4 @@ Still open:
 - "Ronde" for a tournament round, "Au meilleur des 3" for best of three (players also say "BO3").
 - "Vérif. d'accès" for Reach check ("can you still get it?" before the reveal): is there a clearer short name?
 - "Enregistrer comme nouveau" (Save as new) is long for a button; no shorter natural wording found.
-- Percentages keep the English style (48.2%, no space, decimal point), the same convention as Spanish and Portuguese.
+- Numbers and percentages show in French form (48,2 %, 1 597); the check fails on one left in English form.

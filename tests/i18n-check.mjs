@@ -1,5 +1,6 @@
 // i18n check: loads index.html in jsdom (like tests/grade-check.mjs and puzzle/test/screen.cjs),
-// switches to Spanish and then Portuguese, draws the main screens and a graded starter deck, and
+// switches to Spanish, Portuguese, French, German and Italian in turn, draws the screens in SCREENS
+// and a graded starter deck, and
 //   - fails when a JS error is thrown, in any language,
 //   - fails when a dictionary key in js/i18n.js is a card, attack, Ability, set or deck name,
 //   - fails when a text node that shows a card or deck name got changed,
@@ -8,8 +9,10 @@
 //     made only of card, attack and Ability names (with counts, "x2", "vs"), the proper names in
 //     KEEP_NAMES, and text inside the CARD_TEXT blocks that names a card, attack or Ability.
 //     Elements marked data-no-tr or listed in I18N_SKIP are never looked at.
+//   - fails when a number on screen keeps the English form (51.8, 5,885, or 52% where the
+//     language writes 52 %).
 //
-//   node tests/i18n-check.mjs              the check (Spanish, then Portuguese), with a short report per screen
+//   node tests/i18n-check.mjs              the check (es, pt, fr, de, it), with a short report per screen
 //   node tests/i18n-check.mjs --dump       every English string still showing, per screen, kept ones marked
 //   node tests/i18n-check.mjs --lang=es    one language only
 //   node tests/i18n-check.mjs --show=grade every text a screen shows (screens whose name starts with it)

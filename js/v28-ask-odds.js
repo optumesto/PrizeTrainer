@@ -304,14 +304,14 @@ function olSectionHTML(deck) {
       <div class="ol-tune-row">${R.tune.opts.map(o => `<div class="ol-tune-c${o.d === 0 ? ' now' : ''}"><div class="ol-tq">${o.q}</div><div class="ol-tp">${olPct(o.p)}</div><div class="ol-td">${o.d === 0 ? 'Now' : olDelta(o.p, p)}</div></div>`).join('')}</div></div>`;
   }
   if (!anyRead) h += `<div class="ol-note">No card data yet, so mulligans are not taken out. Open Edit deck and save it to read the cards.</div>`;
-  else if (!anyBasic) h += `<div class="ol-note">No Basic Pokemon was read in this list, so every opening hand counts.</div>`;
+  else if (!anyBasic) h += `<div class="ol-note">No Basic Pokémon was read in this list, so every opening hand counts.</div>`;
   h += `<div class="ol-note">Raw draws only: search and draw cards are not played out, so a real game lands at or above these numbers.</div>`;
   h += `</div>`;
 
   const O = anyBasic ? olOpening(groups) : null;
   if (O) {
     h += `<div class="g-sec"><div class="g-sec-t">Opening Basics</div>
-      <div class="g-sec-i">How many Basic Pokemon your kept opening hand holds (${O.B} in the list), and how often each one is there for the Active Spot.</div>
+      <div class="g-sec-i">How many Basic Pokémon your kept opening hand holds (${O.B} in the list), and how often each one is there for the Active Spot.</div>
       <div class="ol-dist">${[1, 2, 3, 4].map(b => `<div class="ol-dc"><div class="ol-dl">${b === 4 ? '4+' : b}</div><div class="ol-db"><i style="height:${Math.round(O.dist[b] * 100)}%"></i></div><div class="ol-dp">${olPct(O.dist[b])}</div></div>`).join('')}</div>
       <div class="o-table-wrap"><table class="o-table"><thead><tr><th>Basic</th><th>Copies</th><th>In opening hand</th></tr></thead><tbody>
       ${O.per.map(x => `<tr><td>${esc(x.name)}</td><td class="o-qty">${x.qty}</td><td><span class="o-any"><span class="o-bar"><i style="width:${Math.min(100, x.p * 100)}%"></i></span>${olPct(x.p)}</span></td></tr>`).join('')}
@@ -347,10 +347,10 @@ function olOpenPick(i) {
   _olPick.room = OL_MAX_LINES - olLines(_olState.rows.filter((r, j) => j !== i)).length;
   const used = new Set();
   _olState.rows.forEach((r, j) => { if (j !== i) r.keys.forEach(k => used.add(k)); });
-  const sec = [['pokemon', 'Pokemon'], ['trainer', 'Trainers'], ['energy', 'Energy']];
+  const sec = [['pokemon', 'Pokémon'], ['trainer', 'Trainers'], ['energy', 'Energy']];
   const kindOf = g => sec.some(s => s[0] === g.kind) ? g.kind : 'trainer';
   const quick = [
-    ['basic', 'Basic Pokemon', g => g.basic],
+    ['basic', 'Basic Pokémon', g => g.basic],
     ['draw', 'Draw cards', g => g.draw],
     ['search', 'Search cards', g => g.sBasic || g.sAny || g.sItem],
   ].filter(q => groups.some(g => q[2](g) && !used.has(g.key)));
@@ -379,12 +379,12 @@ function olOpenPick(i) {
 }
 function olModeHint() {
   return _olPick && _olPick.all
-    ? `Every card you tick has to be there (Rare Candy and Ultra Ball). Up to ${Math.max(1, _olPick.room)} cards this way.`
+    ? `Every card you tick has to be there (Rare Candy and Ultra Ball). Up to ${Math.max(1, _olPick.room)} card${Math.max(1, _olPick.room) === 1 ? '' : 's'} this way.`
     : 'Any one of the cards you tick counts (Ultra Ball or Buddy-Buddy Poffin). For an Energy and a draw card on top, add another card after this.';
 }
 function olSetMode(all) {
   if (!_olPick) return;
-  if (all && _olPick.keys.size > _olPick.room) { showToast(`Every one (and) takes up to ${_olPick.room} cards here. Untick some first.`); return; }
+  if (all && _olPick.keys.size > _olPick.room) { showToast(`Every one (and) takes up to ${_olPick.room} card${_olPick.room === 1 ? '' : 's'} here. Untick some first.`); return; }
   _olPick.all = all;
   document.querySelectorAll('.ol-mode .mode-opt').forEach(el => el.classList.toggle('active', (el.getAttribute('data-m') === 'and') === all));
   const hint = document.getElementById('ol-mode-i'); if (hint) hint.textContent = olModeHint();
@@ -392,7 +392,7 @@ function olSetMode(all) {
 function olToggle(cb) {
   if (!_olPick) return;
   const k = cb.getAttribute('data-key');
-  if (cb.checked && _olPick.all && _olPick.keys.size >= _olPick.room) { cb.checked = false; showToast(`Every one (and) takes up to ${_olPick.room} cards here.`); return; }
+  if (cb.checked && _olPick.all && _olPick.keys.size >= _olPick.room) { cb.checked = false; showToast(`Every one (and) takes up to ${_olPick.room} card${_olPick.room === 1 ? '' : 's'} here.`); return; }
   if (cb.checked) _olPick.keys.add(k); else _olPick.keys.delete(k);
 }
 function olQuick(n) {

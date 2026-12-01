@@ -314,7 +314,7 @@ function mv41Banner() {
   el.setAttribute('role', 'region');
   el.setAttribute('aria-label', 'RdyDeck has moved');
   el.innerHTML = `<p class="mv41-t">RdyDeck has moved to rdydeck.com.</p>
-    <p class="mv41-p">Your ${n} saved deck${n === 1 ? '' : 's'} stay here until you move them. One tap brings them along.</p>
+    <p class="mv41-p">Your ${n} saved deck${n === 1 ? ' stays' : 's stay'} here until you move ${n === 1 ? 'it' : 'them'}. One tap brings ${n === 1 ? 'it' : 'them'} along.</p>
     <div class="mv41-btns">
       <button class="btn btn-primary" onclick="mv41Move(this)">Move my decks</button>
       <a class="btn" href="${MV41_HOME}">Go to rdydeck.com</a>
