@@ -2867,3 +2867,21 @@ Object.assign(I18N_MORE.it.dict, {"Hydrapple Damage Fixed": "Danni di Hydrapple 
 Object.assign(I18N_MORE.it.dict, {"Sparring Rules Fixed": "Regole dello Sparring corrette", "Sparring Decks Fixed": "Mazzi dello Sparring corretti", "5 New Deck Guides": "5 nuove guide ai mazzi"});
 Object.assign(I18N_MORE.it.dict, {"Stage 2 Setup Speed Counts Turn 3": "La velocità di preparazione delle Fase 2 conta il turno 3"});
 Object.assign(I18N_MORE.it.dict, {"Sparring Layout for Desktop": "Layout dello Sparring per desktop"});
+
+// 3.6.28: Odds tab, Every Attacker by Scenario, and the setup speed line that reads it.
+Object.assign(I18N_MORE.it.dict, {
+  "Every Attacker by Scenario": "Ogni attaccante per scenario",
+  "How often each attacker is in play with the Energy for its attack on time, going first / going second, out of 100 games.": "Quanto spesso ogni attaccante è in gioco in tempo con l'Energia per il suo attacco, per primo / per secondo, su 100 partite.",
+  "Best Case": "Caso migliore", "Slight Deviation": "Lieve deviazione", "Catastrophic": "Catastrofico",
+  "No key card prized": "Nessuna carta chiave nei Premi", "1 key card prized": "1 carta chiave nei Premi", "2 or more key cards prized": "2 o più carte chiave nei Premi",
+  "Whole Deck": "Mazzo intero",
+  "On time is your second turn, or your third for a Stage 2. Whole Deck counts each game by the hardest hitter ready on time, so a weaker attacker counts for part of a game. Card Strength's setup speed reads Whole Deck, with each scenario counted as often as it comes up.": "In tempo vuol dire entro il tuo secondo turno, o il terzo per una Fase 2. Mazzo intero conta ogni partita in base all'attaccante più forte pronto in tempo, quindi un attaccante più debole conta per una parte di partita. La velocità di preparazione della Forza delle carte legge Mazzo intero, contando ogni scenario tanto spesso quanto capita.",
+  "* Also needs more than Energy for full damage, which this does not count.": "* Per il danno pieno gli serve anche altro oltre all'Energia, e questo non lo conta.",
+  "Key cards, and the games in 100 a prized copy costs:": "Carte chiave, e le partite su 100 che costa una copia nei Premi:",
+  "No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:": "Nessuna carta costa 3 partite su 100 quando è nei Premi, quindi le carte chiave sono le linee di attaccanti:",
+});
+I18N_MORE.it.pat.unshift(
+  [/^(<1|>99|\d+) of 100 games$/, (m, n) => n + ' su 100 partite'],
+  [/^, by turn (\d)$/, (m, n) => ', entro il turno ' + n],
+  [/^Counting every attacker in the list, the deck has one ready on time in (\S+%) of games, a weaker one counting for part of a game, so it is (as quick to set up as any list|quick to set up)\.$/, (m, t, q) => "Contando ogni attaccante della lista, il mazzo ne ha uno pronto in tempo " + itI18nNum('nel', t) + " delle partite, con uno più debole che conta per una parte di partita, quindi " + (q === 'quick to set up' ? 'si prepara in fretta' : 'si prepara in fretta come qualsiasi lista') + '.'],
+);

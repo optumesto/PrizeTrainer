@@ -397,8 +397,9 @@ function g67PowWhy(R) {
   const f = R.via.findings, of = k => f.filter(x => (G67_PART.find(([, re]) => re.test(x.t)) || [])[0] === k).map(x => x.t);
   const one = a => a.length ? a.slice(0, 2).join('; ') + '.' : '';
   const sp = P.speed, pc = x => Math.round(100 * x) + '%';
+  // 3.6.27: setup speed reads every attacker (g80All), so the line says so; the Odds tab has the table.
   const clockTxt = sp && sp.used
-    ? `${gCap(sp.name)} is in play with ${sp.n === 1 ? 'the 1 Energy' : `the ${sp.n} Energy`} ${sp.atk} needs${sp.board > 1 ? `, with ${sp.board} Pokemon in play,` : ''} by your second turn in ${pc(sp.t2)} of games and by your third in ${pc(sp.t3)}, from shuffles of this list, so it is ${P.clock >= 0.995 ? 'as quick to set up as any list' : 'quick to set up'}.`
+    ? `Counting every attacker in the list, the deck has one ready on time in ${pc(sp.t)} of games, a weaker one counting for part of a game, so it is ${P.clock >= 0.995 ? 'as quick to set up as any list' : 'quick to set up'}.`
     : one(of('clock')) || (P.stage2 ? '' : 'No Stage 2 line to wait on, which is the usual mark for a deck of Basics and Stage 1s.');
   return [
     // 3.3.3 (Muse 3.3.2 retest): the revival credit (Gengar's Netherworld Gate) is its own line in the breakdown.

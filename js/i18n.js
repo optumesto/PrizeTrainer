@@ -6876,6 +6876,34 @@ Object.assign(I18N_ES, {"Stage 2 Setup Speed Counts Turn 3": "La velocidad de pr
 Object.assign(I18N_PT, {"Stage 2 Setup Speed Counts Turn 3": "Velocidade de montagem de Estágio 2 conta o turno 3"});
 Object.assign(I18N_ES, {"Sparring Layout for Desktop": "Diseño de Sparring para escritorio"});
 Object.assign(I18N_PT, {"Sparring Layout for Desktop": "Layout do Sparring para computador"});
+// 3.6.28: Odds tab, Every Attacker by Scenario, and the setup speed line that reads it.
+Object.assign(I18N_ES, {
+  "Every Attacker by Scenario": "Cada atacante por escenario",
+  "How often each attacker is in play with the Energy for its attack on time, going first / going second, out of 100 games.": "Con qué frecuencia cada atacante está en juego a tiempo con la Energía para su ataque, yendo primero / yendo segundo, de cada 100 partidas.",
+  "Best Case": "Mejor caso", "Slight Deviation": "Desviación leve", "Catastrophic": "Catastrófico",
+  "No key card prized": "Ninguna carta clave en Premios", "1 key card prized": "1 carta clave en Premios", "2 or more key cards prized": "2 o más cartas clave en Premios",
+  "Whole Deck": "Baraja completa",
+  "On time is your second turn, or your third for a Stage 2. Whole Deck counts each game by the hardest hitter ready on time, so a weaker attacker counts for part of a game. Card Strength's setup speed reads Whole Deck, with each scenario counted as often as it comes up.": "A tiempo es tu segundo turno, o el tercero para un Fase 2. Baraja completa cuenta cada partida por el atacante que más pega listo a tiempo, así que un atacante más débil cuenta como parte de una partida. La velocidad de preparación de la Fuerza de las cartas lee Baraja completa, con cada escenario contado tantas veces como ocurre.",
+  "* Also needs more than Energy for full damage, which this does not count.": "* Para hacer todo su daño también necesita algo más que Energía, y esto no lo cuenta.",
+  "Key cards, and the games in 100 a prized copy costs:": "Cartas clave, y las partidas de cada 100 que cuesta una copia en Premios:",
+  "No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:": "Ninguna carta cuesta 3 partidas de cada 100 cuando está en Premios, así que las cartas clave son las líneas de atacantes:",
+});
+Object.assign(I18N_PT, {
+  "Every Attacker by Scenario": "Cada atacante por cenário",
+  "How often each attacker is in play with the Energy for its attack on time, going first / going second, out of 100 games.": "Com que frequência cada atacante está em jogo a tempo com a Energia para o ataque, jogando primeiro / jogando segundo, em 100 partidas.",
+  "Best Case": "Melhor caso", "Slight Deviation": "Pequeno desvio", "Catastrophic": "Catastrófico",
+  "No key card prized": "Nenhuma carta-chave nos Prêmios", "1 key card prized": "1 carta-chave nos Prêmios", "2 or more key cards prized": "2 ou mais cartas-chave nos Prêmios",
+  "Whole Deck": "Deck inteiro",
+  "On time is your second turn, or your third for a Stage 2. Whole Deck counts each game by the hardest hitter ready on time, so a weaker attacker counts for part of a game. Card Strength's setup speed reads Whole Deck, with each scenario counted as often as it comes up.": "A tempo é o seu segundo turno, ou o terceiro para um Estágio 2. Deck inteiro conta cada partida pelo atacante que bate mais forte pronto a tempo, então um atacante mais fraco conta como parte de uma partida. A velocidade de montagem da Força das cartas lê o Deck inteiro, com cada cenário contado tantas vezes quanto acontece.",
+  "* Also needs more than Energy for full damage, which this does not count.": "* Para o dano total também precisa de mais do que Energia, o que isto não conta.",
+  "Key cards, and the games in 100 a prized copy costs:": "Cartas-chave, e as partidas em 100 que uma cópia nos Prêmios custa:",
+  "No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:": "Nenhuma carta custa 3 partidas em 100 quando está nos Prêmios, então as cartas-chave são as linhas de atacantes:",
+});
+I18N_PAT.unshift(
+  [/^(<1|>99|\d+) of 100 games$/, '$1 de 100 partidas', '$1 em 100 partidas'],
+  [/^, by turn (\d)$/, ', para el turno $1', ', até o turno $1'],
+  [/^Counting every attacker in the list, the deck has one ready on time in (\S+%) of games, a weaker one counting for part of a game, so it is (as quick to set up as any list|quick to set up)\.$/, (m, t, q) => 'Contando cada atacante de la lista, la baraja tiene uno listo a tiempo en el ' + t + ' de las partidas, con uno más débil contando como parte de una partida, así que ' + (q === 'quick to set up' ? 'se prepara rápido' : 'se prepara tan rápido como cualquier lista') + '.', (m, t, q) => 'Contando cada atacante da lista, o deck tem um pronto a tempo em ' + t + ' das partidas, com um mais fraco contando como parte de uma partida, então ' + (q === 'quick to set up' ? 'monta rápido' : 'monta tão rápido quanto qualquer lista') + '.'],
+);
 const rdI18n = (function () {
   const DICT = { es: I18N_ES, pt: I18N_PT };
   const PAT = { es: I18N_PAT.map(p => [p[0], p[1]]), pt: I18N_PAT.map(p => [p[0], p[2]]) };
@@ -7161,6 +7189,7 @@ const rdI18n = (function () {
   if (typeof a === 'function') window.alert = function (m) { return a.call(window, rdI18n.t(m)); };
 })();
 
+
 // ── Settings: a Language row under Theme ──
 function i18nPick(lang) {
   rdI18n.set(lang, true);
@@ -7205,3 +7234,4 @@ function i18nPageGo(lang) {
 
 window.rdI18n = rdI18n;
 rdI18n.set(rdI18n.pick(), false);
+

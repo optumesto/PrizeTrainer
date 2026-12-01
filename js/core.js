@@ -2467,17 +2467,31 @@ function gViability(deck, coh, main) {
   // and 2.6.7 lets the fastest lists go on to a 10 (g80Clock). When that reads faster than the rules above, it
   // sets the score; it never lowers it. The rules alone still top out at 9.5: only a measured fast setup gets a 10.
   let speed=null;
+  // 3.6.27 (Mason, 1 Dec 2026: "we need to grade/rank everything that a deck has, in different scenrios"):
+  // setup speed reads every attacker in the list, not only the hardest hitter (g80All). Each game counts the
+  // hardest hitter that is ready on time, as a share of the best hit, so a toolbox needs no board of its own.
+  // Games are sorted into Best Case, Slight Deviation and Catastrophic by how many key cards are prized: the main
+  // attacker's line, other attackers run 2 or more deep that hit for half the best, draw engines run 2 or more
+  // deep, and Rare Candy when a key line is a Stage 2. The grade reads every game as it comes (each scenario
+  // weighs as often as it happens). This is Power, so it moves Card Strength only.
   if (bestR && best > 0) { try {
-    const { cw, at }=g80Row(deck, bestR);
-    // 2.6.7: a toolbox deck is set up with a board, one Pokemon in play for each attacker it picks from (5 or 6).
-    const board=tb.length>=4 ? Math.min(6, 1+tb.length) : 1;
-    const sp=at&&!at.need?g80Speed(deck, cw, at, board):null;
-    // 3.6.26 (Mason, 30 Nov 2026: "we have 2 grades for a reason"): a Stage 2 attacker is on time when it attacks
-    // on your third turn, so its setup speed reads the better of turn 2 and turn 3. This is Power, so it moves
-    // Card Strength only; Tournament Strength still comes from event results alone.
-    if (sp) { const v=g80Clock(cw.stage==='stage2'?Math.max(sp.t2, sp.t3||0):sp.t2);
-      speed={ ...sp, name:bestR.name, atk:at.name, n:(at.cost||[]).length, v, board, used:v>clockScore+0.005 };
-      if (speed.used) clockScore=Math.min(1, v); } } catch (_) {} }
+    const bw = effC(bestR) || 1, seen = new Map();
+    reach.forEach(r => { const k = r.name.toLowerCase(); if (!seen.has(k) || effC(r) > effC(seen.get(k))) seen.set(k, r); });
+    const mr = mainR || bestR;
+    const rows = [...seen.values()].map(r => ({ r, w: Math.max(0, Math.min(1, effC(r) / bw)), main: r.name === mr.name }));
+    const gk = k => gtNorm(normalizeCardName(k || ''));
+    const lineOf = c => { const ks = [c.key]; for (let x = c, g = 0; x && x.from && x.stage !== 'basic' && g < 3; g++) {
+      const m = deck.find(y => y.card && gk(y.card.key) === gk(x.from)); if (!m) break; ks.push(m.card.key); x = m.card; } return ks; };
+    const keyK = new Set(); let keyS2 = false;
+    rows.forEach(x => { const c = cardOf(x.r); if (!c) return;
+      if (x.main || (!sideSup(x.r) && x.w >= 0.5 && qtyK(c.key) >= 2)) { lineOf(c).forEach(k => keyK.add(k)); if (c.stage === 'stage2') keyS2 = true; } });
+    engs.forEach(e => { if (qtyK(e.card.key) >= 2) lineOf(e.card).forEach(k => keyK.add(k)); });
+    if (keyS2) deck.forEach(e => { if (e.card && (e.card.provides || []).includes('evolution_access')) keyK.add(e.card.key); });
+    const all = g80All(deck, rows, [...keyK]);
+    if (all) { const t = (all.deck.all.f + all.deck.all.s) / 2, v = g80Clock(t);
+      const mrow = all.rows.find(o => o.main) || all.rows[0];
+      speed = { ...all, name: mrow.name, atk: mrow.atk, t, v, used: v > clockScore + 0.005 };
+      if (speed.used) clockScore = Math.min(1, v); } } catch (_) {} }
   const score=gClamp(0.5*closeScore+0.3*prizeScore+0.2*clockScore,0,1);
   // v67: the three parts, kept for the note on why Power is what it is.
   const parts = { close:closeScore, prize:prizeScore, clock:clockScore, stage2, eff, ce:ceS, strat, multiN, pkN, engQ, speed, back:ctl?null:back333 };
@@ -4319,7 +4333,7 @@ function g80Clock(t2) {
   const t = Math.max(0, t2 || 0);
   return t <= 0.5 ? 0.7 + 0.25 * t / 0.5 : Math.min(1, 0.95 + 0.05 * (t - 0.5) / (G80_TOP - 0.5));
 }
-const _g80Cache = new Map();
+const _g80Cache = new Map(), _g80Shuf = new Map(), G80_SCN = 1000, G80_BASE = 2000;
 // 3.6.27: the card and the attack a reach row is measured on: its own attack, or the one it copies
 // (from a Benched Pokemon, or another Pokemon's attack it uses).
 function g80Row(deck, r) {
@@ -4350,11 +4364,100 @@ function g80MainSpeed(R) {
   return sp ? Object.assign({}, sp, { name: r.name, atk: at.name, need, stage: cw.stage }) : null;
 }
 
-function g80Speed(deck, att, at, board) {
+// 3.6.27 (Mason, 1 Dec 2026: "we need to grade/rank everything that a deck has, in different scenrios" and
+// "We go for typical situations, like the: Best Case, Slight Deviation (important card prized), Catastrophic
+// (2 or more important cards prized)"): every attacker is played out on the same shuffles (g80Speed keep), and
+// each game is sorted by how many key cards went to the prizes: none is Best Case, one is Slight Deviation, two
+// or more is Catastrophic. An attacker is on time on your second turn, or your third for a Stage 2 (3.6.26).
+// The whole deck counts each game by the hardest hitter that is ready on time (w, its hit against the best one),
+// so a weaker attacker counts for part of a game.
+// 3.6.27: the list's own deals, made once and shared by every attacker: each is dealt as a real game (a hand with
+// no Basic is reshuffled). G80_BASE of them read which cards hurt most when prized (g80All); the first G80_SCN are
+// the games the three scenarios start from.
+function g80Base(dsig, ids, isB) {
+  const id = dsig + '#base';
+  if (_g80Shuf.has(id)) return _g80Shuf.get(id);
+  const N = ids.length, w = Int32Array.from(ids), sh = new Int16Array(G80_BASE * N);
+  let h = 2166136261; for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); }
+  const rng = simRng(h >>> 0);
+  for (let tr = 0; tr < G80_BASE; tr++) {
+    for (let m = 0; m < 50; m++) {
+      for (let i = 0; i < N - 1; i++) { const j = i + Math.floor(rng() * (N - i)); const x = w[i]; w[i] = w[j]; w[j] = x; }
+      let ok = false; for (let i = 0; i < 7; i++) if (isB[w[i]]) { ok = true; break; }
+      if (ok) break; }
+    sh.set(w, tr * N); }
+  if (_g80Shuf.size > 60) _g80Shuf.clear();
+  _g80Shuf.set(id, sh);
+  return sh;
+}
+// 3.6.27: the three scenarios on those deals. Best Case moves every key card out of the prizes, Slight Deviation then
+// puts 1 key card there and Catastrophic 2 (the same card twice, or two cards), each swapped with a card from the
+// deck (never the hand). The key card is picked first, each one as likely as the next, then one of its copies, so a
+// 1 or 2 copy piece is prized as often as a 4 copy one. n is how often each comes up in a plain deal (none, one, two
+// or more key cards prized), for the grade's weighting.
+function g80Scen(id, base, N, isKey) {
+  if (_g80Shuf.has(id)) return _g80Shuf.get(id);
+  const sh = [0, 1, 2].map(() => new Int16Array(G80_SCN * N)), nn = [0, 0, 0];
+  let h = 2166136261; for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); }
+  const rng = simRng(h >>> 0), pick = a => a[Math.floor(rng() * a.length)], a = new Int32Array(N);
+  for (let tr = 0; tr < G80_BASE; tr++) {
+    let kp = 0; for (let i = 7; i < 13; i++) if (isKey[base[tr * N + i]]) kp++; nn[kp > 2 ? 2 : kp]++; }
+  for (let tr = 0; tr < G80_SCN; tr++) [0, 1, 2].forEach(c => { a.set(base.subarray(tr * N, (tr + 1) * N));
+    const sw = (x, y) => { const t = a[x]; a[x] = a[y]; a[y] = t; };
+    for (let p = 7; p < 13; p++) if (isKey[a[p]]) { const o = []; for (let j = 13; j < N; j++) if (!isKey[a[j]]) o.push(j); if (o.length) sw(p, pick(o)); }
+    for (let q = 0; q < c; q++) { const ks = new Map(), ps = [];
+      for (let j = 13; j < N; j++) if (isKey[a[j]]) { if (!ks.has(a[j])) ks.set(a[j], []); ks.get(a[j]).push(j); }
+      for (let p = 7; p < 13; p++) if (!isKey[a[p]]) ps.push(p);
+      if (!ks.size || !ps.length) break; sw(pick(ps), pick(pick([...ks.values()]))); }
+    sh[c].set(a, tr * N); });
+  const out = { sh, n: nn.map(v => v / G80_BASE) };
+  if (_g80Shuf.size > 60) _g80Shuf.clear();
+  _g80Shuf.set(id, out);
+  return out;
+}
+const G80_SC = ['Best Case', 'Slight Deviation', 'Catastrophic'];
+// 3.6.27: which cards are key is read from the games themselves: the main attacker is played on the plain deals,
+// and a card is key when its being prized costs that attacker at least 3 games in 100 on time (and clearly more
+// than chance). Up to 6, the costliest first. When none does, the attacker lines the grade names are used (roleKeys).
+function g80All(deck, rows, roleKeys) {
+  const E = deck.filter(e => e.card), out = [];
+  const pre = rows.map(x => { const { cw, at } = g80Row(deck, x.r); return cw && at ? { x, cw, at, turn: cw.stage === 'stage2' ? 3 : 2 } : null; }).filter(Boolean);
+  if (!pre.length) return null;
+  const m0 = pre.find(o => o.x.main) || pre[0];
+  const nat = g80Speed(deck, m0.cw, m0.at, 1, { turn: m0.turn, nat: true });
+  if (!nat || !nat.bits) return null;
+  const N = nat.N, base = nat.base, imp = [];
+  E.forEach((e, k) => { let a = 0, an = 0, b = 0, bn = 0;
+    for (let tr = 0; tr < G80_BASE; tr++) { let pz = false; for (let i = 7; i < 13; i++) if (base[tr * N + i] === k) { pz = true; break; }
+      const v = (nat.bits[0][tr] + nat.bits[1][tr]) / 2; if (pz) { a += v; an++; } else { b += v; bn++; } }
+    if (an < 20 || !bn) return;
+    const pa = a / an, pb = b / bn, d = pb - pa, se = Math.sqrt(Math.max(0.01, pa * (1 - pa)) / an + Math.max(0.01, pb * (1 - pb)) / bn);
+    if (d >= 0.03 && d >= 2 * se) imp.push({ k, d, name: e.name, key: e.card.key }); });
+  imp.sort((p, q) => q.d - p.d);
+  const pickd = imp.slice(0, 6), byData = pickd.length > 0;
+  const key = new Set(byData ? pickd.map(x => x.key) : (roleKeys || [])), ksig = [...key].sort().join(',');
+  pre.forEach(o => { const sp = g80Speed(deck, o.cw, o.at, 1, { turn: o.turn, key, ksig }); if (!sp || !sp.bits) return;
+    out.push({ name: o.x.r.name, atk: o.at.name, main: !!o.x.main, w: o.x.w, stage: o.cw.stage, need: !!o.at.need, turn: o.turn, sp }); });
+  if (!out.length) return null;
+  const n = out[0].sp.n, wt = (v, k) => v.reduce((t, x, c) => t + n[c] * x[k], 0);
+  // The whole deck, game by game: the hardest hitter ready on time, as a share of the best hit.
+  const dk = [0, 1, 2].map(c => { const r = { f: 0, s: 0 };
+    for (let tr = 0; tr < G80_SCN; tr++) [0, 1].forEach(m => { let best = 0;
+      out.forEach(o => { if (o.sp.bits[c][m][tr] && o.w > best) best = o.w; }); r[m ? 's' : 'f'] += best; });
+    return { f: r.f / G80_SCN, s: r.s / G80_SCN }; });
+  out.forEach(o => { o.sc = o.sp.sc; o.all = { f: wt(o.sc, 'f'), s: wt(o.sc, 's') }; delete o.sp; });
+  return { rows: out, deck: { sc: dk, all: { f: wt(dk, 'f'), s: wt(dk, 's') } }, n, byData,
+    key: byData ? pickd.map(x => ({ name: x.name, d: x.d })) : E.filter(e => key.has(e.card.key)).map(e => ({ name: e.name, d: null })),
+    keyN: E.reduce((t, e) => t + (key.has(e.card.key) ? e.qty : 0), 0) };
+}
+
+function g80Speed(deck, att, at, board, keep) {
   if (!att || !at) return null;
   board = Math.max(1, Math.min(6, board || 1));
   const cost = at.cost || [];
-  const sig = deck.filter(e => e.card).map(e => e.qty + 'x' + e.card.key).join('|') + '#' + att.key + '#' + at.name + (board > 1 ? '#b' + board : '');
+  // 3.6.27: keep ({ turn, key, ksig }) is g80All's call: every attacker on the same games, each game's result kept.
+  const dsig = deck.filter(e => e.card).map(e => e.qty + 'x' + e.card.key).join('|');
+  const sig = dsig + '#' + att.key + '#' + at.name + (board > 1 ? '#b' + board : '') + (keep ? '#k' + keep.turn + '#' + (keep.nat ? 'nat' : keep.ksig) : '');
   if (_g80Cache.has(sig)) return _g80Cache.get(sig);
   const gk = k => gtNorm(normalizeCardName(k || ''));
   // The attacker's line, Basic first. A missing Stage 1 leaves Basic to Stage 2 by Rare Candy.
@@ -4385,7 +4488,7 @@ function g80Speed(deck, att, at, board) {
   const K = [], ids = [];
   deck.forEach(e => { if (!e.card) return;
     const c = e.card, pv = c.provides || [], li = line.findIndex(k => gk(k) === gk(c.key));
-    const o = { line: li, basic: c.t === 'pkmn' && (c.stage === 'basic' || !c.from), sup: c.tt === 'supporter' };
+    const o = { line: li, basic: c.t === 'pkmn' && (c.stage === 'basic' || !c.from), sup: c.tt === 'supporter', ck: c.key };
     if (li < 0 && wl.length) o.wl = wl.findIndex(k => gk(k) === gk(c.key));
     if (c.t === 'energy' && fits(c)) {
       const ts = c.etypes && c.etypes.length ? c.etypes : (c.etype ? [c.etype] : ['colorless']), et = gtNorm(c.et || ''), u = up(c);
@@ -4420,13 +4523,15 @@ function g80Speed(deck, att, at, board) {
   let h = 2166136261; for (let i = 0; i < sig.length; i++) { h ^= sig.charCodeAt(i); h = Math.imul(h, 16777619); }
   const rng = simRng(h >>> 0);
   const arr = Int32Array.from(ids), DEPTH = Math.min(N, 13 + 3 + 3 * G80_DRAW);
+  // Copies of each line piece in the list, counted once (3.6.27: g80All plays many attackers).
+  const lineN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].line === s).length), wlN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].wl === s).length);
   // One game: true when the attack can be paid on turn T.
   const play = (T, first) => {
     const hand = Array.from(arr.slice(0, 7)), inPrize = Array.from(arr.slice(7, 13));
     let pos = 13; const draw = n => { for (let q = 0; q < n && pos < DEPTH; q++) hand.push(arr[pos++]); };
     const take = pred => { const j = hand.findIndex(i => pred(K[i])); return j < 0 ? -1 : hand.splice(j, 1)[0]; };
     const has = pred => hand.some(i => pred(K[i]));
-    const left = s => { const inDeck = N - hand.length - 6; return inDeck > 0 && ids.filter(i => K[i].line === s).length > hand.filter(i => K[i].line === s).length + inPrize.filter(i => K[i].line === s).length; };
+    const left = s => { const inDeck = N - hand.length - 6; return inDeck > 0 && lineN[s] > hand.filter(i => K[i].line === s).length + inPrize.filter(i => K[i].line === s).length; };
     // Fetch a line piece: from hand, else with a search card (Basic search finds only Basics).
     const get = s => { if (take(k => k.line === s) >= 0) return true;
       if (!left(s)) return false;
@@ -4438,7 +4543,7 @@ function g80Speed(deck, att, at, board) {
     const wgUp = () => wgOn >= 0 ? !!placed[wgOn] : wl.length ? !!wp[wl.length - 1] : false;
     const grow = us => wgUp() ? us.flatMap(u => u.dbl ? [u, u] : [u]) : us;
     const unit = ts => ts.dbl ? ts : wgType && ts.length === 1 && ts[0] === wgType && ts === fromDeck ? Object.assign(ts.slice(), { dbl: 1 }) : ts;
-    const wLeft = s => ids.filter(i => K[i].wl === s).length > hand.filter(i => K[i].wl === s).length + inPrize.filter(i => K[i].wl === s).length;
+    const wLeft = s => wlN[s] > hand.filter(i => K[i].wl === s).length + inPrize.filter(i => K[i].wl === s).length;
     const wGet = (s, search) => take(k => k.wl === s) >= 0 || (search && wLeft(s) && take(k => k.find === 'any' || (s === 0 && k.find === 'basic')) >= 0);
     // The attacker comes first: the Wild Growth line takes a search card or Rare Candy only once the attacker is in play.
     const wgStep = t => { if (!wl.length) return; const wt = wl.length - 1, wc = s => wp[s] && wp[s] < t && t >= 2, free = !!placed[top];
@@ -4515,6 +4620,23 @@ function g80Speed(deck, att, at, board) {
     for (const x of ty) { const j = pool.findIndex(u => u.includes(x) || u.includes('any')); if (j < 0) return false; pool.splice(j, 1); }
     return true; };
   const isB = K.map(k => k.basic);
+  // 3.6.27: g80All plays each attacker on its own turn (keep.turn) in the three named scenarios (g80Scen), on
+  // shuffles made once for the list, so every attacker meets the same games.
+  if (keep && keep.nat) {
+    const base = g80Base(dsig, ids, isB), T = keep.turn, bits = [new Uint8Array(G80_BASE), new Uint8Array(G80_BASE)];
+    for (let tr = 0; tr < G80_BASE; tr++) { arr.set(base.subarray(tr * N, (tr + 1) * N)); bits[0][tr] = play(T, true) ? 1 : 0; bits[1][tr] = play(T, false) ? 1 : 0; }
+    const r = { turn: T, bits, base, N };
+    _g80Cache.set(sig, r);
+    return r; }
+  if (keep) {
+    const isKey = K.map(k => keep.key.has(k.ck)), sc = g80Scen(dsig + '#' + keep.ksig, g80Base(dsig, ids, isB), N, isKey), T = keep.turn;
+    const bits = sc.sh.map(() => [new Uint8Array(G80_SCN), new Uint8Array(G80_SCN)]), cnt = sc.sh.map(() => [0, 0]);
+    sc.sh.forEach((sh, c) => { for (let tr = 0; tr < G80_SCN; tr++) { arr.set(sh.subarray(tr * N, (tr + 1) * N));
+      const a = play(T, true), b = play(T, false);
+      bits[c][0][tr] = a ? 1 : 0; bits[c][1][tr] = b ? 1 : 0; if (a) cnt[c][0]++; if (b) cnt[c][1]++; } });
+    const r = { turn: T, bits, sc: cnt.map(x => ({ f: x[0] / G80_SCN, s: x[1] / G80_SCN })), n: sc.n };
+    _g80Cache.set(sig, r);
+    return r; }
   let f2 = 0, s2 = 0, f3 = 0, s3 = 0;
   for (let tr = 0; tr < G80_TRIALS; tr++) {
     for (let m = 0; m < 50; m++) {
@@ -4670,8 +4792,14 @@ function renderOdds() {
   // 3.6.27: measured on the deck's main attacker (g80MainSpeed), the one Main Attacker names, and the panel
   // says which. It used to show the grade's own setup speed, which is read for the hardest hitter: a Dhelmise
   // deck showed a single Bloodmoon Ursaluna ex's five Energy Blood Moon, 0 of 100 both ways.
-  let sp = null;
-  try { sp = g80MainSpeed(gradeDeck(deck)); } catch (_) {}
+  // 3.6.27 (Mason, 1 Dec 2026): the tiles read the main attacker from the same games as the table under them
+  // (Power's setup speed, g80All), and the table grades every attacker in Best Case, Slight Deviation and
+  // Catastrophic, with the whole deck on top. A main attacker never ready on time shows its third turn (g80MainSpeed).
+  let sp = null, all = null;
+  try { const GR = gradeDeck(deck); all = GR && GR.via && GR.via.parts && GR.via.parts.speed; if (all && !all.rows) all = null; sp = g80MainSpeed(GR); } catch (_) {}
+  const mrow = all ? (all.rows.find(o => o.main) || null) : null;
+  if (sp && mrow && mrow.name === sp.name && (mrow.all.f + mrow.all.s) > 0) sp = Object.assign({}, sp, mrow.turn === 3
+    ? { first3: mrow.all.f, second3: mrow.all.s, stage: 'stage2' } : { first2: mrow.all.f, second2: mrow.all.s });
   if (sp && sp.first2 != null && sp.second2 != null) {
     // A deck that cannot be ready by its second turn (a Stage 2 with no Rare Candy, a three Energy attack) shows its third.
     // 3.6.27: so does any Stage 2 attacker, which is on time when it attacks on your third turn (3.6.26).
@@ -4685,6 +4813,20 @@ function renderOdds() {
         <div class="o-tile" style="--tone:${good(s2,0.6,0.4)}"><div class="ol">Going second</div><div class="ov">${oOfHtml(s2)}</div><div class="os">A Supporter on every turn</div></div>
       </div>
       <p class="o-cc-note">Draw Supporters, search cards and Energy are played out.${nd ? ` ${esc(sp.atk)} at full damage also needs ${esc(nd)}, which this does not count.` : sp.need ? ` ${esc(sp.atk)} at full damage also needs more than Energy, which this does not count.` : ''}</p></div>`;
+  }
+  if (all && all.rows.length) {
+    const fs = x => x && x.f != null ? `${esc(oOf(x.f))} / ${esc(oOf(x.s))}` : '?';
+    const scTxt = ['No key card prized', '1 key card prized', '2 or more key cards prized'];
+    const rows = all.rows.slice().sort((a, b) => b.w - a.w || (b.all.f + b.all.s) - (a.all.f + a.all.s));
+    const anyNeed = rows.some(o => o.need);
+    h += `<div class="g-sec"><div class="g-sec-t">Every Attacker by Scenario</div>
+      <div class="g-sec-i">How often each attacker is in play with the Energy for its attack on time, going first / going second, out of 100 games.</div>
+      <div class="o-table-wrap"><table class="o-table o-sc"><thead><tr><th>Attacker</th>${G80_SC.map((t, c) => `<th>${esc(t)}<span class="o-sub">${esc(scTxt[c])}</span><span class="o-sub">${esc(oOf(all.n[c]))} of 100 games</span></th>`).join('')}</tr></thead><tbody>
+      <tr class="o-all"><td>Whole Deck</td>${all.deck.sc.map(x => `<td>${fs(x)}</td>`).join('')}</tr>
+      ${rows.map(o => `<tr><td><span data-no-tr>${esc(gCap(o.name))}${o.need ? ' *' : ''}</span>${o.main ? '<span class="o-sub">Main attacker</span>' : ''}<span class="o-sub"><span data-no-tr>${esc(o.atk)}</span>, by turn ${o.turn}</span></td>${o.sc.map(x => `<td>${fs(x)}</td>`).join('')}</tr>`).join('')}
+      </tbody></table></div>
+      <p class="o-cc-note">On time is your second turn, or your third for a Stage 2. Whole Deck counts each game by the hardest hitter ready on time, so a weaker attacker counts for part of a game. Card Strength's setup speed reads Whole Deck, with each scenario counted as often as it comes up.${anyNeed ? ' <span>* Also needs more than Energy for full damage, which this does not count.</span>' : ''}</p>
+      <p class="o-cc-note"><span>${all.byData ? 'Key cards, and the games in 100 a prized copy costs:' : 'No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:'}</span> <span data-no-tr>${all.key.map(k => esc(k.name) + (k.d != null ? ' ' + Math.round(100 * k.d) : '')).join(', ')}</span></p></div>`;
   }
 
   if (lineOk) {

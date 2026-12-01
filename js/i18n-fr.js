@@ -2894,3 +2894,21 @@ Object.assign(I18N_MORE.fr.dict, {"Hydrapple Damage Fixed": "Dégâts de Hydrapp
 Object.assign(I18N_MORE.fr.dict, {"Sparring Rules Fixed": "Règles du Sparring corrigées", "Sparring Decks Fixed": "Decks du Sparring corrigés", "5 New Deck Guides": "5 nouveaux guides de decks"});
 Object.assign(I18N_MORE.fr.dict, {"Stage 2 Setup Speed Counts Turn 3": "La vitesse de mise en place des Niveau 2 compte le tour 3"});
 Object.assign(I18N_MORE.fr.dict, {"Sparring Layout for Desktop": "Mise en page du Sparring pour ordinateur"});
+
+// 3.6.28: Odds tab, Every Attacker by Scenario, and the setup speed line that reads it.
+Object.assign(I18N_MORE.fr.dict, {
+  "Every Attacker by Scenario": "Chaque attaquant par scénario",
+  "How often each attacker is in play with the Energy for its attack on time, going first / going second, out of 100 games.": "À quelle fréquence chaque attaquant est en jeu à temps avec l'Énergie de son attaque, en commençant / en jouant second, sur 100 parties.",
+  "Best Case": "Meilleur cas", "Slight Deviation": "Léger écart", "Catastrophic": "Catastrophique",
+  "No key card prized": "Aucune carte clé en Récompenses", "1 key card prized": "1 carte clé en Récompenses", "2 or more key cards prized": "2 cartes clés ou plus en Récompenses",
+  "Whole Deck": "Deck entier",
+  "On time is your second turn, or your third for a Stage 2. Whole Deck counts each game by the hardest hitter ready on time, so a weaker attacker counts for part of a game. Card Strength's setup speed reads Whole Deck, with each scenario counted as often as it comes up.": "À temps veut dire à votre deuxième tour, ou au troisième pour un Niveau 2. Deck entier compte chaque partie selon l'attaquant le plus fort prêt à temps, donc un attaquant plus faible compte pour une partie de partie. La vitesse de mise en place de la Force des cartes lit Deck entier, chaque scénario comptant aussi souvent qu'il se produit.",
+  "* Also needs more than Energy for full damage, which this does not count.": "* A aussi besoin de plus que de l'Énergie pour tous ses dégâts, ce qui n'est pas compté ici.",
+  "Key cards, and the games in 100 a prized copy costs:": "Cartes clés, et les parties sur 100 que coûte un exemplaire en Récompenses :",
+  "No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:": "Aucune carte ne coûte 3 parties sur 100 en Récompenses, donc les cartes clés sont les lignes d'attaquants :",
+});
+I18N_MORE.fr.pat.unshift(
+  [/^(<1|>99|\d+) of 100 games$/, (m, n) => n + ' sur 100 parties'],
+  [/^, by turn (\d)$/, (m, n) => ', au tour ' + n],
+  [/^Counting every attacker in the list, the deck has one ready on time in (\S+%) of games, a weaker one counting for part of a game, so it is (as quick to set up as any list|quick to set up)\.$/, (m, t, q) => "En comptant chaque attaquant de la liste, le deck en a un prêt à temps dans " + t + " des parties, un plus faible comptant pour une partie de partie, il se met donc " + (q === 'quick to set up' ? 'vite en place' : "en place aussi vite que n'importe quelle liste") + '.'],
+);
