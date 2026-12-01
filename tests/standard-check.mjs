@@ -94,6 +94,31 @@ for (const f of await files()) {
   });
 }
 
+// 3.6.29: card name tables in the app's code (the grader's overrides, damage boosters, Goldfish text) key cards
+// by lower case name in quotes ('iono', "nest ball"). A quoted string that is exactly a rotated name, in any
+// case, is a hit too, so a table can't keep crediting a rotated card.
+const rotLower = new Map(rotated.map(n => [n.toLowerCase(), n]));
+// Not card tables: translations (Mars, Dan are words there) and Sparring's effect keywords ('janine', 'az').
+const QSKIP = f => /^js\/i18n/.test(f) || f === 'opponent/effects.js';
+// Blocks that list names on purpose and credit no card: [file, first line text, last line text, reason].
+const QBLOCKS = [['js/core.js', 'const CAT_TRAINER_NAMES', '].map(', 'Trainer names that contain a species, so an old card is not read as a Pokemon']];
+for (const f of (await files()).filter(f => /\.(js|mjs)$/.test(f) && !QSKIP(f))) {
+  const lines = dropComments(decode(await read(f))).split('\n');
+  const skip = new Set();
+  for (const [bf, a, b] of QBLOCKS) if (bf === f) { const i0 = lines.findIndex(l => l.includes(a)); if (i0 >= 0) for (let j = i0; j < lines.length; j++) { skip.add(j); if (lines[j].includes(b)) break; } }
+  lines.forEach((line, i) => {
+    if (skip.has(i)) return;
+    for (const m of line.matchAll(/(['"])([^'"\n]{1,60}?)\1/g)) {
+      const n = rotLower.get(m[2].toLowerCase());
+      if (!n || legal.has(m[2])) continue;
+      if (/^[a-z0-9-]+-ex$/.test(m[2])) continue;   // a deck's id, like 'greninja-ex'
+      if (ALLOW.some(([af, txt]) => af === f && line.includes(txt))) continue;
+      if (hits.some(h => h.f === f && h.line === i + 1 && h.name === n)) continue;
+      hits.push({ f, line: i + 1, name: n, ctx: line.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40).trim() });
+    }
+  });
+}
+
 // 3.6.29: a guide's card table or picture caption must show a Standard legal print. A rotated print of a
 // card that has a legal reprint (Pokégear 3.0 SVI 186, now BLK 84) is still a hit on guide pages.
 const oldPrint = new Map();

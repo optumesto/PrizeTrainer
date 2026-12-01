@@ -77,6 +77,10 @@ function r29OldSet(code) {
   const pid = String((TCGEnrich.SET_MAP || {})[k] || (TCGEnrich.LEARNED_SETS || {})[k] || '');
   return /^(?:swsh|sm|xy|bw|cel25|g1|det1|dv1|hgss|col1|hsp)/.test(pid);
 }
+/** 3.6.29: a Scarlet and Violet set whose every card has the G mark or none (Basic Energy): Scarlet and Violet
+ *  to Paldean Fates. Its printings are not legal now, so a Trainer from one that is not on the legal list is out,
+ *  even when the card database files it under a longer name (Professor's Research (Professor Sada), SVI 189). */
+function r29GSet(code) { return /^(?:SVI|PAL|OBF|MEW|PAR|PAF)$/i.test(String(code || '')); }
 /** 3.3.1: a set whose every card has the F mark (Brilliant Stars to Crown Zenith, with Pokemon GO and the Trainer Galleries). */
 function r29FSet(code) {
   if (typeof TCGEnrich === 'undefined') return false;
@@ -119,6 +123,7 @@ function r29Rows(deck) {
     // from one of them shows F, not "?", even when its text was read from another printing.
     const setF = old && r29FSet(c.set);
     if (setF) r.setMark = true;
+    r.gOnly = (r.gOnly === undefined ? true : r.gOnly) && r29GSet(c.set);
     const unl = !!(c.byName && c.set && c.num) && !old;
     r.unlisted = (r.unlisted === undefined ? true : r.unlisted) && unl;
     r.marks.push(old ? (setF ? 'F' : null) : r29M(c.reg.mark));
@@ -143,6 +148,8 @@ function r29Rows(deck) {
     if (!r.checked && !r.pkmn && !r29Legal(best) && r273Ready()) {
       if (r273Legal(r.name)) { r.st = 'safe'; r.listed = true; rows.push(r); return; }
       if (best && !r.unlisted) { r.st = 'out'; r.listed = true; rows.push(r); return; }
+      // 3.6.29: off the list and only printed in all G sets: out, even when the database filed it under another name.
+      if (r.gOnly) { r.st = 'out'; r.listed = true; rows.push(r); return; }
     }
     // v40: only a confirmed mark counts as safe. A missing mark, a Pokemon mark read
     // from another printing, or a reprint check that has not run yet is unknown.
@@ -152,6 +159,8 @@ function r29Rows(deck) {
     // Before the check a card stays unconfirmed: lists name old printings of Trainers that were reprinted
     // (Pokegear 3.0 SVI), so capping on the printed mark alone would hold legal decks at 4.9.
     else if (best && r.checked && !r.unlisted) r.st = 'out';
+    // 3.6.29: a Trainer only printed in all G sets, with no legal reprint found, is out.
+    else if (r.gOnly && !r.pkmn && r.checked && !r29Legal(best) && !(r273Ready() && r273Legal(r.name))) r.st = 'out';
     // 3.2.8: an old printing with no legal reprint found is not legal now.
     else if (r.oldSet && r.pkmn && r.checked && !r.marks.some(Boolean)) r.st = 'out';
     else r.st = 'unconf';

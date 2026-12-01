@@ -35,7 +35,7 @@ const SET_MAP = {
   TEF:'sv5', TWM:'sv6', SFA:'sv6pt5', SCR:'sv7', SSP:'sv8', PRE:'sv8pt5', JTG:'sv9',
   SVE:'sve', SVP:'svp', DRI:'sv10', BLK:'zsv10pt5', WHT:'rsv10pt5',
   // Mega Evolution (codes the map does not know yet are asked of the API)
-  MEG:'me1', PFL:'me2', ASC:'me2pt5', POR:'me3', CRI:'me4', PBL:'me5', '30C':'me55',
+  MEG:'me1', PFL:'me2', ASC:'me2pt5', POR:'me3', CRI:'me4', PBL:'me5', '30C':'me55', DLR:'me6',
   // Sword & Shield
   SSH:'swsh1', RCL:'swsh2', DAA:'swsh3', VIV:'swsh4', SHF:'swsh45', BST:'swsh5',
   CRE:'swsh6', EVS:'swsh7', FST:'swsh8', BRS:'swsh9', ASR:'swsh10', LOR:'swsh11',
@@ -705,19 +705,13 @@ const OVERRIDES = {
   // (Add entries as you hit them; this is the one genuinely manual list.)
   // "dusknoir":       { requires: ['partner:dusclops'] },
 
-  // Inference corrections.
+  // Inference corrections. 3.6.29: only cards legal in Standard now (Iono, Arven, Nest Ball, Professor's
+  // Research, Earthen Vessel, Super Rod and Counter Catcher are gone, so a pasted rotated list gets no credit from them).
   'rare candy':       { provides: ['evolution_access'] },
-  "professor's research": { provides: ['draw'] },
   "boss's orders":    { provides: ['gust'] },
-  'iono':             { provides: ['draw', 'hand_disruption'] },
-  'arven':            { provides: ['search_item'] },
   'ultra ball':       { provides: ['search_pokemon'] },
-  'nest ball':        { provides: ['search_basic', 'search_pokemon'] },
   'buddy-buddy poffin': { provides: ['search_basic', 'search_pokemon'] },
-  'earthen vessel':   { provides: ['energy_accel'] },
   'night stretcher':  { provides: ['recovery'] },
-  'super rod':        { provides: ['recovery'] },
-  'counter catcher':  { provides: ['gust'] },
   'switch':           { provides: ['switch_own'] },
   'energy switch':    { provides: [] },   // moves energy, does not accelerate
   'energy search':    { provides: [] },   // fetches basic energy, not accel

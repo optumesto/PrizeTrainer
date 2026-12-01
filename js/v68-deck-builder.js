@@ -14,7 +14,7 @@ const BLD_TK = { I: 'Item', S: 'Supporter', D: 'Stadium', O: 'Pokémon Tool' };
 const BLD_TYPE = { G: 'Grass', R: 'Fire', W: 'Water', L: 'Lightning', P: 'Psychic', F: 'Fighting', D: 'Darkness', M: 'Metal', Y: 'Fairy', N: 'Dragon', C: 'Colorless' };
 const BLD_BASIC_E = /^(?:basic\s+)?(grass|fire|water|lightning|psychic|fighting|darkness|metal)\s+energy$/i;
 // Special Energy that pays for a type: the type in its name, or every type (Prism, Luminous, Neo Upper).
-const BLD_SPECIAL_TYPES = { 'prism energy': 'GRWLPFDMYN', 'luminous energy': 'GRWLPFDMYN', 'neo upper energy': 'GRWLPFDMYN', "team rocket's energy": 'PD' };
+const BLD_SPECIAL_TYPES = { 'prism energy': 'GRWLPFDMYN', 'luminous energy': 'GRWLPFDMYN', 'neo upper energy': 'GRWLPFDMYN', 'legacy energy': 'GRWLPFDMYN', "team rocket's energy": 'PD' };
 
 let bldCat = null, bldMeta = null, bldUp = null, bldMC = null, bldLoad = null, bldQ = '', bldTab = 'all', bldActs = [], bldSheetActs = [];
 let bld = bldRead();
