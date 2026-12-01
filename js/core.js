@@ -2468,9 +2468,7 @@ function gViability(deck, coh, main) {
   // sets the score; it never lowers it. The rules alone still top out at 9.5: only a measured fast setup gets a 10.
   let speed=null;
   if (bestR && best > 0) { try {
-    const sw=deck.find(x=>x.card&&x.name===bestR.name), cw=sw&&sw.card;
-    const bench=bestR.copy&&bestR.copy.bench, src=bench?(deck.find(x=>x.card&&x.name===bestR.copy.who)||{}).card:cw;
-    const at=src&&(src.attacks||[]).find(x=>x.name===(bestR.copy&&!bench?bestR.copy.via:bestR.atk));
+    const { cw, at }=g80Row(deck, bestR);
     // 2.6.7: a toolbox deck is set up with a board, one Pokemon in play for each attacker it picks from (5 or 6).
     const board=tb.length>=4 ? Math.min(6, 1+tb.length) : 1;
     const sp=at&&!at.need?g80Speed(deck, cw, at, board):null;
@@ -4322,6 +4320,36 @@ function g80Clock(t2) {
   return t <= 0.5 ? 0.7 + 0.25 * t / 0.5 : Math.min(1, 0.95 + 0.05 * (t - 0.5) / (G80_TOP - 0.5));
 }
 const _g80Cache = new Map();
+// 3.6.27: the card and the attack a reach row is measured on: its own attack, or the one it copies
+// (from a Benched Pokemon, or another Pokemon's attack it uses).
+function g80Row(deck, r) {
+  if (!r) return {};
+  const sw = deck.find(x => x.card && x.name === r.name), cw = sw && sw.card;
+  const bench = r.copy && r.copy.bench, src = bench ? (deck.find(x => x.card && x.name === r.copy.who) || {}).card : cw;
+  const at = src && (src.attacks || []).find(x => x.name === (r.copy && !bench ? r.copy.via : r.atk));
+  return { cw, at };
+}
+// 3.6.27 (Mason, 1 Dec 2026: a Dhelmise deck read 0 of 100 going first and second): the Going First or
+// Second panel measures the main attacker the deck tab names (the player's pick, else the grade's own read),
+// not the hardest hitter Power counts (a single Bloodmoon Ursaluna ex in a Dhelmise list). One Pokemon in
+// play, as the panel says. An attack with a condition (Vengeful Anchor's 4 Hide 'n' Sneak Pokemon in the
+// discard pile) is measured on Energy and play only, and need says what the count leaves out.
+function g80MainSpeed(R) {
+  const via = R && R.via, m = via && (via.main || via.auto), E = R && R.entries;
+  if (!m || !E) return null;
+  let r = null;
+  (via.reach || []).forEach(x => { if (x.name.toLowerCase() === m.key && (!r || (x.eff || 0) > (r.eff || 0))) r = x; });
+  if (!r) return null;
+  const { cw, at } = g80Row(E, r);
+  if (!cw || !at) return null;
+  const sp = g80Speed(E, cw, at, 1);
+  // The Ability's name as the card prints it, for the note under the panel.
+  const nk = s => String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u00e9/g, 'e');
+  let need = at.need ? Object.assign({}, at.need) : null;
+  if (need && need.k === 'discab') { const a = E.map(e => e.card && e.card.t === 'pkmn' && (e.card.abil || []).find(x => nk(x) === need.abil)).find(Boolean); if (a) need.abilName = String(a); }
+  return sp ? Object.assign({}, sp, { name: r.name, atk: at.name, need, stage: cw.stage }) : null;
+}
+
 function g80Speed(deck, att, at, board) {
   if (!att || !at) return null;
   board = Math.max(1, Math.min(6, board || 1));
@@ -4637,22 +4665,26 @@ function renderOdds() {
     h += `</div>`;
   }
 
-  // 3.6.14: going first and going second, from the setup speed the grade already works out (g80Speed):
-  // the attacker in play with the Energy its attack needs by your second turn, with draw Supporters,
-  // search cards and Energy played out. Shown as the grade has it, so nothing here can move a grade.
+  // 3.6.14: going first and going second, played out the way setup speed is (g80Speed): the attacker in
+  // play with the Energy its attack needs, with draw Supporters, search cards and Energy played out.
+  // 3.6.27: measured on the deck's main attacker (g80MainSpeed), the one Main Attacker names, and the panel
+  // says which. It used to show the grade's own setup speed, which is read for the hardest hitter: a Dhelmise
+  // deck showed a single Bloodmoon Ursaluna ex's five Energy Blood Moon, 0 of 100 both ways.
   let sp = null;
-  try { const R = gradeDeck(deck); sp = R && R.via && R.via.parts ? R.via.parts.speed : null; } catch (_) {}
+  try { sp = g80MainSpeed(gradeDeck(deck)); } catch (_) {}
   if (sp && sp.first2 != null && sp.second2 != null) {
     // A deck that cannot be ready by its second turn (a Stage 2 with no Rare Candy, a three Energy attack) shows its third.
-    const t3 = !(sp.first2 + sp.second2) && sp.first3 != null;
+    // 3.6.27: so does any Stage 2 attacker, which is on time when it attacks on your third turn (3.6.26).
+    const late = !(sp.first2 + sp.second2), t3 = (late || sp.stage === 'stage2') && sp.first3 != null;
     const f = t3 ? sp.first3 : sp.first2, s2 = t3 ? sp.second3 : sp.second2;
+    const nd = sp.need && sp.need.k === 'discab' && sp.need.abilName ? `${sp.need.n} Pokémon with ${sp.need.abilName} in your discard pile` : '';
     h += `<div class="g-sec"><div class="g-sec-t">Going First or Second</div>
-      <div class="g-sec-i">${t3 ? 'How often your attacker is in play with the Energy its attack needs by your third turn. It cannot be ready sooner.' : 'How often your attacker is in play with the Energy its attack needs by your second turn.'}</div>
+      <div class="g-sec-i">How often ${esc(gCap(sp.name))} is in play with the Energy for ${esc(sp.atk)} by your ${t3 ? 'third turn.' + (late ? ' It cannot be ready sooner.' : '') : 'second turn.'}</div>
       <div class="o-tiles o-two">
         <div class="o-tile" style="--tone:${good(f,0.6,0.4)}"><div class="ol">Going first</div><div class="ov">${oOfHtml(f)}</div><div class="os">No Supporter on your first turn</div></div>
         <div class="o-tile" style="--tone:${good(s2,0.6,0.4)}"><div class="ol">Going second</div><div class="ov">${oOfHtml(s2)}</div><div class="os">A Supporter on every turn</div></div>
       </div>
-      <p class="o-cc-note">Draw Supporters, search cards and Energy are played out, as in the setup speed part of your grade.</p></div>`;
+      <p class="o-cc-note">Draw Supporters, search cards and Energy are played out.${nd ? ` ${esc(sp.atk)} at full damage also needs ${esc(nd)}, which this does not count.` : sp.need ? ` ${esc(sp.atk)} at full damage also needs more than Energy, which this does not count.` : ''}</p></div>`;
   }
 
   if (lineOk) {

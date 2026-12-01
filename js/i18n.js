@@ -749,6 +749,8 @@ const I18N_ES = {
   "A Supporter on every turn": "Un Partidario en cada turno",
   "How often your attacker is in play with the Energy its attack needs by your third turn.": "Con qué frecuencia tu atacante está en juego con la Energía que pide su ataque para tu tercer turno.",
   "It cannot be ready sooner.": "No puede estar listo antes.",
+  // 3.6.27: the going first or second panel names the attacker it measures.
+  "Draw Supporters, search cards and Energy are played out.": "Los Partidarios de robo, las cartas de búsqueda y la Energía se juegan.",
   "Draw Supporters, search cards and Energy are played out, as in the setup speed part of your grade.": "Los Partidarios de robo, las cartas de búsqueda y la Energía se juegan, como en la parte de velocidad de preparación de tu calificación.",
   "Copy Counts": "Número de copias",
   "Try more or fewer copies of a card": "Prueba más o menos copias de una carta",
@@ -2000,6 +2002,8 @@ const I18N_PT = {
   "A Supporter on every turn": "Um Apoiador em todo turno",
   "How often your attacker is in play with the Energy its attack needs by your third turn.": "Com que frequência seu atacante está em jogo com a Energia que o ataque pede até o seu terceiro turno.",
   "It cannot be ready sooner.": "Ele não fica pronto antes disso.",
+  // 3.6.27: the going first or second panel names the attacker it measures.
+  "Draw Supporters, search cards and Energy are played out.": "Apoiadores de compra, cartas de busca e Energia são jogados.",
   "Draw Supporters, search cards and Energy are played out, as in the setup speed part of your grade.": "Apoiadores de compra, cartas de busca e Energia são jogados, como na parte de velocidade de montagem da sua nota.",
   "Copy Counts": "Número de cópias",
   "Try more or fewer copies of a card": "Teste mais ou menos cópias de uma carta",
@@ -2858,6 +2862,11 @@ const I18N_PAT = [
   [/^Heal (?!all )([^.\d][^.]*)$/, "Curar a $1", "Curar $1"],
   [/^Move (\d+) damage counters? from ([^.]+)$/, (m, n, x) => 'Mover ' + (n === '1' ? '1 contador' : n + ' contadores') + ' de daño de ' + x, (m, n, x) => 'Mover ' + (n === '1' ? '1 contador' : n + ' contadores') + ' de dano de ' + x],
   [/^(\d+) turns behind$/, "$1 turnos tarde", "$1 turnos atrasado"],
+  // 3.6.27: the going first or second panel names the attacker and the attack it measures (card names stay English).
+  [/^How often (.+) is in play with the Energy for (.+) by your second turn\.$/, "Con qué frecuencia $1 está en juego con la Energía para $2 para tu segundo turno.", "Com que frequência $1 está em jogo com a Energia para $2 até o seu segundo turno."],
+  [/^How often (.+) is in play with the Energy for (.+) by your third turn\.$/, "Con qué frecuencia $1 está en juego con la Energía para $2 para tu tercer turno.", "Com que frequência $1 está em jogo com a Energia para $2 até o seu terceiro turno."],
+  [/^(.+) at full damage also needs (\d+) Pokémon with (.+) in your discard pile, which this does not count\.$/, "Para hacer todo su daño, $1 también necesita $2 Pokémon con $3 en tu pila de descartes, y esto no lo cuenta.", "Para causar todo o dano, $1 também precisa de $2 Pokémon com $3 na sua pilha de descarte, e isso não entra na conta."],
+  [/^(.+) at full damage also needs more than Energy, which this does not count\.$/, "Para hacer todo su daño, $1 también necesita algo más que Energía, y esto no lo cuenta.", "Para causar todo o dano, $1 também precisa de mais do que Energia, e isso não entra na conta."],
 ];
 
 // ── 3.0 additions: grade flags, error reports, owned cards and prices, What's next, scoreboard ──
