@@ -104,6 +104,8 @@ async function limitless() {
       const name = clean(s && s.deck && s.deck.name, 50);
       if (!name) continue;
       players++;
+      // 3.6.29: Limitless's catch all bucket is not a deck: it counts toward players, never as a row or a starter.
+      if (/^other$/i.test(name) || /^other$/i.test(String(s.deck && s.deck.id || ''))) continue;
       count.set(name, (count.get(name) || 0) + 1);
     }
   }

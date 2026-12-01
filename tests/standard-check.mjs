@@ -94,6 +94,19 @@ for (const f of await files()) {
   });
 }
 
+// 3.6.29: a guide's card table or picture caption must show a Standard legal print. A rotated print of a
+// card that has a legal reprint (Pokégear 3.0 SVI 186, now BLK 84) is still a hit on guide pages.
+const oldPrint = new Map();
+for (const r of JSON.parse(await read('prints.json')).rows) for (const o of r.o || []) oldPrint.set(o, r.n);
+for (const f of (await files()).filter(f => /^(deck-[^/]*|cards\/[^/]*)\.html$/.test(f))) {
+  (await read(f)).split('\n').forEach((line, i) => {
+    for (const m of line.matchAll(/<td>([A-Z0-9]{2,4}) (\d+[a-z]?)<\/td>|<figcaption>[^<]*, ([A-Z0-9]{2,4}) (\d+[a-z]?)<\/figcaption>/g)) {
+      const pr = `${m[1] || m[3]} ${m[2] || m[4]}`;
+      if (oldPrint.has(pr)) hits.push({ f, line: i + 1, name: `${oldPrint.get(pr)} ${pr}`, ctx: 'rotated print on a guide page' });
+    }
+  });
+}
+
 if (process.argv.includes('--list')) for (const h of hits) console.log(`${h.f}:${h.line}  ${h.name}  | ${h.ctx}`);
 if (hits.length) {
   if (!process.argv.includes('--list')) for (const h of hits) console.error(`${h.f}:${h.line}: "${h.name}" is not legal in Standard (regulation ${cards.firstLegal} and later). ${h.ctx}`);
