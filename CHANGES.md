@@ -1,3 +1,10 @@
+# RdyDeck 3.6.30 (build 217): Easier deck editing (2 Dec 2026)
+
+- Mason, 2 Dec 2026: "we need to make editing the list easier, being faced with a wall of text is not easy to work with", then "Push live".
+- Edit Deck (js/edit-rows.js, index.html): opens on Cards, a row for each card grouped by Pokémon, Trainer and Energy with section counts. Each row has the card picture (tap for the full card), name, set and number, minus, count, plus and remove. Plus stops at 4 copies of a name (Basic Energy excepted; Legendary Stadium halves share their cap). Remove dims the row so plus brings it back. A bar at the bottom shows the total out of 60 ("Ready to save.", or how many short or over) and an Add a card search (Standard cards; Enter adds the first match). The Text tab keeps the raw list; going back to Cards refuses with a message if a line can't be read. The app remembers whether Cards or Text was used last. Duplicate still copies the saved deck.
+- Translations: all new text in Spanish, Portuguese, French, German and Italian. Card names stay English.
+- Also: What's new in all 6 languages ("Easier Deck Editing"), PT_VERSION v3.6.30, PT_BUILD 217, softwareVersion 3.6.30, sw.js cache v217, sitemap lastmod for the home pages, stamps.
+
 # RdyDeck 3.6.29 (build 216): Full audit, rotated cards and translations (1 Dec 2026)
 
 - Mason, 1 Dec 2026: "Iono isnt in the format", "We need a full audit for the guides aswell. This is recurring, so I am worried", "Lets do a full audit, we need this to be up to date on a counts", then "Push both".
