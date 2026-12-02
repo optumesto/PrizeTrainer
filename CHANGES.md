@@ -1,3 +1,9 @@
+# RdyDeck 3.6.32 (build 219): Prize Check bug fixed (2 Dec 2026)
+
+- Mason, 2 Dec 2026: "Fix the checkmark bug".
+- Prize Check results (js/dg-look.js): a missed Prize card stays face down until tapped, and its back showed the logo's red check, so missed cards read as correct answers. A missed card's back now shows an X; a found card keeps the check.
+- Also: What's new in all 6 languages ("Prize Check Bug Fixed"), PT_VERSION v3.6.32, PT_BUILD 219, softwareVersion 3.6.32, sw.js cache v219, stamps.
+
 # RdyDeck 3.6.31 (build 218): Quality of life fixes (2 Dec 2026)
 
 - Mason, 2 Dec 2026: "What other quality of life things can we do?", then "All 8".

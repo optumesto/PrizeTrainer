@@ -141,9 +141,11 @@ const dgBlob = c => new Promise(res => { try { c.toBlob(b => res(b), 'image/png'
 function dgRR(x, X, Y, w, h, r) { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); }
 
 // ═══ 1. Daily challenge: the Prize cards turn over ═══
-/** A face-down Prize card: a Prize rectangle with the logo's check, and its number. */
-function dgPrizeBack(n) {
-  return `<span class="dgp-back" aria-hidden="true"><svg viewBox="0 0 40 56"><rect x="6" y="6" width="28" height="44" rx="3"/><path d="M13 29l5 5 9-11"/></svg><b>${n}</b></span>`;
+/** A face-down Prize card: a Prize rectangle and its number. A found card shows the logo's check;
+ *  a missed card shows an X (3.6.32: missed cards showed the check too, so they read as correct). */
+function dgPrizeBack(n, found) {
+  const mark = found ? '<path d="M13 29l5 5 9-11"/>' : '<path class="dgp-x" d="M15 23l10 12M25 23L15 35"/>';
+  return `<span class="dgp-back" aria-hidden="true"><svg viewBox="0 0 40 56"><rect x="6" y="6" width="28" height="44" rx="3"/>${mark}</svg><b>${n}</b></span>`;
 }
 function dgPrizeGrid() {
   const grid = document.getElementById('prize-reveal-grid');
@@ -155,7 +157,7 @@ function dgPrizeGrid() {
     return `<button type="button" class="dgp${found ? ' dgp-found' : ' dgp-miss'}" data-i="${i}" onclick="dgPrizeTurn(this)"
         aria-label="${found ? 'Found' : 'Missed. Tap to see it'}" ${found ? 'tabindex="-1"' : ''}>
       <span class="dgp-in">
-        ${dgPrizeBack(i + 1)}
+        ${dgPrizeBack(i + 1, found)}
         <span class="dgp-face">
           ${card.imageUrl ? `<img src="${esc(card.imageUrl)}" alt="${esc(nm)}" data-fallbacks="${esc(JSON.stringify(card.fallbackUrls || []))}" data-fallback-idx="0" onerror="swapImgOrPlaceholder(this,'card-placeholder result-ph')">` : '<span class="card-placeholder result-ph"><i class=ph-card></i></span>'}
           <span class="dgp-tag">${found ? 'Found' : 'Missed'}</span>
