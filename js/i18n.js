@@ -6881,6 +6881,15 @@ Object.assign(I18N_ES, {"Every Attacker Graded in 6 Scenarios": "Cada atacante c
 Object.assign(I18N_PT, {"Every Attacker Graded in 6 Scenarios": "Cada atacante avaliado em 6 cenários", "Going First or Second Fixed": "Jogar primeiro ou segundo corrigido"});
 Object.assign(I18N_ES, {"Rotated Cards Fixed": "Cartas rotadas corregidas", "Guide Fixes": "Correcciones en las guías", "More Translations": "Más traducciones"});
 Object.assign(I18N_PT, {"Rotated Cards Fixed": "Cartas rotacionadas corrigidas", "Guide Fixes": "Correções nos guias", "More Translations": "Mais traduções"});
+// 3.6.30: Edit Deck as card rows (js/edit-rows.js).
+Object.assign(I18N_ES, {"Text": "Texto", "Add a card": "Agregar una carta", "Ready to save.": "Lista para guardar.", "Deck list view": "Vista de la lista", "Search finds Standard cards. Use Text for any other card.": "La búsqueda encuentra cartas del formato Estándar. Usa Texto para cualquier otra carta.", "The card list did not load. Use Text to add cards.": "La lista de cartas no se cargó. Usa Texto para agregar cartas.", "Some lines could not be read. Fix them in Text first.": "Algunas líneas no se pudieron leer. Corrígelas primero en Texto.", "Easier Deck Editing": "Editar barajas es más fácil", "Edit Deck shows each card with plus and minus, and a search to add cards": "Editar baraja muestra cada carta con más y menos, y una búsqueda para agregar cartas"});
+Object.assign(I18N_PT, {"Text": "Texto", "Add a card": "Adicionar uma carta", "Ready to save.": "Pronto para salvar.", "Deck list view": "Visualização da lista", "Search finds Standard cards. Use Text for any other card.": "A busca encontra cartas do Padrão. Use Texto para qualquer outra carta.", "The card list did not load. Use Text to add cards.": "A lista de cartas não carregou. Use Texto para adicionar cartas.", "Some lines could not be read. Fix them in Text first.": "Algumas linhas não puderam ser lidas. Corrija-as primeiro em Texto.", "Easier Deck Editing": "Editar decks ficou mais fácil", "Edit Deck shows each card with plus and minus, and a search to add cards": "Editar deck mostra cada carta com mais e menos, e uma busca para adicionar cartas"});
+I18N_PAT.unshift(
+  [/^(\d+) cards? short of (\d+)\.$/, (m, n, w) => (+n === 1 ? 'Falta 1 carta' : 'Faltan ' + n + ' cartas') + ' para ' + w + '.', (m, n, w) => (+n === 1 ? 'Falta 1 carta' : 'Faltam ' + n + ' cartas') + ' para ' + w + '.'],
+  [/^(\d+) cards? over (\d+)\.$/, (m, n, w) => (+n === 1 ? 'Sobra 1 carta' : 'Sobran ' + n + ' cartas') + ' para ' + w + '.', (m, n, w) => i18nPl(n, 'carta', 'cartas') + ' a mais para ' + w + '.'],
+  [/^(\d+) in your list$/, '$1 en tu lista', '$1 na sua lista'],
+  [/^Remove (.+)$/, i18nIfCards('Quitar $1'), i18nIfCards('Remover $1')],
+);
 // 3.6.28: Odds tab, Every Attacker by Scenario, and the setup speed line that reads it.
 Object.assign(I18N_ES, {
   "Every Attacker by Scenario": "Cada atacante por escenario",

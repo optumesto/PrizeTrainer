@@ -3098,3 +3098,11 @@ Object.assign(I18N_MORE.de.dict, {
   "Cards that work together, which the grade found in the list.": "Karten, die zusammenarbeiten, wie die Note sie in der Liste gefunden hat.",
 });
 Object.assign(I18N_MORE.de.dict, {"Rotated Cards Fixed": "Rotierte Karten behoben", "Guide Fixes": "Korrekturen in den Guides", "More Translations": "Mehr Übersetzungen"});
+// 3.6.30: Edit Deck as card rows (js/edit-rows.js).
+Object.assign(I18N_MORE.de.dict, {"Text": "Text", "Add a card": "Karte hinzufügen", "Ready to save.": "Bereit zum Speichern.", "Deck list view": "Ansicht der Deckliste", "Search finds Standard cards. Use Text for any other card.": "Die Suche findet Standard-Karten. Nutze Text für jede andere Karte.", "The card list did not load. Use Text to add cards.": "Die Kartenliste wurde nicht geladen. Nutze Text, um Karten hinzuzufügen.", "Some lines could not be read. Fix them in Text first.": "Einige Zeilen konnten nicht gelesen werden. Korrigiere sie zuerst unter Text.", "Easier Deck Editing": "Decks einfacher bearbeiten", "Edit Deck shows each card with plus and minus, and a search to add cards": "Deck bearbeiten zeigt jede Karte mit Plus und Minus und eine Suche, um Karten hinzuzufügen"});
+I18N_MORE.de.pat.unshift(
+  [/^(\d+) cards? short of (\d+)\.$/, (m, n, w) => 'Noch ' + n + ' Karte' + (+n === 1 ? '' : 'n') + ' bis ' + w + '.'],
+  [/^(\d+) cards? over (\d+)\.$/, (m, n, w) => n + ' Karte' + (+n === 1 ? '' : 'n') + ' über ' + w + '.'],
+  [/^(\d+) in your list$/, '$1 in deiner Liste'],
+  [/^Remove (.+)$/, i18nIfCards('$1 entfernen')],
+);

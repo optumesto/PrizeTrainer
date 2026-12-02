@@ -3649,6 +3649,41 @@ document.documentElement.classList.add('rd-boot');
     html:not(#z) body .home-content > .about38 { margin-top:1.25rem !important; }
   }
 </style>
+<style id="er-css">
+  /* 3.6.30: Edit Deck as card rows (js/edit-rows.js). Cards view by default; Text keeps the plain list. */
+  .er-top { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.5rem; }
+  .er-top label { margin:0; }
+  .er-tabs { display:flex; flex-shrink:0; border:1px solid var(--line-2); border-radius:999px; padding:2px; gap:2px; }
+  .er-tabs button { min-height:32px; padding:0 0.85rem; border:0; border-radius:999px; background:transparent; color:var(--text-2); font:inherit; font-size:var(--fs-xs); font-weight:700; cursor:pointer; white-space:nowrap; }
+  .er-tabs button[aria-pressed="true"] { background:var(--accent); color:var(--accent-ink); }
+  #edit-modal:not(.er-text) #edit-list, #edit-modal:not(.er-text) .modal-hint, #edit-modal:not(.er-text) #edit-preview, #edit-modal.er-text #er-box { display:none; }
+  .er-stick { position:sticky; top:0; z-index:3; background:var(--surface); margin:0 -0.35rem; padding:0.35rem 0.35rem 0.1rem; }
+  .er-bar { display:flex; align-items:center; gap:0.6rem; margin-bottom:0.5rem; }
+  .er-tot { font-size:var(--fs-md); padding:0.15rem 0.55rem; font-variant-numeric:tabular-nums; }
+  .er-msg { font-size:var(--fs-sm); color:var(--text-2); }
+  .er-search { margin-bottom:0.35rem; }
+  .er-res { max-height:min(44vh, 300px); overflow-y:auto; overscroll-behavior:contain; border:1px solid var(--line-2); border-radius:var(--r-sm); background:var(--surface-2); margin-bottom:0.5rem; }
+  .er-res .bld-row { border-bottom-color:var(--line-2); }
+  .er-res .bld-add { flex-shrink:0; }
+  .er-have { color:var(--success); font-weight:600; }
+  .er-note { font-size:var(--fs-sm); color:var(--text-2); padding:0.6rem 0.7rem; line-height:1.4; }
+  #er-fmt { padding:0 0.1rem 0.4rem; font-size:var(--fs-xs); color:var(--text-3); }
+  .er-grp { border:1px solid var(--line-2); border-radius:var(--r-sm); margin-top:0.6rem; overflow:hidden; }
+  .er-h { display:flex; align-items:center; justify-content:space-between; margin:0; padding:0.5rem 0.7rem; font-size:var(--fs-xs); font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-2); background:var(--surface-2); border-bottom:1px solid var(--line); }
+  .er-n { font-family:var(--display); font-size:var(--fs-md); letter-spacing:0; color:var(--text); font-variant-numeric:tabular-nums; }
+  .er-row { gap:0.55rem; padding:0.4rem 0.45rem 0.4rem 0.6rem; }
+  .er-pr { font-size:var(--fs-xs); color:var(--text-3); margin-top:0.1rem; white-space:nowrap; }
+  .er-row .bld-step b { font-variant-numeric:tabular-nums; }
+  .er-x { flex-shrink:0; width:36px; height:36px; display:grid; place-items:center; border:0; border-radius:var(--r-sm); background:transparent; color:var(--text-3); cursor:pointer; }
+  .er-x:hover:not(:disabled) { color:var(--danger); background:var(--surface-2); }
+  .er-x:disabled { opacity:0.3; cursor:default; }
+  .er-off .bld-th, .er-off .bld-tx { opacity:0.4; }
+  .er-off .bld-nm { text-decoration:line-through; }
+  #edit-modal .modal-inner > .modal-actions:last-child { position:sticky; bottom:0; z-index:4; background:var(--surface);
+    margin:1.25rem -1.25rem -1.25rem; padding:0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom,0)); border-top:1px solid var(--line); }
+  @media (min-width:640px) { #edit-modal .modal-inner > .modal-actions:last-child { margin:1.25rem -1.5rem -1.5rem; padding:0.9rem 1.5rem; } }
+  @media (max-width:379px) { .er-row .bld-step button { width:32px; height:32px; } .er-x { width:30px; } }
+</style>
 <style id="td91-css">
   /* 3.6.0: Top decks rows open the deck's top tournament list; + adds it to Your decks. */
   .td91-row { padding:0; gap:0.35rem; cursor:default; }
@@ -4605,9 +4640,10 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/anon-counts.js?v=03919950"></script>
 <script src="js/v90-top-decks.js?v=91b0880a"></script>
 <script src="js/v91-quick-add.js?v=6fd22f9f"></script>
-<script src="js/i18n.js?v=987e0f99"></script>
+<script src="js/edit-rows.js?v=f8547988"></script>
+<script src="js/i18n.js?v=69c15831"></script>
 <!-- 3.0.2: more languages, downloaded only when picked (js/i18n.js loads them). -->
-<template id="i18n-files"><script src="js/i18n-fr.js?v=c039a78b"></script><script src="js/i18n-de.js?v=8e9c6477"></script><script src="js/i18n-it.js?v=f9fa8d3b"></script></template>
+<template id="i18n-files"><script src="js/i18n-fr.js?v=9796ac26"></script><script src="js/i18n-de.js?v=c978cc82"></script><script src="js/i18n-it.js?v=ad25b364"></script></template>
 <!-- Photo deck import: the reader downloads only when a player picks a picture (js/photo-import.js loads it). -->
 <script src="js/photo-import.js?v=593ec817"></script>
 <template id="photo-files"><script src="js/photo-scan.js?v=6dac5465"></script></template>

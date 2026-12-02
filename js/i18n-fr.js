@@ -3057,3 +3057,11 @@ Object.assign(I18N_MORE.fr.dict, {
   "Cards that work together, which the grade found in the list.": "Cartes qui fonctionnent ensemble, trouvées par la note dans la liste.",
 });
 Object.assign(I18N_MORE.fr.dict, {"Rotated Cards Fixed": "Cartes sorties du format corrigées", "Guide Fixes": "Corrections des guides", "More Translations": "Plus de traductions"});
+// 3.6.30: Edit Deck as card rows (js/edit-rows.js).
+Object.assign(I18N_MORE.fr.dict, {"Text": "Texte", "Add a card": "Ajouter une carte", "Ready to save.": "Prêt à enregistrer.", "Deck list view": "Affichage de la liste", "Search finds Standard cards. Use Text for any other card.": "La recherche trouve les cartes Standard. Utilisez Texte pour toute autre carte.", "The card list did not load. Use Text to add cards.": "La liste des cartes ne s'est pas chargée. Utilisez Texte pour ajouter des cartes.", "Some lines could not be read. Fix them in Text first.": "Certaines lignes n'ont pas pu être lues. Corrigez-les d'abord dans Texte.", "Easier Deck Editing": "Modifier un deck plus facilement", "Edit Deck shows each card with plus and minus, and a search to add cards": "Modifier le deck affiche chaque carte avec plus et moins, et une recherche pour ajouter des cartes"});
+I18N_MORE.fr.pat.unshift(
+  [/^(\d+) cards? short of (\d+)\.$/, (m, n, w) => 'Il manque ' + n + ' carte' + (+n === 1 ? '' : 's') + ' pour ' + w + '.'],
+  [/^(\d+) cards? over (\d+)\.$/, (m, n, w) => n + ' carte' + (+n === 1 ? '' : 's') + ' de trop pour ' + w + '.'],
+  [/^(\d+) in your list$/, '$1 dans votre liste'],
+  [/^Remove (.+)$/, i18nIfCards('Retirer $1')],
+);
