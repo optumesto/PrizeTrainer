@@ -3106,3 +3106,13 @@ I18N_MORE.de.pat.unshift(
   [/^(\d+) in your list$/, '$1 in deiner Liste'],
   [/^Remove (.+)$/, i18nIfCards('$1 entfernen')],
 );
+// 3.6.31: quality of life fixes (js/edit-rows.js, js/v65-hide-delete.js, Upgrades and Top Fixes Try It).
+Object.assign(I18N_MORE.de.dict, {"Discard Your Changes?": "Änderungen verwerfen?", "Your changes to this deck are not saved yet.": "Deine Änderungen an diesem Deck sind noch nicht gespeichert.", "Discard Changes": "Verwerfen", "Keep Editing": "Weiter bearbeiten", "Try It": "Ausprobieren", "Try these swaps": "Diese Tausche ausprobieren", "Swap made. Save to keep it.": "Tausch gemacht. Speichere, um ihn zu behalten.", "Swaps made. Save to keep them.": "Tausche gemacht. Speichere, um sie zu behalten.", "Save as New Deck": "Als neues Deck speichern", "Saving…": "Wird gespeichert…", "No Expanded card by that name.": "Keine Erweitert-Karte mit diesem Namen.", "Edit Deck Asks Before Losing Changes": "Deck bearbeiten fragt, bevor Änderungen verloren gehen", "Try It on Each Swap": "Jeden vorgeschlagenen Tausch ausprobieren", "Grade Change Shown After Save": "Die neue Note erscheint beim Speichern", "Copy for TCG Live on the Cards Tab": "Kopieren für TCG Live im Tab Karten", "Undo After Deleting a Deck": "Rückgängig nach dem Löschen eines Decks", "Sparring Starts with Your Deck": "Sparring startet mit deinem Deck", "Expanded Card Search": "Kartensuche für Erweitert"});
+I18N_MORE.de.pat.unshift(
+  [/^"(.+)" saved\. Grade ([\d.]+) to ([\d.]+)\.$/, "„$1“ gespeichert. Note von $2 auf $3."],
+  [/^"(.+)" saved\. Grade stays ([\d.]+)\.$/, "„$1“ gespeichert. Die Note bleibt bei $2."],
+  [/^"(.+)" deleted\.$/, "„$1“ gelöscht."],
+  [/^"(.+)" is back\.$/, "„$1“ ist wieder da."],
+  [/^"(.+)" created!$/, "„$1“ erstellt!"],
+  [/^Try swapping (.+) for (.+)$/, i18nIfCards("$1 gegen $2 tauschen ausprobieren")],
+);

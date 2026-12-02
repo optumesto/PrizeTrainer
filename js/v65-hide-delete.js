@@ -1,7 +1,7 @@
 
 // ═══════════ v65: hide and delete a deck from its menus ═══════════
 // Delete used to sit at the bottom of Game modes. It is now the last row of
-// the deck menu on home and of the menu on the deck page, behind one confirm.
+// the deck menu on home and of the menu on the deck page. 3.6.31: no confirm; Undo on the message instead.
 function dd65Find(id) { return state.decks.find(d => String(d.id) === String(id)) || null; }
 function dd65Rows(deck) {
   const sid = esc(String(deck.id));
@@ -27,26 +27,59 @@ async function dd65Hide(id) {
   const deck = dd65Find(id);
   if (deck) await toggleHideDeck(deck.id);
 }
-function dd65Ask(id) {
-  const deck = dd65Find(id);
-  if (!deck) { closeSheet(); return; }
-  openSheet(`<div class="modal-title">Delete ${esc(deck.name)}?</div>
-    <p class="st38-p">Its prize games, drills and notes are deleted with it. This cannot be undone.</p>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeSheet()">Cancel</button>
-      <button class="btn btn-danger" onclick="dd65Delete('${esc(String(deck.id))}')"><svg class="ic ic-sm"><use href="#i-trash"/></svg>Delete</button>
-    </div>`);
-}
+// 3.6.31: Delete Deck deletes at once, and the message that says so has Undo for a few seconds, which puts
+// the deck back where it was with its games, drills and notes (it used to ask first and could not be undone).
+// Mason, 2 Dec 2026: "All 8" (quality of life fixes).
+let _dd65Undo = null;   // { deck, at, timer } while Undo is on the message
+function dd65Ask(id) { return dd65Delete(id); }
 async function dd65Delete(id) {
   closeSheet();
   const deck = dd65Find(id);
   if (!deck) return;
+  const at = state.decks.indexOf(deck);
   state.decks = state.decks.filter(d => d !== deck);
   await saveState();
   if (String(state.activeDeckId) === String(deck.id) && document.getElementById('screen-review').classList.contains('active')) showScreen('home');
   renderHome();
-  showToast('"' + deck.name + '" deleted.');
+  dd65UndoToast(deck, at);
 }
+function dd65UndoToast(deck, at) {
+  if (_dd65Undo) clearTimeout(_dd65Undo.timer);
+  showToast('"' + deck.name + '" deleted.');
+  const t = document.getElementById('toast');
+  if (!t) return;
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'toast-undo'; b.textContent = 'Undo';
+  b.onclick = dd65Undo;
+  t.appendChild(b);
+  t.classList.add('has-act');
+  // The message stays 8 seconds, long enough to reach Undo; any other message replaces it.
+  clearTimeout(toastTimer);
+  const timer = setTimeout(() => { t.classList.remove('show', 'has-act'); if (_dd65Undo && _dd65Undo.timer === timer) _dd65Undo = null; toastTimer = setTimeout(() => { if (!t.classList.contains('show')) t.textContent = ''; }, 400); }, 8000);
+  toastTimer = timer;
+  _dd65Undo = { deck, at, timer };
+}
+async function dd65Undo() {
+  const u = _dd65Undo;
+  _dd65Undo = null;
+  const t = document.getElementById('toast');
+  if (t) t.classList.remove('has-act');
+  if (!u || state.decks.includes(u.deck)) return;
+  state.decks.splice(Math.min(Math.max(0, u.at), state.decks.length), 0, u.deck);
+  await saveState();
+  renderHome();
+  showToast('"' + u.deck.name + '" is back.');
+}
+// Any other message takes Undo off the toast.
+(function () {
+  const _st = showToast;
+  showToast = function () {
+    const t = document.getElementById('toast');
+    if (t) t.classList.remove('has-act');
+    if (_dd65Undo) { clearTimeout(_dd65Undo.timer); _dd65Undo = null; }
+    return _st.apply(this, arguments);
+  };
+})();
 // The deck page menu shows only for decks saved on this device.
 (function () {
   const _r = renderReview;
@@ -57,7 +90,7 @@ async function dd65Delete(id) {
     return r;
   };
 })();
-// Game modes keeps its own delete, now behind the same confirm.
+// Game modes keeps its own delete, which works the same way.
 deleteDeckFromModal = function () { closeModeModal(); if (modeDeckId) dd65Ask(modeDeckId); };
 // ═══════════ AUDIT FIXES (v67) ═══════════
 // Session history rows open the game they record: score, time, which prizes

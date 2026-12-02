@@ -5174,7 +5174,11 @@ function renderReview(deck) {
         <span class="review-stat-label">${s.label}</span></div>`).join('')}</div>`;
 
   // Card grid grouped by type. v67: Edit list opens the same editor as the deck's Edit button.
-  document.getElementById('review-body').innerHTML = `<div class="rv-edit-row"><button class="btn rv-edit" onclick="openEditModal('${esc(String(deck.id))}')"><svg class="ic"><use href="#i-edit"/></svg>Edit list</button></div>` + groups.map(group => `
+  // 3.6.31: Copy List for TCG Live sits beside Edit list too (it was only in the deck's menu).
+  const tlCopy = typeof tl82Copy === 'function' && (deck.cards || []).length && typeof dd65Find === 'function' && dd65Find(deck.id)
+    ? `<button class="btn btn-sm rv-tl" onclick="tl82Copy('${esc(String(deck.id))}')"><svg class="ic ic-sm"><use href="#i-clipboard"/></svg>Copy List for TCG Live</button>` : '';
+  if (tlCopy && typeof tl82Missing === 'function' && tl82Missing(deck)) tl82Data();
+  document.getElementById('review-body').innerHTML = `<div class="rv-edit-row">${tlCopy}<button class="btn rv-edit" onclick="openEditModal('${esc(String(deck.id))}')"><svg class="ic"><use href="#i-edit"/></svg>Edit list</button></div>` + groups.map(group => `
     <div class="review-group">
       <div class="review-group-title ${group.key}"><span class="rg-dot"></span>${group.label}<span class="rg-count">${group.cards.reduce((a,c)=>a+c.count,0)}</span></div>
       <div class="review-cards">
@@ -6662,7 +6666,7 @@ function handModeBar() {
   return `<div class="seg hm-seg" role="group" aria-label="Hand practice mode">
     <div class="mode-opt${handMode === 'line' ? ' active' : ''}" onclick="setHandMode('line')">Turn 1 Line</div>
     <div class="mode-opt${handMode === 'gold' ? ' active' : ''}" onclick="setHandMode('gold')">Goldfish (3 Turns)</div>
-    <a class="mode-opt hm-spar" href="opponent/play.html">Sparring (5 Turns)</a>
+    <a class="mode-opt hm-spar" href="opponent/play.html${state.activeDeckId != null ? '?deck=' + encodeURIComponent(String(state.activeDeckId)) : ''}">Sparring (5 Turns)</a>
   </div>`;
 }
 function gfIsBasic(x) { const c = x.card; return cardCategory(c) === 'pokemon' && (c.stage === 'basic' || (!c.stage && !c.evolvesFrom)); }
@@ -9484,16 +9488,26 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.6.30',
+  version: 'v3.6.31',
   date: 'Dec 2, 2026',
   kind: 'small',
   items: [
-    { t: 'Easier Deck Editing' }
+    { t: 'Edit Deck Asks Before Losing Changes' },
+    { t: 'Try It on Each Swap' },
+    { t: 'Grade Change Shown After Save' },
+    { t: 'Save as New Deck' },
+    { t: 'Copy for TCG Live on the Cards Tab' },
+    { t: 'Undo After Deleting a Deck' },
+    { t: 'Sparring Starts with Your Deck' },
+    { t: 'Expanded Card Search' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.6.30', date: 'Dec 2, 2026', kind: 'small', items: [
+    { t: 'Easier Deck Editing' }
+  ] },
   { version: 'v3.6.29', date: 'Dec 1, 2026', kind: 'small', items: [
     { t: 'Rotated Cards Fixed' },
     { t: 'Guide Fixes' },
@@ -10835,10 +10849,17 @@ async function saveEditDeck() {
 async function duplicateDeckFromEdit() {
   const orig = state.decks.find(d => d.id === editDeckId);
   if (!orig) return;
-  const name = (document.getElementById('edit-name').value.trim() || orig.name) + ' (copy)';
+  // 3.6.31: Save as New Deck saves the list as it is in the box, with your edits (it used to copy the saved
+  // list). A name you typed is used as it is; the deck's own name gets " (copy)".
+  const typed = document.getElementById('edit-name').value.trim();
+  const name = typed && typed !== orig.name ? typed : orig.name + ' (copy)';
+  const raw = document.getElementById('edit-list').value.trim();
+  const parsed = raw ? parseDeckList(raw) : [];
+  if (raw && !parsed.length) { showToast('No cards could be parsed.'); return; }
+  const fmt = editFormat || orig.format || 'standard';
   closeEditModal();
-  showLoading('Duplicating…');
-  const newCards = await Promise.all(orig.cards.map(c => fetchCardImage(c)));
+  showLoading('Saving…');
+  const newCards = await Promise.all((parsed.length ? parsed : orig.cards).map(c => fetchCardImage(c)));
   const cov = await enrichDeckCards(newCards);
   hideLoading();
   const newDeck = {
@@ -10846,7 +10867,7 @@ async function duplicateDeckFromEdit() {
     name,
     cards: newCards,
     history: [],
-    format: orig.format || 'standard',
+    format: fmt,
     coverage: cov,
     enrichVer: ENRICH_VER,
   };
@@ -12671,8 +12692,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.6.30';
-const PT_BUILD = 217;
+const PT_VERSION = 'v3.6.31';
+const PT_BUILD = 218;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

@@ -1,3 +1,16 @@
+# RdyDeck 3.6.31 (build 218): Quality of life fixes (2 Dec 2026)
+
+- Mason, 2 Dec 2026: "What other quality of life things can we do?", then "All 8".
+- Edit Deck (js/edit-rows.js): Back, Escape or a tap outside asks "Discard Your Changes?" when the name, format or list changed; Escape first clears the Add a card search. After Save a message gives the grade change ("Grade 7.8 to 8.1") or says it stays.
+- Save as New Deck (was Duplicate, js/core.js): saves the list as edited, with the typed name or the old name plus "(copy)".
+- Try It (js/upgrades.js, js/easier-first-visit.js): each swap on Upgrades and Top Fixes, and the Best swaps together row, opens Edit Deck with the swap made and the changed rows marked. Nothing is kept until Save.
+- Cards tab: Copy List for TCG Live next to Edit list, for a deck saved on this device.
+- Delete deck (js/v65-hide-delete.js): deletes at once and shows Undo for 8 seconds; Undo puts the deck back in its place.
+- Sparring (opponent/play.js): opened from a deck, it starts with that deck picked.
+- Add a card on an Expanded deck searches every Expanded card: expanded-cards.json (10,052 cards from 90 sets, reprints once, banned cards left out), built by expanded-cards.mjs from pokemon-tcg-data. Loaded only when an Expanded deck is edited.
+- Translations: all new text in Spanish, Portuguese, French, German and Italian, plus the "created!" message. Card names stay English.
+- Also: What's new in all 6 languages, PT_VERSION v3.6.31, PT_BUILD 218, softwareVersion 3.6.31, sw.js cache v218, stamps.
+
 # RdyDeck 3.6.30 (build 217): Easier deck editing (2 Dec 2026)
 
 - Mason, 2 Dec 2026: "we need to make editing the list easier, being faced with a wall of text is not easy to work with", then "Push live".

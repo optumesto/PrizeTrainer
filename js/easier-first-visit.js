@@ -199,11 +199,11 @@ function tf265Items(deck) {
   const out = [];
   brk.forEach(t => out.push({ t, tone: 'crit' }));
   probs.filter(f => f.sev === 'crit').forEach(f => out.push({ t: f.t, tone: 'crit', j: 'g29-fix' }));
-  raise.forEach(s => out.push({ t: `Swap 1 ${s.out} for 1 ${s.in}`, n: `grade ${g(s.from, s.to)}`, j: 'up75-sec' }));
+  raise.forEach(s => out.push({ t: `Swap 1 ${s.out} for 1 ${s.in}`, n: `grade ${g(s.from, s.to)}`, j: 'up75-sec', sw: s }));
   probs.filter(f => f.sev !== 'crit').forEach(f => out.push({ t: f.t, tone: 'warn', j: 'g29-fix' }));
   lift.forEach(s => {
     const n = s.syn[1] > s.syn[0] ? `Synergy ${g(s.syn[0], s.syn[1])}` : s.pow[1] > s.pow[0] ? `Power ${g(s.pow[0], s.pow[1])}` : '';
-    out.push({ t: `Swap 1 ${s.out} for 1 ${s.in}`, n, j: 'up75-sec' });
+    out.push({ t: `Swap 1 ${s.out} for 1 ${s.in}`, n, j: 'up75-sec', sw: s });
   });
   // 3.3.1 (Muse 3.3 retest): the list waits for Upgrades, so it settles once instead of reordering
   // as swaps arrive. Until then the box only says it is checking.
@@ -215,7 +215,10 @@ function tf265Html(deck) {
   if (!r || !r.items.length) return r && r.wait ? `<div class="tf265" id="tf265"><div class="tf265-h">Top Fixes</div><p class="tf265-wait">Checking which changes help most.</p></div>` : '';
   const li = r.items.map(it => {
     const body = `<span class="tf265-t">${esc(it.t)}</span>${it.n ? `<span class="tf265-n">${esc(it.n)}</span>` : ''}`;
-    return `<li class="${it.tone || ''}">${it.j ? `<button type="button" onclick="g29Jump('${it.j}')">${body}</button>` : `<div>${body}</div>`}</li>`;
+    const main = it.j ? `<button type="button" onclick="g29Jump('${it.j}')">${body}</button>` : `<div>${body}</div>`;
+    // 3.6.31: a swap has Try It beside it, which opens Edit Deck with the swap made (js/edit-rows.js).
+    const tryIt = it.sw && typeof erTryBtn === 'function' ? erTryBtn([it.sw], 'tf31-try') : '';
+    return `<li class="${it.tone || ''}">${tryIt ? `<div class="tf31-r">${main}${tryIt}</div>` : main}</li>`;
   }).join('');
   const h = r.items.length === 1 ? 'Top Fix' : `Top ${r.items.length === 2 ? 'Two' : 'Three'} Fixes`;
   return `<div class="tf265" id="tf265"><div class="tf265-h">${h}</div><ol>${li}</ol></div>`;

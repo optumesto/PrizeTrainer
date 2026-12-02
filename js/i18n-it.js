@@ -3038,3 +3038,13 @@ I18N_MORE.it.pat.unshift(
   [/^(\d+) in your list$/, '$1 nella tua lista'],
   [/^Remove (.+)$/, i18nIfCards('Rimuovi $1')],
 );
+// 3.6.31: quality of life fixes (js/edit-rows.js, js/v65-hide-delete.js, Upgrades and Top Fixes Try It).
+Object.assign(I18N_MORE.it.dict, {"Discard Your Changes?": "Annullare le modifiche?", "Your changes to this deck are not saved yet.": "Le modifiche a questo mazzo non sono ancora salvate.", "Discard Changes": "Annulla modifiche", "Keep Editing": "Continua a modificare", "Try It": "Prova", "Try these swaps": "Prova questi scambi", "Swap made. Save to keep it.": "Scambio fatto. Salva per tenerlo.", "Swaps made. Save to keep them.": "Scambi fatti. Salva per tenerli.", "Save as New Deck": "Salva come nuovo mazzo", "Saving…": "Salvataggio…", "No Expanded card by that name.": "Nessuna carta Esteso con questo nome.", "Edit Deck Asks Before Losing Changes": "Modifica mazzo chiede prima di perdere le modifiche", "Try It on Each Swap": "Prova ogni scambio suggerito", "Grade Change Shown After Save": "Il nuovo voto si vede quando salvi", "Copy for TCG Live on the Cards Tab": "Copia per TCG Live nella scheda Carte", "Undo After Deleting a Deck": "Annulla dopo aver eliminato un mazzo", "Sparring Starts with Your Deck": "Sparring parte con il tuo mazzo", "Expanded Card Search": "Ricerca di carte Esteso"});
+I18N_MORE.it.pat.unshift(
+  [/^"(.+)" saved\. Grade ([\d.]+) to ([\d.]+)\.$/, "\"$1\" salvato. Voto da $2 a $3."],
+  [/^"(.+)" saved\. Grade stays ([\d.]+)\.$/, "\"$1\" salvato. Il voto resta $2."],
+  [/^"(.+)" deleted\.$/, "\"$1\" eliminato."],
+  [/^"(.+)" is back\.$/, "\"$1\" è tornato."],
+  [/^"(.+)" created!$/, "\"$1\" creato!"],
+  [/^Try swapping (.+) for (.+)$/, i18nIfCards("Prova a scambiare $1 con $2")],
+);

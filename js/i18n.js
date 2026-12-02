@@ -6890,6 +6890,18 @@ I18N_PAT.unshift(
   [/^(\d+) in your list$/, '$1 en tu lista', '$1 na sua lista'],
   [/^Remove (.+)$/, i18nIfCards('Quitar $1'), i18nIfCards('Remover $1')],
 );
+// 3.6.31: quality of life fixes (Edit Deck asks before losing changes, Try It, grade after Save, Save as New
+// Deck, Copy for TCG Live on the Cards tab, Undo after Delete, Sparring from a deck, Expanded search).
+Object.assign(I18N_ES, {"Discard Your Changes?": "¿Descartar tus cambios?", "Your changes to this deck are not saved yet.": "Los cambios en esta baraja aún no están guardados.", "Discard Changes": "Descartar cambios", "Keep Editing": "Seguir editando", "Try It": "Probar", "Try these swaps": "Probar estos cambios", "Swap made. Save to keep it.": "Cambio hecho. Guarda para conservarlo.", "Swaps made. Save to keep them.": "Cambios hechos. Guarda para conservarlos.", "Save as New Deck": "Guardar como baraja nueva", "Saving…": "Guardando…", "No Expanded card by that name.": "No hay ninguna carta del formato Expandido con ese nombre.", "Edit Deck Asks Before Losing Changes": "Editar baraja pregunta antes de perder cambios", "Try It on Each Swap": "Probar cada cambio sugerido", "Grade Change Shown After Save": "La calificación nueva se muestra al guardar", "Copy for TCG Live on the Cards Tab": "Copiar para TCG Live en la pestaña Cartas", "Undo After Deleting a Deck": "Deshacer al borrar una baraja", "Sparring Starts with Your Deck": "Sparring empieza con tu baraja", "Expanded Card Search": "Búsqueda de cartas del formato Expandido"});
+Object.assign(I18N_PT, {"Discard Your Changes?": "Descartar suas alterações?", "Your changes to this deck are not saved yet.": "As alterações neste deck ainda não foram salvas.", "Discard Changes": "Descartar alterações", "Keep Editing": "Continuar editando", "Try It": "Testar", "Try these swaps": "Testar estas trocas", "Swap made. Save to keep it.": "Troca feita. Salve para mantê-la.", "Swaps made. Save to keep them.": "Trocas feitas. Salve para mantê-las.", "Save as New Deck": "Salvar como novo deck", "Saving…": "Salvando…", "No Expanded card by that name.": "Nenhuma carta do Expandido com esse nome.", "Edit Deck Asks Before Losing Changes": "Editar deck pergunta antes de perder alterações", "Try It on Each Swap": "Testar cada troca sugerida", "Grade Change Shown After Save": "A nova nota aparece ao salvar", "Copy for TCG Live on the Cards Tab": "Copiar para o TCG Live na aba Cartas", "Undo After Deleting a Deck": "Desfazer ao excluir um deck", "Sparring Starts with Your Deck": "Sparring começa com o seu deck", "Expanded Card Search": "Busca de cartas do Expandido"});
+I18N_PAT.unshift(
+  [/^"(.+)" saved\. Grade ([\d.]+) to ([\d.]+)\.$/, 'Se guardó "$1". Calificación de $2 a $3.', '"$1" salvo. Nota de $2 para $3.'],
+  [/^"(.+)" saved\. Grade stays ([\d.]+)\.$/, 'Se guardó "$1". La calificación sigue en $2.', '"$1" salvo. A nota continua $2.'],
+  [/^"(.+)" deleted\.$/, 'Se borró "$1".', '"$1" excluído.'],
+  [/^"(.+)" is back\.$/, '"$1" volvió.', '"$1" voltou.'],
+  [/^"(.+)" created!$/, 'Se creó "$1".', '"$1" criado!'],
+  [/^Try swapping (.+) for (.+)$/, i18nIfCards('Probar a cambiar $1 por $2'), i18nIfCards('Testar trocar $1 por $2')],
+);
 // 3.6.28: Odds tab, Every Attacker by Scenario, and the setup speed line that reads it.
 Object.assign(I18N_ES, {
   "Every Attacker by Scenario": "Cada atacante por escenario",

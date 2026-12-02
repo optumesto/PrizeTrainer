@@ -3065,3 +3065,13 @@ I18N_MORE.fr.pat.unshift(
   [/^(\d+) in your list$/, '$1 dans votre liste'],
   [/^Remove (.+)$/, i18nIfCards('Retirer $1')],
 );
+// 3.6.31: quality of life fixes (js/edit-rows.js, js/v65-hide-delete.js, Upgrades and Top Fixes Try It).
+Object.assign(I18N_MORE.fr.dict, {"Discard Your Changes?": "Abandonner vos modifications ?", "Your changes to this deck are not saved yet.": "Les modifications de ce deck ne sont pas encore enregistrées.", "Discard Changes": "Abandonner", "Keep Editing": "Continuer", "Try It": "Essayer", "Try these swaps": "Essayer ces échanges", "Swap made. Save to keep it.": "Échange fait. Enregistrez pour le garder.", "Swaps made. Save to keep them.": "Échanges faits. Enregistrez pour les garder.", "Save as New Deck": "Enregistrer comme nouveau deck", "Saving…": "Enregistrement…", "No Expanded card by that name.": "Aucune carte Étendu de ce nom.", "Edit Deck Asks Before Losing Changes": "Modifier le deck demande avant de perdre vos modifications", "Try It on Each Swap": "Essayer chaque échange proposé", "Grade Change Shown After Save": "La nouvelle note s'affiche à l'enregistrement", "Copy for TCG Live on the Cards Tab": "Copier pour TCG Live dans l'onglet Cartes", "Undo After Deleting a Deck": "Annuler après la suppression d'un deck", "Sparring Starts with Your Deck": "Sparring commence avec votre deck", "Expanded Card Search": "Recherche de cartes en Étendu"});
+I18N_MORE.fr.pat.unshift(
+  [/^"(.+)" saved\. Grade ([\d.]+) to ([\d.]+)\.$/, "\"$1\" enregistré. Note de $2 à $3."],
+  [/^"(.+)" saved\. Grade stays ([\d.]+)\.$/, "\"$1\" enregistré. La note reste à $2."],
+  [/^"(.+)" deleted\.$/, "\"$1\" supprimé."],
+  [/^"(.+)" is back\.$/, "\"$1\" est de retour."],
+  [/^"(.+)" created!$/, "\"$1\" créé !"],
+  [/^Try swapping (.+) for (.+)$/, i18nIfCards("Essayer d'échanger $1 contre $2")],
+);

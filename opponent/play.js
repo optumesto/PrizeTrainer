@@ -21,6 +21,9 @@ const cn = n => `<span data-no-tr>${esc(n)}</span>`;
 let S = null; // { s, mode, level, ai, deckA, deckB, busy, oppLog, over }
 let OWN = null; // your saved decks, built for Sparring (opponent/own.js), once read
 let OWN_ACTIVE = null; // the deck open in RdyDeck when you left it
+// 3.6.31: the deck whose Hand tab opened this page (opponent/play.html?deck=<id>), or null.
+let fromPlayed = false;
+const FROM_DECK = (() => { try { return new URLSearchParams(location.search).get('deck'); } catch (_) { return null; } })();
 
 /* ---------------- Names for what is on the screen ---------------- */
 function monById(s, id) { for (let k = 0; k < 2; k++) { const m = E.mons(s.players[k]).find(z => z.id === id); if (m) return { m, k }; } return null; }
@@ -654,11 +657,15 @@ function menu() {
   $('m-level').value = 'contested';
   // The choices from your last game come back: both decks and the level.
   const last = store.get(MENU_KEY), back = r => { if (!r) return null; if (r.m != null) return D.decks[r.m] ? 'm' + r.m : null; const i = mine.findIndex(d => String(d.id) === r.o); return i >= 0 ? 'o' + i : null; };
-  if (last) { const a = back(last.a), b = back(last.b); if (a) $('m-a').value = a; if (b) $('m-b').value = b; if (AI.LEVELS[last.level]) $('m-level').value = last.level; }
+  // 3.6.31: opened from a deck's Hand tab (?deck=<id>), Your deck is that deck, not the one from your last game.
+  const from = FROM_DECK != null && !fromPlayed ? mine.findIndex(d => String(d.id) === String(FROM_DECK)) : -1;
+  if (last) { const a = back(last.a), b = back(last.b); if (a && from < 0) $('m-a').value = a; if (b) $('m-b').value = b; if (AI.LEVELS[last.level]) $('m-level').value = last.level; }
+  if (from >= 0) $('m-a').value = 'o' + from;
   $('m-a').onchange = $('m-b').onchange = menuNotes;
   menuNotes();
   $('m-go').onclick = () => { const a = pickDeck($('m-a').value), b = pickDeck($('m-b').value); if (a.block || b.block) return;
     store.set(MENU_KEY, { a: deckRef(a), b: deckRef(b), level: $('m-level').value });
+    fromPlayed = true;   // after a game here, the menu keeps the decks you picked
     api.start({ mode: $('m-mode') ? $('m-mode').value : '5turn', level: $('m-level').value, deckA: a, deckB: b }); };
 }
 // Your saved decks are read once, then the menu is drawn again with them (and again once the language file is in).

@@ -213,7 +213,7 @@ async function up75Find(deck) {
   // 3.0: each swap also names the printing of the card it adds, for its price (js/owned-prices.js).
   const swapOf = s => ({ out: s.o.name, in: s.a.name, from: R0.overall, to: s.R.overall,
     syn: [syn(R0), syn(s.R)], pow: [pow(R0), pow(s.R)], note: note(s).join(' '), notes: note(s),
-    inSet: (s.a.card && s.a.card.set) || s.a.set || '', inNum: (s.a.card && s.a.card.num) || s.a.num || '' });
+    inSet: (s.a.card && s.a.card.set) || s.a.set || '', inNum: (s.a.card && s.a.card.num) || s.a.num || '', inCat: up75Cat(s.a) });
   const swaps = pick.map(swapOf);
   // 3.0: more of the swaps that raise the grade, best first, so "Suggest cards I own first" and
   // "Cheapest first" can pick from them. Each keeps its own graded numbers; nothing is graded again.
@@ -230,9 +230,14 @@ async function up75Find(deck) {
       cur = next[0]; steps.push(cur); so.add(cur.o.key); si.add(cur.a.key);
     }
     if (steps.length > 1) all = { n: steps.length, from: R0.overall, to: cur.R.overall,
-      syn: [syn(R0), syn(cur.R)], pow: [pow(R0), pow(cur.R)], swaps: steps.map(s => ({ out: s.o.name, in: s.a.name })) };
+      syn: [syn(R0), syn(cur.R)], pow: [pow(R0), pow(cur.R)], swaps: steps.map(s => ({ out: s.o.name, in: s.a.name, inSet: (s.a.card && s.a.card.set) || s.a.set || '', inNum: (s.a.card && s.a.card.num) || s.a.num || '', inCat: up75Cat(s.a) })) };
   }
   return { base: R0.overall, arch: arch && arch.name, swaps, all, more };
+}
+
+/** 3.6.31: the group a card to add goes in (pokemon, trainer, energy), for Try It's new row. */
+function up75Cat(a) {
+  try { return a.card ? cardCategory(a.card) : ''; } catch (_) { return ''; }
 }
 
 function up75Sig(deck) {
@@ -263,15 +268,17 @@ function up75Html(res, hasFix) {
   if (res.why === 'none' || !res.swaps.length) return line(`No single swap raises this grade, its Synergy or its Power${res.arch ? ` with the cards ${esc(res.arch)} top lists run` : ''}.${hasFix ? ' What Fix first lists needs more than one card changed.' : ''}`);
   const g = (a, b) => `${a.toFixed(1)} to ${b.toFixed(1)}`;
   const moved = s => s.to > s.from;
+  // 3.6.31: Try It opens Edit Deck with the swap made (js/edit-rows.js).
+  const try1 = sw => (typeof erTryBtn === 'function' ? `<div>${erTryBtn(sw, 'up75-try')}</div>` : '');
   const rows = res.swaps.map(s => `<div class="up75-row"><div class="up75-h"><span class="up75-n">Swap 1 ${esc(s.out)} for 1 ${esc(s.in)}</span>${moved(s) ? `<span class="up75-g">${g(s.from, s.to)}</span>` : ''}</div>
-    ${s.note ? `<p>${(s.notes || [s.note]).map(x => `<span>${esc(x)}</span>`).join(' ')}</p>` : ''}${typeof op30UpTag === 'function' ? op30UpTag(s) : ''}</div>`);
+    ${s.note ? `<p>${(s.notes || [s.note]).map(x => `<span>${esc(x)}</span>`).join(' ')}</p>` : ''}${typeof op30UpTag === 'function' ? op30UpTag(s) : ''}${try1([s])}</div>`);
   const best = Math.max(...res.swaps.map(s => s.to));
   if (res.all && (res.all.to > best || res.all.syn[1] > Math.max(...res.swaps.map(s => s.syn[1])) || res.all.pow[1] > Math.max(...res.swaps.map(s => s.pow[1])))) {
     const parts = [];
     if (res.all.syn[1] !== res.all.syn[0]) parts.push(`Synergy ${g(res.all.syn[0], res.all.syn[1])}`);
     if (res.all.pow[1] !== res.all.pow[0]) parts.push(`Power ${g(res.all.pow[0], res.all.pow[1])}`);
     rows.push(`<div class="up75-row all"><div class="up75-h"><span class="up75-n">Best ${res.all.n} swaps together</span>${moved(res.all) ? `<span class="up75-g">${g(res.all.from, res.all.to)}</span>` : ''}</div>
-    <p><span>${res.all.swaps.map(s => `${esc(s.out)} for ${esc(s.in)}`).join(', ')}.</span>${parts.length ? ' <span>' + parts.join(', ') + '.</span>' : ''}</p></div>`);
+    <p><span>${res.all.swaps.map(s => `${esc(s.out)} for ${esc(s.in)}`).join(', ')}.</span>${parts.length ? ' <span>' + parts.join(', ') + '.</span>' : ''}</p>${try1(res.all.swaps)}</div>`);
   }
   const any = res.swaps.some(moved) || (res.all && moved(res.all));
   const intro = any ? 'Each number comes from grading the list with that swap made.'
