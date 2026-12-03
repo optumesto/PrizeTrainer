@@ -6950,10 +6950,10 @@ Object.assign(I18N_ES, {
   "The last 7 days of online events next to the 7 days before, updated weekly.": "Los últimos 7 días de eventos en línea junto a los 7 días anteriores, actualizado cada semana.",
   "Numbers are percentage points.": "Los números son puntos porcentuales.",
   "Tap a deck for its top tournament list.": "Toca una baraja para ver su mejor lista de torneo.",
-  "What's Changing": "Qué está cambiando",
+  "What's Changing": "Qué cambia",
   "Core and Flex Cards on the Grade Tab": "Cartas del núcleo y flexibles en la pestaña Calificación",
   "Win Rate by Copy Count": "% de victorias por número de copias",
-  "What's Changing in Top Decks": "Qué está cambiando en Mejores barajas",
+  "What's Changing in Top Decks": "Qué cambia en Mejores barajas",
   "Shared Decks Open on the Same Tab": "Las barajas compartidas se abren en la misma pestaña",
   "More Deck List Pages": "Más páginas de listas de barajas"
 });
@@ -7001,10 +7001,10 @@ Object.assign(I18N_PT, {
   "The last 7 days of online events next to the 7 days before, updated weekly.": "Os últimos 7 dias de eventos online ao lado dos 7 dias anteriores, atualizado toda semana.",
   "Numbers are percentage points.": "Os números são pontos percentuais.",
   "Tap a deck for its top tournament list.": "Toque em um deck para ver sua melhor lista de torneio.",
-  "What's Changing": "O que está mudando",
+  "What's Changing": "O que muda",
   "Core and Flex Cards on the Grade Tab": "Cartas do núcleo e flexíveis na aba Nota",
   "Win Rate by Copy Count": "Taxa de vitória por número de cópias",
-  "What's Changing in Top Decks": "O que está mudando em Melhores decks",
+  "What's Changing in Top Decks": "O que muda em Melhores decks",
   "Shared Decks Open on the Same Tab": "Decks compartilhados abrem na mesma aba",
   "More Deck List Pages": "Mais páginas de listas de decks"
 });

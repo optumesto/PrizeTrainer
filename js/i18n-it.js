@@ -3095,10 +3095,10 @@ Object.assign(I18N_MORE.it.dict, {
   "The last 7 days of online events next to the 7 days before, updated weekly.": "Gli ultimi 7 giorni di eventi online accanto ai 7 giorni prima, aggiornato ogni settimana.",
   "Numbers are percentage points.": "I numeri sono punti percentuali.",
   "Tap a deck for its top tournament list.": "Tocca un mazzo per la sua migliore lista di torneo.",
-  "What's Changing": "Cosa sta cambiando",
+  "What's Changing": "Cosa cambia",
   "Core and Flex Cards on the Grade Tab": "Carte del nucleo e flex nella scheda Voto",
   "Win Rate by Copy Count": "% di vittorie per numero di copie",
-  "What's Changing in Top Decks": "Cosa sta cambiando nei Mazzi migliori",
+  "What's Changing in Top Decks": "Cosa cambia nei Mazzi migliori",
   "Shared Decks Open on the Same Tab": "I mazzi condivisi si aprono sulla stessa scheda",
   "More Deck List Pages": "Più pagine di liste di mazzi"
 });
