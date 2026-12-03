@@ -3170,6 +3170,14 @@ Object.assign(I18N_MORE.de.dict, {
   "Shared Decks Open on the Same Tab": "Geteilte Decks öffnen im selben Tab",
   "More Deck List Pages": "Mehr Decklisten-Seiten"
 });
+// 3.6.34: the Google Play bar on home (Android browsers only), What's new.
+Object.assign(I18N_MORE.de.dict, {
+  "for Android": "für Android",
+  "Free on Google Play": "Kostenlos bei Google Play",
+  "Get the App": "Installieren",
+  "Close": "Schließen",
+  "Google Play Bar for Android Browsers": "Google Play-Leiste in Android-Browsern"
+});
 I18N_MORE.de.pat.unshift(
   [/^0 is lists without the card\. N\/A means fewer than (\d+) matches, too few to trust\. Ties count as not won\.$/, "0 sind Listen ohne die Karte. k. A. heißt weniger als $1 Matches, zu wenige, um ihnen zu trauen. Unentschieden zählen als nicht gewonnen."],
 );

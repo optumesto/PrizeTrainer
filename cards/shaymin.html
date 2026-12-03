@@ -79,6 +79,21 @@ if (location.hostname === 'optumesto.github.io') location.replace('https://rdyde
   .crumbs a { color:var(--text-2); }
   .crumbs span[aria-hidden] { margin:0 0.4rem; }
   footer a { color:var(--text-2); }
+  /* 3.6.34: the Google Play bar, for Android browsers only (see the script in <head>). */
+  .rdpb { display:none; }
+  html.rdpb-on .rdpb { display:flex; }
+  .rdpb { align-items:center; gap:0.6rem; margin:0 0 1rem; padding:0.5rem 0.3rem 0.5rem 0.75rem; border:1px solid var(--line); border-left:3px solid var(--mark); line-height:1.25; }
+  .rdpb-ic { width:20px; height:29px; flex-shrink:0; color:var(--text); }
+  .rdpb-ic .rd-check { stroke:var(--mark); }
+  .rdpb-t { flex:1; min-width:0; display:flex; flex-direction:column; gap:0.1rem; }
+  .rdpb-t b { color:var(--text); font-weight:700; font-size:0.9375rem; }
+  .rdpb-t b .rdy { color:var(--mark); }
+  .rdpb-t > span { color:var(--text-2); font-size:0.8125rem; }
+  a.rdpb-go { flex-shrink:0; display:inline-flex; align-items:center; min-height:40px; padding:0 0.75rem; background:var(--mark); color:var(--on-mark); font-family:var(--display); font-weight:700; text-transform:uppercase; letter-spacing:0.05em; font-size:0.9375rem; text-decoration:none; white-space:nowrap; }
+  a.rdpb-go:hover, a.rdpb-go:focus-visible { filter:brightness(1.08); }
+  .rdpb-x { flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; padding:0; border:0; background:transparent; color:var(--text-2); cursor:pointer; }
+  .rdpb-x:hover, .rdpb-x:focus-visible { color:var(--text); }
+  .rdpb-x svg { width:18px; height:18px; }
   .card-top { display:flex; gap:1.2rem; align-items:flex-start; margin:1rem 0 0.4rem; }
   .card-top .tw { flex:1; min-width:0; }
   .card-top table { margin:0; }
@@ -88,6 +103,21 @@ if (location.hostname === 'optumesto.github.io') location.replace('https://rdyde
   @media (max-width:520px) { .card-top { flex-direction:column; align-items:center; } .card-art { width:min(240px, 70vw); } .card-top .tw { width:100%; } }
 </style>
 <script>try { if (localStorage.getItem('ptcg_theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
+<script>
+// 3.6.34: the Google Play bar, for Android browsers only. Never in the Play app, a page opened from it
+// or an installed copy, and never again on this device once closed (the app's home uses the same mark).
+// Decided before the page draws, so nothing moves when it shows.
+(function () { try {
+  var ua = navigator.userAgent || '', uad = navigator.userAgentData, ref = String(document.referrer || ''), refPlay = false;
+  try { var ru = new URL(ref); refPlay = ru.origin === location.origin && ru.searchParams.get('src') === 'play'; } catch (e) {}
+  var play = new URLSearchParams(location.search).get('src') === 'play' || ref.indexOf('android-app://com.rdydeck.app') === 0 || refPlay || sessionStorage.getItem('pt_channel') === 'play';
+  if (play || !(/Android/i.test(ua) || (uad && uad.platform === 'Android'))) return;
+  if (matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches) return;
+  if (localStorage.getItem('rd_playbar_off') === '1') return;
+  document.documentElement.classList.add('rdpb-on');
+} catch (e) {} })();
+function rdPlayBarOff() { try { localStorage.setItem('rd_playbar_off', '1'); } catch (e) {} document.documentElement.classList.remove('rdpb-on'); }
+</script>
 <style>.rd-nosocial .rd-social { display:none !important; }
 .rd-age { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(0,0,0,0.6); }
 .rd-age form { width:100%; max-width:22rem; background:var(--bg); color:var(--text); border:2px solid var(--rule); padding:1.2rem; font-family:var(--font); }
@@ -176,6 +206,7 @@ if (location.hostname === 'optumesto.github.io') location.replace('https://rdyde
 </head>
 <body>
 <main>
+  <div class="rdpb"><svg class="rdpb-ic" viewBox="0 0 380 556" aria-hidden="true" focusable="false"><rect x="25" y="25" width="330" height="506" rx="26" fill="none" stroke="currentColor" stroke-width="50"/><polyline class="rd-check" points="88.5,303.5 164.5,392 304.5,189.5" fill="none" stroke-width="63" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="rdpb-t"><b><span class="rdy">Rdy</span>Deck for Android</b><span>Free on Google Play</span></div><a class="rdpb-go" href="https://play.google.com/store/apps/details?id=com.rdydeck.app" rel="noopener">Get the App</a><button type="button" class="rdpb-x" onclick="rdPlayBarOff()" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <div class="top"><a class="brand" href="../"><span>Rdy</span>Deck</a><a class="open" href="../">Open RdyDeck</a></div>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../">RdyDeck</a><span aria-hidden="true">›</span><a href="../cards/">Card Guides</a><span aria-hidden="true">›</span><span aria-current="page">Shaymin</span></nav>
 

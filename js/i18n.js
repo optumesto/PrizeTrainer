@@ -7008,6 +7008,19 @@ Object.assign(I18N_PT, {
   "Shared Decks Open on the Same Tab": "Decks compartilhados abrem na mesma aba",
   "More Deck List Pages": "Mais páginas de listas de decks"
 });
+// 3.6.34: the Google Play bar on home (Android browsers only), What's new.
+Object.assign(I18N_ES, {
+  "for Android": "para Android",
+  "Free on Google Play": "Gratis en Google Play",
+  "Get the App": "Descargar",
+  "Google Play Bar for Android Browsers": "Barra de Google Play en navegadores Android"
+});
+Object.assign(I18N_PT, {
+  "for Android": "para Android",
+  "Free on Google Play": "Grátis no Google Play",
+  "Get the App": "Baixar",
+  "Google Play Bar for Android Browsers": "Barra do Google Play em navegadores Android"
+});
 I18N_PAT.unshift(
   [/^0 is lists without the card\. N\/A means fewer than (\d+) matches, too few to trust\. Ties count as not won\.$/, "0 son las listas sin la carta. N/D significa menos de $1 partidas, muy pocas para fiarse. Los empates cuentan como no ganados.", "0 são as listas sem a carta. N/D significa menos de $1 partidas, poucas demais para confiar. Empates contam como não vencidos."],
 );

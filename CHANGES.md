@@ -1,3 +1,11 @@
+# RdyDeck 3.6.34 (build 221): Google Play bar for Android browsers (3 Dec 2026)
+
+- Mason, 3 Dec 2026: "Build the Play banner".
+- Home (index.html): a slim bar under the grade line, "RdyDeck for Android, Free on Google Play", with Get the App (the Play listing for com.rdydeck.app) and a close button. On Android browsers only, in place of the Android app pill. Never in the Play app (?src=play, the app's referrer, or a page opened from it), never in an installed copy (standalone display), and never again on that device once closed (rd_playbar_off, shared with the site's pages). Decided in <head> before home draws, so nothing moves. Home screen only, so it never shows over a game.
+- Site pages (build-pages.mjs): the same bar, in the pages' own look, at the top of every deck guide, card guide and info page. English, like the rest of those pages. The built pages were patched with the same text, not rebuilt, so the 11 pages already out of date stay as they were.
+- Translations: the bar and What's new in Spanish, Portuguese, French, German and Italian (German also gains Close).
+- Also: What's new in all 6 languages ("Google Play Bar for Android Browsers"), PT_VERSION v3.6.34, PT_BUILD 221, softwareVersion 3.6.34, sw.js cache v221, stamps.
+
 # Guide bylines, pages only (3 Dec 2026)
 
 - Mason, 3 Dec 2026: "do whatever final things needed for the adsense application", then his own wording for the byline: Standard, Expanded and Prerelease events at his Local Card Shop, the occasional tournament, daily on TCG Live.

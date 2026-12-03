@@ -3102,6 +3102,13 @@ Object.assign(I18N_MORE.it.dict, {
   "Shared Decks Open on the Same Tab": "I mazzi condivisi si aprono sulla stessa scheda",
   "More Deck List Pages": "Più pagine di liste di mazzi"
 });
+// 3.6.34: the Google Play bar on home (Android browsers only), What's new.
+Object.assign(I18N_MORE.it.dict, {
+  "for Android": "per Android",
+  "Free on Google Play": "Gratis su Google Play",
+  "Get the App": "Scarica",
+  "Google Play Bar for Android Browsers": "Barra di Google Play nei browser Android"
+});
 I18N_MORE.it.pat.unshift(
   [/^0 is lists without the card\. N\/A means fewer than (\d+) matches, too few to trust\. Ties count as not won\.$/, "0 sono le liste senza la carta. N/D significa meno di $1 incontri, troppo pochi per fidarsi. I pareggi contano come non vinti."],
 );
