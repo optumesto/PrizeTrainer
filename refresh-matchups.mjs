@@ -41,7 +41,7 @@
 // Safety: a run that reads too little keeps last week's matchups.json. The files are
 // only written when something real changed, so a quiet week makes no commit.
 import { readFile, writeFile } from 'node:fs/promises';
-import { cardDigest, buildMetaCards, CARD_VERSION } from './meta-cards.mjs';
+import { cardDigest, buildMetaCards, CARD_VERSION, COPY_VERSION } from './meta-cards.mjs';
 
 const OUT = process.argv[2] || 'matchups.json';
 const CACHE = process.argv[3] || '.github/matchups-cache.json';
@@ -446,11 +446,13 @@ if (!process.env.PT_OFFLINE && !CARDS_ONLY) try {
   notes.push(`window: from ${day(since)}${fromName ? ' (' + fromName.name + ')' : ''}, ${list.length} big events listed`);
   notes.push(`events: ${fresh} new, ${[...have.values()].filter(e => !e.skip && Date.parse(e.date) >= since - DAY).length} in use, ${list.filter(t => !have.has(String(t.id))).length} left to read`);
 } catch (e) { notes.push('Limitless: ' + e.message + `, kept what was read (${fresh} new events)`); }
-// Card data for events read before 2.6: read them once more, newest first, a few a run.
+// Card data for events read before 2.6: read them once more, newest first, a few a run. Since 3.6.33,
+// events read before copy count records (qv) are read again the same way, after any with no card data.
 let cardAgain = 0;
 if (!process.env.PT_OFFLINE) try {
-  const todo = [...have.values()].filter(e => !e.skip && (e.src || 'online') === 'online' && Date.parse(e.date) >= since - DAY && !cardHave.has(e.id))
-    .sort((a, b) => b.date.localeCompare(a.date));
+  const noCopies = e => { const c = cardHave.get(e.id); return !c || !(c.qv >= COPY_VERSION); };
+  const todo = [...have.values()].filter(e => !e.skip && (e.src || 'online') === 'online' && Date.parse(e.date) >= since - DAY && noCopies(e))
+    .sort((a, b) => (cardHave.has(a.id) - cardHave.has(b.id)) || b.date.localeCompare(a.date));
   for (const e of todo) {
     if (cardAgain >= CARDS_AGAIN) break;
     const standings = await getJSON(`${LIMITLESS}/tournaments/${encodeURIComponent(e.id)}/standings`);
@@ -459,9 +461,9 @@ if (!process.env.PT_OFFLINE) try {
     if (!Array.isArray(pairings)) continue;
     cardAgain++;
     const cd = cardDigest({ id: e.id, date: e.date }, standings, pairings);
-    cardHave.set(e.id, cd || { id: e.id, date: e.date, cv: CARD_VERSION, decks: {} });
+    cardHave.set(e.id, cd || { id: e.id, date: e.date, cv: CARD_VERSION, qv: COPY_VERSION, decks: {} });
   }
-  notes.push(`card data: ${cardAgain} earlier events read again, ${todo.length - cardAgain} left`);
+  notes.push(`card data: ${cardAgain} earlier events read again, ${todo.length - cardAgain} left (copy counts in ${[...cardHave.values()].filter(c => c.qv >= COPY_VERSION).length} events)`);
 } catch (e) { notes.push('Limitless (card data): ' + e.message + `, kept what was read (${cardAgain} events)`); }
 // Events read before a stop are kept too, so the next run does not read them again.
 cache.events = [...have.values()].filter(e => Date.parse(e.date) >= since - DAY);

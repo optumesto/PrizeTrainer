@@ -25,6 +25,9 @@ const PART = { pokemon: 'P', trainer: 'T', energy: 'E' };
 const add = (a, b) => { a[0] += b[0]; a[1] += b[1]; a[2] += b[2]; return a; };
 
 export const CARD_VERSION = 2;
+// 3.6.33: digests with copy count records carry qv. Older ones still count for everything else and
+// are read again a few a run (or all at once by a card data run) to fill the copy counts in.
+export const COPY_VERSION = 1;
 
 /** A Limitless decklist as Map(name -> { part, n, print }), or null when it is not 60 cards. */
 function listOf(dl) {
@@ -57,6 +60,8 @@ const V_OPPS = 12;          // per event, records are kept against its most play
  * v: { opponent: [[w, l, t], [card, w, l, t], ...] } }. The first record in v is the deck's own against
  * that opponent; a card is left out when every list of the deck in this event runs it (its record is
  * the deck's). Records are kept for decks with 2 or more lists, against the event's most played decks.
+ * Since 3.6.33 (qv), a deck with 2 or more lists also has r: [w, l, t] against every other deck, and
+ * q: [[card, [count, w, l, t], ...]] for cards whose count differs between its lists (0 is the rest).
  */
 export function cardDigest(t, standings, pairings) {
   const players = standings.length;
@@ -72,14 +77,14 @@ export function cardDigest(t, standings, pairings) {
     const list = listOf(s.decklist);
     if (!list) continue;
     lists.set(player, { id, list });
-    const d = raw[id] || (raw[id] = { n: [0, 0], c: new Map(), v: {} });
+    const d = raw[id] || (raw[id] = { n: [0, 0], c: new Map(), v: {}, r: [0, 0, 0], q: new Map() });
     const place = Number(s.placing);
     const top = Number.isInteger(place) && place >= 1 && place <= topCut;
     d.n[0]++; if (top) d.n[1]++;
     for (const [name, e] of list) {
       const i = idx(name, e.part);
-      const c = d.c.get(i) || (d.c.set(i, [i, 0, 0, {}, {}]), d.c.get(i));
-      c[1]++; c[2] += e.n;
+      const c = d.c.get(i) || (d.c.set(i, [i, 0, 0, {}, {}, new Set()]), d.c.get(i));
+      c[1]++; c[2] += e.n; c[5].add(e.n);
       if (top) c[3][e.n] = (c[3][e.n] || 0) + 1;
       for (const [pr, n] of Object.entries(e.prints)) c[4][pr] = (c[4][pr] || 0) + n;
     }
@@ -102,6 +107,19 @@ export function cardDigest(t, standings, pairings) {
       add(v.c.get(i) || (v.c.set(i, [0, 0, 0]), v.c.get(i)), r);
     }
   };
+  // 3.6.33, copy counts: each deck's record against every other deck (mirrors left out), and per
+  // card the record at each count its lists ran. Only cards whose count differs between lists are kept.
+  const count = (me, opp, r) => {
+    if (!me || !opp || me.id === opp.id) return;
+    const d = raw[me.id];
+    if (d.n[0] < 2) return;
+    add(d.r, r);
+    for (const [name, e] of me.list) {
+      const i = ki.get(name);
+      const m = d.q.get(i) || (d.q.set(i, new Map()), d.q.get(i));
+      add(m.get(e.n) || (m.set(e.n, [0, 0, 0]), m.get(e.n)), r);
+    }
+  };
   for (const x of decided) {
     if (recordsGames && !(x.games && Object.keys(x.games).length)) continue;
     const a = lists.get(String(x.player1)), b = lists.get(String(x.player2));
@@ -113,18 +131,27 @@ export function cardDigest(t, standings, pairings) {
     else continue;
     side(a, b, r);
     side(b, a, [r[1], r[0], r[2]]);
+    count(a, b, r);
+    count(b, a, [r[1], r[0], r[2]]);
   }
   const decks = {};
   for (const [id, d] of Object.entries(raw)) {
     const v = {};
     for (const [opp, x] of Object.entries(d.v)) v[opp] = [x._, ...[...x.c].map(([i, r]) => [i, ...r])];
+    const q = [];
+    for (const [i, m] of d.q) {
+      const c = d.c.get(i);
+      if (c[1] === d.n[0] && c[5].size < 2) continue;   // every list runs the same count: its record is the deck's
+      q.push([i, ...[...m].sort((a, b) => a[0] - b[0]).map(([n, r]) => [n, ...r])]);
+    }
     decks[id] = {
       n: d.n,
       c: [...d.c.values()].map(c => [c[0], c[1], c[2], c[3], Object.entries(c[4]).sort((a, b) => b[1] - a[1])[0]?.[0] || '']),
       v,
     };
+    if (d.r[0] + d.r[1] + d.r[2]) { decks[id].r = d.r; decks[id].q = q; }
   }
-  return { id: String(t.id), date: new Date(t.date).toISOString().slice(0, 10), players, cv: CARD_VERSION, k, p, decks };
+  return { id: String(t.id), date: new Date(t.date).toISOString().slice(0, 10), players, cv: CARD_VERSION, qv: COPY_VERSION, k, p, decks };
 }
 
 const MIN_TOP = 8;          // top lists a deck needs to get cards in the file
@@ -139,6 +166,12 @@ const TECH_EDGE = 0.03;     // win rate with it at least this much higher
 const TECH_Z = 1.28;        // and unlikely to be chance alone (one sided, about 90%)
 const TECH_MAX = 6;
 const TECH_SHARE = 0.6;      // a card most lists run is a staple, not a tech
+const COPY_MIN = 20;        // matches a count needs before the app shows its win rate (fewer show N/A)
+const WEEK = 7;             // What's Changing: the last 7 days of events against the 7 before
+const WEEK_LISTS = 150;     // lists each week needs
+const WEEK_DECK = 0.005;    // a deck's share has to move this much (half a point)
+const WEEK_CARD = 0.03;     // a card's share of all lists has to move this much
+const WEEK_MAX = 12;
 
 /**
  * meta-cards.json from the card digests of the window's events.
@@ -233,9 +266,74 @@ export function buildMetaCards(events, opts) {
       out.sort((a, b) => b[6] - a[6]);
       techs[opp] = { rec: total, cards: out.slice(0, TECH_MAX).map(x => x.slice(0, 6)) };
     }
-    decks.push({ id, name: (opts.names && opts.names[id]) || id, lists: all, tops, basis: useCur ? 'cur' : 'window', cards: cards.slice(0, MAX_CARDS), trend, techs });
+    // Copy counts: the record at each count of a card, from events read with copy records (qv),
+    // the whole window. 0 is lists without the card. Kept only for cards whose count differs.
+    const shown = cards.slice(0, MAX_CARDS);
+    const qev = mine.filter(e => e.qv >= COPY_VERSION && e.decks[id].r);
+    const rec = [0, 0, 0];
+    if (qev.length) {
+      const by = new Map(shown.map(c => [c[0], new Map()]));
+      const at = (name, n, r) => { const m = by.get(name); add(m.get(n) || (m.set(n, [0, 0, 0]), m.get(n)), r); };
+      for (const e of qev) {
+        const d = e.decks[id];
+        add(rec, d.r);
+        const q = new Map(d.q.map(x => [e.k[x[0]], x.slice(1)]));
+        const c = new Map(d.c.map(x => [e.k[x[0]], x]));
+        for (const name of by.keys()) {
+          const rows = q.get(name);
+          if (rows) {
+            const rest = d.r.slice();
+            for (const [n, w, l, t] of rows) { at(name, n, [w, l, t]); rest[0] -= w; rest[1] -= l; rest[2] -= t; }
+            if (rest[0] + rest[1] + rest[2] > 0) at(name, 0, rest);
+          } else {
+            const x = c.get(name);
+            // In every list at one count (q leaves those out), or in none of them.
+            at(name, x && x[1] === d.n[0] ? Math.round(x[2] / x[1]) : 0, d.r);
+          }
+        }
+      }
+      for (const c of shown) {
+        const rows = [...by.get(c[0])].filter(([, r]) => r[0] + r[1] + r[2] > 0).sort((a, b) => a[0] - b[0]);
+        if (rows.length >= 2) c.push(rows.map(([n, r]) => [n, r[0], r[0] + r[1] + r[2]]));
+      }
+    }
+    decks.push({ id, name: (opts.names && opts.names[id]) || id, lists: all, tops, basis: useCur ? 'cur' : 'window', cards: shown, trend, techs, ...(qev.length ? { rec, copyEvents: qev.length } : {}) });
   }
   decks.sort((a, b) => b.lists - a.lists);
+
+  // What's Changing: the whole field, the last 7 days of events against the 7 days before them.
+  let changes = null;
+  {
+    const lastT = Date.parse(last), dayOf = t => new Date(t).toISOString().slice(0, 10);
+    const nowFrom = dayOf(lastT - (WEEK - 1) * 86400000), beforeFrom = dayOf(lastT - (2 * WEEK - 1) * 86400000);
+    const week = es => {
+      let n = 0;
+      const deck = new Map(), card = new Map(), parts = new Map();
+      for (const e of es) for (const [id, d] of Object.entries(e.decks)) {
+        n += d.n[0];
+        deck.set(id, (deck.get(id) || 0) + d.n[0]);
+        for (const c of d.c) { const name = e.k[c[0]]; card.set(name, (card.get(name) || 0) + c[1]); parts.set(name, e.p[c[0]]); }
+      }
+      return { n, events: es.length, deck, card, parts };
+    };
+    const a = week(ev.filter(e => e.date >= beforeFrom && e.date < nowFrom)), b = week(ev.filter(e => e.date >= nowFrom));
+    if (a.n >= WEEK_LISTS && b.n >= WEEK_LISTS) {
+      const moves = (ka, kb, min) => {
+        const out = [];
+        for (const k of new Set([...ka.keys(), ...kb.keys()])) {
+          const x = (ka.get(k) || 0) / a.n, y = (kb.get(k) || 0) / b.n;
+          if (Math.abs(y - x) >= min) out.push([k, Math.round(x * 1000) / 1000, Math.round(y * 1000) / 1000]);
+        }
+        return out.sort((p, q) => Math.abs(q[2] - q[1]) - Math.abs(p[2] - p[1]) || p[0].localeCompare(q[0])).slice(0, WEEK_MAX);
+      };
+      changes = {
+        before: { since: beforeFrom, until: dayOf(Date.parse(nowFrom) - 86400000), events: a.events, lists: a.n },
+        now: { since: nowFrom, until: last, events: b.events, lists: b.n },
+        decks: moves(a.deck, b.deck, WEEK_DECK).filter(x => x[0] !== 'other').map(([id, x, y]) => [id, (opts.names && opts.names[id]) || id, x, y]),
+        cards: moves(a.card, b.card, WEEK_CARD).map(([name, x, y]) => [name, a.parts.get(name) || b.parts.get(name), x, y]),
+      };
+    }
+  }
   return {
     schema: 1,
     asOf: new Date().toISOString().slice(0, 10),
@@ -247,6 +345,8 @@ export function buildMetaCards(events, opts) {
     lists: ev.reduce((a, e) => a + Object.values(e.decks).reduce((b, d) => b + d.n[0], 0), 0),
     note: 'What each meta deck runs, for the RdyDeck deck builder, from Limitless online tournaments. Built weekly by refresh-matchups.mjs with meta-cards.mjs; see that file for the fields.',
     opponents: (opts.cols || []).filter(id => id !== 'other').map(id => [id, (opts.names && opts.names[id]) || id]),
+    copyMin: COPY_MIN,
+    changes,
     decks,
   };
 }
