@@ -4,9 +4,10 @@
  * screen used to depend on which one finished first. This puts the sections in one fixed order every time:
  * what to do first (Fix first, Upgrades, Watch out for), then how the grade was worked out, then the detail,
  * and the share buttons at the end. A section that is not in the list stays where it was drawn.
+ * 3.6.33: Core and Flex and Copy Count follow Against the meta, since they compare with the same deck.
  */
 const GO37_ORDER = ['g29-fix', 'up75-sec', 'wo83-sec', 'go37-proof', 'atk62-sec', 'gh72-sec', 'r29-sec',
-  'g79-sec', 'mu60-sec', 'g29-good', 'g29-syn', 't68-sec', 'go37-share'];
+  'g79-sec', 'mu60-sec', 'cf92-sec', 'cc92-sec', 'g29-good', 'g29-syn', 't68-sec', 'go37-share'];
 
 function go37Order() {
   const root = document.getElementById('grade-body');

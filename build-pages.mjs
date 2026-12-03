@@ -430,6 +430,44 @@ ${flex.map(x => `    <tr><td class="n">${x[4]}</td><td>${cardCell(x)}</td><td>${
   return h;
 }
 
+// 3.6.33: what moved in the deck's own lists, the earlier part of the window against the last two weeks.
+function trendHtmlDeck(g, c) {
+  const t = c && c.trend;
+  if (!t || !Array.isArray(t.cards) || !t.cards.length) return '';
+  const rows = t.cards.slice(0, 8);
+  const until = mc.recent && mc.recent.since ? day(new Date(Date.parse(mc.recent.since) - 86400000).toISOString()) : '';
+  return `
+<h2>What's Changing</h2>
+<p>The cards whose share of ${esc(g.title)} lists moved most, in all ${num(t.early)} lists from ${day(mc.since)}${until ? ` to ${until}` : ''} against the ${num(t.late)} lists of the last two weeks (${day(mc.recent.since)} to ${day(mc.recent.until)}).</p>
+<div class="tw"><table>
+  <thead><tr><th>Card</th><th class="n">Before</th><th class="n">Last 2 weeks</th></tr></thead>
+  <tbody>
+${rows.map(x => `    <tr><td>${cardLink(x[0])}</td><td class="n">${Math.round(x[2] * 100)}%</td><td class="n">${Math.round(x[3] * 100)}%</td></tr>`).join('\n')}
+  </tbody>
+</table></div>
+<p class="note">A share is the part of all ${esc(g.title)} lists that run the card at any count.</p>
+`;
+}
+// 3.6.33: win rate at each count of a card, once the weekly job has read events with copy records.
+function copyHtmlDeck(g, c) {
+  if (!c || !c.copyEvents) return '';
+  const min = mc.copyMin || 20;
+  const rows = c.cards.filter(x => Array.isArray(x[8]) && x[8].filter(r => r[2] >= min).length >= 2 && x[6] < 0.97).slice(0, 10);
+  if (!rows.length) return '';
+  const cell = (x, k) => { const r = x[8].find(y => y[0] === k); return !r ? '' : r[2] < min ? 'N/A' : pct(r[1], r[2]); };
+  const ks = [0, 1, 2, 3, 4].filter(k => rows.some(x => x[8].some(r => r[0] === k)));
+  return `
+<h2>Copy Count</h2>
+<p>Win rate of ${esc(g.title)} lists against other decks by how many copies of each card they run, from ${num(c.copyEvents)} Limitless online events. 0 is lists without the card. N/A means fewer than ${min} matches. These are results for decks like this one, not one exact list.</p>
+<div class="tw"><table>
+  <thead><tr><th>Card</th>${ks.map(k => `<th class="n">${k} ${k === 1 ? 'copy' : 'copies'}</th>`).join('')}</tr></thead>
+  <tbody>
+${rows.map(x => `    <tr><td>${cardLink(x[0])}</td>${ks.map(k => `<td class="n">${cell(x, k)}</td>`).join('')}</tr>`).join('\n')}
+  </tbody>
+</table></div>
+`;
+}
+
 function matchupTable(g, s) {
   const names = Object.fromEntries(mu.decks.map(d => [d.id, d.name]));
   const rows = (mu.cols || []).filter(id => id !== g.id).map(id => {
@@ -488,7 +526,7 @@ ${coreTables(c)}
 <p>How ${esc(g.title)} has done against the most played decks in Limitless ${MU_WHERE} since ${day(mu.since)}, as of ${day(mu.asOf)}. Mirror matches are left out. Results with fewer than 20 games are grayed out, since they can swing a lot either way.</p>
 ${matchupTable(g, s)}
 <p class="note">These are results for decks like this one, not one exact list.</p>
-
+${trendHtmlDeck(g, c)}${copyHtmlDeck(g, c)}
 <h2>How RdyDeck Grades It</h2>
 ${s.grade ? `<p>${s.grade.n === 1 ? `RdyDeck grades the one ${esc(g.title)} list in its test set, a top 16 finish${s.gradeDates ? ` on ${day(s.gradeDates[0])}` : ''}, at ${r1(s.grade.g)} out of 10. Its Synergy is ${r1(s.grade.s)} and its Power is ${r1(s.grade.p)}.` : `RdyDeck grades the ${s.grade.n} ${esc(g.title)} lists in its test set, all top 16 finishes${s.gradeDates ? ` from ${day(s.gradeDates[0])} to ${day(s.gradeDates[1])}` : ''}, at ${r1(s.grade.g)} out of 10 (the middle value). Their middle Synergy is ${r1(s.grade.s)} and their middle Power is ${r1(s.grade.p)}.`} The grade is not simply Synergy times Power, since it also counts the deck's online results and lowers the grade for how tightly a list fits only when the fit is loose.</p>\n` : ''}<p>${esc(g.grade)}</p>
 <p>Your own list will grade differently, since the grade reads every card you run. <a href="how-grading-works.html">How Grading Works</a> explains each part.</p>
@@ -498,7 +536,11 @@ ${s.grade ? `<p>${s.grade.n === 1 ? `RdyDeck grades the one ${esc(g.title)} list
 <h2>More Deck Guides</h2>
 <ul class="guides">
 ${guides.decks.filter(x => x.id !== g.id).map(x => `  <li><a href="deck-${x.slug}.html">${esc(x.title)}</a></li>`).join('\n')}
-</ul>
+</ul>${LISTS.length ? `
+<h2>More Deck Lists</h2>
+<ul class="guides">
+${LISTS.map(x => `  <li><a href="deck-${x.slug}.html">${esc(x.title)}</a></li>`).join('\n')}
+</ul>` : ''}
 <p class="note">Tournament numbers are from <a href="${esc(data.meta.src)}">Limitless TCG</a> ${MU_IP ? 'online tournaments and local in-person store events' : 'online tournaments'}, read once a week and credited to them. Card details are from each card's own text.</p>
 `;
   return page({
@@ -510,6 +552,77 @@ ${guides.decks.filter(x => x.id !== g.id).map(x => `  <li><a href="deck-${x.slug
     crumb: ['Deck guides', 'meta-decks.html'],
     kicker: 'Deck guide',
     h1: `${esc(g.title)} Deck List and Guide`,
+    body,
+  });
+}
+
+// 3.6.33 (Mason, Dec 3 2026, "All five"): a list page for each deck at LIST_SHARE or more of the field that has
+// no written guide yet: its numbers only (core list, flex slots, matchups, what is changing), with no game plan,
+// so nothing on it is a claim RdyDeck has not checked. A deck that gets a guide drops off this list.
+const LIST_SHARE = 0.5, LIST_TOPS = 20;
+const LISTS = (() => {
+  const have = new Set(guides.decks.map(x => x.id)), slugs = new Set(guides.decks.map(x => x.slug));
+  return mu.decks.filter(d => d.id !== 'other' && !have.has(d.id) && +d.share >= LIST_SHARE && mcById[d.id] && mcById[d.id].tops >= LIST_TOPS)
+    .sort((a, b) => b.share - a.share)
+    .map(d => ({ id: d.id, title: d.name, slug: d.name.toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') }))
+    .filter(x => x.slug && !slugs.has(x.slug));
+})();
+function listPage(g) {
+  const s = stats(g), c = s.c, m = muById[g.id];
+  const share = m && m.share != null ? m.share : null;
+  const basis = c.basis === 'cur'
+    ? `the top lists of events since ${esc(curName)} came out (${day(curSince)})`
+    : `the top lists of events from ${day(mc.since)} to ${day(mc.until)}`;
+  const facts = [];
+  if (share != null) facts.push(`<li><strong>Share of lists:</strong> ${esc(share)}% of the lists in Limitless ${MU_WHERE} since ${day(mu.since)}.</li>`);
+  if (s.games) facts.push(`<li><strong>${MU_IP ? 'Tournament' : 'Online'} record:</strong> ${pct(s.rec[0], s.games)} wins over ${num(s.games)} games since ${day(mu.since)}.</li>`);
+  facts.push(`<li><strong>Top lists:</strong> ${num(c.tops)} top finishes in the card data.</li>`);
+  const mons = c.cards.filter(x => x[3] === 'P').sort((a, b) => b[6] * b[4] - a[6] * a[4]).map(x => [x[0]]);
+  const hero = deckHero({ keys: mons }, c);
+  const top = `<p class="lead">The ${esc(g.title)} deck list from real tournament results: the cards nearly every top list runs, the flex slots, its matchups and what is changing in its lists. RdyDeck has no written game plan for it yet.</p>
+<ul>
+${facts.map(f => '  ' + f).join('\n')}
+</ul>`;
+  const body = `
+${DECK_PIC_CSS}
+${CARD_IMG_FALLBACK}
+${hero ? `<div class="card-top deck-top">${hero}<div class="tw">
+${top}
+</div></div>` : top}
+<div class="cta-row"><a class="cta" href="./">Grade My ${esc(g.title)} List</a><a class="cta cta2" href="./#add=${esc(g.id)}">Add the Top List to My Decks</a></div>
+<p class="note">Running your own version? Paste it into the free <a href="deck-grader.html">Pok&eacute;mon Deck Grader</a> to see its grade out of 10 and what to fix first.</p>
+
+<h2>The Core List</h2>
+<p>These cards are in at least 90% of ${esc(g.title)} lists, at their usual count. They come from ${basis}, ${num(c.tops)} lists in all, on Limitless online tournaments.</p>
+${coreTables(c)}
+<h2>Matchups</h2>
+<p>How ${esc(g.title)} has done against the most played decks in Limitless ${MU_WHERE} since ${day(mu.since)}, as of ${day(mu.asOf)}. Mirror matches are left out. Results with fewer than 20 games are grayed out, since they can swing a lot either way.</p>
+${matchupTable(g, s)}
+<p class="note">These are results for decks like this one, not one exact list.</p>
+${trendHtmlDeck(g, c)}${copyHtmlDeck(g, c)}
+<h2>Grade Your Own List</h2>
+<p>Paste your ${esc(g.title)} list into RdyDeck and it reads every card, grades the list out of 10 and shows what to fix first. On the Grade tab, Core and Flex shows which of your cards match these top lists and which are your own picks. <a href="how-grading-works.html">How Grading Works</a> explains each part.</p>
+<div class="cta-row"><a class="cta" href="deck-grader.html">Grade Your List</a></div>
+
+<h2>Deck Guides</h2>
+<ul class="guides">
+${guides.decks.map(x => `  <li><a href="deck-${x.slug}.html">${esc(x.title)}</a></li>`).join('\n')}
+</ul>
+<p class="note">Tournament numbers are from <a href="${esc(data.meta.src)}">Limitless TCG</a> ${MU_IP ? 'online tournaments and local in-person store events' : 'online tournaments'}, read once a week and credited to them.</p>
+`;
+  const descs = [
+    s.games && `${g.title} deck list from ${num(c.tops)} top finishes, updated ${day(mu.asOf)}. ${pct(s.rec[0], s.games)} wins over ${num(s.games)} games, core cards, flex slots and matchups.`,
+    `${g.title} deck list from ${num(c.tops)} top finishes, updated ${day(mu.asOf)}. Core cards, flex slots and matchups.`,
+  ].filter(Boolean);
+  return page({
+    file: `deck-${g.slug}.html`,
+    og: 'og/deck-guide.png', ogAlt: `RdyDeck. ${g.title} deck list.`,
+    title: [`${g.title} Deck List, ${MONTH_YEAR} | RdyDeck`, `${g.title} Deck List | RdyDeck`].find(x => MONTH_YEAR && x.length <= 60) || `${g.title} Deck List | RdyDeck`,
+    desc: descs.find(x => x.length <= 155) || descs[descs.length - 1],
+    updated: mu.asOf,
+    crumb: ['Deck guides', 'meta-decks.html'],
+    kicker: 'Deck list',
+    h1: `${esc(g.title)} Deck List`,
     body,
   });
 }
@@ -577,7 +690,17 @@ ${rows.join('\n')}
   </tbody>
 </table></div>
 <p class="note">Field share is the share of players ${FIELD}. Win rate is wins over all games since ${day(mu.since)}, as of ${day(mu.asOf)}. Grade is RdyDeck's grade for the deck's top lists, out of 10.</p>
-
+${LISTS.length ? `
+<h2>More Deck Lists</h2>
+<p>These decks have a list page with their core cards, flex slots and matchups, but no written guide yet.</p>
+<div class="tw"><table>
+  <thead><tr><th>Deck</th><th class="n">Share of lists</th><th class="n">Win rate</th></tr></thead>
+  <tbody>
+${LISTS.map(x => { const s = stats(x), m = muById[x.id]; return `    <tr><td><a href="deck-${x.slug}.html">${esc(x.title)}</a></td><td class="n">${esc(m.share)}%</td><td class="n">${s.games ? pct(s.rec[0], s.games) : ''}</td></tr>`; }).join('\n')}
+  </tbody>
+</table></div>
+<p class="note">Share of lists is the share of lists in Limitless ${MU_WHERE} since ${day(mu.since)}.</p>
+` : ''}
 <h2>What the Meta Is</h2>
 <p>The meta is the set of decks most players bring to events right now. It moves when a new set comes out, when a deck wins a big event and others copy it, and when players find an answer to the deck on top. Knowing the meta tells you what you will face, which matchups matter most, and which tech cards are worth a slot.</p>
 
@@ -1123,6 +1246,7 @@ function handPages() {
 const out = [
   ['meta-decks.html', indexPage()],
   ...guides.decks.filter(g => mcById[g.id]).map(g => [`deck-${g.slug}.html`, deckPage(g)]),
+  ...LISTS.map(g => [`deck-${g.slug}.html`, listPage(g)]),
   ...handPages(),
   ...(improvePage() ? [['improve-your-deck.html', improvePage()]] : []),
   ...(firstDeckPage() ? [['first-deck.html', firstDeckPage()]] : []),

@@ -3751,6 +3751,44 @@ document.documentElement.classList.add('rd-boot');
   .td90-more { display:block; width:100%; min-height:44px; border:0; border-bottom:1px solid var(--line-2); background:transparent; color:var(--text-2); font:inherit; font-size:var(--fs-sm); font-weight:600; cursor:pointer; }
   .td90-note { margin:0.55rem 0 0; font-size:var(--fs-xs); line-height:1.4; color:var(--text-3); }
   @media (max-width:559px) { .td90-list:not(.td90-open) .td90-x { display:none; } }
+  /* 3.6.33: What's Changing (Top Decks tab), Core and Flex and Copy Count (Grade tab) */
+  .mv92-ch { margin:0.85rem 0 0; font-size:var(--fs-sm); font-weight:700; color:var(--text); }
+  .mv92-ch:first-child { margin-top:0.2rem; }
+  .mv92-cs { margin:0.1rem 0 0.4rem; }
+  .mv92-static { cursor:default; }
+  .mv92-mv b { font-size:1rem; }
+  .mv92-mv.up .ic { color:var(--success); }
+  .mv92-mv.down .ic { color:var(--danger); transform:scaleY(-1); }
+  .mv92-arch { display:flex; align-items:baseline; gap:0.5rem; margin:0 0 0.35rem; font-size:var(--fs-md); color:var(--text-2); }
+  .mv92-arch b { color:var(--text); }
+  .mv92-arch + .mu60-p { margin-top:0.5rem; }
+  .mv92-k { display:inline-flex; gap:0.25rem; margin-right:0.75rem; white-space:nowrap; }
+  .mv92-k.mv92-miss, .mv92-miss { color:var(--danger); }
+  .mv92-h { margin:1.1rem 0 0; font-size:var(--fs-md); font-weight:700; color:var(--text); }
+  .mv92-sub { margin:0.15rem 0 0.5rem; }
+  .mv92-r { grid-template-columns:1fr 3.4rem 3.4rem 3.4rem; padding-left:0.8rem; padding-right:0.8rem; }
+  .mv92-r .mv92-diff { color:var(--electric, var(--text)); font-weight:700; }
+  .mv92-r .mv92-miss { font-weight:700; font-size:var(--fs-sm); }
+  .mv92-more { margin-top:0.5rem; }
+  .mv92-more > summary { cursor:pointer; padding:0.45rem 0; font-size:var(--fs-sm); font-weight:600; color:var(--text-2); }
+  .mv92-more > summary b { color:var(--text); }
+  .mv92-lab { margin:0.85rem 0 0.4rem; font-size:var(--fs-sm); font-weight:700; color:var(--text); }
+  .cc92-key { display:flex; gap:1rem; font-weight:600; color:var(--text-3); }
+  .cc92-key span:nth-child(2) { color:var(--text); }
+  .cc92-c { padding:0.65rem 0 0.7rem; border-top:1px solid var(--line); }
+  .cc92-key + .cc92-c { border-top:0; padding-top:0.2rem; }
+  .cc92-h { display:flex; justify-content:space-between; gap:0.75rem; font-size:var(--fs-md); font-weight:600; color:var(--text); }
+  .cc92-h > span:first-child { min-width:0; overflow-wrap:anywhere; }
+  .cc92-you { flex-shrink:0; font-weight:400; color:var(--text-2); font-size:var(--fs-sm); }
+  .cc92-you b { color:var(--text); }
+  .cc92-at { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.45rem; }
+  .cc92-k { display:inline-flex; align-items:baseline; gap:0.35rem; padding:0.3rem 0.6rem; border:1px solid var(--line); border-radius:999px; background:var(--surface); font-size:var(--fs-sm); font-variant-numeric:tabular-nums; }
+  .cc92-k .cc92-n { font-weight:700; color:var(--text-3); }
+  .cc92-k b { color:var(--text); }
+  .cc92-k small { color:var(--text-3); font-size:var(--fs-xs); }
+  .cc92-k.on { border-color:var(--accent); }
+  .cc92-k.on .cc92-n { color:var(--accent); }
+  .cc92-k.thin b { color:var(--text-3); font-weight:400; }
   @media (min-width:560px) { .td90-more { display:none; } }
   @media (min-width:1100px) {
     .home-content > .td90 { grid-column:2; grid-row:6; margin-top:1.75rem !important; }
@@ -3872,7 +3910,7 @@ document.documentElement.classList.add('rd-boot');
     </section>
     <section class="td90" id="td90" aria-labelledby="td90-h" hidden>
       <div class="td90-head"><h2 class="section-title" id="td90-h">Top Decks</h2>
-        <div class="td90-tabs" role="group" aria-label="Top Decks"><button type="button" data-t="top" aria-pressed="true" onclick="td90SetTab('top')">Top Rated</button><button type="button" data-t="up" aria-pressed="false" onclick="td90SetTab('up')">Up and Coming</button></div></div>
+        <div class="td90-tabs" role="group" aria-label="Top Decks"><button type="button" data-t="top" aria-pressed="true" onclick="td90SetTab('top')">Top Rated</button><button type="button" data-t="up" aria-pressed="false" onclick="td90SetTab('up')">Up and Coming</button><button type="button" data-t="chg" aria-pressed="false" onclick="td90SetTab('chg')">What's Changing</button></div></div>
       <div class="td90-body"></div>
     </section>
 
@@ -4643,7 +4681,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="/js/app-dialog.js?v=5a8f6383"></script>
 <script src="/js/leave.js?v=edd8adec"></script>
 <script src="/js/fold-sections.js?v=75e22fa1"></script>
-<script src="/js/grade-order.js?v=848ab0ad"></script>
+<script src="/js/grade-order.js?v=e531aebd"></script>
 <script src="/js/creator-kit.js?v=72eb3afd"></script>
 <script src="/js/offline-starters.js?v=51e73c16"></script>
 <script src="/js/gtg.js?v=06817801"></script>
@@ -4652,6 +4690,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="/js/anon-counts.js?v=03919950"></script>
 <script src="/js/v90-top-decks.js?v=91b0880a"></script>
 <script src="/js/v91-quick-add.js?v=6fd22f9f"></script>
+<script src="/js/v92-meta-views.js?v=9df5fa45"></script>
 <script src="/js/edit-rows.js?v=08667a8c"></script>
 <script src="/js/i18n.js?v=be1956e5"></script>
 <!-- 3.0.2: more languages, downloaded only when picked (js/i18n.js loads them). -->
