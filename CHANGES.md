@@ -1,3 +1,8 @@
+# Guide bylines, pages only (3 Dec 2026)
+
+- Mason, 3 Dec 2026: "do whatever final things needed for the adsense application", then his own wording for the byline: Standard, Expanded and Prerelease events at his Local Card Shop, the occasional tournament, daily on TCG Live.
+- AdSense Community experts say sites with no named author read as low value. build-pages.mjs now puts a byline under the heading of every deck guide and card guide, linking About, and their Article data names Mason (a Person) as author. Guide pages only; the app is unchanged, so no new app version.
+
 # RdyDeck 3.6.33 (build 220): Core and Flex, Copy Count, What's Changing, view links, deck list pages (3 Dec 2026)
 
 - Mason, 3 Dec 2026: "All five", on five ideas: core and flex cards, win rate by copy count, a weekly view of what is changing, share links that keep the view, and a page per deck.

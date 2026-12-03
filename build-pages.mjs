@@ -116,6 +116,7 @@ const STYLE = `  @font-face { font-family:'RD Body'; font-weight:100 900; font-d
   td.n { color:var(--text); }
   tr.thin td { color:var(--text-3); }
   .note { font-size:0.875rem; color:var(--text-3); }
+  .byline { font-size:0.875rem; color:var(--text-3); margin:0 0 1rem; }
   dl { margin:0.6rem 0; }
   dt { color:var(--text); font-weight:600; margin-top:0.8rem; }
   dd { margin:0.2rem 0 0; color:var(--text-2); }
@@ -154,7 +155,13 @@ const plain = h => String(h).replace(/<[^>]+>/g, '').replace(/&eacute;/g, '\u00e
 // The question and answer pairs (<dt> then <dd>) on a page, so Google and AI assistants can read them as an FAQ.
 const faqPairs = body => [...String(body).matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)].map(m => [plain(m[1]), plain(m[2])]);
 
-function page({ file, title, desc, crumb, kicker, h1, body, og = 'og-deck-grader.png', ogAlt = '', type = 'article', faq = false, updated = '', extraLd = [], index = true, cardCss = true }) {
+// Dec 3 2026 (AdSense, Mason: "do whatever final things needed for the adsense application"): guides name
+// their author. Forum experts on AdSense approvals say sites with no named author read as low value, so deck
+// and card guides show who wrote them under the heading, and their Article data names a Person, not just RdyDeck.
+const AUTHOR_LD = { '@type': 'Person', name: 'Mason', url: 'https://rdydeck.com/about.html', jobTitle: 'Maker of RdyDeck' };
+const byline = up => `<p class="byline">By <a href="${up}about.html">Mason</a>, the maker of RdyDeck. He plays Standard, Expanded, and Prerelease events at his Local Card Shop. He plays the occasional tournament and daily on TCG Live.</p>`;
+
+function page({ file, title, desc, crumb, kicker, h1, body, og = 'og-deck-grader.png', ogAlt = '', type = 'article', faq = false, updated = '', extraLd = [], index = true, cardCss = true, by = false }) {
   const url = 'https://rdydeck.com/' + file.replace(/(^|\/)index\.html$/, '$1');
   const up = '../'.repeat(file.split('/').length - 1);
   const qa = faq ? faqPairs(body) : [];
@@ -166,7 +173,7 @@ function page({ file, title, desc, crumb, kicker, h1, body, og = 'og-deck-grader
       ...(updated ? { dateModified: updated } : {}) },
     ...(type === 'article' && updated ? [{ '@type': 'Article', '@id': url + '#article', headline: name, description: desc, dateModified: updated,
       mainEntityOfPage: { '@id': url + '#page' }, image: 'https://rdydeck.com/' + og, inLanguage: 'en',
-      author: { '@type': 'Organization', name: 'RdyDeck', url: 'https://rdydeck.com/' },
+      author: by ? AUTHOR_LD : { '@type': 'Organization', name: 'RdyDeck', url: 'https://rdydeck.com/' },
       publisher: { '@type': 'Organization', name: 'Optume Ventures LLC', url: 'https://rdydeck.com/' } }] : []),
     { '@type': 'BreadcrumbList', '@id': url + '#crumbs', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'RdyDeck', item: 'https://rdydeck.com/' },
@@ -308,7 +315,7 @@ ${(cardCss ? STYLE : STYLE.replace(CARD_CSS, '')).replace(/url\((saira)/g, 'url(
 
   <p class="kicker">${kicker}</p>
   <h1>${h1}</h1>
-${body.trim().split('\n').map(l => l ? '  ' + l.replace(/^ {2}/, '') : l).join('\n')}
+${by ? '  ' + byline(up) + '\n' : ''}${body.trim().split('\n').map(l => l ? '  ' + l.replace(/^ {2}/, '') : l).join('\n')}
 
 ${footerHtml(up)}
 </main>
@@ -551,6 +558,7 @@ ${LISTS.map(x => `  <li><a href="deck-${x.slug}.html">${esc(x.title)}</a></li>`)
     updated: mu.asOf,
     crumb: ['Deck guides', 'meta-decks.html'],
     kicker: 'Deck guide',
+    by: true,
     h1: `${esc(g.title)} Deck List and Guide`,
     body,
   });
@@ -1194,7 +1202,7 @@ ${rules.map(r => `  <dt><a href="${up}rulings.html#${esc(r.id)}">${esc(r.q)}</a>
   ];
   const desc = descs.find(d => [...d].length <= 155) || descs[descs.length - 1];
   return page({
-    file, desc, updated: mc.asOf, crumb: ['Card guides', 'cards/'], kicker: 'Card guide', h1: esc(c.name), body, index: !thin,
+    file, desc, updated: mc.asOf, crumb: ['Card guides', 'cards/'], kicker: 'Card guide', h1: esc(c.name), body, index: !thin, by: true,
     og: 'og/card-guide.png', ogAlt: `RdyDeck. ${c.name} card guide.`,
     // 3.6.22 (SEO): titles lead with the words searchers type (the card name, Pokémon Card, what it does).
     title: [`${c.name} Pokémon Card: What It Does and Decks | RdyDeck`, `${c.name} Pokémon Card: What It Does | RdyDeck`, `${c.name} Pokémon Card Guide | RdyDeck`, `${c.name} Card Guide | RdyDeck`].find(t => [...t].length <= 60) || `${c.name} | RdyDeck`,
