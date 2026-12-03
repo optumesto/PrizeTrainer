@@ -1,3 +1,15 @@
+# RdyDeck 3.6.33 (build 220): Core and Flex, Copy Count, What's Changing, view links, deck list pages (3 Dec 2026)
+
+- Mason, 3 Dec 2026: "All five", on five ideas: core and flex cards, win rate by copy count, a weekly view of what is changing, share links that keep the view, and a page per deck.
+- Core and Flex (Grade tab, js/v92-meta-views.js): the closest meta deck's top lists split your cards into Core (in 75% or more of top lists, with your count next to the usual one and missing core cards in red), Flex (5% to 75%, plus the common flex cards you skip) and Own Picks (under 5%). N/A under 20 top lists. Does not change the grade.
+- Copy Count (Grade tab): for each card you play whose count varies in top lists, the win rate of lists at 0, 1, 2, 3 and 4 copies against other decks, mirrors left out. N/A under 20 matches. Shown only once the weekly job has read events with copy records.
+- Card data (meta-cards.mjs, refresh-matchups.mjs): each event digest now keeps every deck's record and the record at each count of each card (qv 1). The cards_only run re-reads events without it. meta-cards.json gains copyMin, each deck's rec and copyEvents, each card's record by count, and changes (the last 7 days of events against the 7 before, for deck and card shares). tests/copy-count-check.mjs.
+- What's Changing (Top Decks, third tab): the decks and cards whose share moved most this week, with Up from / Down from and the move in percentage points. A deck opens its top list. #changes opens it.
+- View links: Share Deck adds the tab you are on (&v=grade, cards, odds or hand), and opening the link lands on that tab.
+- Deck pages (build-pages.mjs): each guide gains What's Changing (card shares before and in the last two weeks) and, once the data has it, Copy Count. 14 new list pages for decks at 0.5% or more of the field with no guide (numbers only, no written game plan), linked from Deck Guides under More Deck Lists and added to the sitemap. All guide and card pages rebuilt from the Dec 1 data.
+- Translations: all new text in Spanish, Portuguese, French, German and Italian. Card and deck names stay English.
+- Also: What's new in all 6 languages, PT_VERSION v3.6.33, PT_BUILD 220, softwareVersion 3.6.33, sw.js cache v220, stamps.
+
 # RdyDeck 3.6.32 (build 219): Prize Check bug fixed (2 Dec 2026)
 
 - Mason, 2 Dec 2026: "Fix the checkmark bug".

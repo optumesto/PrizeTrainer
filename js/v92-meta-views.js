@@ -268,9 +268,15 @@ let _mv92View = null;   // { v, until } from the last deck link opened, used by 
     openReview = function (deckId) {
       const r = _or.apply(this, arguments);
       const w = _mv92View, now = Date.now();
-      if (w && (w.until < now || !w.ids.has(deckId) || now - w.at < 5000)) {
-        _mv92View = null;
-        if (w.until >= now) { try { showReviewTab(w.v); } catch (_) {} }
+      if (!w) return r;
+      if (w.until < now) { _mv92View = null; return r; }
+      // The deck the link brought in: a new one, or one opened at once. Importing a shared list opens it
+      // twice (importDeck, then the grade link step), so the view holds for that deck for a few seconds.
+      if (w.deck ? w.deck === deckId : (!w.ids.has(deckId) || now - w.at < 5000)) {
+        if (!w.deck) { w.deck = deckId; w.until = now + 4000; }
+        const go = () => { try { if (_mv92View === w) showReviewTab(w.v); } catch (_) {} };
+        go(); setTimeout(go, 0);
+        setTimeout(() => { if (_mv92View === w) _mv92View = null; }, 4000);
       }
       return r;
     };
