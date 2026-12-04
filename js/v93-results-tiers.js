@@ -496,9 +496,11 @@ async function tl93Image(shared) {
   if (!blob) { showToast('The picture could not be made on this device.'); return; }
   const name = tl93File(L);
   const file = typeof File !== 'undefined' ? new File([blob], name, { type: 'image/png' }) : null;
-  // Phones share the picture (Save Image is in that sheet); computers download it.
-  const phone = /Android|iPhone|iPad/i.test(navigator.userAgent || '');
-  if (phone && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+  // 3.7.1 (Mason: "We need an easier way to download straight to phone"): Android and computers
+  // download the picture straight away. iPhones and iPads still get the share sheet, whose Save Image
+  // puts it in Photos (a download there goes to Files instead).
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (/Macintosh/.test(navigator.userAgent || '') && navigator.maxTouchPoints > 1);
+  if (ios && file && navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
   }
   const a = document.createElement('a');
@@ -507,6 +509,11 @@ async function tl93Image(shared) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   showToast('Picture saved.');
 }
+
+// 3.7.1 (Mason: "Add all three"): the New label on the Tier List Maker tiles shows until Jan 1, 2027, US Eastern.
+const TL93_NEW_END = Date.UTC(2027, 0, 1, 5);
+function tl93NewLabels() { if (Date.now() >= TL93_NEW_END) document.querySelectorAll('.new93').forEach(e => e.remove()); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tl93NewLabels); else tl93NewLabels();
 
 (function () {
   // Draw the board again once the tournament decks arrive.

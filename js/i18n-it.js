@@ -3174,6 +3174,10 @@ Object.assign(I18N_MORE.it.dict, {
   "Log your matches and see your record on the Grade tab, next to how decks like yours did in tournaments.": "Registra i tuoi incontri e guarda il tuo record nella scheda Voto, accanto a come sono andati in torneo i mazzi come il tuo.",
   "Added: Tier List Maker": "Nuovo: Creatore di tier list",
   "Drag tournament decks into tiers, then share a link or save a picture.": "Trascina i mazzi da torneo nei livelli, poi condividi un link o salva un'immagine.",
+  "Rank the top decks, then share a link or a picture.": "Classifica i mazzi migliori, poi condividi un link o un'immagine.",
+  "Tier List Maker Now Under Top Decks": "Creatore di tier list ora sotto Mazzi migliori",
+  "New": "Nuovo",
+  "Tier List Pictures Save Straight to Your Phone": "Le immagini delle tier list si salvano direttamente sul telefono",
   "Tier List Name Reminder": "Avviso sul nome della tier list",
   "Privacy Policy Updated": "Informativa sulla privacy aggiornata",
   "Italian Label Fixed": "Etichetta italiana corretta"

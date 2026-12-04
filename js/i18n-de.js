@@ -3243,6 +3243,10 @@ Object.assign(I18N_MORE.de.dict, {
   "Log your matches and see your record on the Grade tab, next to how decks like yours did in tournaments.": "Trag deine Matches ein und sieh deine Bilanz im Tab Note, neben den Turnierergebnissen von Decks wie deinem.",
   "Added: Tier List Maker": "Neu: Tierlist-Ersteller",
   "Drag tournament decks into tiers, then share a link or save a picture.": "Zieh Turnierdecks in Stufen, dann teil einen Link oder speichere ein Bild.",
+  "Rank the top decks, then share a link or a picture.": "Ordne die Top-Decks ein und teile dann einen Link oder ein Bild.",
+  "Tier List Maker Now Under Top Decks": "Tierlist-Ersteller jetzt unter den Top-Decks",
+  "New": "Neu",
+  "Tier List Pictures Save Straight to Your Phone": "Tierlist-Bilder werden direkt auf dein Handy gespeichert",
   "Tier List Name Reminder": "Hinweis zum Namen der Tierlist",
   "Privacy Policy Updated": "Datenschutzerklärung aktualisiert",
   "Italian Label Fixed": "Italienische Bezeichnung korrigiert"

@@ -9489,9 +9489,11 @@ function handleDailyHash() {
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
   version: 'v3.7.1',
-  date: 'Dec 4, 2026',
+  date: 'Dec 3, 2026',
   kind: 'small',
   items: [
+    { t: 'Tier List Maker Now Under Top Decks', go: 'tier' },
+    { t: 'Tier List Pictures Save Straight to Your Phone' },
     { t: 'Tier List Name Reminder' },
     { t: 'Privacy Policy Updated' },
     { t: 'Italian Label Fixed' }
@@ -9504,7 +9506,7 @@ const WHATS_PREV = [
     { t: 'Added: Casual and Expert Modes', d: 'Casual keeps the grade, the breakdowns and tips. Expert shows every stat. Switch in Settings or on the Grade tab.' },
     { t: 'Added: Meta Stats', d: 'In Expert Mode: a Matchup Grid of the top 16 decks, Trends week by week, Copy Counts for any meta deck and a Bracket that plays out a top cut.' },
     { t: 'Added: Your Results', d: 'Log your matches and see your record on the Grade tab, next to how decks like yours did in tournaments.' },
-    { t: 'Added: Tier List Maker', d: 'Drag tournament decks into tiers, then share a link or save a picture.' }
+    { t: 'Added: Tier List Maker', d: 'Drag tournament decks into tiers, then share a link or save a picture.', go: 'tier' }
   ] },
   { version: 'v3.6.34', date: 'Dec 3, 2026', kind: 'small', items: [
     { t: 'Google Play Bar for Android Browsers' }
@@ -9664,8 +9666,12 @@ function wnList(w) {
   w = w || WHATS_NEW;
   const full = w.kind === 'generation';
   return '<ul class="wn-list">' + w.items.map(i =>
-    `<li><b>${esc(i.t)}</b>${full && i.d ? `<span>${esc(i.d)}</span>` : ''}</li>`).join('') + '</ul>';
+    `<li><b>${wnGoBtn(i)}</b>${full && i.d ? `<span>${esc(i.d)}</span>` : ''}</li>`).join('') + '</ul>';
 }
+// 3.7.1 (Mason: "Add all three"): an item with go opens that screen with one tap, from the home card and What's new.
+const WN_GO = { tier: () => { if (typeof openTierList === 'function') openTierList(); } };
+function wnGoBtn(i) { return i.go && WN_GO[i.go] ? `<button type="button" class="wn-go" onclick="wnGo('${i.go}')">${esc(i.t)}</button>` : esc(i.t); }
+function wnGo(k) { try { closeSheet(); } catch (_) {} if (WN_GO[k]) WN_GO[k](); }
 /** One version's heading (name and date) and its list. */
 function wnBlock(w, first) {
   return `<div class="wn-ver${first ? ' first' : ''}"><div class="wn-sub"><span>${esc(wnName(w))}</span>${w.date ? `<span class="wn-date">${esc(w.date)}</span>` : ''}</div>${wnList(w)}</div>`;
@@ -9698,7 +9704,7 @@ function renderWhatsNewCard() {
   if (!wnShouldShow()) { el.innerHTML = ''; return; }
   // v72: each change on its own short line, as written, the first 3 here and the rest in What's new.
   const items = WHATS_NEW.items, top = items.slice(0, 3), more = items.length - top.length;
-  const lines = top.map(i => `<li>${esc(i.t)}</li>`).join('') + (more ? `<li class="wn-more">and ${more} more in What's new</li>` : '');
+  const lines = top.map(i => `<li>${wnGoBtn(i)}</li>`).join('') + (more ? `<li class="wn-more">and ${more} more in What's new</li>` : '');
   el.innerHTML = `<div class="dc-banner" role="status">
     <div><b>Updated to ${esc(wnName())}</b><ul class="wn-mini">${lines}</ul></div>
     <button class="btn btn-sm btn-primary" onclick="openWhatsNew()">See what's new</button>

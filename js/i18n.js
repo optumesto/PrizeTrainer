@@ -7135,6 +7135,10 @@ Object.assign(I18N_ES, {
   "Log your matches and see your record on the Grade tab, next to how decks like yours did in tournaments.": "Anota tus partidas y mira tu récord en la pestaña Nota, junto a cómo les fue en torneos a barajas como la tuya.",
   "Added: Tier List Maker": "Nuevo: Creador de tier lists",
   "Drag tournament decks into tiers, then share a link or save a picture.": "Arrastra barajas de torneo a niveles y luego comparte un enlace o guarda una imagen.",
+  "Rank the top decks, then share a link or a picture.": "Ordena las mejores barajas y luego comparte un enlace o una imagen.",
+  "Tier List Maker Now Under Top Decks": "Creador de tier lists, ahora bajo Mejores barajas",
+  "New": "Nuevo",
+  "Tier List Pictures Save Straight to Your Phone": "Las imágenes de tier lists se guardan directo en tu teléfono",
   "Tier List Name Reminder": "Aviso sobre el nombre de la tier list",
   "Privacy Policy Updated": "Política de privacidad actualizada",
   "Italian Label Fixed": "Etiqueta en italiano corregida"
@@ -7148,6 +7152,10 @@ Object.assign(I18N_PT, {
   "Log your matches and see your record on the Grade tab, next to how decks like yours did in tournaments.": "Registre suas partidas e veja seu retrospecto na aba Nota, ao lado de como decks como o seu se saíram em torneios.",
   "Added: Tier List Maker": "Novo: Criador de tier lists",
   "Drag tournament decks into tiers, then share a link or save a picture.": "Arraste decks de torneio para níveis e depois compartilhe um link ou salve uma imagem.",
+  "Rank the top decks, then share a link or a picture.": "Classifique os melhores decks e depois compartilhe um link ou uma imagem.",
+  "Tier List Maker Now Under Top Decks": "Criador de tier lists agora abaixo de Melhores decks",
+  "New": "Novo",
+  "Tier List Pictures Save Straight to Your Phone": "As imagens de tier lists são salvas direto no seu celular",
   "Tier List Name Reminder": "Aviso sobre o nome da tier list",
   "Privacy Policy Updated": "Política de Privacidade atualizada",
   "Italian Label Fixed": "Rótulo em italiano corrigido"
