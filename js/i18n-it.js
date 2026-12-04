@@ -3143,6 +3143,7 @@ Object.assign(I18N_MORE.it.dict, {
   "Most played decks first, from tournament results.": "Prima i mazzi più giocati, in base ai risultati dei tornei.",
   "Share Link": "Condividi link",
   "Your tier list stays in this browser.": "La tua tier list resta in questo browser.",
+  "Anyone who gets your link or picture sees this name. Don't put your real name in it.": "Chiunque riceva il tuo link o la tua immagine vede questo nome. Non inserire il tuo vero nome.",
   "My Tier List": "La mia tier list",
   "Tier list link copied.": "Link della tier list copiato.",
   "Picture saved.": "Immagine salvata.",
@@ -3172,7 +3173,10 @@ Object.assign(I18N_MORE.it.dict, {
   "Added: Your Results": "Nuovo: I tuoi risultati",
   "Log your matches and see your record on the Grade tab, next to how decks like yours did in tournaments.": "Registra i tuoi incontri e guarda il tuo record nella scheda Voto, accanto a come sono andati in torneo i mazzi come il tuo.",
   "Added: Tier List Maker": "Nuovo: Creatore di tier list",
-  "Drag tournament decks into tiers, then share a link or save a picture.": "Trascina i mazzi da torneo nei livelli, poi condividi un link o salva un'immagine."
+  "Drag tournament decks into tiers, then share a link or save a picture.": "Trascina i mazzi da torneo nei livelli, poi condividi un link o salva un'immagine.",
+  "Tier List Name Reminder": "Avviso sul nome della tier list",
+  "Privacy Policy Updated": "Informativa sulla privacy aggiornata",
+  "Italian Label Fixed": "Etichetta italiana corretta"
 });
 // 3.7: the Meta Stats footer; {a} and {b} are the first and last day, put in by js/v94-meta-stats.js.
 Object.assign(I18N_MORE.it.dict, {
@@ -3183,7 +3187,7 @@ Object.assign(I18N_MORE.it.dict, {
 // 3.7: Meta Stats (Matchup Grid, Trends, Copy Counts, Bracket) and Casual or Expert (js/v94-meta-stats.js).
 Object.assign(I18N_MORE.it.dict, {
   "Meta Stats": "Statistiche del meta",
-  "Stats Mode": "Modalità statistiche",
+  "Stats Mode": "Modalità statistica",
   "Casual": "Base",
   "Expert": "Esperto",
   "Casual Mode": "Modalità base",

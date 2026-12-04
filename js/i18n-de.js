@@ -3212,6 +3212,7 @@ Object.assign(I18N_MORE.de.dict, {
   "Most played decks first, from tournament results.": "Die meistgespielten Decks zuerst, nach Turnierergebnissen.",
   "Share Link": "Link teilen",
   "Your tier list stays in this browser.": "Deine Tierlist bleibt in diesem Browser.",
+  "Anyone who gets your link or picture sees this name. Don't put your real name in it.": "Wer deinen Link oder dein Bild bekommt, sieht diesen Namen. Gib hier nicht deinen echten Namen ein.",
   "My Tier List": "Meine Tierlist",
   "Tier list link copied.": "Tierlist-Link kopiert.",
   "Picture saved.": "Bild gespeichert.",
@@ -3241,7 +3242,10 @@ Object.assign(I18N_MORE.de.dict, {
   "Added: Your Results": "Neu: Deine Ergebnisse",
   "Log your matches and see your record on the Grade tab, next to how decks like yours did in tournaments.": "Trag deine Matches ein und sieh deine Bilanz im Tab Note, neben den Turnierergebnissen von Decks wie deinem.",
   "Added: Tier List Maker": "Neu: Tierlist-Ersteller",
-  "Drag tournament decks into tiers, then share a link or save a picture.": "Zieh Turnierdecks in Stufen, dann teil einen Link oder speichere ein Bild."
+  "Drag tournament decks into tiers, then share a link or save a picture.": "Zieh Turnierdecks in Stufen, dann teil einen Link oder speichere ein Bild.",
+  "Tier List Name Reminder": "Hinweis zum Namen der Tierlist",
+  "Privacy Policy Updated": "Datenschutzerklärung aktualisiert",
+  "Italian Label Fixed": "Italienische Bezeichnung korrigiert"
 });
 // 3.7: the Meta Stats footer; {a} and {b} are the first and last day, put in by js/v94-meta-stats.js.
 Object.assign(I18N_MORE.de.dict, {

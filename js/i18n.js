@@ -7058,6 +7058,7 @@ Object.assign(I18N_ES, {
   "Most played decks first, from tournament results.": "Primero las barajas más jugadas, según los resultados de torneos.",
   "Share Link": "Compartir enlace",
   "Your tier list stays in this browser.": "Tu tier list se queda en este navegador.",
+  "Anyone who gets your link or picture sees this name. Don't put your real name in it.": "Cualquiera que reciba tu enlace o imagen ve este nombre. No pongas tu nombre real.",
   "My Tier List": "Mi tier list",
   "Tier list link copied.": "Enlace de la tier list copiado.",
   "Picture saved.": "Imagen guardada.",
@@ -7103,6 +7104,7 @@ Object.assign(I18N_PT, {
   "Most played decks first, from tournament results.": "Primeiro os decks mais jogados, segundo os resultados de torneios.",
   "Share Link": "Compartilhar link",
   "Your tier list stays in this browser.": "Sua tier list fica neste navegador.",
+  "Anyone who gets your link or picture sees this name. Don't put your real name in it.": "Quem receber seu link ou imagem vê este nome. Não coloque seu nome verdadeiro.",
   "My Tier List": "Minha tier list",
   "Tier list link copied.": "Link da tier list copiado.",
   "Picture saved.": "Imagem salva.",
@@ -7132,7 +7134,10 @@ Object.assign(I18N_ES, {
   "Added: Your Results": "Nuevo: Tus resultados",
   "Log your matches and see your record on the Grade tab, next to how decks like yours did in tournaments.": "Anota tus partidas y mira tu récord en la pestaña Nota, junto a cómo les fue en torneos a barajas como la tuya.",
   "Added: Tier List Maker": "Nuevo: Creador de tier lists",
-  "Drag tournament decks into tiers, then share a link or save a picture.": "Arrastra barajas de torneo a niveles y luego comparte un enlace o guarda una imagen."
+  "Drag tournament decks into tiers, then share a link or save a picture.": "Arrastra barajas de torneo a niveles y luego comparte un enlace o guarda una imagen.",
+  "Tier List Name Reminder": "Aviso sobre el nombre de la tier list",
+  "Privacy Policy Updated": "Política de privacidad actualizada",
+  "Italian Label Fixed": "Etiqueta en italiano corregida"
 });
 Object.assign(I18N_PT, {
   "Added: Casual and Expert Modes": "Novo: modos casual e especialista",
@@ -7142,7 +7147,10 @@ Object.assign(I18N_PT, {
   "Added: Your Results": "Novo: Seus resultados",
   "Log your matches and see your record on the Grade tab, next to how decks like yours did in tournaments.": "Registre suas partidas e veja seu retrospecto na aba Nota, ao lado de como decks como o seu se saíram em torneios.",
   "Added: Tier List Maker": "Novo: Criador de tier lists",
-  "Drag tournament decks into tiers, then share a link or save a picture.": "Arraste decks de torneio para níveis e depois compartilhe um link ou salve uma imagem."
+  "Drag tournament decks into tiers, then share a link or save a picture.": "Arraste decks de torneio para níveis e depois compartilhe um link ou salve uma imagem.",
+  "Tier List Name Reminder": "Aviso sobre o nome da tier list",
+  "Privacy Policy Updated": "Política de Privacidade atualizada",
+  "Italian Label Fixed": "Rótulo em italiano corrigido"
 });
 // 3.7: the Meta Stats footer; {a} and {b} are the first and last day, put in by js/v94-meta-stats.js.
 Object.assign(I18N_ES, {

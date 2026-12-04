@@ -227,7 +227,7 @@ function tl93Render() {
   const pool = tl93All ? all : all.slice(0, TL93_POOL);
   const empty = !placed.size;
   el.innerHTML = `<div class="tl93-wrap">
-    <div class="mb"><label for="tl93-name">Name</label><input type="text" id="tl93-name" maxlength="${TL93_NAME}" placeholder="My Tier List" autocomplete="off" value="${esc(L.name)}" oninput="tl93SetName(this.value)"></div>
+    <div class="mb"><label for="tl93-name">Name</label><input type="text" id="tl93-name" maxlength="${TL93_NAME}" placeholder="My Tier List" autocomplete="off" value="${esc(L.name)}" oninput="tl93SetName(this.value)"><p class="tl93-note tl93-warn">Anyone who gets your link or picture sees this name. Don't put your real name in it.</p></div>
     ${tl93Board(L, true)}
     <div class="tl93-ph"><h3 class="mv92-h">Decks to Place</h3><span class="tl93-n">${all.length}</span></div>
     <div class="tl93-zone tl93-pool" data-tier="pool">${pool.map(d => tl93Chip(d.id, true)).join('') || '<span class="tl93-done">Every deck is placed.</span>'}</div>

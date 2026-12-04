@@ -1,3 +1,12 @@
+# RdyDeck 3.7.1 (build 223): tier list name reminder, privacy policy clarified (4 Dec 2026)
+
+- Mason, 3 Dec 2026: Muse's privacy check of 3.7.0; his rule is that Muse's points are suggestions, clear bugs get fixed and product calls go to him. On tier list sharing he chose "Warning only" (no age gate).
+- Tier List Maker (js/v93-results-tiers.js): under the Name box, "Anyone who gets your link or picture sees this name. Don't put your real name in it." In all 6 languages. Nothing else changes; sharing works as before.
+- Privacy policy (privacy.html, all 6 languages): the Children section no longer says children cannot make anything public; it says RdyDeck has no public list, feed or profile, that a player shows something to others only by sharing a link or picture, and that names travel with what is shared. The tier list and deck share link sentences now say browsers do not send the part after # to RdyDeck or its host (not "any server"), and that the full link is seen by the app it is pasted into and by anyone who has it, and cannot be taken back. New sentence on the one time local check that picks Casual or Expert. The Short Version lists Bracket picks. The fan disclaimer is translated in each language. Effective date Dec 4, 2026; sitemap lastmod moved to match.
+- Fixed: Italian "Modalità statistiche" is "Modalità statistica" in the app and the policy.
+- Code check for Muse's open point: the Tournament Log, Your Results, Tier List Maker, Bracket and Stats Mode make no network call of their own. The only fetch in js/v94-meta-stats.js downloads meta-stats.json; js/v93-results-tiers.js has none (share goes through the device's share sheet or clipboard). Usage counts take only grade, game, share and back from fixed lists, none from these screens, and error reports strip web addresses and quoted text.
+- Also: What's new in all 6 languages, PT_VERSION v3.7.1, PT_BUILD 223, softwareVersion 3.7.1, sw.js cache v223, stamps.
+
 # RdyDeck 3.7.0 (build 222): Casual and Expert, Meta Stats, Your Results, Tier List Maker (3 Dec 2026)
 
 - Mason, 3 Dec 2026: "Build both" (match log, tier list maker), "Dont push them after building yet, I want this to be a part of a larger jump", then "Build all four" (Matchup Grid, Copy Count Win Rates, Bracket Predictor, Trend Charts), "Add it to the release" (Casual and Expert modes) and "the next update will be the big 3.7.0 update". Ideas only from Trainer Hill; our own data, design and wording.

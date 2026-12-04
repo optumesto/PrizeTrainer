@@ -3170,6 +3170,7 @@ Object.assign(I18N_MORE.fr.dict, {
   "Most played decks first, from tournament results.": "Les decks les plus joués d'abord, d'après les résultats de tournois.",
   "Share Link": "Partager le lien",
   "Your tier list stays in this browser.": "Votre tier list reste dans ce navigateur.",
+  "Anyone who gets your link or picture sees this name. Don't put your real name in it.": "Toute personne qui reçoit votre lien ou votre image voit ce nom. N'y mettez pas votre vrai nom.",
   "My Tier List": "Ma tier list",
   "Tier list link copied.": "Lien de la tier list copié.",
   "Picture saved.": "Image enregistrée.",
@@ -3199,7 +3200,10 @@ Object.assign(I18N_MORE.fr.dict, {
   "Added: Your Results": "Nouveau : Vos résultats",
   "Log your matches and see your record on the Grade tab, next to how decks like yours did in tournaments.": "Notez vos matchs et voyez votre bilan dans l'onglet Note, à côté des résultats en tournoi des decks comme le vôtre.",
   "Added: Tier List Maker": "Nouveau : Créateur de tier lists",
-  "Drag tournament decks into tiers, then share a link or save a picture.": "Faites glisser des decks de tournoi dans des rangs, puis partagez un lien ou enregistrez une image."
+  "Drag tournament decks into tiers, then share a link or save a picture.": "Faites glisser des decks de tournoi dans des rangs, puis partagez un lien ou enregistrez une image.",
+  "Tier List Name Reminder": "Rappel sur le nom de la tier list",
+  "Privacy Policy Updated": "Politique de confidentialité mise à jour",
+  "Italian Label Fixed": "Libellé italien corrigé"
 });
 // 3.7: the Meta Stats footer; {a} and {b} are the first and last day, put in by js/v94-meta-stats.js.
 Object.assign(I18N_MORE.fr.dict, {
