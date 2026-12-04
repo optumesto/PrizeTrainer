@@ -9489,7 +9489,7 @@ function handleDailyHash() {
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
   version: 'v3.7.0',
-  date: 'Dec 4, 2026',
+  date: 'Dec 3, 2026',
   kind: 'generation',
   items: [
     { t: 'Added: Casual and Expert Modes', d: 'Casual keeps the grade, the breakdowns and tips. Expert shows every stat. Switch in Settings or on the Grade tab.' },
