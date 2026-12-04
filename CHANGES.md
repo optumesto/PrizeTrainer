@@ -1,3 +1,12 @@
+# RdyDeck 3.7.2 (build 224): Deck Compare for any two decks (5 Dec 2026)
+
+- Mason, 4 Dec 2026: "Lets look into doing direct deck comparisons that are not just decks that were uploaded". Held on branch deck-compare-3.7.2; Mason, 5 Dec 2026, answering whether to push it live: "Psi it" (push it). Pushed with the five defaults as reported: no ads on the screen, pasted lists kept only while the app is open, New label on the home tile, no Compare link on guide pages yet, no Typical List.
+- Deck Compare (js/v95-deck-compare.js, screen-compare, #compare): pick any two of your saved decks (or an earlier version of one), the 90 top lists (guide decks marked Guide) or a pasted list. Shows Overall, Card Strength and Tournament Strength side by side, Head to Head from the same tournament data as Meta Stats and Matchups, and Card Differences (only in A, only in B, different counts). Expert adds Opening Odds, the six scenarios (Best Case, Slight Deviation, Catastrophic and the rest), Tournament Results and Against the Meta. Casual shows a short note pointing to Expert.
+- Ways in: Deck Compare tile under More (New label) and Learn on home, a Compare button on every top list, Compare With Any Deck on the Notes tab's compare, #compare links for top lists.
+- Nothing is saved: pasted lists stay in memory while the app is open; both decks are graded on the device. No network call of its own (it uses the meta-stats.json, matchups.json and top-lists.json the app already loads). No ads on the screen.
+- Translations: every new string in Spanish, Portuguese, French, German and Italian; card names stay English. tests/i18n-check.mjs covers 11 new Deck Compare screens.
+- Also: What's New dated Dec 5, 2026, the day it went live, in all 6 languages, PT_VERSION v3.7.2, PT_BUILD 224, softwareVersion 3.7.2, sw.js cache v224, stamps.
+
 # RdyDeck 3.7.1 (build 223): tier list name reminder, tier list pictures save straight to the phone, privacy policy clarified (3 Dec 2026)
 
 - Mason, 3 Dec 2026: Muse's privacy check of 3.7.0; his rule is that Muse's points are suggestions, clear bugs get fixed and product calls go to him. On tier list sharing he chose "Warning only" (no age gate).

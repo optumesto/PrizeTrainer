@@ -9488,20 +9488,24 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.7.1',
-  date: 'Dec 3, 2026',
+  version: 'v3.7.2',
+  date: 'Dec 5, 2026',
   kind: 'small',
   items: [
-    { t: 'Tier List Maker Now Under Top Decks', go: 'tier' },
-    { t: 'Tier List Pictures Save Straight to Your Phone' },
-    { t: 'Tier List Name Reminder' },
-    { t: 'Privacy Policy Updated' },
-    { t: 'Italian Label Fixed' }
+    { t: 'Deck Compare for Any Two Decks', go: 'compare' },
+    { t: 'Compare Button on Top Lists' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.7.1', date: 'Dec 3, 2026', kind: 'small', items: [
+    { t: 'Tier List Maker Now Under Top Decks', go: 'tier' },
+    { t: 'Tier List Pictures Save Straight to Your Phone' },
+    { t: 'Tier List Name Reminder' },
+    { t: 'Privacy Policy Updated' },
+    { t: 'Italian Label Fixed' }
+  ] },
   { version: 'v3.7.0', date: 'Dec 3, 2026', kind: 'generation', items: [
     { t: 'Added: Casual and Expert Modes', d: 'Casual keeps the grade, the breakdowns and tips. Expert shows every stat. Switch in Settings or on the Grade tab.' },
     { t: 'Added: Meta Stats', d: 'In Expert Mode: a Matchup Grid of the top 16 decks, Trends week by week, Copy Counts for any meta deck and a Bracket that plays out a top cut.' },
@@ -9669,7 +9673,7 @@ function wnList(w) {
     `<li><b>${wnGoBtn(i)}</b>${full && i.d ? `<span>${esc(i.d)}</span>` : ''}</li>`).join('') + '</ul>';
 }
 // 3.7.1 (Mason: "Add all three"): an item with go opens that screen with one tap, from the home card and What's new.
-const WN_GO = { tier: () => { if (typeof openTierList === 'function') openTierList(); } };
+const WN_GO = { tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); } };
 function wnGoBtn(i) { return i.go && WN_GO[i.go] ? `<button type="button" class="wn-go" onclick="wnGo('${i.go}')">${esc(i.t)}</button>` : esc(i.t); }
 function wnGo(k) { try { closeSheet(); } catch (_) {} if (WN_GO[k]) WN_GO[k](); }
 /** One version's heading (name and date) and its list. */
@@ -12534,7 +12538,7 @@ async function restoreBackup() {
 // ═══════════ SCREENS ═══════════
 function showScreen(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', puzzle: 'screen-puzzle' };
+  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', compare: 'screen-compare', puzzle: 'screen-puzzle' };
   document.getElementById(map[name]).classList.add('active');
   window.scrollTo(0, 0);
 }
@@ -12722,8 +12726,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.7.1';
-const PT_BUILD = 223;
+const PT_VERSION = 'v3.7.2';
+const PT_BUILD = 224;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

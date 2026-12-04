@@ -377,6 +377,30 @@ const SCREENS = [
   ['meta stats: bracket', async w => { w.ms94SetTab('bracket'); await tick(200); }],
   ['meta stats: bracket, played out', async w => { w.eval('br94Top(); br94Run()'); await tick(300); }],
   ['meta stats: top 16', async w => { w.eval('br94Size(16); br94Draw(); br94Run()'); await tick(300); }],
+  // 3.7.2: Deck Compare, empty, two top lists (Expert, then Casual), the picker's three tabs and the words not drawn above.
+  ['deck compare: empty', async w => { shut(w); w.showScreen('home'); w.openDeckCompare(); w.eval("cp95.a = ''; cp95.b = ''; cp95Render()"); await tick(100); }],
+  ['deck compare: two top lists', async w => { w.eval(`openDeckCompare('t:' + ms94.ids[0], 't:' + ms94.ids[1])`); await tick(4000); }],
+  ['deck compare: casual', async w => { w.md94Set('casual'); w.eval('cp95Render()'); await tick(100); w.md94Set('expert'); }],
+  ['deck compare: a saved deck', async w => { w.eval(`openDeckCompare('t:' + ms94.ids[0], 'd:' + state.decks[0].id)`); await tick(3000); }],
+  // Two saved decks grade in full here (the test card data has their cards, not the top lists'): odds, scenarios, Against the Meta.
+  ['deck compare: two saved decks', async w => { w.eval(`openDeckCompare('d:' + state.decks[0].id, 'd:' + state.decks[state.decks.length - 1].id)`); await tick(3000); }],
+  // A pasted list the same as a saved deck (graded as that deck, since the test has no card data for a paste): the same deck type.
+  ['deck compare: pasted list, same deck type', async w => {
+    w.eval(`(() => { cp95Pastes.push({ name: 'Test Paste', text: deckListText(state.decks[0].cards) }); const t = 'p:' + (cp95Pastes.length - 1); cp95Res.set(t, Object.assign({}, cp95Res.get('d:' + state.decks[0].id), { name: 'Test Paste', sub: 'Pasted List' })); openDeckCompare('d:' + state.decks[0].id, t); })()`); await tick(1500); }],
+  ['deck compare: pick your decks', async w => { w.eval("cp95Tab = 'mine'; cp95Pick('b')"); await tick(100); }],
+  ['deck compare: pick top lists', async w => { w.cp95SetTab('top'); await tick(300); w.cp95Find('zzqq'); await tick(50); w.cp95Find(''); await tick(50); }],
+  ['deck compare: paste a list', async w => { w.cp95SetTab('paste'); await tick(100); }],
+  ['deck compare: notes link', async w => { shut(w); await w.openReview(w.eval('state.decks[0].id')); await tick(500); w.showReviewTab('notes'); await tick(300); }],
+  ['deck compare: words', async w => {
+    const L = ['Grading both lists…', 'Something went wrong reading one of the lists.', 'One of the lists is gone. Pick another.', 'Something went wrong drawing the comparison.',
+      'This list is gone.', 'Your Deck', 'Pasted List', 'Guide Deck', 'Top List', 'Both grade the same overall.', 'A grade shows once card data loads. Check your connection.',
+      'No tournament record for these two. A list needs to match a meta deck type.', 'Both lists are the same deck type, so tournaments have no record between them.',
+      'No tournament matches between these deck types yet.', 'Only 1 match between these deck types. Too few to trust.', 'Only 12 matches between these deck types. Too few to trust.',
+      'is favored against', 'is slightly favored against', 'is even with', 'is slightly unfavored against', 'is unfavored against', 'Same cards and counts in both lists.',
+      'The odds show once card data loads for both lists.', 'No saved decks yet. Pick a top list or paste a list.', 'Top lists did not load. Check your connection.',
+      'No deck matches that search.', 'No cards found in that list.', 'This list has 52 cards, not 60. Compared as it is.', 'Pick Deck A'];
+    w.openSheet(L.map(x => '<div class="modal-hint">' + w.esc(x) + '</div>').join('')); await tick(100);
+  }],
   ['meta stats: words', async w => {
     const L = ['Up to 6 decks at a time.', 'Pick a deck for every seed first.', 'Card data did not load. Check your connection.', 'Tournament data did not load. Check your connection.',
       'Something went wrong drawing this tab.', 'No deck rose much.', 'No deck fell much.', 'Pick a deck below to draw its line.', 'No card in this deck changes count often enough to compare yet.',
