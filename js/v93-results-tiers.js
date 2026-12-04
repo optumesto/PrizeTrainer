@@ -110,7 +110,7 @@ function mt93Log(deckId) {
       if (!deck || !fix || el.querySelector('#mt93-sec')) return r;
       const h = mt93Section(deck);
       if (!h) return r;
-      const after = el.querySelector('#mu60-sec') || el.querySelector('#r29-sec') || fix;
+      const after = el.querySelector('#wo83-sec') || el.querySelector('#mu60-sec') || el.querySelector('#r29-sec') || fix;   // after Watch Out For, which follows Against the Meta
       after.insertAdjacentHTML('afterend', h);
     } catch (e) { console.warn('[your results]', e); }
     return r;
