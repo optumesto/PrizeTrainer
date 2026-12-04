@@ -12,15 +12,36 @@
 //       the same records the Grade tab's Copy Count reads for your own cards).
 //     Bracket: a Top 8 or Top 16 played out BR94_RUNS times from the grid's records, each match decided
 //       by how the two decks did against each other. Few games lean a matchup toward even.
-//   Casual or Expert (Settings and the Grade tab, kept on this device): Casual, the default, shows the
-//     grade, the breakdowns and tips; Expert adds every tournament stat (Against the Meta, Grade vs Win
+//   Casual or Expert (Settings and the Grade tab, kept on this device): Casual (new players) shows the
+//     grade, the breakdowns and tips; Expert (players from before 3.7.0) adds every tournament stat (Against the Meta, Grade vs Win
 //     Rate, Core and Flex, Copy Count, Your Results, the full odds and Meta Stats). Both show the same grade.
 // Everything here is display only: no grade, score or weight reads it. No ads in any of it.
 
 // ─── Casual or Expert ───
 const MD94_KEY = 'rd_mode94';
 const MD94_GRADE = ['#mu60-sec', '#g79-sec', '#cf92-sec', '#cc92-sec', '#mt93-sec'];
-function md94Get() { let v = null; try { v = safeLocalGet(MD94_KEY); } catch (_) {} return v === 'expert' ? 'expert' : 'casual'; }
+function md94Get() { let v = null; try { v = safeLocalGet(MD94_KEY); } catch (_) {} if (v === null) v = md94First(); return v === 'expert' ? 'expert' : 'casual'; }
+// Mason, 3.7.0: players who used RdyDeck before 3.7.0 start in Expert, so the stats they know stay in
+// view; new players start in Casual. Decided once, on the first load, and kept. Runs before What's New
+// marks a new player as having seen this version, so the seen version still tells the two apart.
+function md94First() {
+  let seen;
+  try { seen = localStorage.getItem(WN_KEY); } catch (_) { return 'casual'; }
+  let old = seen !== null && seen !== PT_VERSION;
+  if (seen === null) {
+    old = !!safeLocalGet(TOUR_KEY);
+    if (!old) {
+      try {
+        const p = JSON.parse(safeLocalGet(STORAGE_KEY) || 'null');
+        old = !!(p && ((Array.isArray(p.decks) && p.decks.length) ||
+          (p.daily && p.daily.results && Object.keys(p.daily.results).length)));
+      } catch (_) {}
+    }
+  }
+  const m = old ? 'expert' : 'casual';
+  safeLocalSet(MD94_KEY, m);
+  return m;
+}
 const md94Expert = () => md94Get() === 'expert';
 function md94Apply() { if (document.body) document.body.classList.toggle('md94-casual', !md94Expert()); }
 function md94Set(m) {

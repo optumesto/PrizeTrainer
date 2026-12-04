@@ -5171,7 +5171,10 @@ function i18nGtSent(s, l) {
   return null;
 }
 // Puzzle buttons and the builder's card facts line: card, attack and Ability names stay English.
-const I18N_PZ_PRE = /^(?=(?:.+ to Hand$|.*\((?:Left|Right) Half\)|Choose the card that goes into your hand\. |Bench [A-Z]|Evolve |Rare Candy: |Attach |Use [A-Z]|Retreat into |Make |Switch in |Bring up |Take nothing$|Basic(?:, |$)|Stage [12](?:, |$)|.+ Energy (?:to|from) |\d+ from |.+ \((?:Active|Bench \d+)\): |.+ from your hand: |(?:Item|Supporter|Stadium|Pokémon Tool|Trainer|Special Energy), ACE SPEC$))[\s\S]+$/;
+// 3.7.0: never a grade note that starts "Its ", and "... Energy from" only inside one sentence: Mega Rayquaza ex's
+// Main Attacker paragraph ("Its Ruler's Roar attaches a Basic Energy from the top 4 cards...") read as a puzzle line
+// and came out half English.
+const I18N_PZ_PRE = /^(?!Its )(?=(?:.+ to Hand$|.*\((?:Left|Right) Half\)|Choose the card that goes into your hand\. |Bench [A-Z]|Evolve |Rare Candy: |Attach |Use [A-Z]|Retreat into |Make |Switch in |Bring up |Take nothing$|Basic(?:, |$)|Stage [12](?:, |$)|[^.!?]+ Energy (?:to|from) |\d+ from |.+ \((?:Active|Bench \d+)\): |.+ from your hand: |(?:Item|Supporter|Stadium|Pokémon Tool|Trainer|Special Energy), ACE SPEC$))[\s\S]+$/;
 const I18N_PZ = {
   es: { act: 'Activo', bench: 'Banca', their: n => n + ' del rival', aMon: 'un Pokémon', aCard: 'una carta', hp: 'PS',
     benchX: x => `Poner a ${x} en la Banca`, evolve: (m, x) => `Evolucionar a ${m} en ${x}`, candy: (m, x) => `Rare Candy: ${m} en ${x}`,

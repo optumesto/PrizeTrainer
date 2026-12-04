@@ -385,6 +385,12 @@ const SCREENS = [
     w.openSheet(L.map(x => '<div class="modal-hint">' + w.esc(x) + '</div>').join('')); await tick(100);
     w.eval('br94 = null; safeLocalSet(BR94_KEY, "null"); br94Out = null');
   }],
+  // 3.7.0: Mega Rayquaza ex's Main Attacker paragraph came out half English ("Energy de the top 4 cards"), because the
+  // puzzle line rule matched the whole paragraph. Shown outside the card text blocks, so any English left fails.
+  ['grade notes: main attacker paragraph', async w => {
+    const L = ["Mega Rayquaza ex does the attacking. The list plays as Mega Rayquaza, a deck named for it. Its Storm Emerald counts Fire and Lightning Energy attached to all your Pokemon, so every one you attach anywhere on your board adds 50. Its Ruler's Roar attaches a Basic Energy from the top 4 cards of your deck to itself when you play it onto your Bench."];
+    w.openSheet(L.map(x => '<div class="modal-hint">' + w.esc(x) + '</div>').join('')); await tick(100);
+  }],
   ['daily challenge', async w => { shut(w); w.showScreen('home'); await w.startDaily(); await tick(500); }],
   // 3.4.23: the daily games' new look (js/dg-look.js)
   ['daily challenge: prizes face down', async w => { await w.dailyBegin(); await tick(500); await w.revealPrizes(true); await tick(600); }],

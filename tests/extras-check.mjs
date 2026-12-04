@@ -4,8 +4,12 @@
 // a saved event record. It fails on any JS error, and when the grade shown differs from the grade
 // the build before the extras shows for the same deck with the same data.
 //
-//   node tests/extras-check.mjs                 compare with the commit before js/v80-extras.js came in
+//   node tests/extras-check.mjs                 compare with this build with js/v80-extras.js left out
 //   node tests/extras-check.mjs --base=<ref>    compare with another commit
+//
+// 3.7.0: the default used to be the commit before js/v80-extras.js came in (3.0). The grader has changed
+// on purpose many times since, so that build's grade no longer says anything about the extras. Leaving
+// the extras out of this same build tests what the check is for: the extras never move the grade.
 //
 // Card data comes from tests/grade-cards.json.gz (as in the grade check), the site's own files
 // (matchups.json, data.json, accuracy.json...) from this folder, so it needs no network.
@@ -129,14 +133,17 @@ async function gradeOf(app) {
 // ── the build before the extras ──
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).trim();
 let base = (args.find(a => a.startsWith('--base=')) || '').slice(7);
-if (!base) {
-  let added = '';
-  try { added = git('log', '--diff-filter=A', '--format=%H', '--', 'js/v80-extras.js').split('\n').pop(); } catch (_) {}
-  base = added ? added + '~1' : 'HEAD';
+let baseHtml;
+if (base) {
+  baseHtml = inlineApp(git('show', `${base}:index.html`), f => {
+    try { return execFileSync('git', ['show', `${base}:${f}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 }); } catch (_) { return ''; }
+  });
+} else {
+  base = 'this build without js/v80-extras.js';
+  const raw = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  if (!/js\/v80-extras\.js/.test(raw)) throw new Error('index.html no longer links js/v80-extras.js');
+  baseHtml = inlineApp(raw, f => /^js\/v80-extras\.js$/.test(f) ? '' : fs.readFileSync(path.join(ROOT, f), 'utf8'));
 }
-const baseHtml = inlineApp(git('show', `${base}:index.html`), f => {
-  try { return execFileSync('git', ['show', `${base}:${f}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 }); } catch (_) { return ''; }
-});
 const before = await open(baseHtml);
 const b = await gradeOf(before);
 before.dom.window.close();
