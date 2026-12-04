@@ -1,3 +1,13 @@
+# RdyDeck 3.7.0 (build 222): Casual and Expert, Meta Stats, Your Results, Tier List Maker (held, not live)
+
+- Mason, 3 Dec 2026: "Build both" (match log, tier list maker), "Dont push them after building yet, I want this to be a part of a larger jump", then "Build all four" (Matchup Grid, Copy Count Win Rates, Bracket Predictor, Trend Charts), "Add it to the release" (Casual and Expert modes) and "the next update will be the big 3.7.0 update". Ideas only from Trainer Hill; our own data, design and wording.
+- Casual and Expert (js/v94-meta-stats.js): Casual is the default for everyone. It keeps the grade, the breakdowns and tips, and a note on the Grade and Odds tabs names what Expert adds. Expert shows everything: Against the Meta, Grade vs Win Rate, Core and Flex, Copy Count, Your Results, Going First or Second, Every Attacker by Scenario, Copy Counts on the Odds tab, and Meta Stats. One switch in Settings (Stats Mode) and on the Grade and Odds tabs, saved on the device (rd_mode94). The grade is the same in both.
+- Meta Stats (Expert, from More and Learn on home, #stats): Matchup Grid (the 16 decks played most since the newest set, every pair's win rate, tap a square for its record, under 20 matches left blank), Trends (each deck's weekly share of lists, up to 6 lines, Rising and Falling), Copy Counts (any meta deck: win rate at each count of a card, from meta-cards.json) and Bracket (Top 8 or Top 16, filled by Most Played or Random Top Cut, played out 10,000 times from the matchup records; few games lean toward even). No ads on the screen.
+- Data: meta-stats.mjs builds meta-stats.json from the same cached Limitless events as matchups.json (nothing new is fetched), run by refresh-matchups.mjs each week and committed by the workflow. Nothing in it feeds the grade. sw.js precaches it, network first.
+- Your Results (Grade tab) and Tier List Maker (More): see the commit "Your Results on the Grade tab and the Tier List Maker".
+- Translations: every new string in Spanish, Portuguese, French, German and Italian; the i18n check passes with no English left.
+- Also: What's new (generation) in all 6 languages, PT_VERSION v3.7.0, PT_BUILD 222, softwareVersion 3.7.0, sw.js cache v222, stamps. What's new is dated Dec 4, 2026: set it to the day it goes live.
+
 # RdyDeck 3.6.34 (build 221): Google Play bar for Android browsers (3 Dec 2026)
 
 - Mason, 3 Dec 2026: "Build the Play banner".

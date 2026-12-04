@@ -3232,3 +3232,95 @@ I18N_MORE.de.pat.unshift(
   [/^(\d+)-(\d+)-(\d+) in (\d+) matches$/, "$1-$2-$3 in $4 Matches"],
   [/^Move here: ([SABCD])$/, "Hierher verschieben: $1"],
 );
+// 3.7.0: What's new.
+Object.assign(I18N_MORE.de.dict, {
+  "Added: Casual and Expert Modes": "Neu: einfacher Modus und Expertenmodus",
+  "Casual keeps the grade, the breakdowns and tips. Expert shows every stat. Switch in Settings or on the Grade tab.": "Einfach behält die Note, die Aufschlüsselungen und die Tipps. Experte zeigt alle Statistiken. Umschalten in den Einstellungen oder im Tab Note.",
+  "Added: Meta Stats": "Neu: Meta-Statistiken",
+  "In Expert Mode: a Matchup Grid of the top 16 decks, Trends week by week, Copy Counts for any meta deck and a Bracket that plays out a top cut.": "Im Expertenmodus: eine Matchup-Tabelle der 16 besten Decks, Trends Woche für Woche, Kopienzahlen für jedes Meta-Deck und ein Turnierbaum, der einen Top Cut durchspielt.",
+  "Added: Your Results": "Neu: Deine Ergebnisse",
+  "Log your matches and see your record on the Grade tab, next to how decks like yours did in tournaments.": "Trag deine Matches ein und sieh deine Bilanz im Tab Note, neben den Turnierergebnissen von Decks wie deinem.",
+  "Added: Tier List Maker": "Neu: Tierlist-Ersteller",
+  "Drag tournament decks into tiers, then share a link or save a picture.": "Zieh Turnierdecks in Stufen, dann teil einen Link oder speichere ein Bild."
+});
+// 3.7: the Meta Stats footer; {a} and {b} are the first and last day, put in by js/v94-meta-stats.js.
+Object.assign(I18N_MORE.de.dict, {
+  "From online tournaments, {a} to {b}. Updated weekly.": "Aus Online-Turnieren, {a} bis {b}. Wöchentlich aktualisiert.",
+  "From local in-person tournaments, {a} to {b}. Updated weekly.": "Aus lokalen Präsenzturnieren, {a} bis {b}. Wöchentlich aktualisiert.",
+  "From online and local in-person tournaments, {a} to {b}. Updated weekly.": "Aus Online- und lokalen Präsenzturnieren, {a} bis {b}. Wöchentlich aktualisiert."
+});
+// 3.7: Meta Stats (Matchup Grid, Trends, Copy Counts, Bracket) and Casual or Expert (js/v94-meta-stats.js).
+Object.assign(I18N_MORE.de.dict, {
+  "Meta Stats": "Meta-Statistiken",
+  "Stats Mode": "Statistikmodus",
+  "Casual": "Einfach",
+  "Expert": "Experte",
+  "Casual Mode": "Einfacher Modus",
+  "Expert Mode": "Expertenmodus",
+  "Casual shows the grade, the breakdowns and tips. Expert adds every tournament stat. The grade is the same in both.": "Einfach zeigt die Note, die Aufschlüsselungen und die Tipps. Experte zeigt zusätzlich alle Turnierstatistiken. Die Note ist in beiden gleich.",
+  "Expert Mode holds more data: Against the Meta, Grade vs Win Rate, Core and Flex, Copy Count and Your Results.": "Der Expertenmodus hat mehr Daten: Gegen das Meta, Note vs. Siegquote, Kern und Flex, Kopienzahl und Deine Ergebnisse.",
+  "Expert Mode holds more data: Going First or Second, Every Attacker by Scenario and Copy Counts.": "Der Expertenmodus hat mehr Daten: Beginnen oder Zweiter sein, Jeder Angreifer nach Szenario und Anzahl der Kopien.",
+  "Every stat is showing. Casual Mode keeps the grade, the breakdowns and tips.": "Alle Statistiken werden angezeigt. Der einfache Modus behält die Note, die Aufschlüsselungen und die Tipps.",
+  "The grade is the same in both.": "Die Note ist in beiden gleich.",
+  "Matchup Grid": "Matchup-Tabelle",
+  "Bracket": "Turnierbaum",
+  "How each deck on the left did against each deck along the top, in tournaments.": "Wie jedes Deck links in Turnieren gegen jedes Deck oben abgeschnitten hat.",
+  "Tap a square for its record.": "Tipp auf ein Feld für seine Bilanz.",
+  "against": "gegen",
+  "Too Few Games": "Zu wenige Matches",
+  "Under 45%": "Unter 45%",
+  "51 to 54%": "51 bis 54%",
+  "46 to 49%": "46 bis 49%",
+  "Mirror": "Spiegel",
+  "Win rate in percent. Ties count as not won, and mirror matches are left out.": "Siegquote in Prozent. Unentschieden zählen als nicht gewonnen, Spiegelmatches sind nicht dabei.",
+  "The 16 decks played most since the newest set came out.": "Die 16 meistgespielten Decks seit dem Erscheinen der neuesten Erweiterung.",
+  "From online tournaments, updated weekly.": "Aus Online-Turnieren, wöchentlich aktualisiert.",
+  "Tournament data did not load. Check your connection.": "Die Turnierdaten wurden nicht geladen. Prüf deine Verbindung.",
+  "Something went wrong drawing this tab.": "Beim Anzeigen dieses Tabs ist etwas schiefgelaufen.",
+  "Each deck's share of all tournament lists, week by week.": "Der Anteil jedes Decks an allen Turnierlisten, Woche für Woche.",
+  "Share of lists by week": "Listenanteil pro Woche",
+  "Add a Deck": "Deck hinzufügen",
+  "Pick a deck below to draw its line.": "Wähl unten ein Deck, um seine Linie zu zeichnen.",
+  "Tap a deck to add or remove its line, up to 6.": "Tipp auf ein Deck, um seine Linie hinzuzufügen oder zu entfernen, bis zu 6.",
+  "Up to 6 decks at a time.": "Bis zu 6 Decks gleichzeitig.",
+  "No deck rose much.": "Kein Deck ist stark gestiegen.",
+  "No deck fell much.": "Kein Deck ist stark gefallen.",
+  "Does running more or fewer copies of a card win more? Pick a deck to see.": "Gewinnt man mit mehr oder weniger Kopien einer Karte öfter? Wähl ein Deck, um es zu sehen.",
+  "Most Wins at": "Die meisten Siege mit",
+  "Usual count": "Übliche Anzahl",
+  "No card in this deck changes count often enough to compare yet.": "Noch ändert keine Karte in diesem Deck oft genug ihre Anzahl für einen Vergleich.",
+  "The win rate of this deck's lists at each count of a card, against other decks.": "Die Siegquote der Listen dieses Decks bei jeder Anzahl einer Karte, gegen andere Decks.",
+  "Ties count as not won.": "Unentschieden zählen als nicht gewonnen.",
+  "Stronger players can favor one count, so read a gap as a lead, not proof.": "Stärkere Spieler bevorzugen vielleicht eine Anzahl, also sieh einen Unterschied als Hinweis, nicht als Beweis.",
+  "Top 4": "Top 4",
+  "Top 8": "Top 8",
+  "Top 16": "Top 16",
+  "Top Cut": "Top Cut",
+  "Most Played": "Meistgespielt",
+  "Random Top Cut": "Zufälliger Top Cut",
+  "Play It Out": "Durchspielen",
+  "Pick a Deck": "Wähle ein Deck",
+  "Pick a deck for every seed first.": "Wähl zuerst für jeden Platz ein Deck.",
+  "Few games between these two, so this leans toward even.": "Wenige Matches zwischen diesen beiden, daher liegt das nahe bei 50%.",
+  "Bracket results": "Ergebnisse des Turnierbaums",
+  "Final": "Finale",
+  "Each match goes to a deck as often as it beat that deck in tournaments.": "Jedes Match geht so oft an ein Deck, wie es dieses Deck in Turnieren geschlagen hat.",
+  "Player skill and luck are not counted, and few games between two decks lean toward even.": "Können und Glück zählen nicht, und wenige Matches zwischen zwei Decks liegen nahe bei 50%.",
+  "Random Top Cut draws decks by how often they made top 8.": "Zufälliger Top Cut zieht Decks danach, wie oft sie es in die Top 8 geschafft haben."
+});
+I18N_MORE.de.pat.unshift(
+  [/^Only (\d+) match(?:es)?\. Too few to trust\.$/, (m, n) => 'Nur ' + n + (n === '1' ? ' Match' : ' Matches') + '. Zu wenige, um sich darauf zu verlassen.'],
+  [/^From ([\d,]+) matches\.$/, "Aus $1 Matches."],
+  [/^A blank square has fewer than (\d+) matches\.$/, "Ein leeres Feld hat weniger als $1 Matches."],
+  [/^0 is lists without the card\. N\/A means fewer than (\d+) matches\.$/, "0 sind Listen ohne die Karte. k. A. heißt weniger als $1 Matches."],
+  [/^The last (\d+) weeks next to the (\d+) before\.$/, "Die letzten $1 Wochen gegenüber den $2 davor."],
+  [/^Remove (.+) from the chart$/, "$1 aus dem Diagramm entfernen"],
+  [/^Seed (\d+)$/, "Platz $1"],
+  [/^Fill a top cut, then play it out ([\d,]+) times\.$/, "Füll einen Top Cut und spiel ihn dann $1-mal durch."],
+  [/^Chances Out of ([\d,]+) Runs$/, "Chancen aus $1 Durchläufen"],
+);
+Object.assign(I18N_MORE.de.scoped, {
+  "Won": "Siege",
+  "Lost": "Niederlagen",
+  "Tied": "Unentschieden"
+});

@@ -42,6 +42,7 @@
 // only written when something real changed, so a quiet week makes no commit.
 import { readFile, writeFile } from 'node:fs/promises';
 import { cardDigest, buildMetaCards, CARD_VERSION, COPY_VERSION } from './meta-cards.mjs';
+import { buildMetaStats, writeMetaStats } from './meta-stats.mjs';
 
 const OUT = process.argv[2] || 'matchups.json';
 const CACHE = process.argv[3] || '.github/matchups-cache.json';
@@ -482,6 +483,11 @@ else if (ok && strip(next) !== strip(old)) {
   await writeFile(OUT, JSON.stringify(next, null, 1) + '\n');
   notes.push('matchups.json updated, as of ' + next.asOf);
 } else notes.push('matchups.json: no change');
+// 3.7: the Meta Stats screen's file (weekly shares, the matchup grid), from the same events.
+if (!CARDS_ONLY && ok) {
+  try { notes.push(await writeMetaStats(process.env.PT_STATS_OUT || 'meta-stats.json', buildMetaStats(use, { since, rows: next.decks, newest, sets: cache.sets }))); }
+  catch (e) { notes.push('meta-stats.json: ' + e.message); }
+}
 
 // The deck builder's card data, from the same events as matchups.json.
 const inWindow = new Set(use.filter(e => (e.src || 'online') === 'online').map(e => e.id));

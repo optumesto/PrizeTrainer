@@ -4869,7 +4869,7 @@ function renderOdds() {
     const late = !(sp.first2 + sp.second2), t3 = (late || sp.stage === 'stage2') && sp.first3 != null;
     const f = t3 ? sp.first3 : sp.first2, s2 = t3 ? sp.second3 : sp.second2;
     const nd = sp.need && sp.need.k === 'discab' && sp.need.abilName ? `${sp.need.n} Pokémon with ${sp.need.abilName} in your discard pile` : '';
-    h += `<div class="g-sec"><div class="g-sec-t">Going First or Second</div>
+    h += `<div class="g-sec xp94"><div class="g-sec-t">Going First or Second</div>
       <div class="g-sec-i">How often ${esc(gCap(sp.name))} is in play with the Energy for ${esc(sp.atk)} by your ${t3 ? 'third turn.' + (late ? ' It cannot be ready sooner.' : '') : 'second turn.'}</div>
       <div class="o-tiles o-two">
         <div class="o-tile" style="--tone:${good(f,0.6,0.4)}"><div class="ol">Going first</div><div class="ov">${oOfHtml(f)}</div><div class="os">No Supporter on your first turn</div></div>
@@ -4888,7 +4888,7 @@ function renderOdds() {
       <tr class="o-all"><td>Whole Deck</td>${cs.map(c => `<td>${fs(all.deck.sc[c])}</td>`).join('')}</tr>
       ${rows.map(o => `<tr><td><span data-no-tr>${esc(gCap(o.name))}${o.need ? ' *' : ''}</span>${o.main ? '<span class="o-sub">Main attacker</span>' : ''}<span class="o-sub"><span data-no-tr>${esc(o.atk)}</span>, by turn ${o.turn}</span></td>${cs.map(c => `<td>${fs(o.sc[c])}</td>`).join('')}</tr>`).join('')}
       </tbody></table></div>`;
-    h += `<div class="g-sec"><div class="g-sec-t">Every Attacker by Scenario</div>
+    h += `<div class="g-sec xp94"><div class="g-sec-t">Every Attacker by Scenario</div>
       <div class="g-sec-i">How often each attacker is in play with the Energy for its attack on time, going first / going second, out of 100 games.</div>
       ${tbl([0, 1, 2])}
       <p class="o-cc-note">On time is your second turn, or your third for a Stage 2. Whole Deck counts each game by the hardest hitter ready on time, so a weaker attacker counts for part of a game.${anyNeed ? ' <span>* Also needs more than Energy for full damage, which this does not count.</span>' : ''}</p>
@@ -4927,7 +4927,7 @@ function renderOdds() {
   const ccIdx = ocCandidates(S);
   if (ccIdx.length) {
     const cur = ocChoice(deck, S, ccIdx);
-    h += `<div class="g-sec" id="o-cc"><div class="g-sec-t">Copy Counts<span class="fs325-line">Try more or fewer copies of a card</span></div>
+    h += `<div class="g-sec xp94" id="o-cc"><div class="g-sec-t">Copy Counts<span class="fs325-line">Try more or fewer copies of a card</span></div>
       <div class="g-sec-i">Pick a card to see how more or fewer copies move your odds. Each copy you add or cut swaps with a card that does not help setup, so the list stays the same size.</div>
       <select class="x-select o-cc-pick" data-no-tr aria-label="Card" onchange="ocPick(this.value)">${ccIdx.map(i => `<option value="${esc(S.groups[i].key)}"${S.groups[i].key === cur ? ' selected' : ''}>${esc(S.groups[i].name)}</option>`).join('')}</select>
       <div id="o-cc-body"></div></div>`;
@@ -9488,16 +9488,22 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.6.34',
-  date: 'Dec 3, 2026',
-  kind: 'small',
+  version: 'v3.7.0',
+  date: 'Dec 4, 2026',
+  kind: 'generation',
   items: [
-    { t: 'Google Play Bar for Android Browsers' }
+    { t: 'Added: Casual and Expert Modes', d: 'Casual keeps the grade, the breakdowns and tips. Expert shows every stat. Switch in Settings or on the Grade tab.' },
+    { t: 'Added: Meta Stats', d: 'In Expert Mode: a Matchup Grid of the top 16 decks, Trends week by week, Copy Counts for any meta deck and a Bracket that plays out a top cut.' },
+    { t: 'Added: Your Results', d: 'Log your matches and see your record on the Grade tab, next to how decks like yours did in tournaments.' },
+    { t: 'Added: Tier List Maker', d: 'Drag tournament decks into tiers, then share a link or save a picture.' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.6.34', date: 'Dec 3, 2026', kind: 'small', items: [
+    { t: 'Google Play Bar for Android Browsers' }
+  ] },
   { version: 'v3.6.33', date: 'Dec 3, 2026', kind: 'small', items: [
     { t: 'Core and Flex Cards on the Grade Tab' },
     { t: 'Win Rate by Copy Count' },
@@ -12517,7 +12523,7 @@ async function restoreBackup() {
 // ═══════════ SCREENS ═══════════
 function showScreen(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', puzzle: 'screen-puzzle' };
+  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', puzzle: 'screen-puzzle' };
   document.getElementById(map[name]).classList.add('active');
   window.scrollTo(0, 0);
 }
@@ -12705,8 +12711,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.6.34';
-const PT_BUILD = 221;
+const PT_VERSION = 'v3.7.0';
+const PT_BUILD = 222;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

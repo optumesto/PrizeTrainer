@@ -159,6 +159,8 @@ async function load(lang) {
       try { delete w.indexedDB; } catch (_) {}
       w.requestIdleCallback = fn => setTimeout(fn, 0);
       if (lang) w.localStorage.setItem('rd_lang', lang);
+      // 3.7: every stat shows, so the screens above check them all; Casual has its own screens below.
+      w.localStorage.setItem('rd_mode94', 'expert');
     },
   });
   await new Promise(r => setTimeout(r, 3000));
@@ -309,6 +311,10 @@ const SCREENS = [
     w.eval(`(() => { const d = state.decks[0]; rot35Out(d, document.getElementById('review-body'), new Set(d.cards.slice(0, 2).map(c => r29Key(c.name)))); })()`); await tick(100);
   }],
   ['odds tab', async w => { w.showReviewTab('odds'); await tick(300); }],
+  ['odds tab: casual', async w => { w.md94Set('casual'); w.renderOdds(); await tick(200); }],
+  ['grade tab: casual', async w => { w.showReviewTab('grade'); await tick(800); }],
+  ['settings: casual', async w => { w.openSettings(); await tick(60); }],
+  ['odds tab: expert again', async w => { shut(w); w.md94Set('expert'); w.showReviewTab('odds'); await tick(300); }],
   // Ask the odds with two rows: "and at least ... of each", and a one-card row for the copies tuner.
   ['odds tab: ask the odds', async w => { olAsk(w, 1); await tick(300); }],
   ['odds tab: opening hand', async w => { olAsk(w, 0); await tick(300); }],
@@ -360,6 +366,24 @@ const SCREENS = [
       'Mirror matches are left out of You, like the tournament numbers.', 'A few matches are a small sample, so your rate can swing a lot.', 'No close tournament deck', 'Unknown deck', 'Your results by opponent', 'My Tier List', '3-1-0 in 4 matches'];
     w.openSheet(L.map(x => '<div class="modal-hint">' + w.esc(x) + '</div>').join('')); await tick(100);
     w.eval('tl93View = null; tl93 = tl93Blank(); tl93Save()');
+  }],
+  // 3.7: Meta Stats (matchup grid, trends, copy counts, bracket) and Casual or Expert.
+  ['meta stats: grid', async w => { shut(w); w.showScreen('home'); w.openMetaStats('grid'); await tick(400); }],
+  ['meta stats: grid, a square', async w => { w.eval('gr94Cell = [ms94.ids[0], ms94.ids[1]]; ms94Render()'); await tick(100); }],
+  ['meta stats: grid, too few', async w => { w.eval(`(() => { for (const a of ms94.ids) for (const b of ms94.ids) { const r = a !== b && ms94Sum((ms94.pairs[a] || {})[b]); if (r && r[0] + r[1] + r[2] < MS94_FEW) { gr94Cell = [a, b]; break; } } ms94Render(); })()`); await tick(100); }],
+  ['meta stats: trends', async w => { w.eval('gr94Cell = null'); w.ms94SetTab('trend'); await tick(200); }],
+  ['meta stats: trends, no lines', async w => { w.eval('tr94Sel = []; ms94Render()'); await tick(100); w.eval('tr94Sel = null; safeLocalSet(TR94_KEY, "null"); ms94Render()'); }],
+  ['meta stats: copy counts', async w => { w.ms94SetTab('copies'); await tick(400); }],
+  ['meta stats: bracket', async w => { w.ms94SetTab('bracket'); await tick(200); }],
+  ['meta stats: bracket, played out', async w => { w.eval('br94Top(); br94Run()'); await tick(300); }],
+  ['meta stats: top 16', async w => { w.eval('br94Size(16); br94Draw(); br94Run()'); await tick(300); }],
+  ['meta stats: words', async w => {
+    const L = ['Up to 6 decks at a time.', 'Pick a deck for every seed first.', 'Card data did not load. Check your connection.', 'Tournament data did not load. Check your connection.',
+      'Something went wrong drawing this tab.', 'No deck rose much.', 'No deck fell much.', 'Pick a deck below to draw its line.', 'No card in this deck changes count often enough to compare yet.',
+      'Few games between these two, so this leans toward even.', 'Pick a Deck', 'Seed 3', 'Remove Dragapult from the chart', 'Only 1 match. Too few to trust.', 'From 1,234 matches.',
+      'From local in-person tournaments, {a} to {b}. Updated weekly.', 'From online tournaments, {a} to {b}. Updated weekly.', 'Share of lists by week', 'Mirror', 'Win rates by copy count show once RdyDeck has read enough events.'];
+    w.openSheet(L.map(x => '<div class="modal-hint">' + w.esc(x) + '</div>').join('')); await tick(100);
+    w.eval('br94 = null; safeLocalSet(BR94_KEY, "null"); br94Out = null');
   }],
   ['daily challenge', async w => { shut(w); w.showScreen('home'); await w.startDaily(); await tick(500); }],
   // 3.4.23: the daily games' new look (js/dg-look.js)
