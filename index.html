@@ -3800,6 +3800,35 @@ document.documentElement.classList.add('rd-boot');
   .mv92-arch { display:flex; align-items:baseline; gap:0.5rem; margin:0 0 0.35rem; font-size:var(--fs-md); color:var(--text-2); }
   .mv92-arch b { color:var(--text); }
   .mv92-arch + .mu60-p { margin-top:0.5rem; }
+  /* 3.7: Your Results (Grade tab) and the Tier List Maker */
+  .mt93-tiles { margin:0.25rem 0 0.5rem; }
+  .mt93-t { margin-top:0.85rem; }
+  .mt93-r { grid-template-columns:1fr 3.6rem 3.6rem 5rem; padding-left:0.8rem; padding-right:0.8rem; }
+  .mt93-r .mt93-thin { color:var(--text-3); }
+  .mt93-btns { margin-top:0.9rem; }
+  .tl93-wrap { padding:1rem 1rem 2.5rem; max-width:44rem; margin:0 auto; }
+  .tl93-wrap .mb { margin-bottom:1rem; }
+  .tl93-board { border:1px solid var(--line); border-radius:var(--r); overflow:hidden; background:var(--surface); }
+  .tl93-row { display:flex; min-height:3.6rem; border-top:1px solid var(--line); }
+  .tl93-row:first-child { border-top:0; }
+  .tl93-lab { flex:0 0 3.4rem; display:flex; align-items:center; justify-content:center; background:var(--tc); color:#131210; font-family:'RD Display', sans-serif; font-weight:700; font-size:1.5rem; border:0; border-radius:0; padding:0; }
+  button.tl93-lab { cursor:pointer; }
+  .tl93-zone { flex:1; display:flex; flex-wrap:wrap; align-content:flex-start; gap:0.4rem; padding:0.5rem; min-height:3.6rem; transition:background .12s; }
+  .tl93-over { background:var(--surface-2); }
+  .tl93-pool { border:1px dashed var(--line-2, var(--line)); border-radius:var(--r); background:transparent; min-height:4rem; }
+  .tl93-chip { display:inline-flex; align-items:center; padding:0.45rem 0.7rem; border:1px solid var(--line); border-radius:var(--r); background:var(--surface-2); color:var(--text); font:inherit; font-size:var(--fs-sm); font-weight:600; line-height:1.2; touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:grab; }
+  span.tl93-chip { cursor:default; touch-action:auto; }
+  .tl93-chip.tl93-sel { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
+  .tl93-hold { border-color:var(--accent); }
+  .tl93-lift { opacity:0.35; }
+  .tl93-ghost { position:fixed; left:0; top:0; z-index:9999; pointer-events:none; opacity:0.95; box-shadow:0 8px 24px rgba(0,0,0,0.35); cursor:grabbing; }
+  .tl93-ph { display:flex; align-items:baseline; justify-content:space-between; margin:1.25rem 0 0.5rem; }
+  .tl93-ph .mv92-h { margin:0; }
+  .tl93-n { font-size:var(--fs-sm); color:var(--text-3); font-variant-numeric:tabular-nums; }
+  .tl93-done { font-size:var(--fs-sm); color:var(--text-3); padding:0.3rem; }
+  .tl93-note { font-size:var(--fs-sm); color:var(--text-3); line-height:1.5; margin:0.75rem 0 0; }
+  .tl93-wrap > .tl93-note:first-child { margin:0 0 0.75rem; }
+  .tl93-acts { margin-top:1rem; flex-wrap:wrap; }
   .mv92-k { display:inline-flex; gap:0.25rem; margin-right:0.75rem; white-space:nowrap; }
   .mv92-k.mv92-miss, .mv92-miss { color:var(--danger); }
   .mv92-h { margin:1.1rem 0 0; font-size:var(--fs-md); font-weight:700; color:var(--text); }
@@ -3957,6 +3986,7 @@ document.documentElement.classList.add('rd-boot');
       <h2 class="section-title">More</h2>
       <div class="home-actions">
         <button class="home-action" onclick="openTlog()"><span class="ha-ic"><svg class="ic"><use href="#i-trophy"/></svg></span>Tournament Log</button>
+        <button class="home-action" onclick="openTierList()"><span class="ha-ic"><svg class="ic"><use href="#i-grid"/></svg></span>Tier List Maker</button>
         <button class="home-action" onclick="shareApp()"><span class="ha-ic"><svg class="ic"><use href="#i-share"/></svg></span>Share the App</button>
         <button class="home-action" onclick="openHelpSheet()"><span class="ha-ic"><svg class="ic"><use href="#i-help"/></svg></span>Help and Feedback</button>
         <button class="home-action" onclick="openBackupModal()"><span class="ha-ic"><svg class="ic"><use href="#i-save"/></svg></span>Save and Open Decks</button>
@@ -3969,6 +3999,7 @@ document.documentElement.classList.add('rd-boot');
       <div class="home-actions">
         <a class="home-action" href="opponent/play.html">Sparring</a>
         <button type="button" class="home-action" onclick="openTlog()">Tournament Log</button>
+        <button type="button" class="home-action" onclick="openTierList()">Tier List Maker</button>
         <a class="home-action" href="improve-your-deck.html">Improve Your Deck</a>
         <a class="home-action" href="prize-trainer.html">Prize Trainer</a>
         <a class="home-action" href="goldfish.html">Goldfish Guide</a>
@@ -4205,6 +4236,18 @@ document.documentElement.classList.add('rd-boot');
     </div>
   </div>
   <div class="scrollable" id="tlog-body"></div>
+</div>
+
+<!-- ═══════════════════════════ TIER LIST MAKER SCREEN -->
+<div id="screen-tier" class="screen">
+  <div class="ws-header">
+    <button class="icon-btn" onclick="showScreen('home');renderHome()" aria-label="Back to decks" title="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+    <div class="bar-titles">
+      <div class="bar-eyebrow">Tier List</div>
+      <div class="ws-title" id="tier-title">Tier List Maker</div>
+    </div>
+  </div>
+  <div class="scrollable" id="tier-body"></div>
 </div>
 
 <div id="screen-puzzle" class="screen">
@@ -4592,7 +4635,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/report-errors.js?v=8883917e"></script>
 <script id="tcg-enrich-inline" src="js/tcg-enrich.js?v=306ba4b0"></script>
 
-<script src="js/core.js?v=d396c36b"></script>
+<script src="js/core.js?v=323d5a5c"></script>
 
 <!-- SHARE MODAL -->
 <div class="modal-overlay" id="share-modal-overlay">
@@ -4730,10 +4773,11 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/v90-top-decks.js?v=91b0880a"></script>
 <script src="js/v91-quick-add.js?v=6fd22f9f"></script>
 <script src="js/v92-meta-views.js?v=781a8f82"></script>
+<script src="js/v93-results-tiers.js?v=9bf210e4"></script>
 <script src="js/edit-rows.js?v=08667a8c"></script>
-<script src="js/i18n.js?v=e7010a92"></script>
+<script src="js/i18n.js?v=a0097051"></script>
 <!-- 3.0.2: more languages, downloaded only when picked (js/i18n.js loads them). -->
-<template id="i18n-files"><script src="js/i18n-fr.js?v=914778b7"></script><script src="js/i18n-de.js?v=1d2ebc50"></script><script src="js/i18n-it.js?v=3a248daf"></script></template>
+<template id="i18n-files"><script src="js/i18n-fr.js?v=9e72f885"></script><script src="js/i18n-de.js?v=45d95a28"></script><script src="js/i18n-it.js?v=12f6a790"></script></template>
 <!-- Photo deck import: the reader downloads only when a player picks a picture (js/photo-import.js loads it). -->
 <script src="js/photo-import.js?v=593ec817"></script>
 <template id="photo-files"><script src="js/photo-scan.js?v=6dac5465"></script></template>

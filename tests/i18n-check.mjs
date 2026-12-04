@@ -335,6 +335,32 @@ const SCREENS = [
   ['progress', async w => { shut(w); w.openWeakSpots(id0(w)); await tick(200); }],
   ['tournament log', async w => { shut(w); w.showScreen('home'); w.openTlog(); await tick(300); }],
   ['log a match', async w => { w.openTlogForm(); await tick(100); }],
+  // 3.7: Your Results on the Grade tab (matches logged against tournament decks, one typed without
+  // "ex", one rogue deck), then the Tier List Maker: empty, with decks placed and one picked, every deck,
+  // a shared link, and the words its toasts, questions and picture use.
+  ['grade: your results', async w => {
+    shut(w);
+    w.eval(`(() => { const deck = state.decks[0], ds = mu60Data.decks.filter(d => d.id !== 'other');
+      const mk = (opp, result, turn, n) => ({ id: 'mt93' + n, ts: Date.now() - n * 864e5, day: '2026-11-0' + n, event: 'League Cup', round: n, deckId: deck.id, deckName: deck.name, opp, result, bo: 1, turn, games: [] });
+      window.__tlog93 = state.tlog; state.tlog = [mk(ds[0].name, 'W', 'first', 1), mk(ds[0].name, 'L', 'second', 2), mk(ds[1].name.replace(/ ex\b/, ''), 'W', 'first', 3), mk(ds[2].name, 'T', 'second', 4), mk('Rogue Box', 'L', 'first', 5)]; })()`);
+    await w.openReview(id0(w)); await tick(800); w.showReviewTab('grade'); await tick(1200);
+    w.eval(`document.getElementById('mt93-sec').open = true`);
+  }],
+  ['grade: your results, one match', async w => { w.eval(`(() => { state.tlog = state.tlog.slice(0, 1); renderGrade(); document.getElementById('mt93-sec').open = true; })()`); await tick(200); }],
+  ['log a match: tournament decks', async w => { w.mt93Log(id0(w)); await tick(100); w.eval('state.tlog = window.__tlog93 || []'); }],
+  ['tier list maker', async w => { shut(w); w.showScreen('home'); w.openTierList(); await tick(300); }],
+  ['tier list: placed', async w => { w.eval(`(() => { const ds = tl93Decks(); tl93Move(ds[0].id, 'S'); tl93Move(ds[1].id, 'A'); tl93Move(ds[2].id, 'A', 0); tl93SetName('League Night'); tl93Pick = ds[3].id; tl93Render(); })()`); await tick(100); }],
+  ['tier list: every deck', async w => { w.eval('tl93Pick = null; tl93All = true; tl93Render()'); await tick(100); }],
+  ['tier list: shared link', async w => { w.eval('tl93All = false'); w.history.replaceState(null, '', '/#tiers=' + w.eval('tl93Code(tl93Load())')); w.eval('tl93Hash()'); await tick(200); }],
+  ['tier list: shared, no name', async w => { w.eval(`(() => { tl93View = tl93Clean({ name: '', t: tl93Load().t }); tl93Render(); })()`); await tick(100); }],
+  ['tier list: words', async w => {
+    const L = ['Tier List', 'Tier list link copied.', 'Picture saved.', 'The picture could not be made on this device.', 'That tier list link is not complete.', 'Copied. Make it your own.',
+      'Start over?', 'This clears your tier list and its name.', 'Start Over', 'Replace your tier list?', 'Your own tier list is swapped for a copy of this one.', 'Replace',
+      'Loading tournament decks…', 'Tournament decks did not load. Check your connection.', 'Every deck is placed.', 'Move here: S', 'Show Fewer Decks', 'A Pokémon TCG tier list made with RdyDeck.',
+      'Mirror matches are left out of You, like the tournament numbers.', 'A few matches are a small sample, so your rate can swing a lot.', 'No close tournament deck', 'Unknown deck', 'Your results by opponent', 'My Tier List', '3-1-0 in 4 matches'];
+    w.openSheet(L.map(x => '<div class="modal-hint">' + w.esc(x) + '</div>').join('')); await tick(100);
+    w.eval('tl93View = null; tl93 = tl93Blank(); tl93Save()');
+  }],
   ['daily challenge', async w => { shut(w); w.showScreen('home'); await w.startDaily(); await tick(500); }],
   // 3.4.23: the daily games' new look (js/dg-look.js)
   ['daily challenge: prizes face down', async w => { await w.dailyBegin(); await tick(500); await w.revealPrizes(true); await tick(600); }],
