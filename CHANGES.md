@@ -6,6 +6,9 @@
 - Data: meta-stats.mjs builds meta-stats.json from the same cached Limitless events as matchups.json (nothing new is fetched), run by refresh-matchups.mjs each week and committed by the workflow. Nothing in it feeds the grade. sw.js precaches it, network first.
 - Your Results (Grade tab) and Tier List Maker (More): see the commit "Your Results on the Grade tab and the Tier List Maker".
 - Translations: every new string in Spanish, Portuguese, French, German and Italian; the i18n check passes with no English left.
+- Privacy policy (privacy.html, all 6 languages): Information Saved on Your Device now lists tier lists, Stats Mode and Bracket picks, and a new paragraph says Your Results is worked out on the device, and that a shared tier list link holds its name and decks after the # sign, which browsers never send to a server but anyone with the link can see. Effective date set to Dec 4, 2026: set it to the day it goes live. Sitemap lastmod moved to match.
+- Fixed: Mega Rayquaza ex's Main Attacker paragraph ("Its Ruler's Roar attaches a Basic Energy from...") came out half English in Spanish, Portuguese, French, German and Italian; the puzzle line rule (I18N_PZ_PRE) no longer takes a grade note that starts "Its " or a match across sentences. The i18n check gains that paragraph as a screen.
+- Checks: tests/extras-check.mjs now compares against this build without js/v80-extras.js (the old default base was 3.0), and the 11 site pages that were out of date are rebuilt, so build-pages.mjs --check passes.
 - Also: What's new (generation) in all 6 languages, PT_VERSION v3.7.0, PT_BUILD 222, softwareVersion 3.7.0, sw.js cache v222, stamps. What's new is dated Dec 4, 2026: set it to the day it goes live.
 
 # RdyDeck 3.6.34 (build 221): Google Play bar for Android browsers (3 Dec 2026)
