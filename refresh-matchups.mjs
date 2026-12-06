@@ -449,6 +449,8 @@ if (!process.env.PT_OFFLINE && !CARDS_ONLY) try {
 } catch (e) { notes.push('Limitless: ' + e.message + `, kept what was read (${fresh} new events)`); }
 // Card data for events read before 2.6: read them once more, newest first, a few a run. Since 3.6.33,
 // events read before copy count records (qv) are read again the same way, after any with no card data.
+// 3.7.4 (Tech Finder): COPY_VERSION 2 adds per opponent counts, so qv 1 events are read again too, at
+// the same pace (CARDS_AGAIN a run, or all of them in two cards_only runs).
 let cardAgain = 0;
 if (!process.env.PT_OFFLINE) try {
   const noCopies = e => { const c = cardHave.get(e.id); return !c || !(c.qv >= COPY_VERSION); };

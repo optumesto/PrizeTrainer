@@ -14,6 +14,12 @@
 // - techs: per opponent, cards whose lists won more often against it than lists without them.
 //   [name, part, wins with, matches with, wins without, matches without]. A win is a win and a
 //   tie is a match that is not a win, the same as matchups.json.
+// - rec, copyEvents and cards[i][8]: the record at each count of a card against every other deck.
+// - vs (3.7.4, Tech Finder): the same per opponent. vs[opponent] = [[place of the card in cards,
+//   count, wins, matches, count, wins, matches, ...], ...], 0 is lists without the card. A card is
+//   kept for an opponent only when two or more of its counts have COPY_MIN matches against it.
+//   vsEvents is how many events it comes from, vsFull how many of those have every count (qv 2):
+//   until earlier events are read again, cards run at two or more counts in an event leave it out.
 
 const r2 = x => Math.round(x * 100) / 100;
 const clean = (v, max) => String(v == null ? '' : v).replace(/[<>`\u0000-\u001f]/g, '').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -27,7 +33,11 @@ const add = (a, b) => { a[0] += b[0]; a[1] += b[1]; a[2] += b[2]; return a; };
 export const CARD_VERSION = 2;
 // 3.6.33: digests with copy count records carry qv. Older ones still count for everything else and
 // are read again a few a run (or all at once by a card data run) to fill the copy counts in.
-export const COPY_VERSION = 1;
+// 3.7.4 (Tech Finder): qv 2 adds o, the record at each count per opponent for cards run at two or
+// more counts. qv 1 digests still give copy counts, and per opponent counts for the other cards.
+export const COPY_VERSION = 2;
+const Q_FROM = 1;           // qv with q (copy counts against every deck)
+const O_FROM = 2;           // qv with o (copy counts per opponent, cards run at 2 or more counts)
 
 /** A Limitless decklist as Map(name -> { part, n, print }), or null when it is not 60 cards. */
 function listOf(dl) {
@@ -62,6 +72,11 @@ const V_OPPS = 12;          // per event, records are kept against its most play
  * the deck's). Records are kept for decks with 2 or more lists, against the event's most played decks.
  * Since 3.6.33 (qv), a deck with 2 or more lists also has r: [w, l, t] against every other deck, and
  * q: [[card, [count, w, l, t], ...]] for cards whose count differs between its lists (0 is the rest).
+ * Since 3.7.4 (qv 2), o: { opponent: [[card, count, w, l, t, count, w, l, t, ...], ...] } against the
+ * same opponents as v, for cards whose lists run them at two or more counts (q has 2 or more rows).
+ * The card's highest count in q is left out: it is the card's record in v less these rows. Lists
+ * without the card are the deck's record in v less the card's. A card at one count needs no o: its
+ * record in v is that count's.
  */
 export function cardDigest(t, standings, pairings) {
   const players = standings.length;
@@ -99,10 +114,13 @@ export function cardDigest(t, standings, pairings) {
     if (!me || !opp || me.id === opp.id || !big.has(opp.id)) return;
     const d = raw[me.id];
     if (d.n[0] < 2) return;
-    const v = d.v[opp.id] || (d.v[opp.id] = { _: [0, 0, 0], c: new Map() });
+    const v = d.v[opp.id] || (d.v[opp.id] = { _: [0, 0, 0], c: new Map(), q: new Map() });
     add(v._, r);
-    for (const name of me.list.keys()) {
+    for (const [name, e] of me.list) {
       const i = ki.get(name);
+      // 3.7.4: the record at each count, kept for o below.
+      const m = v.q.get(i) || (v.q.set(i, new Map()), v.q.get(i));
+      add(m.get(e.n) || (m.set(e.n, [0, 0, 0]), m.get(e.n)), r);
       if (d.c.get(i)[1] === d.n[0]) continue;   // every list of this deck runs it: its record is the deck's
       add(v.c.get(i) || (v.c.set(i, [0, 0, 0]), v.c.get(i)), r);
     }
@@ -149,7 +167,23 @@ export function cardDigest(t, standings, pairings) {
       c: [...d.c.values()].map(c => [c[0], c[1], c[2], c[3], Object.entries(c[4]).sort((a, b) => b[1] - a[1])[0]?.[0] || '']),
       v,
     };
-    if (d.r[0] + d.r[1] + d.r[2]) { decks[id].r = d.r; decks[id].q = q; }
+    if (d.r[0] + d.r[1] + d.r[2]) {
+      decks[id].r = d.r; decks[id].q = q;
+      // 3.7.4: per opponent counts for cards run at two or more counts, all but the highest.
+      const o = {};
+      for (const [opp, x] of Object.entries(d.v)) {
+        const rows = [];
+        for (const [i, m] of x.q) {
+          const all = d.q.get(i);
+          if (!all || all.size < 2) continue;
+          const top = Math.max(...all.keys()), flat = [];
+          for (const [n, r] of [...m].sort((a, b) => a[0] - b[0])) if (n !== top) flat.push(n, ...r);
+          if (flat.length) rows.push([i, ...flat]);
+        }
+        if (rows.length) o[opp] = rows;
+      }
+      if (Object.keys(o).length) decks[id].o = o;
+    }
   }
   return { id: String(t.id), date: new Date(t.date).toISOString().slice(0, 10), players, cv: CARD_VERSION, qv: COPY_VERSION, k, p, decks };
 }
@@ -172,6 +206,10 @@ const WEEK_LISTS = 150;     // lists each week needs
 const WEEK_DECK = 0.005;    // a deck's share has to move this much (half a point)
 const WEEK_CARD = 0.03;     // a card's share of all lists has to move this much
 const WEEK_MAX = 12;
+
+const KI = new WeakMap();
+/** An event's card names to their place in k, made once per event. */
+const kiOf = e => { let m = KI.get(e); if (!m) KI.set(e, m = new Map(e.k.map((n, i) => [n, i]))); return m; };
 
 /**
  * meta-cards.json from the card digests of the window's events.
@@ -269,7 +307,7 @@ export function buildMetaCards(events, opts) {
     // Copy counts: the record at each count of a card, from events read with copy records (qv),
     // the whole window. 0 is lists without the card. Kept only for cards whose count differs.
     const shown = cards.slice(0, MAX_CARDS);
-    const qev = mine.filter(e => e.qv >= COPY_VERSION && e.decks[id].r);
+    const qev = mine.filter(e => e.qv >= Q_FROM && e.decks[id].r);
     const rec = [0, 0, 0];
     if (qev.length) {
       const by = new Map(shown.map(c => [c[0], new Map()]));
@@ -297,7 +335,59 @@ export function buildMetaCards(events, opts) {
         if (rows.length >= 2) c.push(rows.map(([n, r]) => [n, r[0], r[0] + r[1] + r[2]]));
       }
     }
-    decks.push({ id, name: (opts.names && opts.names[id]) || id, lists: all, tops, basis: useCur ? 'cur' : 'window', cards: shown, trend, techs, ...(qev.length ? { rec, copyEvents: qev.length } : {}) });
+    // 3.7.4, Tech Finder: the record at each count of a card against each opponent. From events with
+    // copy records (qv): a card its lists run at one count in an event splits from v alone; a card run
+    // at two or more counts needs o (qv 2), and until an event is read again it leaves that card out.
+    const vs = {};
+    let vsEvents = 0, vsFull = 0;
+    if (qev.length) {
+      const used = new Set();
+      const prep = qev.map(e => {
+        const d = e.decks[id], ki = kiOf(e);
+        return { e, d, idx: shown.map(card => ki.get(card[0])), q: new Map(d.q.map(x => [x[0], x.slice(1)])), c: new Map(d.c.map(x => [x[0], x])) };
+      });
+      for (const opp of opts.cols || []) {
+        if (opp === id || opp === 'other') continue;
+        const by = new Map(shown.map(c => [c[0], new Map()]));
+        const at = (name, n, r) => { const m = by.get(name); add(m.get(n) || (m.set(n, [0, 0, 0]), m.get(n)), r); };
+        for (const { e, d, idx, q, c } of prep) {
+          const v = d.v[opp];
+          if (!v) continue;
+          const own = v[0], withC = new Map(v.slice(1).map(x => [x[0], x.slice(1)]));
+          const o = e.qv >= O_FROM ? new Map(((d.o || {})[opp] || []).map(x => [x[0], x.slice(1)])) : null;
+          let any = false;
+          for (let ci = 0; ci < shown.length; ci++) {
+            const name = shown[ci][0], i = idx[ci], x = i == null ? null : c.get(i);
+            if (!x) { at(name, 0, own); any = true; continue; }
+            const every = x[1] === d.n[0], rows = q.get(i);
+            const w = withC.get(i) || (every ? own : [0, 0, 0]);
+            if (!rows) { at(name, every ? Math.round(x[2] / x[1]) : 0, own); any = true; continue; }
+            if (rows.length >= 2) {
+              if (!o) continue;   // run at two or more counts, read before qv 2
+              const top = rows[rows.length - 1][0], left = w.slice(), flat = o.get(i) || [];
+              for (let j = 0; j < flat.length; j += 4) {
+                const r = flat.slice(j + 1, j + 4);
+                at(name, flat[j], r); left[0] -= r[0]; left[1] -= r[1]; left[2] -= r[2];
+              }
+              at(name, top, left);
+            } else at(name, rows[0][0], w);
+            at(name, 0, [own[0] - w[0], own[1] - w[1], own[2] - w[2]]);
+            any = true;
+          }
+          if (any) used.add(e.id);
+        }
+        const out = [];
+        shown.forEach((card, ci) => {
+          const rows = [...by.get(card[0])].filter(([, r]) => r[0] + r[1] + r[2] > 0).sort((a, b) => a[0] - b[0]);
+          if (rows.filter(([, r]) => r[0] + r[1] + r[2] >= COPY_MIN).length < 2) return;
+          out.push([ci, ...rows.flatMap(([n, r]) => [n, r[0], r[0] + r[1] + r[2]])]);
+        });
+        if (out.length) vs[opp] = out;
+      }
+      vsEvents = used.size;
+      vsFull = qev.filter(e => e.qv >= O_FROM && used.has(e.id)).length;
+    }
+    decks.push({ id, name: (opts.names && opts.names[id]) || id, lists: all, tops, basis: useCur ? 'cur' : 'window', cards: shown, trend, techs, ...(qev.length ? { rec, copyEvents: qev.length } : {}), ...(Object.keys(vs).length ? { vs, vsEvents, vsFull } : {}) });
   }
   decks.sort((a, b) => b.lists - a.lists);
 
