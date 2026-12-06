@@ -10,14 +10,18 @@
 //      A card whose mark rotates before that date is flagged (marked as expected while Pokémon has not
 //      announced the date), and a card from the newest set is flagged when the date is before that set is
 //      legal: the second Friday after its US release (Play! Pokémon Tournament Rules Handbook, section
-//      5.4.1.2). The deck rules (60 cards, 4 copies, 1 ACE SPEC) come from js/v34-rules-check.js. Banned cards
-//      are not tracked, and the screen says so. A card the card data cannot confirm is listed to check by hand.
+//      5.4.1.2). The deck rules (60 cards, 4 copies, 1 ACE SPEC) come from js/v34-rules-check.js. A card the card data cannot confirm is listed to check by hand.
+//   Banned cards: Pokémon's banned card list (EK96_BANNED, none in Standard on 6 Dec 2026), linked on screen.
 //   3. What to Bring: a checklist, ticked on this device. What the handbook asks players to bring cites it.
 // Display only: no grade changes. No ads on this screen. Saved on the device: the event date and the ticks
 // (rd_ek96), nothing else. rdydeck.com/#kit opens it.
 
 const EK96_KEY = 'rd_ek96';
 const EK96_HANDBOOK = 'https://play.pokemon.com/en-us/resources/documents/play-pokemon-tournament-rules-handbook';
+const EK96_BANLIST = 'https://www.pokemon.com/us/play-pokemon/about/pokemon-tcg-banned-card-list';
+// Pokémon's banned card list, read 6 Dec 2026: "No cards are currently banned in the Standard format."
+// Card names (English) go here if that changes; a card here is Not Legal on any date.
+const EK96_BANNED = [];
 const ek96 = { deck: '', date: '', ticks: [] };
 
 const EK96_BRING = [
@@ -112,6 +116,7 @@ function ek96Rows(deck) {
   rows.forEach(r => {
     r.ek = 'ok';
     if (r.st === 'energy') return;
+    if (EK96_BANNED.some(b => r29Key(b) === r.key)) { r.ek = 'banned'; return; }
     if (r.st === 'out' || r.st === 'nomark') { r.ek = 'out'; return; }
     const ss = sets.get(r.key) || new Set();
     // Every printing of it in the list is from a set not legal yet on that day.
@@ -164,7 +169,7 @@ function ek96Legal(deck) {
   const rules = typeof rules34Breaches === 'function' ? rules34Breaches(deck) : [];
   const of = k => rows.filter(r => r.ek === k);
   const sum = rs => rs.reduce((a, r) => a + r.qty, 0);
-  const bad = of('out').concat(of('notyet'), of('rot')), warn = of('mayrot').concat(of('check'));
+  const bad = of('banned').concat(of('out'), of('notyet'), of('rot')), warn = of('mayrot').concat(of('check'));
   const ns = ek96NewSet(), rot = ek96Rotation();
   let h = '';
   if (bad.length || rules.length) h += `<div class="g-item crit"><div class="gt">Not Legal on This Date</div><p>Fix the cards below before the event.</p></div>`;
@@ -173,7 +178,8 @@ function ek96Legal(deck) {
   const tile = (cls, v, t) => `<div class="r29-c ${cls}"><b>${v}</b><span>${t}</span></div>`;
   h += `<div class="r29-sum ek96-sum">${tile(bad.length ? 'bad' : '', sum(bad), 'Not Legal')}${tile(warn.length ? 'risk' : '', sum(warn), 'Check')}${tile('ok', sum(of('ok')), 'Legal')}</div>`;
   rules.forEach(t => { h += `<div class="g-item crit"><div class="gt">Deck Rules</div><p>${esc(t)}</p></div>`; });
-  const why = r => r.ek === 'out' ? '<span>Not legal in Standard now</span>'
+  const why = r => r.ek === 'banned' ? '<span>Banned in Standard</span>'
+    : r.ek === 'out' ? '<span>Not legal in Standard now</span>'
     : r.ek === 'notyet' ? `<span>Legal from</span> ${ek96Day(ns.legal)}`
     : r.ek === 'rot' ? '<span>Rotates before this date</span>'
     : r.ek === 'mayrot' ? '<span>May rotate before this date, not announced yet</span>'
@@ -191,7 +197,8 @@ function ek96Legal(deck) {
   const notes = [];
   if (ns) notes.push(`<span>New sets are legal at events from the second Friday after their US release.</span> ${src('5.4.1.2')}`);
   if (rot && !rot.ann) notes.push('<span>Pokémon has not announced the next rotation yet, so a date after it is checked as if it had happened.</span>');
-  notes.push(`<span>Banned cards are not tracked here. Check the banned list linked from the handbook.</span> ${src('5.4.1.4')}`);
+  if (!EK96_BANNED.length) notes.push(`<span>Pokémon's banned card list had no Standard cards when this update came out. Check it again before your event.</span> <span class="ek96-src"><span>Source:</span> <a href="${EK96_BANLIST}" target="_blank" rel="noopener" data-no-tr>Pokémon TCG Banned Card List</a></span>`);
+  else notes.push(`<span>Banned cards are from Pokémon's banned card list when this update came out. Check it again before your event.</span> <span class="ek96-src"><span>Source:</span> <a href="${EK96_BANLIST}" target="_blank" rel="noopener" data-no-tr>Pokémon TCG Banned Card List</a></span>`);
   notes.push('<span>Marks come from the card database, as in the Rotation check on the Grade tab.</span>');
   h += `<div class="r29-note ek96-notes">${notes.map(n => `<p>${n}</p>`).join('')}</div>`;
   return h;

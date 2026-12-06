@@ -412,7 +412,7 @@ const SCREENS = [
     const L = ['Not Legal on This Date', 'Fix the cards below before the event.', 'Check Before You Go', 'Nothing here is out for sure, but some cards need a look.',
       'Legal on This Date', 'Every card the data could read is legal in Standard on your event date.', 'Not Legal', 'Check', 'Legal', 'Deck Rules',
       'Not legal in Standard now', 'Legal from', 'Rotates before this date', 'May rotate before this date, not announced yet', 'Could not be read from the card database',
-      'Mark not confirmed, so check this card by hand', 'Reading the cards', 'Open the deck once with a connection so its card data loads, then come back.',
+      'Mark not confirmed, so check this card by hand', 'Banned in Standard', 'Banned cards are from Pokémon\'s banned card list when this update came out. Check it again before your event.', 'Reading the cards', 'Open the deck once with a connection so its card data loads, then come back.',
       'Next Rotation', 'Expected', 'Pokémon has not announced the next rotation yet, so a date after it is checked as if it had happened.',
       'Printing is not available here. Try Save as Picture.', 'The picture could not be made on this device.'];
     w.openSheet(L.map(x => '<div class="modal-hint">' + w.esc(x) + '</div>').join('')); await tick(100);
