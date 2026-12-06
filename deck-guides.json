@@ -24,7 +24,8 @@
       "tips": [
         "Legendary Pyroduct turns off the Abilities of every Evolution Pokémon in play. It hurts most when you are behind. When you are even or ahead, spend Talon Hunt on board pieces instead.",
         "Most lists play an Iron Thorns ex. While it is Active, every Pokémon with a Rule Box loses its Abilities, yours too, so Run Errand, Skyliner and Golden Flame stop until it leaves the Active Spot.",
-        "Against another Mega deck, don't bench a second Mega early. Each one is 3 prizes for whoever lands the first big hit."
+        "Against another Mega deck, don't bench a second Mega early. Each one is 3 prizes for whoever lands the first big hit.",
+        "Kieran is worth testing as a 1 of. It adds 30 against an Active Pokémon ex, so Storm Emerald with 6 Fire and Lightning Energy reaches 330, enough for Hydrapple ex or Mega Lopunny ex."
       ],
       "vs": [
         ["Dragapult", "Try to take 2 prizes before their first Phantom Dive. If they bench Dunsparce, Knock it Out early: Dudunsparce ex's Tenacious Tail does 60 for each of your Pokémon ex, so 4 ex in play is 240, enough for Latias ex."],
@@ -205,6 +206,11 @@
         ["Risky Ruins", "Puts 2 damage counters on most Basic Pokémon a player benches, adding to the spread."],
         ["Poké Pad", "Finds any Pokémon without a Rule Box, which is most of this list."]
       ],
+      "tips": [
+        "Tenacious Tail does 60 for each of their Pokémon ex in play, so 240 against four. Against single Prize decks, keep attacking with Dragapult ex.",
+        "Run Away Draw draws 3, then shuffles Dudunsparce and its cards back into your deck. Use it on a Dudunsparce that holds nothing you need.",
+        "Phantom Dive can put 60 on a Benched Drakloak and Munkidori's Adrena-Brain moves the last 30, a Knock Out on its 90 HP."
+      ],
       "grade": "RdyDeck grades this among the highest of the top decks. Its cards grade the same way as Dragapult's, with spread counted above the printed 200 and Drakloak keeping Setup speed high, and its online record is among the best in the data, which lifts the grade further. The record comes from fewer games than the main build, so the results part counts for a little less."
     },
     {
@@ -280,6 +286,15 @@
         ["Spiky Energy", "Puts 2 damage counters on any Pokémon that damages the Active Pokémon it is attached to."],
         ["Mega Kangaskhan ex", "Draws 2 a turn with Run Errand and attacks for 200 or more with Rapid-Fire Combo."]
       ],
+      "tips": [
+        "Hilda finds an Evolution Pokémon and an Energy, so it gets Crustle and a Growing Grass Energy together.",
+        "Jumbo Ice Cream heals 80 only from an Active Pokémon with 3 or more Energy, so build Crustle to 3 before you count on it.",
+        "Mysterious Rock Inn only stops damage from Pokémon ex attacks. Single Prize attackers and Abilities like Cursed Blast still get through, and Mist Energy only protects the Pokémon it is attached to."
+      ],
+      "vs": [
+        ["N's Zoroark", "N's Zoroark ex can't damage Crustle, and its Grass Weakness doubles Superb Scissors to 240."],
+        ["Dragapult", "Munkidori is a single Prize attacker and Adrena-Brain moves damage counters onto Crustle, so Knock Out Munkidori first."]
+      ],
       "grade": "Synergy is high, since Dwebble finds its own Crustle and the deck has steady draw. Power is the lower part: Superb Scissors does 120, which takes several hits against the format's biggest Pokémon. Its online record is above even, which lifts the grade a little."
     },
     {
@@ -306,7 +321,8 @@
         "Keep a second Pokémon with Festival Lead on the Bench, so losing your Active doesn't end your double attacks.",
         "Festival Grounds has to stay in play. Count how many Stadium removals your opponent has used.",
         "Gladion's Final Battle adds 80 to each attack, twice with Festival Lead. Save it for a turn it takes 2 or more prizes.",
-        "Festival Grounds keeps any Pokémon with Energy attached free of Special Conditions, so attach to your Active before Munkidori's Mind Bend can Confuse it."
+        "Festival Grounds keeps any Pokémon with Energy attached free of Special Conditions, so attach to your Active before Munkidori's Mind Bend can Confuse it.",
+        "Bug Catching Set is worth testing: it looks at your top 7 cards for up to 2 Grass Pokémon or Basic Grass Energy, and Grookey, Thwackey, Applin and Dipplin are all Grass."
       ],
       "vs": [
         ["Dragapult", "Munkidori moves damage counters from their Pokémon onto yours, so damage you leave on their side comes back. Go for Knock Outs, and keep Rabsca on the Bench to stop Phantom Dive's spread."],
@@ -356,6 +372,12 @@
         ["Drakloak", "Recon Directive picks 1 of the top 2 cards every turn."],
         ["Budew", "Itchy Pollen stops your opponent's Items for a turn, for no Energy."]
       ],
+      "tips": [
+        "Unfair Stamp and Rosa's Encouragement both work right after a Knock Out. Stamp needs one of your Pokémon Knocked Out on their last turn, and Rosa's needs you to have more Prizes left than them.",
+        "Cursed Blast puts 13 damage counters from Dusknoir or 5 from Dusclops, and Knocks Out the Pokémon that uses it. Spend that Prize when it wins the trade, like 60 from Phantom Dive plus 130 on a 190 HP Benched Pokémon.",
+        "A fresh Duskull is a cheap Prize for them, and Knocking it Out lets you play Unfair Stamp. Come and Get You puts up to 3 Duskull from your discard pile back on your Bench.",
+        "Psyduck's Damp turns off Cursed Blast while it is in play, so take it out first when you see it."
+      ],
       "grade": "Its cards grade about the same as the main Dragapult build's. Its online record is close to even, below the main build's, so its grade comes out a little lower."
     },
     {
@@ -376,6 +398,18 @@
         ["Rare Candy", "Evolves Torchic or Dreepy straight into Stage 2."],
         ["Dawn", "Finds a Basic, a Stage 1 and a Stage 2 Pokémon in one Supporter."],
         ["Crispin", "Finds 2 Basic Energy of different types and attaches one."]
+      ],
+      "tips": [
+        "Bench two Dreepy before a Torchic. Dragapult ex is the main attacker and needs its turns to evolve, while Torchic only pays off once Rare Candy into Blaziken ex is in hand.",
+        "Seething Spirit attaches a Basic Energy from your discard pile, so Blaziken ex is best once Energy is already there. Combusken has a Retreat Cost of 2, so keep it on the Bench.",
+        "Smolder-sault does 200, but Blaziken ex can't attack on your next turn. Have a Dragapult ex ready to take over the turn after.",
+        "Keep a Bench spot for Munkidori. Phantom Dive can put 60 on a Benched Drakloak and Adrena-Brain moves the last 30 for the Knock Out."
+      ],
+      "vs": [
+        ["Dragapult", "Get Budew down early with Buddy-Buddy Poffin so Itchy Pollen stops their Items. Knocking Out their Budew turns on their Unfair Stamp and Flip the Script, so leave it unless you need that Prize."],
+        ["Slowking", "Kyurem's Trifrost does 110 to 3 Pokémon, which Knocks Out Dreepy, Drakloak, Torchic, Combusken and Munkidori. Don't bench three of them at once."],
+        ["Ogerpon Meganium Hydrapple", "Smolder-sault does 200, and Fire Weakness doubles it to 400 against Hydrapple ex and Teal Mask Ogerpon ex. Briar's extra Prize needs a Knock Out by their Tera Pokémon, Teal Mask Ogerpon ex, so watch it when you have 2 Prizes left."],
+        ["N's Zoroark", "With N's Reshiram on their Bench, Night Joker can copy Powerful Rage for 20 per damage counter on N's Zoroark ex, so finish a damaged Zoroark instead of leaving it. After it copies Rampaging Thunder, it can't attack on their next turn."]
       ],
       "grade": "It grades level with the main Dragapult build, near the top of RdyDeck's grades. Synergy is high, and its online record is one of the better ones in the data."
     },
@@ -419,6 +453,13 @@
         ["Hilda", "Searches for an Evolution Pokémon and an Energy card, such as Talonflame ex and Ignition Energy."],
         ["Latias ex", "Skyliner gives your Basic Pokémon no Retreat Cost, so Kangaskhan can draw and step back."]
       ],
+      "tips": [
+        "Use Run Errand before you retreat Mega Kangaskhan ex. It only works while Kangaskhan is in the Active Spot.",
+        "Draw first, then attack with Talon Hunt, so you know which 2 cards to search for.",
+        "Cursed Blast from Dusknoir plus Talon Hunt is 130 and 150, enough for a 280 HP Pokémon. Use the smallest Blast that finishes the job, Dusclops's 50 when that is enough.",
+        "Cursed Blast Knocks Out your own Pokémon and gives them a Prize. If that leaves them at 3 Prizes or fewer, Special Red Card is live.",
+        "Blood Moon costs one less Colorless Energy for each Prize they have taken, so Bloodmoon Ursaluna ex is a strong closer."
+      ],
       "grade": "RdyDeck counts the deck's hardest hit as Bloodmoon Ursaluna ex's Blood Moon with Dusknoir's Cursed Blast added, and counts Mega Kangaskhan ex for its Run Errand draw, not its attack. Rare Candy and four Kangaskhan keep the setup and the draw steady. The deck's online record since Delta Reign is a little under even, which holds the grade below the top decks."
     },
     {
@@ -439,6 +480,16 @@
         ["Mist Energy", "Prevents the effects of your opponent's attacks on the Pokémon it is attached to."],
         ["Battle Cage", "Stops your opponent's attacks and Abilities from putting damage counters on your Bench."],
         ["Wally's Compassion", "Heals all damage from Mega Lopunny ex and puts its Energy back in your hand."]
+      ],
+      "tips": [
+        "Gale Thrust does 230 only on the turn Mega Lopunny ex moves up from the Bench. Retreat into it, with Air Balloon making the Retreat Cost free, or swap two Mega Lopunny ex each turn.",
+        "Play Ultra Ball, Poké Pad and other searches before Lillie's Determination, so the 6 new cards come from a thinner deck.",
+        "Attach Enriching Energy to a Dudunsparce to draw 4, then use Run Away Draw. The Energy goes back into your deck with it, ready to draw again later.",
+        "Mew ex can use Spiky Hopper from a Benched Mega Lopunny ex: 160 that ignores effects on their Active Pokémon."
+      ],
+      "vs": [
+        ["Absol Audino", "Terminal Period's Knock Out is an effect of an attack, so Mist Energy stops it on the Pokémon it is attached to."],
+        ["Dragapult", "Battle Cage stops damage counters on Benched Pokémon from attack effects and Abilities, so Phantom Dive and Adrena-Brain can't touch your Bench."]
       ],
       "grade": "RdyDeck counts Gale Thrust at its full 230 when a list has enough cards to switch Lopunny in or retreat for free. It still grades Lopunny Dudunsparce lower than most top decks, because 230 takes two hits against the format's biggest Pokémon while Mega Lopunny ex gives up 3 prizes when it is Knocked Out. Dudunsparce's draw every turn counts in its favor."
     },
@@ -461,6 +512,16 @@
         ["Fighting Gong", "Searches for a Basic Fighting Energy card or a Basic Fighting Pokémon."],
         ["Gravity Mountain", "Every Stage 2 Pokémon in play gets 30 less HP."]
       ],
+      "tips": [
+        "Use Lunatone's Lunar Cycle early. The Basic Fighting Energy it discards becomes fuel for Aura Jab, which attaches up to 3 from your discard pile to your Bench.",
+        "Mega Brave can't be used on your next turn, but that lock ends when Mega Lucario ex leaves the Active Spot. Retreat with Air Balloon attached, then play Switch to bring it back and use Mega Brave again.",
+        "Mega Brave does 270. A 320 HP Dragapult ex needs 50 more: Premium Power Pro with Gravity Mountain (Stage 2 Pokémon get 30 less HP), or two Premium Power Pro."
+      ],
+      "vs": [
+        ["Crustle", "Crustle takes no damage from Pokémon ex, so attack it with Solrock. Cosmic Beam does 70 with Lunatone on your Bench, and each Premium Power Pro adds 30."],
+        ["Rocket's Honchkrow", "Their Pokémon give up one Prize each, so trade with Solrock. Cosmic Beam ignores Resistance, and with two Premium Power Pro it does 130, a Knock Out on Team Rocket's Honchkrow."],
+        ["Lopunny Dudunsparce", "Their Mega Froslass ex does 50 with Resentful Refrain for each card in your hand. Keep 6 or fewer and Mega Lucario ex survives it."]
+      ],
       "grade": "RdyDeck counts Mega Brave with Premium Power Pro as a 300 damage hit, which takes most Pokémon in one hit and the biggest in two. Mega Lucario ex gives up 3 prizes, so the grade marks the trade against those biggest Pokémon as costly. Its online record since Delta Reign is better than over the whole two set window."
     },
     {
@@ -481,6 +542,12 @@
         ["Team Rocket's Factory", "Draws 2 cards each turn you play a Team Rocket Supporter."],
         ["Team Rocket's Ariana", "Draws to 5 cards, or to 8 when all your Pokémon in play are Team Rocket's."],
         ["Team Rocket's Articuno", "Repelling Veil shields your Basic Team Rocket's Pokémon from attack effects."]
+      ],
+      "tips": [
+        "Team Rocket's Proton can be played on your first turn going first, and finds up to 3 Basic Team Rocket's Pokémon.",
+        "Team Rocket's Ariana draws to 8 only when every Pokémon you have in play is a Team Rocket's Pokémon, so keep your board that way.",
+        "Rocket Feathers does 60 for each Team Rocket's Supporter you discard from your hand, so hold spare Supporters for it.",
+        "Team Rocket's Porygon2's R Command does 20 for each Team Rocket's Supporter in your discard pile, so it gets stronger late. Ignition Energy counts as 3 on an Evolution Pokémon, enough for its cost in one attachment."
       ],
       "grade": "Rocket's Honchkrow gets one of the highest Synergy readings in RdyDeck, because nearly every card supports the Team Rocket Supporter plan. Power is lower: the grade counts Porygon2's R Command as the hardest hit and treats its full damage as a late game plan, since it grows only as Supporters reach the discard pile. Every Pokémon gives up a single prize, so your opponent needs six Knock Outs to win."
     },
@@ -523,6 +590,11 @@
         ["Forest of Vitality", "Lets Grass Pokémon evolve the turn they are played, after your first turn."],
         ["Dawn", "Finds a Basic, a Stage 1 and a Stage 2 Pokémon with one card."],
         ["Bug Catching Set", "Finds Grass Pokémon and Grass Energy from the top 7 cards."]
+      ],
+      "tips": [
+        "Oil Salvo picks a Pokémon 6 times for 20 each, so split it. Finish a damaged Pokémon and put two picks on a 30 HP Budew.",
+        "Play Bug Catching Set on your first turn to find Grass Pokémon and Basic Grass Energy.",
+        "Briar's extra Prize needs a Knock Out by your Tera Pokémon, so only play it when Teal Mask Ogerpon ex is the attacker."
       ],
       "grade": "Setup speed is where this deck loses points: Meganium and Arboliva ex both evolve the long way without Rare Candy, so RdyDeck expects Arboliva ex to attack from your third turn. Synergy loses a little for the number of single copies, and the deck's record above even over the last two sets lifts its grade."
     },
