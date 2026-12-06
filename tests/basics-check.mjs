@@ -50,7 +50,7 @@ async function openApp(hash = '') {
 }
 
 const OFFICIAL = /^https:\/\/([a-z0-9-]+\.)*pokemon\.com\//;
-const DASH = /[‒–—―]/;
+const DASH = /[\u2012\u2013\u2014\u2015]/;
 
 {
   const { dom, w, d, errors } = await openApp();
