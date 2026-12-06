@@ -90,6 +90,9 @@
   .oppturn ol, .result { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px 10px 2.8em; }
   .oppturn ol { margin:0; font-size:.85rem; line-height:1.45; } .oppturn li + li { margin-top:2px; }
   .result { padding:12px; } .oppturn .btn { margin-top:10px; }
+  /* 3.7.4: a drill's goal, above the board. */
+  .drill { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin:0 0 10px; } .drill p { margin:4px 0 0; font-size:.9rem; }
+  .result a.btn { display:inline-flex; align-items:center; text-decoration:none; margin-top:8px; } .result .btn { margin-top:8px; }
   .back { display:inline-flex; align-items:center; min-height:44px; color:var(--mute); font-size:.9rem; text-decoration:none; margin:-8px 0 4px; } .back:hover { color:var(--text); }
   /* The card sheet: rises from the bottom on a phone, a centered panel on a wide screen. */
   #sheet { display:none; } #sheet.open { display:block; }
@@ -118,6 +121,7 @@
 <script src="ai.js"></script>
 <script src="decks.js"></script>
 <script src="own.js"></script>
+<script src="drills.js"></script>
 <script src="play.js"></script>
 <script src="../js/anon-counts.js"></script>
 <script src="../js/i18n.js"></script>

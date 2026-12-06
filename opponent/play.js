@@ -24,6 +24,9 @@ let OWN_ACTIVE = null; // the deck open in RdyDeck when you left it
 // 3.6.31: the deck whose Hand tab opened this page (opponent/play.html?deck=<id>), or null.
 let fromPlayed = false;
 const FROM_DECK = (() => { try { return new URLSearchParams(location.search).get('deck'); } catch (_) { return null; } })();
+// 3.7.4: a drill from a deck guide (opponent/play.html?drill=<id>, opponent/drills.js): one turn on a preset board.
+// A drill is never saved, never counted as a game, and never replaces a Sparring game you have in progress.
+const DRILL_ID = (() => { try { return new URLSearchParams(location.search).get('drill'); } catch (_) { return null; } })();
 
 /* ---------------- Names for what is on the screen ---------------- */
 function monById(s, id) { for (let k = 0; k < 2; k++) { const m = E.mons(s.players[k]).find(z => z.id === id); if (m) return { m, k }; } return null; }
@@ -418,9 +421,17 @@ function resultText(s) {
   return { head, sub };
 }
 function resultHTML() {
+  if (S.drill) return drillResultHTML();
   const { head, sub } = resultText(S.s);
   return `<div class="result"><div class="q">${esc(head)}</div>${sub ? `<p class="note">${esc(sub)}</p>` : ''}<div class="line"><span>Opponent level:</span> <span>${esc(S.levelName)}</span> · <span>Opponent's deck:</span> ${cn(S.deckB.name)}</div>
     <button class="btn primary" onclick="RdyPlay.again()">Play again</button> <button class="btn ghost" onclick="RdyPlay.menu()">Change decks</button></div>`;
+}
+// A drill's result: solved or not, the Prize cards you took, and the play that solves it.
+function drillResultHTML() {
+  const d = S.drill, r = RdyDrills.score(S.s, d), all = RdyDrills.DRILLS, next = all[(all.indexOf(d) + 1) % all.length];
+  const took = r.took === 1 ? 'You took 1 Prize card.' : `You took ${r.took} Prize cards.`;
+  return `<div class="result"><div class="q">${r.solved ? 'Solved' : 'Not Solved Yet'}</div><p class="note">${esc(took)}</p><div class="gt">The Play</div><p class="note">${esc(d.why)}</p>
+    <button class="btn primary" onclick="RdyPlay.drill('${d.id}')">Try Again</button> <button class="btn" onclick="RdyPlay.drill('${next.id}')">Next Drill</button> <a class="btn ghost" href="play.html">Sparring (5 Turns)</a></div>`;
 }
 // Setup: your opening hand, then your Active and Bench, before anything is shown of the opponent.
 function setupHTML(s) {
@@ -455,11 +466,12 @@ function render() {
   if (E.internals && E.internals.setReal) E.internals.setReal(!!s.real);
   // Whose turn it is, counted from 1 for each player ("Your turn 1 of 5" before your first turn too).
   const n = k => Math.max(1, Math.min(s.turns[k], PRESS_TURNS));
-  const head = S.mode !== '5turn' ? `Turn ${s.turns[0] + s.turns[1]}` : s.cur === 1 && !S.over ? `Opponent's turn ${n(1)} of ${PRESS_TURNS}` : `Your turn ${n(0)} of ${PRESS_TURNS}`;
-  const turn = `<div class="turn"><span>${head}</span> · <span>${esc(S.levelName)}</span> · ${s.stadium ? `<span>Stadium:</span> <button type="button" class="lk" onclick="RdyPlay.card('c',${s.stadium.ref.uid})">${cn(s.stadium.ref.card.name)}</button>` : '<span>No Stadium</span>'}</div>`;
+  const head = S.drill ? 'Drill' : S.mode !== '5turn' ? `Turn ${s.turns[0] + s.turns[1]}` : s.cur === 1 && !S.over ? `Opponent's turn ${n(1)} of ${PRESS_TURNS}` : `Your turn ${n(0)} of ${PRESS_TURNS}`;
+  const turn = `<div class="turn"><span>${head}</span> · <span>${esc(S.drill ? S.drill.title : S.levelName)}</span> · ${s.stadium ? `<span>Stadium:</span> <button type="button" class="lk" onclick="RdyPlay.card('c',${s.stadium.ref.uid})">${cn(s.stadium.ref.card.name)}</button>` : '<span>No Stadium</span>'}</div>`;
   const okSet = S.busy || S.oppLog ? null : readyAttacks(s);
   // Two columns on a wide screen (the board, then your hand and moves); one column on a phone.
-  $('app').innerHTML = turn + `<div class="game"><div class="board">${sideHTML(s, 1, null)}${sideHTML(s, 0, okSet)}</div><div class="play">${handHTML(s)}<div class="acts">${actionsHTML(s)}</div>` +
+  const goal = S.drill ? `<div class="drill"><div class="q">${esc(S.drill.title)}</div><p>${esc(S.drill.ask)}</p></div>` : '';
+  $('app').innerHTML = turn + goal + `<div class="game"><div class="board">${sideHTML(s, 1, null)}${sideHTML(s, 0, okSet)}</div><div class="play">${handHTML(s)}<div class="acts">${actionsHTML(s)}</div>` +
     // The whole game, every line, from the first.
     `<details class="log"${S.logOpen ? ' open' : ''} ontoggle="RdyPlay.logT(this.open)"><summary>Full game log</summary><ol>${s.log.map(t => `<li>${esc(t)}</li>`).join('')}</ol></details></div></div>`;
   showSheet();
@@ -551,7 +563,10 @@ const api = {
   do(i) {
     if (!S || S.busy || S.over) return;
     const X = G.next(S.s); const a = X.actions[i]; if (!a || X.who !== 0) return;
-    S.s = G.step(S.s, a); S.sel = null; S.full = false; S.open = null; rec(a);
+    S.s = G.step(S.s, a); S.sel = null; S.full = false; S.open = null;
+    // A drill ends when your turn does; the opponent never plays.
+    if (S.drill) { if (RdyDrills.turnDone(G, S.s)) S.over = true; render(); return; }
+    rec(a);
     if (checkOver()) { save(); render(); return; }
     oppStep();
   },
@@ -607,6 +622,13 @@ const api = {
     oppStep();
   },
   again() { api.start(S.opts); },
+  drill(id) {
+    const d = window.RdyDrills && RdyDrills.byId(id); if (!d) return false;
+    S = { s: RdyDrills.build(G, D.cards, d), mode: 'drill', drill: d, levelName: '', busy: false, oppLog: null, over: false, opts: null, rec: null };
+    try { history.replaceState(null, '', '?drill=' + encodeURIComponent(id)); } catch (_) {}
+    render(); try { window.scrollTo(0, 0); } catch (_) {}
+    return true;
+  },
   lang(l) { rdI18n.set(l, true); Promise.resolve(rdI18n.ready).then(() => { if (!S) menu(); }); },
   menu() { S = null; drop(); menu(); },
 };
@@ -671,6 +693,7 @@ function menu() {
 // Your saved decks are read once, then the menu is drawn again with them (and again once the language file is in).
 // A game in progress comes back after a reload: right away for tournament decks, once your saved decks are read for yours.
 function boot() {
+  if (DRILL_ID && api.drill(DRILL_ID)) { if (window.rdI18n && rdI18n.ready) Promise.resolve(rdI18n.ready).then(() => { if (S) render(); }); return; }
   const R = store.get(SAVE_KEY), needOwn = !!(R && ((R.a && R.a.o != null) || (R.b && R.b.o != null)));
   if (!needOwn) resume();
   if (!S) menu();

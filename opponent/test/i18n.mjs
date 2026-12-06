@@ -32,8 +32,9 @@ if (process.env.OWN) {
   w.localStorage.setItem('ptcg_prize_trainer_v2', JSON.stringify({ decks: OWNDECKS, activeDeckId: 'odd' }));
 }
 let timers = [];
+w.scrollTo = () => {}; // jsdom has no scrolling
 w.setTimeout = f => { timers.push(f); return timers.length; };
-const files = ['puzzle/text.js', 'puzzle/engine.js', 'opponent/game.js', 'opponent/effects.js', 'opponent/ai.js', 'opponent/decks.js', 'opponent/own.js', 'opponent/play.js',
+const files = ['puzzle/text.js', 'puzzle/engine.js', 'opponent/game.js', 'opponent/effects.js', 'opponent/ai.js', 'opponent/decks.js', 'opponent/own.js', 'opponent/drills.js', 'opponent/play.js',
   'js/i18n.js', 'js/i18n-fr.js', 'js/i18n-de.js', 'js/i18n-it.js'];
 for (const f of files) { const sc = w.document.createElement('script'); sc.textContent = readFileSync(join(root, f), 'utf8') + '\n//# sourceURL=' + f; w.document.head.appendChild(sc); }
 w.eval("['fr','de','it'].forEach(l => rdI18n.add(l)); rdI18n.addCardNames(Object.keys(RdyOppDecks.cards));");
@@ -72,6 +73,18 @@ function english(lang, found) {
   }
 }
 
+// A drill's first solving line, as action indexes (a small search, like opponent/test/drills.mjs).
+function drillPath(d) {
+  const G = w.RdyGame, R = w.RdyDrills;
+  const go = (s, path) => {
+    if (R.turnDone(G, s)) return R.score(s, d).solved ? path : null;
+    if (path.length > 12) return null;
+    const X = G.next(s);
+    for (let i = 0; i < X.actions.length; i++) { const got = go(G.step(s, X.actions[i]), path.concat(i)); if (got) return got; }
+    return null;
+  };
+  return go(R.build(G, w.RdyOppDecks.cards, d), []);
+}
 let rnd = 11; const r = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
 let total = 0, errors = 0, sheets = 0;
 for (const lang of LANGS) {
@@ -131,6 +144,26 @@ for (const lang of LANGS) {
         const pick = atk.length && r() < 0.7 ? atk[0] : btn.length > 1 && r() < 0.85 ? btn[Math.floor(r() * (btn.length - 1))] : btn[btn.length - 1];
         w.RdyPlay.do(pick); run();
       } catch (e) { errors++; console.log(lang, 'ERROR', e.stack.split('\n').slice(0, 3).join(' | ')); break; }
+    }
+  }
+  // 3.7.4: every drill, played to its result twice: once the plain way (attack at once), once the solving way.
+  for (const d of w.RdyDrills.DRILLS) for (const way of ['plain', 'solve']) {
+    if (!w.RdyPlay.drill(d.id)) { errors++; console.log(lang, 'drill did not open', d.id); continue; }
+    english(lang, found);
+    const path = way === 'solve' ? drillPath(d) : null;
+    if (way === 'solve' && !path) { errors++; console.log(lang, 'no solving line for', d.id); continue; }
+    for (let k = 0; k < 40; k++) {
+      await new Promise(res => setImmediate(res));
+      const app = w.document.getElementById('app'); app.querySelectorAll('details').forEach(x => x.setAttribute('open', '')); english(lang, found);
+      if (/class="result"/.test(app.innerHTML)) {
+        const solved = /RdyPlay\.drill/.test(app.innerHTML) && w.RdyDrills.score(w.RdyPlay._s(), d).solved;
+        if (solved !== (way === 'solve')) { errors++; console.log(lang, d.id, way, 'scored', solved); }
+        break;
+      }
+      const X = w.RdyGame.next(w.RdyPlay._s());
+      const atk = X.actions.findIndex(a => a.t === 'attack'), i = path ? path[k] : atk >= 0 ? atk : X.actions.findIndex(a => a.t === 'end');
+      if (i == null) { errors++; console.log(lang, d.id, 'line ran out'); break; }
+      w.RdyPlay.do(i);
     }
   }
   w.RdyPlay.menu(); english(lang, found);

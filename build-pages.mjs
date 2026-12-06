@@ -22,6 +22,7 @@
 // written each week by tests/grade-check.mjs --results --board=accuracy.json.
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -517,6 +518,19 @@ ${g.tips.map(t => `  <li>${esc(t)}</li>`).join('\n')}
 
 `;
 }
+// 3.7.4: drills from opponent/drills.js, a preset board in Sparring with one play that solves it.
+const DRILLS = createRequire(import.meta.url)('./opponent/drills.js');
+function drillHtml(g) {
+  const list = DRILLS.forGuide(g.slug);
+  if (!list.length) return '';
+  return `<h2>Try It in Sparring</h2>
+<p>Play one turn on a preset board in RdyDeck Sparring, then see the play that solves it.</p>
+<ul>
+${list.map(d => `  <li><a href="opponent/play.html?drill=${esc(d.id)}">${esc(d.title)}</a>: ${esc(d.ask)}</li>`).join('\n')}
+</ul>
+
+`;
+}
 function vsHtml(g) {
   if (!g.vs || !g.vs.length) return '';
   const link = n => {
@@ -581,7 +595,7 @@ ${g.plan.map(p => `<p>${esc(p)}</p>`).join('\n')}
 ${g.keys.map(([k, v]) => `  <dt>${cardLink(k)}</dt><dd>${esc(v)}</dd>`).join('\n')}
 </dl>
 
-${tipsHtml(g)}<h2>The Core List</h2>
+${tipsHtml(g)}${drillHtml(g)}<h2>The Core List</h2>
 <p>These cards are in at least 90% of ${esc(g.title)} lists, at their usual count. They come from ${basis}, ${num(c.tops)} lists in all, on Limitless online tournaments.</p>
 ${coreTables(c)}
 <h2>Matchups</h2>
