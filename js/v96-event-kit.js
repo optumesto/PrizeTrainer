@@ -9,15 +9,16 @@
 //   2. Legality on the event date: the Rotation check (js/v29-rotation.js) for today, moved to the chosen date.
 //      A card whose mark rotates before that date is flagged (marked as expected while Pokémon has not
 //      announced the date), and a card from the newest set is flagged when the date is before that set is
-//      legal: the second Friday after its US release (Play! Pokémon Tournament Rules Handbook, section
-//      5.4.1.2). The deck rules (60 cards, 4 copies, 1 ACE SPEC) come from js/v34-rules-check.js. A card the card data cannot confirm is listed to check by hand.
+//      legal: the second Friday after its US release (Play! Pokémon TCG Tournament Handbook, section
+//      4.1.2, May 21, 2026). The deck rules (60 cards, 4 copies, 1 ACE SPEC) come from js/v34-rules-check.js. A card the card data cannot confirm is listed to check by hand.
 //   Banned cards: Pokémon's banned card list (EK96_BANNED, none in Standard on 6 Dec 2026), linked on screen.
 //   3. What to Bring: a checklist, ticked on this device. What the handbook asks players to bring cites it.
 // Display only: no grade changes. No ads on this screen. Saved on the device: the event date and the ticks
 // (rd_ek96), nothing else. rdydeck.com/#kit opens it.
 
 const EK96_KEY = 'rd_ek96';
-const EK96_HANDBOOK = 'https://play.pokemon.com/en-us/resources/documents/play-pokemon-tournament-rules-handbook';
+// 3.7.4 merge: the May 21, 2026 revision moved these rules to the TCG Tournament Handbook (read 6 Dec 2026).
+const EK96_HANDBOOK = 'https://www.pokemon.com/static-assets/content-assets/cms2/pdf/play-pokemon/rules/play-pokemon-tcg-tournament-handbook-en.pdf';
 const EK96_BANLIST = 'https://www.pokemon.com/us/play-pokemon/about/pokemon-tcg-banned-card-list';
 // Pokémon's banned card list, read 6 Dec 2026: "No cards are currently banned in the Standard format."
 // Card names (English) go here if that changes; a card here is Not Legal on any date.
@@ -93,7 +94,7 @@ function ek96Rotation() {
   const p = ek96Parse(N.events) || ek96Parse(N.when);
   return p ? { d: p.d, exact: p.exact && !!N.announced, ann: !!N.announced, marks: N.marks || [] } : null;
 }
-/** The newest set and the day it is legal at events: the second Friday after its US release (handbook 5.4.1.2). */
+/** The newest set and the day it is legal at events: the second Friday after its US release (TCG Tournament Handbook 4.1.2). */
 function ek96NewSet() {
   const P = typeof PRE47 === 'object' && PRE47 ? PRE47 : null;
   if (!P || !P.code || !ek96Iso(P.release)) return null;
@@ -188,14 +189,14 @@ function ek96Legal(deck) {
   const row = r => `<div class="r29-row"><span class="r29-q">${r.qty}</span><div class="r29-n"><span data-no-tr>${esc(r.name)}</span><small>${why(r)}</small></div><span class="r29-m">${r.ek === 'check' ? '?' : esc(r.reprint || r.mark || '?')}</span></div>`;
   if (bad.length) h += `<div class="r29-list"><div class="r29-lh">Not Legal</div>${bad.map(row).join('')}</div>`;
   if (warn.length) h += `<div class="r29-list"><div class="r29-lh">Check</div>${warn.map(row).join('')}</div>`;
-  const src = sec => `<span class="ek96-src"><span>Source:</span> <a href="${EK96_HANDBOOK}" target="_blank" rel="noopener" data-no-tr>Tournament Rules Handbook</a> <span data-no-tr>§ ${sec}</span></span>`;
+  const src = sec => `<span class="ek96-src"><span>Source:</span> <a href="${EK96_HANDBOOK}" target="_blank" rel="noopener" data-no-tr>TCG Tournament Handbook</a> <span data-no-tr>§ ${sec}</span></span>`;
   const kv = (k, v) => `<div class="ek96-kv"><span>${k}</span><b>${v}</b></div>`;
   let facts = '';
   if (ns) facts += kv('Newest Set', `<span data-no-tr>${esc(ns.name)} (${esc(ns.code)})</span>`) + kv('Legal at Events From', ek96Day(ns.legal));
   if (rot) facts += kv('Next Rotation', rot.ann ? ek96Day(rot.d) : `<span>Expected</span> <span class="ek96-dt" data-no-tr>${esc(ek96Month(rot.d))}</span>`);
   if (facts) h += `<div class="ek96-facts">${facts}</div>`;
   const notes = [];
-  if (ns) notes.push(`<span>New sets are legal at events from the second Friday after their US release.</span> ${src('5.4.1.2')}`);
+  if (ns) notes.push(`<span>New sets are legal at events from the second Friday after their US release.</span> ${src('4.1.2')}`);
   if (rot && !rot.ann) notes.push('<span>Pokémon has not announced the next rotation yet, so a date after it is checked as if it had happened.</span>');
   if (!EK96_BANNED.length) notes.push(`<span>Pokémon's banned card list had no Standard cards when this update came out. Check it again before your event.</span> <span class="ek96-src"><span>Source:</span> <a href="${EK96_BANLIST}" target="_blank" rel="noopener" data-no-tr>Pokémon TCG Banned Card List</a></span>`);
   else notes.push(`<span>Banned cards are from Pokémon's banned card list when this update came out. Check it again before your event.</span> <span class="ek96-src"><span>Source:</span> <a href="${EK96_BANLIST}" target="_blank" rel="noopener" data-no-tr>Pokémon TCG Banned Card List</a></span>`);
@@ -263,7 +264,7 @@ function ek96Render() {
   h += `<div class="g-sec"><div class="ek96-bh"><div class="g-sec-t">What to Bring</div><span class="ek96-n" id="ek96-n" data-no-tr>${ek96.ticks.length} / ${EK96_BRING.length}</span></div>
     <ul class="ek96-bring">${EK96_BRING.map((b, i) => `<li><label><input type="checkbox"${ek96.ticks.includes(i) ? ' checked' : ''} onchange="ek96Tick(${i}, this.checked)"><span><b>${b[0]}</b><small>${b[1]}</small></span></label></li>`).join('')}</ul>
     <div class="hp95-b"><button type="button" class="btn btn-sm" onclick="ek96Clear()">Clear All</button></div>
-    <div class="r29-note"><span>What players must bring, and the rules for sleeves, coins and dice, come from the handbook.</span> <span class="ek96-src"><span>Source:</span> <a href="${EK96_HANDBOOK}" target="_blank" rel="noopener" data-no-tr>Tournament Rules Handbook</a> <span data-no-tr>§ 2.5.1.1, 5.2.2, 5.6.2</span></span></div></div>`;
+    <div class="r29-note"><span>What players must bring, and the rules for sleeves, coins and dice, come from the handbook.</span> <span class="ek96-src"><span>Source:</span> <a href="${EK96_HANDBOOK}" target="_blank" rel="noopener" data-no-tr>TCG Tournament Handbook</a> <span data-no-tr>§ 1.2, 2.2, 6.1.3</span></span></div></div>`;
   h += '</div>';
   body.innerHTML = h;
 }

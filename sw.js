@@ -61,6 +61,8 @@ const CORE_ASSETS = [
   './rulings.html',
   // 3.4.35: which cards have a guide, for the card details' Read the guide link.
   './card-guides.json',
+  // 3.7.4: the Event Calendar's set dates and events (cards-text.json for Brew Finder is saved the first time it opens).
+  './calendar.json',
 ];
 
 // Saved copies are kept under the address without its query, so links with
@@ -161,7 +163,7 @@ self.addEventListener('fetch', event => {
   }
 
   // The weekly data files: newest copy first, the saved one with no signal.
-  if (url.origin === self.location.origin && (url.pathname.endsWith('/data.json') || url.pathname.endsWith('/matchups.json') || url.pathname.endsWith('/meta-stats.json') || url.pathname.endsWith('/top-lists.json') || url.pathname.endsWith('/builder.json') || url.pathname.endsWith('/meta-cards.json') || url.pathname.endsWith('/cards.json') || url.pathname.endsWith('/prints.json') || url.pathname.endsWith('/accuracy.json') || url.pathname.endsWith('/art-index.json') || url.pathname.endsWith('/art-index.bin'))) {
+  if (url.origin === self.location.origin && (url.pathname.endsWith('/data.json') || url.pathname.endsWith('/matchups.json') || url.pathname.endsWith('/meta-stats.json') || url.pathname.endsWith('/top-lists.json') || url.pathname.endsWith('/builder.json') || url.pathname.endsWith('/meta-cards.json') || url.pathname.endsWith('/cards.json') || url.pathname.endsWith('/cards-text.json') || url.pathname.endsWith('/calendar.json') || url.pathname.endsWith('/prints.json') || url.pathname.endsWith('/accuracy.json') || url.pathname.endsWith('/art-index.json') || url.pathname.endsWith('/art-index.bin'))) {
     event.respondWith(
       fetch(req, { cache: 'no-cache' })
         .then(resp => {

@@ -9496,6 +9496,15 @@ const WHATS_NEW = {
     { t: 'How to Practice in Casual Mode' },
     { t: 'Sparring Drills From Deck Guide Tips' },
     { t: 'Event Day Kit: Deck List, Legality and What to Bring', go: 'kit' },
+    { t: "Copy Counts by Opponent Deck" },
+    { t: "Prize Map Planner: Your Deck vs a Top Deck", go: 'prizemap' },
+    { t: "Brew Finder: Search Every Standard Card", go: 'brew' },
+    { t: "Event Calendar: Set Dates and Big Events", go: 'calendar' },
+    { t: "Table Tools for Paper Games", go: 'table' },
+    { t: "Tournament Basics for Your First Event", go: 'basics' },
+    { t: "After Event Review in the Tournament Log" },
+    { t: "Buy List for Cards You Don't Own Yet" },
+    { t: "Watch Real Games in Deck Guides" },
     { t: 'Sparring Oil Salvo Bug Fixed' }
   ]
 };
@@ -9683,7 +9692,7 @@ function wnList(w) {
     `<li><b>${wnGoBtn(i)}</b>${full && i.d ? `<span>${esc(i.d)}</span>` : ''}</li>`).join('') + '</ul>';
 }
 // 3.7.1 (Mason: "Add all three"): an item with go opens that screen with one tap, from the home card and What's new.
-const WN_GO = { tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); }, kit: () => { if (typeof openEventKit === 'function') openEventKit(); } };
+const WN_GO = { tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); }, kit: () => { if (typeof openEventKit === 'function') openEventKit(); }, prizemap: () => { if (typeof openPrizeMap === 'function') openPrizeMap(); }, brew: () => { if (typeof openBrewFinder === 'function') openBrewFinder(); }, calendar: () => { if (typeof openEventCalendar === 'function') openEventCalendar(); }, table: () => { if (typeof openTableTools === 'function') openTableTools(); }, basics: () => { if (typeof openTournamentBasics === 'function') openTournamentBasics(); } };
 function wnGoBtn(i) { return i.go && WN_GO[i.go] ? `<button type="button" class="wn-go" onclick="wnGo('${i.go}')">${esc(i.t)}</button>` : esc(i.t); }
 function wnGo(k) { try { closeSheet(); } catch (_) {} if (WN_GO[k]) WN_GO[k](); }
 /** One version's heading (name and date) and its list. */
