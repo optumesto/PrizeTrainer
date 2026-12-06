@@ -4011,6 +4011,62 @@ document.documentElement.classList.add('rd-boot');
     .home-content > .td90 { grid-column:2; grid-row:6; margin-top:1.75rem !important; }
   }
 </style>
+<style id="ek96-css">
+  /* 3.7.4: Event Day Kit (js/v96-event-kit.js). The sheet is white paper in every theme, so it looks like what prints. */
+  .ek96-wrap { max-width:760px; margin:0 auto; }
+  .ek96-pick { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:0.6rem; margin-top:0.6rem; }
+  .ek96-l { display:flex; flex-direction:column; gap:0.3rem; font-size:var(--fs-xs); font-weight:700; color:var(--text-2); }
+  .ek96-l .x-select { width:100%; min-height:44px; font-size:0.95rem; color-scheme:dark light; }
+  .ek96-sum { margin-top:0.7rem; }
+  .ek96-facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:0.45rem; margin:0.7rem 0 0.4rem; }
+  .ek96-kv { padding:0.5rem 0.65rem; border:1px solid var(--line); border-radius:var(--r-sm); background:var(--surface-2); }
+  .ek96-kv > span { display:block; font-size:var(--fs-xs); color:var(--text-2); }
+  .ek96-kv > b { display:block; font-weight:700; color:var(--text); margin-top:0.1rem; }
+  .ek96-notes p { margin:0 0 0.35rem; }
+  .ek96-src { white-space:nowrap; }
+  .ek96-src a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+  .ek96-scroll { overflow-x:auto; margin-top:0.6rem; border-radius:var(--r-sm); }
+  .ek96-paper { background:#fff; color:#111; padding:1.25rem 1.35rem; min-width:560px; border-radius:var(--r-sm); font-size:12.5px; line-height:1.3; }
+  .ek96-top { display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid #111; padding-bottom:0.4rem; margin-bottom:0.7rem; }
+  .ek96-top b { font-size:17px; font-weight:800; }
+  .ek96-mk { font-weight:700; font-size:12px; color:#555; }
+  .ek96-fs { display:grid; grid-template-columns:1fr 1fr; gap:0.55rem 1.1rem; }
+  .ek96-f { display:flex; align-items:flex-end; gap:0.45rem; min-height:24px; }
+  .ek96-f > span { font-weight:700; white-space:nowrap; }
+  .ek96-f > i { flex:1; border-bottom:1.5px solid #111; height:1px; }
+  .ek96-f > b { font-weight:600; }
+  .ek96-ck { display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem 0.9rem; margin:0.75rem 0 0.8rem; }
+  .ek96-ckh { font-weight:700; }
+  .ek96-ckh ~ .ek96-ckh { margin-left:0.6rem; }
+  .ek96-box { display:inline-flex; align-items:center; justify-content:center; width:13px; height:13px; border:1.5px solid #111; margin-right:0.3rem; vertical-align:-2px; font-size:11px; line-height:1; font-weight:800; }
+  .ek96-cols { display:grid; grid-template-columns:1.35fr 1fr; gap:0.9rem; align-items:start; }
+  .ek96-t { width:100%; border-collapse:collapse; margin-bottom:0.8rem; }
+  .ek96-t th { background:#111; color:#fff; text-align:left; font-weight:700; padding:0.25rem 0.4rem; white-space:nowrap; }
+  .ek96-t td { padding:0.2rem 0.4rem; border-bottom:1px solid #ddd; }
+  .ek96-t tbody tr:nth-child(even) td { background:#f3f3f3; }
+  .ek96-t .q { width:2.2em; text-align:center; font-variant-numeric:tabular-nums; }
+  .ek96-t tfoot td { font-weight:800; border-top:1.5px solid #111; border-bottom:0; }
+  .ek96-tot { text-align:right; font-size:15px; border-top:2px solid #111; padding-top:0.4rem; }
+  .ek96-tot b { font-size:17px; margin-left:0.35rem; }
+  .ek96-bh { display:flex; align-items:center; justify-content:space-between; gap:0.6rem; }
+  .ek96-n { font-size:var(--fs-xs); font-weight:700; color:var(--text-2); font-variant-numeric:tabular-nums; }
+  .ek96-bring { list-style:none; margin:0.5rem 0 0; padding:0; border-top:1px solid var(--line); }
+  .ek96-bring li { border-bottom:1px solid var(--line); }
+  .ek96-bring label { display:flex; align-items:flex-start; gap:0.7rem; min-height:48px; padding:0.55rem 0.15rem; cursor:pointer; }
+  .ek96-bring input { width:20px; height:20px; margin:0.1rem 0 0; flex-shrink:0; accent-color:var(--accent); }
+  .ek96-bring b { display:block; font-weight:700; color:var(--text); }
+  .ek96-bring small { display:block; font-size:var(--fs-xs); color:var(--text-2); line-height:1.4; margin-top:0.1rem; }
+  .ek96-bring input:checked + span b { color:var(--text-2); text-decoration:line-through; text-decoration-thickness:1px; }
+  #ek96-print { display:none; }
+  @media (max-width:559px) { .ek96-pick { grid-template-columns:1fr; } }
+  @media print {
+    body.ek96-printing > *:not(#ek96-print) { display:none !important; }
+    body.ek96-printing { background:#fff !important; }
+    body.ek96-printing #ek96-print { display:block; }
+    body.ek96-printing #ek96-print .ek96-paper { min-width:0; padding:0; border-radius:0; font-size:11pt; }
+    @page { size:auto; margin:12mm; }
+  }
+</style>
 </head>
 <body>
 <noscript><div style="max-width:40rem;margin:2rem auto;padding:0 1rem;font-family:system-ui,sans-serif;color:#ede8de;background:#131210;line-height:1.6">
@@ -4055,6 +4111,7 @@ document.documentElement.classList.add('rd-boot');
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8.5 20h7M10 17h4"/></symbol>
     <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="16" rx="1.5"/><rect x="13.5" y="4" width="7" height="16" rx="1.5"/></symbol>
+    <symbol id="i-kit" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1M8.8 12.6l2.2 2.2 4.2-4.4"/></symbol>
     <symbol id="i-drill" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></symbol>
     <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3.5h9l4 4V20a.5.5 0 01-.5.5h-12A.5.5 0 016 20z"/><path d="M14.5 3.5V8h4.5M9 12h6M9 16h6"/></symbol>
     <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 00-2 2v.18a2 2 0 01-1 1.73l-.43.25a2 2 0 01-2 0l-.15-.08a2 2 0 00-2.73.73l-.22.38a2 2 0 00.73 2.73l.15.1a2 2 0 011 1.72v.51a2 2 0 01-1 1.74l-.15.09a2 2 0 00-.73 2.73l.22.38a2 2 0 002.73.73l.15-.08a2 2 0 012 0l.43.25a2 2 0 011 1.73V20a2 2 0 002 2h.44a2 2 0 002-2v-.18a2 2 0 011-1.73l.43-.25a2 2 0 012 0l.15.08a2 2 0 002.73-.73l.22-.39a2 2 0 00-.73-2.73l-.15-.08a2 2 0 01-1-1.74v-.5a2 2 0 011-1.74l.15-.09a2 2 0 00.73-2.73l-.22-.38a2 2 0 00-2.73-.73l-.15.08a2 2 0 01-2 0l-.43-.25a2 2 0 01-1-1.73V4a2 2 0 00-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -4143,6 +4200,7 @@ document.documentElement.classList.add('rd-boot');
         <button class="home-action" onclick="openBrewFinder()"><span class="ha-ic"><svg class="ic"><use href="#i-search"/></svg></span>Brew Finder<span class="new93">New</span></button>
         <button class="home-action" onclick="openEventCalendar()"><span class="ha-ic"><svg class="ic"><use href="#i-calendar"/></svg></span>Event Calendar<span class="new93">New</span></button>
         <button class="home-action" onclick="openTableTools()"><span class="ha-ic"><svg class="ic"><use href="#i-cards"/></svg></span>Table Tools<span class="new93">New</span></button>
+        <button class="home-action" onclick="openEventKit()"><span class="ha-ic"><svg class="ic"><use href="#i-kit"/></svg></span>Event Day Kit<span class="new93">New</span></button>
         <button class="home-action xp94" onclick="openMetaStats()"><span class="ha-ic"><svg class="ic"><use href="#i-chart"/></svg></span>Meta Stats</button>
         <button class="home-action" onclick="shareApp()"><span class="ha-ic"><svg class="ic"><use href="#i-share"/></svg></span>Share the App</button>
         <button class="home-action" onclick="openHelpSheet()"><span class="ha-ic"><svg class="ic"><use href="#i-help"/></svg></span>Help and Feedback</button>
@@ -4156,6 +4214,7 @@ document.documentElement.classList.add('rd-boot');
       <div class="home-actions">
         <a class="home-action" href="/opponent/play.html">Sparring</a>
         <button type="button" class="home-action" onclick="openTlog()">Tournament Log</button>
+        <button type="button" class="home-action" onclick="openEventKit()">Event Day Kit</button>
         <a class="home-action" href="/improve-your-deck.html">Improve Your Deck</a>
         <a class="home-action" href="/prize-trainer.html">Prize Trainer</a>
         <a class="home-action" href="/goldfish.html">Goldfish Guide</a>
@@ -4432,6 +4491,16 @@ document.documentElement.classList.add('rd-boot');
     </div>
   </div>
   <div class="scrollable" id="compare-body"></div>
+</div>
+<div id="screen-kit" class="screen">
+  <div class="ws-header">
+    <button class="icon-btn" onclick="showScreen('home');renderHome()" aria-label="Back to decks" title="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+    <div class="bar-titles">
+      <div class="bar-eyebrow">Tournament Prep</div>
+      <div class="ws-title">Event Day Kit</div>
+    </div>
+  </div>
+  <div class="scrollable" id="kit-body"></div>
 </div>
 
 <!-- 3.7.4: gap map screens (js/v96-*.js) -->
@@ -4861,7 +4930,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="/js/report-errors.js?v=8883917e"></script>
 <script id="tcg-enrich-inline" src="/js/tcg-enrich.js?v=306ba4b0"></script>
 
-<script src="/js/core.js?v=735858ed"></script>
+<script src="/js/core.js?v=7aa54d1c"></script>
 
 <!-- SHARE MODAL -->
 <div class="modal-overlay" id="share-modal-overlay">
@@ -5008,10 +5077,11 @@ document.documentElement.classList.add('rd-boot');
 <script src="/js/v96-table-tools.js?v=43bf9093"></script>
 <script src="/js/v96-event-review.js?v=8ea2b947"></script>
 <script src="/js/v96-buy-list.js?v=e9b1048b"></script>
+<script src="/js/v96-event-kit.js?v=70436cb3"></script>
 <script src="/js/edit-rows.js?v=08667a8c"></script>
-<script src="/js/i18n.js?v=5b9314a1"></script>
+<script src="/js/i18n.js?v=08eecf68"></script>
 <!-- 3.0.2: more languages, downloaded only when picked (js/i18n.js loads them). -->
-<template id="i18n-files"><script src="/js/i18n-fr.js?v=4464864f"></script><script src="/js/i18n-de.js?v=29081c16"></script><script src="/js/i18n-it.js?v=44190007"></script></template>
+<template id="i18n-files"><script src="/js/i18n-fr.js?v=9c1d1001"></script><script src="/js/i18n-de.js?v=f328b745"></script><script src="/js/i18n-it.js?v=450954ab"></script></template>
 <!-- Photo deck import: the reader downloads only when a player picks a picture (js/photo-import.js loads it). -->
 <script src="/js/photo-import.js?v=593ec817"></script>
 <template id="photo-files"><script src="/js/photo-scan.js?v=6dac5465"></script></template>

@@ -9495,6 +9495,7 @@ const WHATS_NEW = {
     { t: 'Playing Tips in 9 More Deck Guides' },
     { t: 'How to Practice in Casual Mode' },
     { t: 'Sparring Drills From Deck Guide Tips' },
+    { t: 'Event Day Kit: Deck List, Legality and What to Bring', go: 'kit' },
     { t: 'Sparring Oil Salvo Bug Fixed' }
   ]
 };
@@ -9682,7 +9683,7 @@ function wnList(w) {
     `<li><b>${wnGoBtn(i)}</b>${full && i.d ? `<span>${esc(i.d)}</span>` : ''}</li>`).join('') + '</ul>';
 }
 // 3.7.1 (Mason: "Add all three"): an item with go opens that screen with one tap, from the home card and What's new.
-const WN_GO = { tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); } };
+const WN_GO = { tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); }, kit: () => { if (typeof openEventKit === 'function') openEventKit(); } };
 function wnGoBtn(i) { return i.go && WN_GO[i.go] ? `<button type="button" class="wn-go" onclick="wnGo('${i.go}')">${esc(i.t)}</button>` : esc(i.t); }
 function wnGo(k) { try { closeSheet(); } catch (_) {} if (WN_GO[k]) WN_GO[k](); }
 /** One version's heading (name and date) and its list. */
@@ -12547,7 +12548,7 @@ async function restoreBackup() {
 // ═══════════ SCREENS ═══════════
 function showScreen(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', compare: 'screen-compare', puzzle: 'screen-puzzle', prizemap: 'screen-prizemap', calendar: 'screen-calendar', table: 'screen-table', brew: 'screen-brew' };
+  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', compare: 'screen-compare', kit: 'screen-kit', puzzle: 'screen-puzzle', prizemap: 'screen-prizemap', calendar: 'screen-calendar', table: 'screen-table', brew: 'screen-brew' };
   document.getElementById(map[name]).classList.add('active');
   window.scrollTo(0, 0);
 }

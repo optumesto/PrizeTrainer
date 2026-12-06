@@ -401,6 +401,22 @@ const SCREENS = [
       'No deck matches that search.', 'No cards found in that list.', 'This list has 52 cards, not 60. Compared as it is.', 'Pick Deck A'];
     w.openSheet(L.map(x => '<div class="modal-hint">' + w.esc(x) + '</div>').join('')); await tick(100);
   }],
+  // 3.7.4: Event Day Kit: today, a date after the next rotation, an Expanded deck, no saved decks, and the words not drawn above.
+  ['event day kit', async w => { shut(w); w.showScreen('home'); w.openEventKit(w.eval('state.decks[0].id')); await tick(1500); }],
+  ['event day kit: after rotation', async w => { w.ek96SetDate('2027-06-01'); await tick(300); }],
+  ['event day kit: ticked', async w => { w.eval("ek96.date = ek96Today(); ek96Save()"); w.ek96Tick(0, true); w.ek96Tick(3, true); w.ek96Render(); await tick(100); }],
+  ['event day kit: expanded', async w => { w.ek96Clear(); w.eval(`(() => { const d = state.decks[0]; window.__fmt96 = d.format; d.format = 'expanded'; ek96Render(); })()`); await tick(100); }],
+  ['event day kit: no decks', async w => { w.eval('state.decks[0].format = window.__fmt96; window.__ds96 = state.decks; state.decks = []; ek96.deck = ""; ek96Render()'); await tick(100); }],
+  ['event day kit: back', async w => { w.eval('state.decks = window.__ds96; openEventKit()'); await tick(300); }],
+  ['event day kit: words', async w => {
+    const L = ['Not Legal on This Date', 'Fix the cards below before the event.', 'Check Before You Go', 'Nothing here is out for sure, but some cards need a look.',
+      'Legal on This Date', 'Every card the data could read is legal in Standard on your event date.', 'Not Legal', 'Check', 'Legal', 'Deck Rules',
+      'Not legal in Standard now', 'Legal from', 'Rotates before this date', 'May rotate before this date, not announced yet', 'Could not be read from the card database',
+      'Mark not confirmed, so check this card by hand', 'Reading the cards', 'Open the deck once with a connection so its card data loads, then come back.',
+      'Next Rotation', 'Expected', 'Pokémon has not announced the next rotation yet, so a date after it is checked as if it had happened.',
+      'Printing is not available here. Try Save as Picture.', 'The picture could not be made on this device.'];
+    w.openSheet(L.map(x => '<div class="modal-hint">' + w.esc(x) + '</div>').join('')); await tick(100);
+  }],
   ['meta stats: words', async w => {
     const L = ['Up to 6 decks at a time.', 'Pick a deck for every seed first.', 'Card data did not load. Check your connection.', 'Tournament data did not load. Check your connection.',
       'Something went wrong drawing this tab.', 'No deck rose much.', 'No deck fell much.', 'Pick a deck below to draw its line.', 'No card in this deck changes count often enough to compare yet.',
