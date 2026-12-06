@@ -21,6 +21,17 @@
         ["Legendary Pyroduct", "A Stadium that turns off Evolution Pokémon's Abilities, which hurts most other top decks more than this one."],
         ["Energy Switch", "Four copies move Basic Energy onto the attacker, so the Energy count is never wasted."]
       ],
+      "tips": [
+        "Legendary Pyroduct turns off the Abilities of every Evolution Pokémon in play. It hurts most when you are behind. When you are even or ahead, spend Talon Hunt on board pieces instead.",
+        "Most lists play an Iron Thorns ex. While it is Active, every Pokémon with a Rule Box loses its Abilities, yours too, so Run Errand, Skyliner and Golden Flame stop until it leaves the Active Spot.",
+        "Against another Mega deck, don't bench a second Mega early. Each one is 3 prizes for whoever lands the first big hit."
+      ],
+      "vs": [
+        ["Dragapult", "Try to take 2 prizes before their first Phantom Dive. If they bench Dunsparce, Knock it Out early: Dudunsparce ex's Tenacious Tail does 60 for each of your Pokémon ex, so 4 ex in play is 240, enough for Latias ex."],
+        ["N's Zoroark", "An early Iron Thorns ex turns off Trade and Pecharunt ex's Subjugating Chains, so they can't Poison their attacker for Binding Mochi. Thorns has 230 HP, so a copied Rampaging Thunder (250) still takes it."],
+        ["Crustle", "Crustle is a Stage 1, so Legendary Pyroduct turns off Mysterious Rock Inn and your Pokémon ex can damage it. Keep your hand small against Eri and Xerosic's Machinations."],
+        ["Mega Lucario", "Lead with Talonflame ex. Its Fighting Resistance means Mega Brave needs two Premium Power Pros to take it. Mega Kangaskhan ex and Iron Thorns ex are weak to Fighting."]
+      ],
       "grade": "RdyDeck grades winning Mega Rayquaza lists lower than most other top decks. Power reads Storm Emerald as a two hit plan for the biggest Pokémon early in a game, since the full 350 needs seven Energy in play, and every Pokémon in the list gives up 2 or 3 prizes, which costs it on the prize trade. Its online record since Delta Reign is close to even, so the results part of the grade sits near the middle too."
     },
     {
@@ -41,6 +52,18 @@
         ["Budew", "Itchy Pollen locks Items for a turn, for free, while you set up."],
         ["Buddy-Buddy Poffin", "Benches two Dreepy at once on the first turn, so the line is ready to evolve."],
         ["Rosa's Encouragement", "Refuels a new Dragapult ex from the discard pile when you are behind on prizes."]
+      ],
+      "tips": [
+        "Ultra Ball needs 2 other cards from your hand. If you will play Lillie's Determination after it, your hand gets shuffled away anyway, so pay with cards you want later, even a Drakloak, and get it back with Night Stretcher.",
+        "Phantom Dive's 6 damage counters set up Knock Outs more often than they take them. Drakloak has 90 HP, so put 60 on a Benched Drakloak when Munkidori's Adrena-Brain can add the last 30.",
+        "Rosa's Encouragement only works for a player with more Prize cards left. If your Knock Out would put your opponent behind while their Dragapult ex sits with no Energy, waiting a turn can leave it stranded.",
+        "In the mirror, Risky Ruins puts 20 on their Budew when they bench it, so your own Itchy Pollen finishes it and keeps them off Items for another turn. Knocking it Out with any other attack means no Itchy Pollen that turn."
+      ],
+      "vs": [
+        ["Basic Box", "Lock Items early with Budew, before Energy Switch gets going. Hitting a 210 HP Latias ex or Fezandipiti ex for 200 without the Knock Out means no Flip the Script draw for them."],
+        ["Slowking", "Kyurem's Trifrost does 110 to 3 Pokémon, enough for every Drakloak, Munkidori and Budew. Build two Dragapult ex before you lean on one, and take Mega Kangaskhan ex with Phantom Dive plus spread on later turns."],
+        ["Alakazam Dudunsparce", "Powerful Hand places 2 damage counters for each card in their hand. Unfair Stamp leaves them 2 cards and Judge leaves 4, so Stamp cuts it more when you can play it."],
+        ["Festival Lead", "Rabsca stops attacks from touching their Bench, spread included, so Knock Out Rabsca first. Drakloak's Dragon Headbutt does exactly its 70."]
       ],
       "grade": "RdyDeck grades Dragapult as tournament ready. Power counts its spread as more than the 200 printed on Phantom Dive, Drakloak's draw keeps Setup speed high without Rare Candy, and most of the list gives up a single prize. Its strong online record adds to the grade."
     },
@@ -64,6 +87,16 @@
         ["Area Zero Underdepths", "Up to 8 Benched Pokémon while you have a Tera Pokémon in play."],
         ["Glass Trumpet", "Puts discarded Basic Energy back onto two Benched Colorless Pokémon."]
       ],
+      "tips": [
+        "Area Zero Underdepths allows 8 Benched Pokémon only while you have a Tera Pokémon in play. If your last Teal Mask Ogerpon ex is Knocked Out, or the Stadium leaves play, you discard down to 5, so don't build a plan that needs all 8.",
+        "Raging Bolt ex's Bellowing Thunder does 70 for each Basic Energy you discard. Discard only what the Knock Out needs, since the rest powers your next attacker. Bloodmoon Ursaluna ex (260 HP) takes 4.",
+        "Special Red Card works once your opponent has 3 or fewer Prize cards left. Their hand goes to the bottom of the deck and they draw 3.",
+        "Chien-Pao can discard a Stadium when you bench it. If that Stadium is Area Zero Underdepths, both players drop to 5 Benched Pokémon, and you discard first."
+      ],
+      "vs": [
+        ["Dragapult", "Lillie's Clefairy ex's Fairy Zone makes Dragapult ex weak to Psychic. Full Moon Rondo counts every Benched Pokémon on both sides, so 7 Benched in all is 160, which is 320 against Dragapult ex."],
+        ["Slowking", "Trifrost can't damage Tera Pokémon on the Bench, so bench those over 2 prize Pokémon it can reach. Two Trifrosts take a 210 HP Latias ex or Fezandipiti ex."]
+      ],
       "grade": "Basic Box grades among the highest decks in RdyDeck. Power is near full because six different Pokémon in a typical list can hit for 170 or more, and its Abilities draw cards every turn. Synergy reads lower than the grade, because a toolbox spreads its cards over many single copies, but that fit check only lowers the grade when the fit is very loose."
     },
     {
@@ -84,6 +117,17 @@
         ["Ciphermaniac's Codebreaking", "Searches for any 2 cards and stacks them on top of your deck."],
         ["Boomerang Energy", "Comes back to the attacker after an attack's effect discards it, like Trifrost's."],
         ["Telepathic Psychic Energy", "Benches up to 2 Basic Psychic Pokémon when you attach it to a Psychic Pokémon."]
+      ],
+      "tips": [
+        "Use Mega Kangaskhan ex's Run Errand before you put a card on top with Academy at Night, or Run Errand draws the card you just set.",
+        "Ciphermaniac's Codebreaking puts 2 cards on top of your deck in the order you choose. After setting the top card for Seek Inspiration, don't draw again that turn.",
+        "Trifrost discards all Energy from the Pokémon that used it, and Slowking's Retreat Cost is 3. Boomerang Energy comes back after the attack, so it is the Energy to have on a Slowking copying Trifrost.",
+        "Wondrous Patch only attaches to a Benched Psychic Pokémon, so power your next Slowking before the Active one goes down."
+      ],
+      "vs": [
+        ["Dragapult", "Trifrost early, while they have Drakloaks: 110 takes three of them at once. Dragapult ex on the Bench is a Tera Pokémon, so Trifrost can't damage it there."],
+        ["Festival Lead", "Rabsca stops attacks from damaging their Bench, so Trifrost only hits the Active while it is in play. Take Rabsca out first."],
+        ["Basic Box", "Trifrost can't damage their Benched Tera Pokémon. Aim it at Latias ex, Fezandipiti ex and Meowth ex: two Trifrosts take a 210 HP Pokémon."]
       ],
       "grade": "RdyDeck reads the Kyurem copy and counts Slowking as hitting three Pokémon at once. Its main caution for most Slowking lists is that they run no Boss's Orders or Prime Catcher, so the deck can only Knock Out what your opponent puts in the Active Spot, which Trifrost's Bench damage partly makes up for."
     },
@@ -126,6 +170,19 @@
         ["Forest of Vitality", "Lets Grass Pokémon evolve the turn they are played, after your first turn."],
         ["Bug Catching Set", "Finds Grass Pokémon and Grass Energy from the top 7 cards."],
         ["Celebi", "Traverse Time fetches up to 3 Grass Pokémon and Stadiums."]
+      ],
+      "tips": [
+        "Syrup Storm counts the Grass Energy on all your Pokémon, and with Meganium in play each Basic Grass Energy counts as 2. Five Basic Grass Energy in play is 330, enough for Dragapult ex (320) or Mega Lucario ex (340 needs six).",
+        "Meganium is the piece the deck can't lose: without Wild Growth, Syrup Storm does about half as much. Opponents aim Boss's Orders at its 160 HP, so keep a second Chikorita line going.",
+        "Forest of Vitality lets a Chikorita played this turn become Bayleef and then Meganium the same turn, but not on your first turn. Bench your Basics on turn 1 so turn 2 can finish both lines.",
+        "Briar takes one more prize only when a Tera Pokémon makes the Knock Out. Hydrapple ex isn't one, so at 2 prizes left plan for Teal Mask Ogerpon ex's Myriad Leaf Shower to take it. Briar and Boss's Orders are both Supporters, so the target has to be Active already.",
+        "Ripening Charge heals 30 from the Pokémon that gets the Energy, so attach to the damaged one when the heal keeps it out of Knock Out range."
+      ],
+      "vs": [
+        ["Dragapult", "Five Basic Grass Energy with Meganium is 330, one hit on Dragapult ex. Expect them to go after Meganium and to spread onto your Benched Basics, so keep backups for both lines."],
+        ["Dragapult Blaziken", "Blaziken ex's Smolder-sault does 200, doubled to 400 by Fire Weakness, so it takes Hydrapple ex in one hit. Smolder-sault can't be used again on their next turn, so that is the turn to bring Hydrapple ex up."],
+        ["Mega Rayquaza", "Ethan's Ho-Oh ex is a Fire Pokémon: Shining Feathers' 160 doubles to 320, enough for Teal Mask Ogerpon ex or Meganium but 10 short of Hydrapple ex. A full Syrup Storm takes Mega Rayquaza ex (280) for 3 prizes."],
+        ["Crustle", "Crustle takes no damage from Pokémon ex, so Hydrapple ex and Teal Mask Ogerpon ex can't hurt it. Tapu Bulu's Wood Hammer does 220, enough for a 150 HP Crustle, or two hits if it wears Hero's Cape."]
       ],
       "grade": "Damage is full marks for this deck. Both Stage 2 lines evolve the long way without Rare Candy, so RdyDeck scores Setup speed by your third turn, when most lists have Hydrapple ex in play with its Energy in about half of games. The Setup speed check does not count Forest of Vitality yet, so it may undersell how fast real games go."
     },
@@ -190,6 +247,18 @@
         ["N's PP Up", "Puts Basic Energy from the discard pile onto Benched N's Pokémon."],
         ["N's Castle", "Free retreat for every N's Pokémon in play."]
       ],
+      "tips": [
+        "Know the numbers for a copied Rampaging Thunder: 250, then 290 on a Poisoned Zoroark with Binding Mochi, then 330 with Black Belt's Training against a Pokémon ex.",
+        "Pecharunt ex's Subjugating Chains switches in a Benched Darkness Pokémon and Poisons it, which turns on Binding Mochi. Save it for the turn you attack.",
+        "A Zoroark that copied Rampaging Thunder can't attack during your next turn. With N's Castle in play, retreat it for free into a second Zoroark.",
+        "Trade discards a card each time, and two or three Zoroark draw 4 to 6 cards a turn. Keep count of your deck late in long games.",
+        "Bench only what the plan needs. Every extra N's Pokémon is one more target."
+      ],
+      "vs": [
+        ["Dragapult", "Knock Out Drakloak before Dragapult ex lands, since each Drakloak is part of their draw."],
+        ["Mega Rayquaza", "If they lead Iron Thorns ex, Trade and Pecharunt ex are off while it is Active. It has 230 HP, so a copied Rampaging Thunder takes it, and its Retreat Cost of 4 makes it hard for them to move."],
+        ["Crustle", "Crustle blocks damage from Pokémon ex, so Night Joker does nothing to it. N's Zekrom's own Shred does 70 and ignores effects on the Active Pokémon, so it chips Crustle."]
+      ],
       "grade": "RdyDeck counts the copied Rampaging Thunder at 290 for Power, since the full 330 needs both Black Belt's Training and Binding Mochi. Synergy reads lower than most top decks because several lines run single copies, but that only lowers the grade when the fit is very loose. Its online record is about even."
     },
     {
@@ -231,6 +300,19 @@
         ["Seaking", "Rapid Draw does 60 and draws 2, twice with Festival Lead."],
         ["Brave Bangle", "Adds 30 to each attack against an Active Pokémon ex, up to 60 a turn."],
         ["Rabsca", "Spherical Shield protects your full Bench from your opponent's attacks."]
+      ],
+      "tips": [
+        "Fill your Bench in setup and on your first turn. Risky Ruins puts 20 on every Basic benched during a turn, and Goldeen has only 50 HP.",
+        "Keep a second Pokémon with Festival Lead on the Bench, so losing your Active doesn't end your double attacks.",
+        "Festival Grounds has to stay in play. Count how many Stadium removals your opponent has used.",
+        "Gladion's Final Battle adds 80 to each attack, twice with Festival Lead. Save it for a turn it takes 2 or more prizes.",
+        "Festival Grounds keeps any Pokémon with Energy attached free of Special Conditions, so attach to your Active before Munkidori's Mind Bend can Confuse it."
+      ],
+      "vs": [
+        ["Dragapult", "Munkidori moves damage counters from their Pokémon onto yours, so damage you leave on their side comes back. Go for Knock Outs, and keep Rabsca on the Bench to stop Phantom Dive's spread."],
+        ["Slowking", "Rabsca stops Trifrost from hitting your Bench. Without it, 110 to 3 Pokémon takes Thwackeys and Goldeen together."],
+        ["N's Zoroark", "Keep Festival Grounds in play: their attacker has Energy, so it can't be Poisoned and Binding Mochi adds nothing. Zoroark has 280 HP, and a full Bench Do the Wave with Brave Bangle is 130 twice, 260, so it needs Gladion's Final Battle or damage already on it."],
+        ["Grimmsnarl Froslass", "Knock Out Froslass first. Freezing Shroud puts a damage counter on each Pokémon with an Ability every turn, and that is every Thwackey and Festival Lead Pokémon you have."]
       ],
       "grade": "Power reads close to the top decks, since two attacks a turn with Brave Bangle or Gladion's Final Battle add up fast. Synergy varies more from list to list, because the deck runs two Stage 1 lines and has to keep Festival Grounds in play. Its online record is a little above even."
     },
