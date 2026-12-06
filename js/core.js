@@ -12547,7 +12547,7 @@ async function restoreBackup() {
 // ═══════════ SCREENS ═══════════
 function showScreen(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', compare: 'screen-compare', puzzle: 'screen-puzzle' };
+  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', compare: 'screen-compare', puzzle: 'screen-puzzle', prizemap: 'screen-prizemap', calendar: 'screen-calendar', table: 'screen-table', brew: 'screen-brew' };
   document.getElementById(map[name]).classList.add('active');
   window.scrollTo(0, 0);
 }

@@ -4139,6 +4139,10 @@ document.documentElement.classList.add('rd-boot');
         <button class="home-action" onclick="openTlog()"><span class="ha-ic"><svg class="ic"><use href="#i-trophy"/></svg></span>Tournament Log</button>
         <button class="home-action" onclick="openTierList()"><span class="ha-ic"><svg class="ic"><use href="#i-grid"/></svg></span>Tier List Maker<span class="new93">New</span></button>
         <button class="home-action" onclick="openDeckCompare()"><span class="ha-ic"><svg class="ic"><use href="#i-compare"/></svg></span>Deck Compare<span class="new93">New</span></button>
+        <button class="home-action" onclick="openPrizeMap()"><span class="ha-ic"><svg class="ic"><use href="#i-target"/></svg></span>Prize Map Planner<span class="new93">New</span></button>
+        <button class="home-action" onclick="openBrewFinder()"><span class="ha-ic"><svg class="ic"><use href="#i-search"/></svg></span>Brew Finder<span class="new93">New</span></button>
+        <button class="home-action" onclick="openEventCalendar()"><span class="ha-ic"><svg class="ic"><use href="#i-calendar"/></svg></span>Event Calendar<span class="new93">New</span></button>
+        <button class="home-action" onclick="openTableTools()"><span class="ha-ic"><svg class="ic"><use href="#i-cards"/></svg></span>Table Tools<span class="new93">New</span></button>
         <button class="home-action xp94" onclick="openMetaStats()"><span class="ha-ic"><svg class="ic"><use href="#i-chart"/></svg></span>Meta Stats</button>
         <button class="home-action" onclick="shareApp()"><span class="ha-ic"><svg class="ic"><use href="#i-share"/></svg></span>Share the App</button>
         <button class="home-action" onclick="openHelpSheet()"><span class="ha-ic"><svg class="ic"><use href="#i-help"/></svg></span>Help and Feedback</button>
@@ -4156,12 +4160,16 @@ document.documentElement.classList.add('rd-boot');
         <a class="home-action" href="/prize-trainer.html">Prize Trainer</a>
         <a class="home-action" href="/goldfish.html">Goldfish Guide</a>
         <a class="home-action" href="/opening-odds.html">Opening Odds</a>
+        <button type="button" class="home-action" onclick="openPrizeMap()">Prize Map Planner</button>
+        <button type="button" class="home-action" onclick="openTableTools()">Table Tools</button>
       </div>
       <h2 class="section-title">Learn</h2>
       <div class="home-actions">
         <a class="home-action" href="/meta-decks.html">Deck Guides</a>
         <button type="button" class="home-action xp94" onclick="openMetaStats()">Meta Stats</button>
         <button type="button" class="home-action" onclick="openDeckCompare()">Deck Compare</button>
+        <button type="button" class="home-action" onclick="openBrewFinder()">Brew Finder</button>
+        <button type="button" class="home-action" onclick="openEventCalendar()">Event Calendar</button>
         <a class="home-action" href="/cards/">Card Guides</a>
         <a class="home-action" href="/how-grading-works.html">How Grading Works</a>
         <a class="home-action" href="/rotation.html">Rotation Checker</a>
@@ -4424,6 +4432,48 @@ document.documentElement.classList.add('rd-boot');
     </div>
   </div>
   <div class="scrollable" id="compare-body"></div>
+</div>
+
+<!-- 3.7.4: gap map screens (js/v96-*.js) -->
+<div id="screen-prizemap" class="screen">
+  <div class="ws-header">
+    <button class="icon-btn" onclick="showScreen('home');renderHome()" aria-label="Back to decks" title="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+    <div class="bar-titles">
+      <div class="bar-eyebrow">Your Deck vs a Top Deck</div>
+      <div class="ws-title" id="prizemap-title">Prize Map Planner</div>
+    </div>
+  </div>
+  <div class="scrollable" id="prizemap-body"></div>
+</div>
+<div id="screen-calendar" class="screen">
+  <div class="ws-header">
+    <button class="icon-btn" onclick="showScreen('home');renderHome()" aria-label="Back to decks" title="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+    <div class="bar-titles">
+      <div class="bar-eyebrow">Sets and Events</div>
+      <div class="ws-title" id="calendar-title">Event Calendar</div>
+    </div>
+  </div>
+  <div class="scrollable" id="calendar-body"></div>
+</div>
+<div id="screen-table" class="screen">
+  <div class="ws-header">
+    <button class="icon-btn" onclick="showScreen('home');renderHome()" aria-label="Back to decks" title="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+    <div class="bar-titles">
+      <div class="bar-eyebrow">Paper Games</div>
+      <div class="ws-title" id="table-title">Table Tools</div>
+    </div>
+  </div>
+  <div class="scrollable" id="table-body"></div>
+</div>
+<div id="screen-brew" class="screen">
+  <div class="ws-header">
+    <button class="icon-btn" onclick="showScreen('home');renderHome()" aria-label="Back to decks" title="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+    <div class="bar-titles">
+      <div class="bar-eyebrow">Card Search</div>
+      <div class="ws-title" id="brew-title">Brew Finder</div>
+    </div>
+  </div>
+  <div class="scrollable" id="brew-body"></div>
 </div>
 
 <div id="screen-puzzle" class="screen">
@@ -4811,7 +4861,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="/js/report-errors.js?v=8883917e"></script>
 <script id="tcg-enrich-inline" src="/js/tcg-enrich.js?v=306ba4b0"></script>
 
-<script src="/js/core.js?v=644eafe9"></script>
+<script src="/js/core.js?v=735858ed"></script>
 
 <!-- SHARE MODAL -->
 <div class="modal-overlay" id="share-modal-overlay">
@@ -4952,6 +5002,12 @@ document.documentElement.classList.add('rd-boot');
 <script src="/js/v93-results-tiers.js?v=55c854c1"></script>
 <script src="/js/v94-meta-stats.js?v=ac32a25b"></script>
 <script src="/js/v95-deck-compare.js?v=4477c0f2"></script>
+<script src="/js/v96-prize-map.js?v=184e1363"></script>
+<script src="/js/v96-brew-finder.js?v=0f2ae18f"></script>
+<script src="/js/v96-calendar.js?v=8abb1b19"></script>
+<script src="/js/v96-table-tools.js?v=43bf9093"></script>
+<script src="/js/v96-event-review.js?v=8ea2b947"></script>
+<script src="/js/v96-buy-list.js?v=e9b1048b"></script>
 <script src="/js/edit-rows.js?v=08667a8c"></script>
 <script src="/js/i18n.js?v=5b9314a1"></script>
 <!-- 3.0.2: more languages, downloaded only when picked (js/i18n.js loads them). -->
