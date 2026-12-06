@@ -45,6 +45,7 @@ PrizeTrainer/
   tests/grade-cards.json.gz            the card data it reads, saved so every run reads the same cards
   tests/grade-baseline.json            the grades each list should get
   tests/card-details-check.mjs         taps cards on the Cards tab: full text, rules, five languages, grade unchanged
+  tests/table-brew-check.mjs           Table Tools and Brew Finder: coin, damage, Special Conditions and Checkup, Prize cards, card search, Works With
   tests/creator-kit-check.mjs          the Creator kit and its OBS card (?overlay=1): same grade, no ads, nothing saved
   tests/ads-where-check.mjs            ads for US visitors only: the Worker's /api/where, and no ad code, spot or age question elsewhere
   tests/anon-counts-check.mjs          anonymous usage counts: only listed fields, rdydeck.com only, online only, the Worker's checks and daily totals

@@ -17,6 +17,11 @@
 // Every card in the meta lists (meta-cards.json) is then checked against the result, and any card
 // still missing is printed as a warning and kept in the file's "missing" list.
 //
+// 3.7.4 (Brew Finder): each Pokemon also carries its Retreat Cost (rc) and Weakness type (wk), and the
+// card text (Abilities, attacks, Trainer and Energy text, Rule Box lines that say more than the usual
+// reminders) goes to a separate file, cards-text.json, keyed by the set and number cards.json shows, so the
+// builder keeps loading the small file and only Brew Finder reads the text.
+//
 // Safety: a run that reads fewer cards than last week's file by more than a tenth keeps last
 // week's file, and the file is only written when something changed.
 //
@@ -24,6 +29,7 @@
 //   PT_PTCG_DIR=dir reads <dir>/sets/en.json and <dir>/cards/en/<id>.json from disk instead.
 //   PT_TCGDEX_DIR=dir reads the promo files from a local copy of the TCGdex cards database.
 //   PT_META=file sets the meta lists to check against (default meta-cards.json beside cards.json).
+//   PT_TEXT_OUT=file sets where the card text goes (default cards-text.json beside cards.json).
 import { readFile, writeFile } from 'node:fs/promises';
 
 const OUT = process.argv[2] || 'cards.json';
@@ -91,6 +97,17 @@ function playKey(c, sup) {
     (c.weaknesses || []).map(w => flat(w.type) + flat(w.value)).join(','), (c.resistances || []).map(w => flat(w.type) + flat(w.value)).join(','),
     String((c.retreatCost || []).length), (c.rules || []).map(flat).filter(r => r && !REMIND.test(r)).join('|')].join('#');
 }
+// 3.7.4: the card text Brew Finder searches. A: Ability [kind, name, text]; K: attack [kind, name, text, cost
+// letters, damage]; R: Trainer, Energy and Rule Box text [kind, '', text]. The reminders every card of a kind
+// prints (the Supporter, Item, Stadium, Tool, ex and ACE SPEC rules) are left out: they would match every card.
+const RULE_REMIND = /^(pokemonexrule|whenyourpokemonexisknockedout|megaevolutionexrule|youmayplayonly1supporter|youmayplayanynumberofitem|youmayattachanynumberofpokemontools|youmayplayonly1stadium|(acespec)?youcanthavemorethan1acespec)/;
+function textLines(c) {
+  const t = [];
+  for (const a of c.abilities || []) if (a && a.name) t.push(['A', clean(a.name, 40), clean(a.text, 700)]);
+  for (const a of c.attacks || []) if (a && a.name) t.push(['K', clean(a.name, 40), clean(a.text, 700), (a.cost || []).map(x => TYPE[x] || '').join(''), clean(a.damage, 8)]);
+  for (const r of c.rules || []) { const x = clean(r, 900); if (x && !RULE_REMIND.test(flat(x))) t.push(['R', '', x]); }
+  return t;
+}
 let read = 0;
 const PROMO = new Set(['SVP', 'MEP']);
 const maxNum = {};   // highest number read per set code, so the TCGdex pass starts after it
@@ -127,6 +144,9 @@ function addCard(c, s, code) {
       e.ty = (c.types || []).map(t => TYPE[t] || '').join('');
       e.hp = parseInt(c.hp, 10) || 0;
       if (c.evolvesFrom) e.ef = clean(c.evolvesFrom, 60);
+      e.rc = (c.retreatCost || []).length;   // 3.7.4: no Retreat Cost listed is a free retreat
+      const wk = (c.weaknesses || []).map(w => TYPE[w.type] || '').join('');
+      if (wk) e.wk = wk;
       // The main attack: the one that costs the most Energy, then the one that asks for the most
       // typed Energy, then the one with the most printed damage, then the later one. Its name and the Energy types its cost asks for, Colorless left
       // out, so the builder can check the list's Energy. Reading only the last attack missed a main
@@ -152,7 +172,7 @@ function addCard(c, s, code) {
       if (basicE) e.be = 1;
       else if (subs.includes('ACE SPEC')) e.ace = 1;
     }
-    groups.set(key, { e, prints: [print] });
+    groups.set(key, { e, prints: [print], t: textLines(c) });
   }
 }
 for (const s of wanted) {
@@ -253,11 +273,13 @@ for (const p of TPROMO) {
 }
 
 const out = [];
-for (const { e, prints } of groups.values()) {
+const texts = new Map();   // 3.7.4: "set number" -> card text lines
+for (const { e, prints, t } of groups.values()) {
   // The print to show: not a promo if there is another, the plainest rarity, then the newest set.
   prints.sort((a, b) => (a.promo - b.promo) || (a.rar - b.rar) || (b.date > a.date ? 1 : b.date < a.date ? -1 : 0) || (parseInt(a.num, 10) - parseInt(b.num, 10)));
   e.s = prints[0].set; e.no = prints[0].num;
   if (prints.length > 1) e.pr = prints.length;
+  if (t && t.length) texts.set(e.s + ' ' + e.no, t);
   out.push(e);
 }
 out.sort((a, b) => a.n.localeCompare(b.n) || (a.s + a.no).localeCompare(b.s + b.no));
@@ -291,7 +313,7 @@ const file = {
   schema: 1,
   asOf: new Date().toISOString().slice(0, 10),
   firstLegal: first,
-  note: 'Standard legal cards for the RdyDeck deck builder, one per card (reprints count once), built weekly by build-cards.mjs from pokemon-tcg-data, with SVP and MEP promos from TCGdex. Keys: n name, s set, no number, k P/T/E, st stage, ty types, hp, ef evolves from, need Energy types the main attack (most Energy, then most typed Energy, then most damage) asks for, na that attack, w Ability and attack names, tk Trainer kind (I Item, S Supporter, D Stadium, O Tool), ace ACE SPEC, be Basic Energy, pr prints.',
+  note: 'Standard legal cards for the RdyDeck deck builder, one per card (reprints count once), built weekly by build-cards.mjs from pokemon-tcg-data, with SVP and MEP promos from TCGdex. Keys: n name, s set, no number, k P/T/E, st stage, ty types, hp, ef evolves from, rc Retreat Cost (Energy count), wk Weakness type, need Energy types the main attack (most Energy, then most typed Energy, then most damage) asks for, na that attack, w Ability and attack names, tk Trainer kind (I Item, S Supporter, D Stadium, O Tool), ace ACE SPEC, be Basic Energy, pr prints.',
   cards: out,
 };
 if (missing.length) file.missing = missing;
@@ -325,6 +347,19 @@ if (missing.length) file.missing = missing;
     if (pold && JSON.stringify({ ...pold, asOf: null }) === JSON.stringify({ ...pf, asOf: null })) console.log(`prints.json: ${rows.length} rows, nothing changed.`);
     else { await writeFile(POUT, JSON.stringify(pf).replace(/\},\{/g, '},\n{') + '\n'); console.log(`prints.json: ${rows.length} rows.`); }
   }
+}
+// 3.7.4: cards-text.json, for Brew Finder. Only written when the text changed.
+{
+  const TOUT = process.env.PT_TEXT_OUT || OUT.replace(/cards\.json$/, 'cards-text.json');
+  const cards = {};
+  for (const e of out) { const t = texts.get(e.s + ' ' + e.no); if (t) cards[e.s + ' ' + e.no] = t; }
+  const tf = { schema: 1, asOf: new Date().toISOString().slice(0, 10), firstLegal: first,
+    note: 'Card text for RdyDeck\'s Brew Finder, built weekly by build-cards.mjs with cards.json, keyed by the set and number cards.json shows. Each line: A Ability [A, name, text]; K attack [K, name, text, cost letters, damage]; R Trainer, Energy or Rule Box text [R, \'\', text]. The reminders every card of a kind prints are left out.',
+    cards };
+  let told = null;
+  try { told = JSON.parse(await readFile(TOUT, 'utf8')); } catch (_) {}
+  if (told && JSON.stringify({ ...told, asOf: null }) === JSON.stringify({ ...tf, asOf: null })) console.log(`cards-text.json: ${Object.keys(cards).length} cards, nothing changed.`);
+  else { await writeFile(TOUT, JSON.stringify(tf).replace(/\],"(?=[A-Z0-9]+ [A-Za-z0-9]+":)/g, '],\n"') + '\n'); console.log(`cards-text.json: ${Object.keys(cards).length} cards.`); }
 }
 const same = old && JSON.stringify({ ...old, asOf: null }) === JSON.stringify({ ...file, asOf: null });
 if (same) { console.log(`cards.json: ${out.length} cards, nothing changed.`); process.exit(0); }
