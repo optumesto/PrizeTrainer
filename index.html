@@ -2948,6 +2948,55 @@
 .mv41-t { margin: 0 0 4px; font-weight: 700; }
 .mv41-p { margin: 0 0 10px; }
 .mv41-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+/* 3.7.4: Prize Map Planner (js/v96-prize-map.js) */
+.pm96 { max-width:60rem; }
+.pm96 .o-sub { display:block; margin-top:0.15rem; font-size:var(--fs-xs); font-weight:400; color:var(--text-3); line-height:1.35; }
+.pm96 .o-sub b { color:var(--text-2); font-weight:600; }
+.pm96-bigs { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin:0 0 0.7rem; }
+.pm96-big { display:flex; flex-direction:column; align-items:flex-start; padding:0.75rem 0.9rem; border:1px solid var(--line); border-top:3px solid var(--cp-c); border-radius:var(--r); background:var(--surface); }
+.pm96-n { font-family:var(--display); font-size:2.4rem; line-height:1.05; color:var(--cp-c); font-variant-numeric:tabular-nums; }
+.pm96-n.pm96-na { font-size:1.5rem; color:var(--text-3); }
+.pm96-u { font-size:var(--fs-sm); color:var(--text-2); }
+.pm96-two, .pm96-one { display:grid; grid-template-columns:1fr; gap:0.9rem; }
+@media (min-width:760px) { .pm96-two { grid-template-columns:1fr 1fr; } }
+.pm96-col { min-width:0; }
+.pm96-h4 { margin:0 0 0.45rem; font-size:var(--fs-xs); font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--cp-c); }
+.pm96-cheap { display:flex; flex-direction:column; gap:0.1rem; margin:0 0 0.55rem; padding:0.6rem 0.75rem; border:1px solid var(--line); border-left:3px solid var(--cp-c); border-radius:var(--r); background:var(--surface); }
+.pm96-ck { font-size:var(--fs-xs); font-weight:700; color:var(--text-3); }
+.pm96-ct { font-size:var(--fs-sm); color:var(--text-2); overflow-wrap:anywhere; }
+.pm96-ct b, .pm96-atk { color:var(--text); font-weight:600; }
+.pm96-cn { font-size:var(--fs-sm); color:var(--text-2); }
+.pm96-cn b { color:var(--cp-c); font-size:var(--fs-md); }
+.pm96-sep { color:var(--text-3); margin:0 0.15rem; }
+.pm96-t { font-size:var(--fs-sm); }
+.pm96-t th, .pm96-t td { padding:0.5rem 0.55rem; vertical-align:top; }
+.pm96-t td:not(:first-child), .pm96-t th:not(:first-child) { text-align:right; white-space:nowrap; width:3rem; }
+.pm96-t td.pm96-l, .pm96-t th:nth-child(2):not(:last-child) { text-align:left; white-space:normal; width:auto; }
+.pm96-t .pm96-atk { font-weight:500; color:var(--text-2); }
+.pm96-t td.pm96-l .pm96-atk { color:var(--text); }
+.pm96-x { display:inline-block; min-width:1.2rem; font-weight:700; color:var(--text-3); font-variant-numeric:tabular-nums; }
+.pm96-tot td { font-weight:700; color:var(--cp-c); border-top:1px solid var(--line-2); }
+.pm96-tag, .pm96-v { display:inline-block; padding:0 0.35rem; border:1px solid var(--line-2); border-radius:999px; font-size:0.7rem; line-height:1.4; color:var(--text-2); }
+.pm96-v { border-style:dashed; color:var(--text-3); }
+.pm96-none, .pm96-no, .pm96-free { color:var(--text-3); font-size:var(--fs-xs); }
+.pm96-wr { display:inline-flex; align-items:center; gap:0.25rem; }
+.pm96-set { font-size:var(--fs-xs); color:var(--text-3); font-weight:400; }
+.pm96-ar { display:flex; align-items:center; gap:0.4rem; margin-top:0.25rem; font-size:var(--fs-xs); font-weight:400; color:var(--text-2); }
+.pm96-an { overflow-wrap:anywhere; }
+.pm96-d { margin-left:auto; padding-left:0.4rem; white-space:nowrap; }
+.pm96-d b { color:var(--text); }
+.pm96-mons td:nth-child(2) { font-weight:600; }
+.pm96-g .gr94-c0 .o-sub { font-weight:400; }
+.pm96-g td { min-width:2.1rem; height:2.1rem; font-weight:700; }
+.pm96-g td.pm96-k1 { background:color-mix(in srgb, var(--success) 36%, transparent); }
+.pm96-g td.pm96-k2 { background:color-mix(in srgb, var(--success) 14%, transparent); }
+.pm96-gh { margin:0.3rem 0 0.45rem; font-size:var(--fs-xs); font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-3); }
+.pm96-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.35rem; margin:0 0 0.9rem; }
+@media (min-width:520px) { .pm96-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+.pm96-tile { min-height:44px; padding:0.5rem 0.6rem; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); color:var(--text); font:inherit; font-size:var(--fs-sm); font-weight:600; text-align:left; line-height:1.25; overflow-wrap:anywhere; cursor:pointer; }
+.pm96-tile:hover { border-color:var(--accent); }
+.pm96-way { margin:0.75rem 0 0; }
+@media (max-width:420px) { .pm96-t th, .pm96-t td { padding:0.45rem 0.4rem; } .pm96-n { font-size:2rem; } }
 </style>
 <script>
 // v43: Google Play mode. The Play app opens https://rdydeck.com/?src=play.
@@ -5075,7 +5124,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/v93-results-tiers.js?v=55c854c1"></script>
 <script src="js/v94-meta-stats.js?v=ac32a25b"></script>
 <script src="js/v95-deck-compare.js?v=4477c0f2"></script>
-<script src="js/v96-prize-map.js?v=184e1363"></script>
+<script src="js/v96-prize-map.js?v=bdea6e90"></script>
 <script src="js/v96-brew-finder.js?v=0f2ae18f"></script>
 <script src="js/v96-calendar.js?v=8abb1b19"></script>
 <script src="js/v96-table-tools.js?v=43bf9093"></script>
