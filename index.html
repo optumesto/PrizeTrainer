@@ -2997,6 +2997,37 @@
 .pm96-tile:hover { border-color:var(--accent); }
 .pm96-way { margin:0.75rem 0 0; }
 @media (max-width:420px) { .pm96-t th, .pm96-t td { padding:0.45rem 0.4rem; } .pm96-n { font-size:2rem; } }
+/* 3.7.4: Event Calendar (js/v96-calendar.js) */
+.ca96 .ca96-tabs { width:max-content; margin:0 0 1rem; }
+.ca96-m { margin:0 0 1.25rem; }
+.ca96-mh { margin:0 0 0.35rem; font-family:var(--display); font-size:var(--fs-sm); font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-2); }
+.ca96-list { list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:var(--r); background:var(--surface); overflow:hidden; }
+.ca96-row { display:flex; align-items:center; gap:0.75rem; padding:0.6rem 0.8rem; border-top:1px solid var(--line); min-height:56px; }
+.ca96-row:first-child { border-top:0; }
+.ca96-d { flex:none; width:2.6rem; display:flex; flex-direction:column; align-items:center; line-height:1.1; padding:0.3rem 0; border-radius:var(--r-sm); background:var(--surface-2); }
+.ca96-d b { font-family:var(--display); font-size:1.2rem; font-weight:700; color:var(--text); font-variant-numeric:tabular-nums; }
+.ca96-d span { font-size:var(--fs-xs); color:var(--text-3); }
+.ca96-dq { justify-content:center; min-height:2.6rem; color:var(--text-3); }
+.ca96-dq .ic { width:18px; height:18px; }
+.ca96-event .ca96-d { box-shadow:inset 3px 0 0 var(--accent); }
+.ca96-set .ca96-d, .ca96-legal .ca96-d, .ca96-rotation .ca96-d { box-shadow:inset 3px 0 0 var(--info); }
+.ca96-tx { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; }
+.ca96-nm { font-size:var(--fs-md); font-weight:600; line-height:1.25; overflow-wrap:anywhere; }
+.ca96-sub { font-size:var(--fs-xs); line-height:1.35; margin-top:0.15rem; color:var(--text-2); }
+.ca96-k { font-weight:700; color:var(--text); }
+.ca96-dot { color:var(--text-3); }
+.ca96-end { flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:0.3rem; }
+.ca96-pill { padding:0.15rem 0.55rem; border:1px solid var(--line-2); border-radius:999px; font-size:var(--fs-xs); font-weight:700; color:var(--text-2); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.ca96-pill.ca96-soon { border-color:var(--accent-line); color:var(--accent); }
+.ca96-pill.ca96-now { border-color:var(--accent); background:var(--accent); color:var(--accent-ink); }
+.ca96-pill.ca96-tba { color:var(--text-3); font-weight:600; }
+.ca96-src { font-size:var(--fs-xs); color:var(--text-3); text-underline-offset:2px; }
+.ca96-src:hover { color:var(--text-2); }
+.ca96-old { opacity:0.7; }
+.ca96-past { margin:0 0 1rem; }
+.ca96-past summary { cursor:pointer; min-height:44px; display:flex; align-items:center; gap:0.4rem; font-weight:700; color:var(--text-2); }
+.ca96-n { font-weight:600; color:var(--text-3); font-variant-numeric:tabular-nums; }
+@media (max-width:420px) { .ca96-row { gap:0.55rem; padding:0.55rem 0.65rem; } .ca96-pill { padding:0.1rem 0.45rem; } }
 </style>
 <script>
 // v43: Google Play mode. The Play app opens https://rdydeck.com/?src=play.
@@ -5126,7 +5157,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/v95-deck-compare.js?v=4477c0f2"></script>
 <script src="js/v96-prize-map.js?v=bdea6e90"></script>
 <script src="js/v96-brew-finder.js?v=0f2ae18f"></script>
-<script src="js/v96-calendar.js?v=8abb1b19"></script>
+<script src="js/v96-calendar.js?v=daf100c5"></script>
 <script src="js/v96-table-tools.js?v=43bf9093"></script>
 <script src="js/v96-event-review.js?v=8ea2b947"></script>
 <script src="js/v96-buy-list.js?v=e9b1048b"></script>

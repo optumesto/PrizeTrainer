@@ -531,6 +531,23 @@ ${list.map(d => `  <li><a href="opponent/play.html?drill=${esc(d.id)}">${esc(d.t
 
 `;
 }
+// 3.7.4 (Mason's Lines Library ask): Watch Real Games, top cut games of the current Standard format on the Play
+// Pokémon YouTube channel, from deck-guides.json (watch on a guide, watchLists by slug for a list page). Links only, no
+// embeds. Each opponent deck is the one Limitless TCG lists for that player at that event.
+const WATCH_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function watchHtml(g) {
+  const list = g.watch || (guides.watchLists || {})[g.slug] || [];
+  const ok = list.filter(v => /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}(&t=\d+s)?$/.test(v.url || '') && v.opp && v.event && /^\d{4}-\d\d-\d\d$/.test(v.date || ''));
+  if (!ok.length) return '';
+  const when = d => `${WATCH_MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+  return `<h2>Watch Real Games</h2>
+<p>${esc(g.title)} in top cut games on YouTube. Each deck is the one <a href="https://limitlesstcg.com/tournaments">Limitless TCG</a> lists for that player at that event.</p>
+<ul>
+${ok.map(v => `  <li><a href="${esc(v.url)}" rel="noopener">${esc(v.round)} vs ${esc(v.opp)}</a>: ${esc(v.players.join(' vs '))}, ${esc(v.event)}, ${when(v.date)}. Video by ${esc(v.channel)}.</li>`).join('\n')}
+</ul>
+
+`;
+}
 function vsHtml(g) {
   if (!g.vs || !g.vs.length) return '';
   const link = n => {
@@ -602,7 +619,7 @@ ${coreTables(c)}
 <p>How ${esc(g.title)} has done against the most played decks in Limitless ${MU_WHERE} since ${day(mu.since)}, as of ${day(mu.asOf)}. Mirror matches are left out. Results with fewer than 20 games are grayed out, since they can swing a lot either way.</p>
 ${matchupTable(g, s)}
 <p class="note">These are results for decks like this one, not one exact list.</p>
-${vsHtml(g)}${trendHtmlDeck(g, c)}${copyHtmlDeck(g, c)}
+${vsHtml(g)}${watchHtml(g)}${trendHtmlDeck(g, c)}${copyHtmlDeck(g, c)}
 <h2>How RdyDeck Grades It</h2>
 ${s.grade ? `<p>${s.grade.n === 1 ? `RdyDeck grades the one ${esc(g.title)} list in its test set, a top 16 finish${s.gradeDates ? ` on ${day(s.gradeDates[0])}` : ''}, at ${r1(s.grade.g)} out of 10. Its Synergy is ${r1(s.grade.s)} and its Power is ${r1(s.grade.p)}.` : `RdyDeck grades the ${s.grade.n} ${esc(g.title)} lists in its test set, all top 16 finishes${s.gradeDates ? ` from ${day(s.gradeDates[0])} to ${day(s.gradeDates[1])}` : ''}, at ${r1(s.grade.g)} out of 10 (the middle value). Their middle Synergy is ${r1(s.grade.s)} and their middle Power is ${r1(s.grade.p)}.`} The grade is not simply Synergy times Power, since it also counts the deck's online results and lowers the grade for how tightly a list fits only when the fit is loose.</p>\n` : ''}<p>${esc(g.grade)}</p>
 <p>Your own list will grade differently, since the grade reads every card you run. <a href="how-grading-works.html">How Grading Works</a> explains each part.</p>
@@ -676,7 +693,7 @@ ${coreTables(c)}
 <p>How ${esc(g.title)} has done against the most played decks in Limitless ${MU_WHERE} since ${day(mu.since)}, as of ${day(mu.asOf)}. Mirror matches are left out. Results with fewer than 20 games are grayed out, since they can swing a lot either way.</p>
 ${matchupTable(g, s)}
 <p class="note">These are results for decks like this one, not one exact list.</p>
-${vsHtml(g)}${trendHtmlDeck(g, c)}${copyHtmlDeck(g, c)}
+${vsHtml(g)}${watchHtml(g)}${trendHtmlDeck(g, c)}${copyHtmlDeck(g, c)}
 <h2>Grade Your Own List</h2>
 <p>Paste your ${esc(g.title)} list into RdyDeck and it reads every card, grades the list out of 10 and shows what to fix first. On the Grade tab, Core and Flex shows which of your cards match these top lists and which are your own picks. <a href="how-grading-works.html">How Grading Works</a> explains each part.</p>
 <div class="cta-row"><a class="cta" href="deck-grader.html">Grade Your List</a></div>
