@@ -4312,6 +4312,29 @@ document.documentElement.classList.add('rd-boot');
     body.ek96-printing #ek96-print .ek96-paper { min-width:0; padding:0; border-radius:0; font-size:11pt; }
     @page { size:auto; margin:12mm; }
   }
+  /* 3.7.4: Tournament Basics (js/v96-basics.js) */
+  .tb96-wrap { max-width:44rem; padding-bottom:2rem; }
+  .tb96-note { font-size:var(--fs-sm); color:var(--text-2); line-height:1.5; margin:0 0 0.9rem; }
+  .tb96-card { border:1px solid var(--line); border-radius:var(--r); background:var(--surface); margin-bottom:0.6rem; overflow:hidden; }
+  .tb96-card > summary { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.85rem 1rem; min-height:48px; cursor:pointer; list-style:none; font-weight:700; font-size:var(--fs-md); color:var(--text); }
+  .tb96-card > summary::-webkit-details-marker { display:none; }
+  .tb96-chev { width:18px; height:18px; color:var(--text-3); transition:transform 0.15s; flex:none; }
+  .tb96-card[open] > summary .tb96-chev { transform:rotate(90deg); }
+  .tb96-card[open] > summary { border-bottom:1px solid var(--line); }
+  .tb96-in { padding:0.75rem 1rem 0.85rem; }
+  .tb96-rows { list-style:none; margin:0; padding:0; display:grid; gap:0.55rem; }
+  .tb96-rows li { font-size:var(--fs-sm); color:var(--text); line-height:1.5; padding-left:0.85rem; position:relative; }
+  .tb96-rows li::before { content:''; position:absolute; left:0; top:0.6em; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+  .tb96-ev { display:grid; gap:0.1rem; }
+  .tb96-ev b { font-weight:700; }
+  .tb96-ev span { color:var(--text-2); }
+  .tb96-names { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 0.7rem; }
+  .tb96-names span { padding:0.25rem 0.65rem; border-radius:999px; border:1px solid var(--accent-line); background:var(--accent-soft); font-size:var(--fs-sm); font-weight:600; color:var(--text); }
+  .tb96-go { margin-top:0.8rem; display:grid; gap:0.5rem; justify-items:start; }
+  .tb96-go p { margin:0; font-size:var(--fs-sm); color:var(--text-2); line-height:1.5; }
+  .tb96-src { display:flex; flex-wrap:wrap; gap:0.25rem 0.75rem; margin-top:0.8rem; padding-top:0.6rem; border-top:1px dashed var(--line); font-size:var(--fs-xs); color:var(--text-3); line-height:1.5; }
+  .tb96-src a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+  .tb96-more { display:flex; flex-wrap:wrap; gap:0.5rem; margin:1rem 0 0.4rem; }
 </style>
 </head>
 <body>
@@ -4447,6 +4470,7 @@ document.documentElement.classList.add('rd-boot');
         <button class="home-action" onclick="openEventCalendar()"><span class="ha-ic"><svg class="ic"><use href="#i-calendar"/></svg></span>Event Calendar<span class="new93">New</span></button>
         <button class="home-action" onclick="openTableTools()"><span class="ha-ic"><svg class="ic"><use href="#i-cards"/></svg></span>Table Tools<span class="new93">New</span></button>
         <button class="home-action" onclick="openEventKit()"><span class="ha-ic"><svg class="ic"><use href="#i-kit"/></svg></span>Event Day Kit<span class="new93">New</span></button>
+        <button class="home-action" onclick="openTournamentBasics()"><span class="ha-ic"><svg class="ic"><use href="#i-note"/></svg></span>Tournament Basics<span class="new93">New</span></button>
         <button class="home-action xp94" onclick="openMetaStats()"><span class="ha-ic"><svg class="ic"><use href="#i-chart"/></svg></span>Meta Stats</button>
         <button class="home-action" onclick="shareApp()"><span class="ha-ic"><svg class="ic"><use href="#i-share"/></svg></span>Share the App</button>
         <button class="home-action" onclick="openHelpSheet()"><span class="ha-ic"><svg class="ic"><use href="#i-help"/></svg></span>Help and Feedback</button>
@@ -4475,6 +4499,7 @@ document.documentElement.classList.add('rd-boot');
         <button type="button" class="home-action" onclick="openDeckCompare()">Deck Compare</button>
         <button type="button" class="home-action" onclick="openBrewFinder()">Brew Finder</button>
         <button type="button" class="home-action" onclick="openEventCalendar()">Event Calendar</button>
+        <button type="button" class="home-action" onclick="openTournamentBasics()">Tournament Basics</button>
         <a class="home-action" href="/cards/">Card Guides</a>
         <a class="home-action" href="/how-grading-works.html">How Grading Works</a>
         <a class="home-action" href="/rotation.html">Rotation Checker</a>
@@ -4789,6 +4814,17 @@ document.documentElement.classList.add('rd-boot');
     </div>
   </div>
   <div class="scrollable" id="brew-body"></div>
+</div>
+<!-- 3.7.4: Tournament Basics (js/v96-basics.js) -->
+<div id="screen-basics" class="screen">
+  <div class="ws-header">
+    <button class="icon-btn" onclick="showScreen('home');renderHome()" aria-label="Back to decks" title="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+    <div class="bar-titles">
+      <div class="bar-eyebrow">Your First Event</div>
+      <div class="ws-title" id="basics-title">Tournament Basics</div>
+    </div>
+  </div>
+  <div class="scrollable" id="basics-body"></div>
 </div>
 
 <div id="screen-puzzle" class="screen">
@@ -5176,7 +5212,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="/js/report-errors.js?v=8883917e"></script>
 <script id="tcg-enrich-inline" src="/js/tcg-enrich.js?v=306ba4b0"></script>
 
-<script src="/js/core.js?v=7aa54d1c"></script>
+<script src="/js/core.js?v=8c91de88"></script>
 
 <!-- SHARE MODAL -->
 <div class="modal-overlay" id="share-modal-overlay">
@@ -5323,6 +5359,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="/js/v96-table-tools.js?v=69f5c7e5"></script>
 <script src="/js/v96-event-review.js?v=42fc85ea"></script>
 <script src="/js/v96-buy-list.js?v=b4b904e2"></script>
+<script src="/js/v96-basics.js?v=ecbdd827"></script>
 <script src="/js/v96-event-kit.js?v=c151ac41"></script>
 <script src="/js/edit-rows.js?v=08667a8c"></script>
 <script src="/js/v96-tech-finder.js?v=52d25b01"></script>
