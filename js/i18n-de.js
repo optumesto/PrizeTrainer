@@ -3420,7 +3420,8 @@ Object.assign(I18N_MORE.de.scoped, {
   "Compare This List": "Diese Liste vergleichen",
   "No cards found in that list.": "In dieser Liste wurden keine Karten gefunden.",
   "Deck Compare for Any Two Decks": "Deck-Vergleich für zwei beliebige Decks",
-  "Compare Button on Top Lists": "Vergleichen-Knopf bei Top-Listen"
+  "Compare Button on Top Lists": "Vergleichen-Knopf bei Top-Listen",
+  "Playing Tips and Matchup Notes in Deck Guides": "Spieltipps und Matchup-Notizen in den Deck-Guides"
 };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

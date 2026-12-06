@@ -7779,7 +7779,8 @@ Object.assign(I18N_PT, {
   "Compare This List": "Comparar esta lista",
   "No cards found in that list.": "No se encontraron cartas en esa lista.",
   "Deck Compare for Any Two Decks": "Comparar barajas para dos barajas cualesquiera",
-  "Compare Button on Top Lists": "Botón Comparar en las listas top"
+  "Compare Button on Top Lists": "Botón Comparar en las listas top",
+  "Playing Tips and Matchup Notes in Deck Guides": "Consejos de juego y notas de enfrentamientos en las guías de barajas"
 });
   add(I18N_PT, {
   "Deck Compare": "Comparar decks",
@@ -7865,7 +7866,8 @@ Object.assign(I18N_PT, {
   "Compare This List": "Comparar esta lista",
   "No cards found in that list.": "Nenhuma carta encontrada nessa lista.",
   "Deck Compare for Any Two Decks": "Comparar decks para quaisquer dois decks",
-  "Compare Button on Top Lists": "Botão Comparar nas listas top"
+  "Compare Button on Top Lists": "Botão Comparar nas listas top",
+  "Playing Tips and Matchup Notes in Deck Guides": "Dicas de jogo e notas de confrontos nos guias de decks"
 });
 })();
 I18N_PAT.unshift(

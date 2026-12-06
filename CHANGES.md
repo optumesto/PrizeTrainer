@@ -1,3 +1,9 @@
+# RdyDeck 3.7.3 (build 225): Playing Tips and Matchup Notes in 7 deck guides (6 Dec 2026)
+
+- Mason, 6 Dec 2026: guides from their authors, given to him to use ("the authors of those guides on metafy gave them to me"); ideas and facts only, no wording copied. "Draft the top 6", "Add Hydrapple first", then "Push".
+- Deck guide pages (build-pages.mjs, deck-guides.json tips and vs): a Playing Tips list after the plan and Matchup Notes under the matchup table, for Dragapult, Mega Rayquaza, Basic Box, Slowking, N's Zoroark, Festival Lead and Ogerpon Meganium Hydrapple (30 tips, 24 notes). Every card claim checked against the card's own text; no Iono, no rotated cards. Other guides show neither section.
+- Also: What's New dated Dec 6, 2026 in all 6 languages, PT_VERSION v3.7.3, PT_BUILD 225, softwareVersion 3.7.3, sw.js cache v225, stamps.
+
 # RdyDeck 3.7.2 (build 224): Deck Compare for any two decks (5 Dec 2026)
 
 - Mason, 4 Dec 2026: "Lets look into doing direct deck comparisons that are not just decks that were uploaded". Held on branch deck-compare-3.7.2; Mason, 5 Dec 2026, answering whether to push it live: "Psi it" (push it). Pushed with the five defaults as reported: no ads on the screen, pasted lists kept only while the app is open, New label on the home tile, no Compare link on guide pages yet, no Typical List.

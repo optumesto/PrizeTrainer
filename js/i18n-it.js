@@ -3351,7 +3351,8 @@ Object.assign(I18N_MORE.it.scoped, {
   "Compare This List": "Confronta questa lista",
   "No cards found in that list.": "Nessuna carta trovata in questa lista.",
   "Deck Compare for Any Two Decks": "Confronta mazzi per due mazzi qualsiasi",
-  "Compare Button on Top Lists": "Pulsante Confronta nelle liste top"
+  "Compare Button on Top Lists": "Pulsante Confronta nelle liste top",
+  "Playing Tips and Matchup Notes in Deck Guides": "Consigli di gioco e note sui matchup nelle guide dei mazzi"
 };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
