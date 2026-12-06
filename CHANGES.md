@@ -1,3 +1,12 @@
+# RdyDeck 3.7.4 (build 226): Playing Tips in 9 more deck guides, How to Practice in Casual mode, Sparring drills from guide tips (6 Dec 2026)
+
+- Mason, 6 Dec 2026: "Is there anything else we earned from the data? Like sequencing, deck building, etc?", then "Do all 3". Held on branch drills-tips-374 for his yes.
+- Deck guide pages (deck-guides.json tips and vs): Playing Tips for Dragapult Blaziken, Dragapult Dusknoir, Dragapult Dudunsparce, Mega Lucario, Lopunny Dudunsparce, Talonflame Dusknoir, Crustle, Ogerpon Meganium Arboliva and Rocket's Honchkrow; Matchup Notes for Dragapult Blaziken, Mega Lucario, Lopunny Dudunsparce and Crustle; two list ideas (Kieran in Mega Rayquaza, Bug Catching Set in Festival Lead). Every card claim checked against the card's own text; ideas only, no wording copied.
+- How to Practice (js/v94-meta-stats.js hp95Sec, Casual mode only, Grade tab): five habits (Search Before You Draw, Plan the Turn Backwards, Check Your Prizes, Ahead or Behind, Test Before You Change) with buttons to Odds, Prize Game, Practice Hands and Sparring (5 Turns). All 6 languages.
+- Try It in Sparring (opponent/drills.js): 6 drills, each a preset board from a guide tip with one play that solves it, opened with opponent/play.html?drill=<id> and linked from 7 guides. One turn, no opponent turn, scored on Prize cards taken; never saved and never counted as a game, and a Sparring game in progress stays as it was. opponent/test/drills.mjs checks that each drill builds, that attacking at once falls short and that a solving line exists; opponent/test/i18n.mjs plays every drill in 5 languages.
+- Sparring fix (opponent/effects.js, puzzle/engine.js): a hit that skips Weakness (Oil Salvo) no longer treats the Active Pokémon as Benched, so a Tera Pokémon ex in the Active Spot takes the damage.
+- Also: What's New dated Dec 6, 2026 in all 6 languages, PT_VERSION v3.7.4, PT_BUILD 226, softwareVersion 3.7.4, sw.js cache v226, stamps.
+
 # RdyDeck 3.7.3 (build 225): Playing Tips and Matchup Notes in 7 deck guides (6 Dec 2026)
 
 - Mason, 6 Dec 2026: guides from their authors, given to him to use ("the authors of those guides on metafy gave them to me"); ideas and facts only, no wording copied. "Draft the top 6", "Add Hydrapple first", then "Push".

@@ -3436,7 +3436,11 @@ Object.assign(I18N_MORE.de.scoped, {
   "Play 10 to 20 games before you cut or add a card, so one bad hand doesn't decide it.": "Spiel 10 bis 20 Partien, bevor du eine Karte streichst oder hinzufügst, damit nicht eine schlechte Hand entscheidet.",
   "Open Odds": "Chancen öffnen",
   "Prize Game": "Preiskartenspiel",
-  "Practice Hands": "Hände üben"
+  "Practice Hands": "Hände üben",
+  "Playing Tips in 9 More Deck Guides": "Spieltipps in 9 weiteren Deck-Guides",
+  "How to Practice in Casual Mode": "So übst du im einfachen Modus",
+  "Sparring Drills From Deck Guide Tips": "Sparring-Übungen aus den Tipps der Deck-Guides",
+  "Sparring Oil Salvo Bug Fixed": "Oil-Salvo-Fehler im Sparring behoben"
 };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

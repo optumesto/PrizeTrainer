@@ -7857,7 +7857,11 @@ Object.assign(I18N_PT, {
   "Play 10 to 20 games before you cut or add a card, so one bad hand doesn't decide it.": "Juega de 10 a 20 partidas antes de quitar o añadir una carta, para que una mala mano no decida por ti.",
   "Open Odds": "Abrir Probabilidades",
   "Prize Game": "Juego de Premios",
-  "Practice Hands": "Practicar manos"
+  "Practice Hands": "Practicar manos",
+  "Playing Tips in 9 More Deck Guides": "Consejos de juego en 9 guías de barajas más",
+  "How to Practice in Casual Mode": "Cómo practicar en el modo casual",
+  "Sparring Drills From Deck Guide Tips": "Ejercicios de Sparring a partir de los consejos de las guías",
+  "Sparring Oil Salvo Bug Fixed": "Error de Oil Salvo en Sparring corregido"
 });
   add(I18N_PT, {
   "Deck Compare": "Comparar decks",
@@ -7959,7 +7963,11 @@ Object.assign(I18N_PT, {
   "Play 10 to 20 games before you cut or add a card, so one bad hand doesn't decide it.": "Jogue de 10 a 20 partidas antes de tirar ou pôr uma carta, para que uma mão ruim não decida por você.",
   "Open Odds": "Abrir Chances",
   "Prize Game": "Jogo de Prêmios",
-  "Practice Hands": "Praticar mãos"
+  "Practice Hands": "Praticar mãos",
+  "Playing Tips in 9 More Deck Guides": "Dicas de jogo em mais 9 guias de decks",
+  "How to Practice in Casual Mode": "Como praticar no modo casual",
+  "Sparring Drills From Deck Guide Tips": "Exercícios de Sparring a partir das dicas dos guias",
+  "Sparring Oil Salvo Bug Fixed": "Erro de Oil Salvo no Sparring corrigido"
 });
 })();
 I18N_PAT.unshift(
