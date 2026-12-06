@@ -92,7 +92,7 @@ ok(seen > 100, `pages: ${seen} scripts, styles, fonts and pictures checked again
 // Every outside address the scripts read with fetch().
 const jsText = ['ads.js', 'sw.js', ...fs.readdirSync(path.join(ROOT, 'js')).map(f => 'js/' + f)].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
 const hosts = new Set([...jsText.matchAll(/https:\/\/[a-z0-9.-]+\.[a-z]+/g)].map(m => m[0]));
-const linksOnly = /^https:\/\/((www\.)?pokemon\.com|play\.pokemon\.com|community\.pokemon\.com|limitlesstcg\.com|play\.limitlesstcg\.com|tcgdex\.dev|pokemontcg\.io|fonts\.google\.com|cardjinx\.com|rdydeck\.com|optumeventures\.com)$/;
+const linksOnly = /^https:\/\/((www\.)?pokemon\.com|play\.pokemon\.com|community\.pokemon\.com|championships\.pokemon\.com|events\.pokemon\.com|limitlesstcg\.com|play\.limitlesstcg\.com|tcgdex\.dev|pokemontcg\.io|fonts\.google\.com|cardjinx\.com|rdydeck\.com|optumeventures\.com)$/;
 for (const h of hosts) {
   if (linksOnly.test(h)) continue;             // links people tap, not files the app loads
   const d = /googlesyndication|doubleclick/.test(h) ? 'script-src' : 'connect-src';

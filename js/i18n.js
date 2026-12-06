@@ -8257,8 +8257,7 @@ I18N_PAT.unshift(
   "Left out.": "Quedan fuera.",
   "Connect once to read them.": "Conéctate una vez para leerlos.",
   "Expert Mode adds the hits every attack needs against every Pokémon.": "El modo experto añade los golpes que necesita cada ataque contra cada Pokémon.",
-  "From card text only. Nothing here uses win rates or changes a grade. Nothing is saved.": "Solo a partir del texto de las cartas. Nada aquí usa porcentajes de victoria ni cambia una calificación. No se guarda nada.",
-  "Psychic": "Psíquico",
+  "From card text only. Nothing here uses win rates or changes a grade. Nothing is saved.": "Solo a partir del texto de las cartas. Nada aquí usa porcentajes de victoria ni cambia una calificación. No se guarda nada.", 
   "Event Calendar": "Calendario de eventos",
   "Sets and Events": "Expansiones y eventos",
   "Set Release": "Lanzamiento",
@@ -8520,8 +8519,7 @@ I18N_PAT.unshift(
   "Left out.": "Ficam de fora.",
   "Connect once to read them.": "Conecte uma vez para ler.",
   "Expert Mode adds the hits every attack needs against every Pokémon.": "O modo especialista adiciona os golpes que cada ataque precisa contra cada Pokémon.",
-  "From card text only. Nothing here uses win rates or changes a grade. Nothing is saved.": "Só pelo texto das cartas. Nada aqui usa taxas de vitória nem muda uma nota. Nada é salvo.",
-  "Psychic": "Psíquico",
+  "From card text only. Nothing here uses win rates or changes a grade. Nothing is saved.": "Só pelo texto das cartas. Nada aqui usa taxas de vitória nem muda uma nota. Nada é salvo.", 
   "Event Calendar": "Calendário de eventos",
   "Sets and Events": "Coleções e eventos",
   "Set Release": "Lançamento",
@@ -8717,6 +8715,8 @@ I18N_PAT.unshift(
 );
 // 3.7.4: "Other" as an After Event Review reason (feminine: otra causa / outra causa).
 I18N_SCOPED['Other'][0] += ', .er96-chip, .er96-tag, .er96-sum';
+// 3.7.4: Brew Finder type chips and the Type and Weakness filters.
+I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
 
 
 const rdI18n = (function () {

@@ -33,6 +33,10 @@ const ALLOW = [
   ['.github/card-notes.json', 'Colress', 'Kyurem\'s own card text names Colress cards'],
   ['js/tcg-enrich.js', "Tate & Liza", 'Tate & Liza\'s Training card text'],
   ['js/v29-rotation.js', 'Pocket', 'names Pokemon TCG Pocket cards to say they are never legal'],
+  ['deck-guides.json', 'Riley McKay', 'a player\'s name in Watch Real Games (3.7.4), not the card'],
+  ['deck-dragapult.html', 'Riley McKay', 'a player\'s name in Watch Real Games (3.7.4), not the card'],
+  ['deck-dragapult-blaziken.html', 'Riley McKay', 'a player\'s name in Watch Real Games (3.7.4), not the card'],
+  ['deck-sharpedo-toxtricity.html', 'Riley McKay', 'a player\'s name in Watch Real Games (3.7.4), not the card'],
 ];
 
 async function files() {
