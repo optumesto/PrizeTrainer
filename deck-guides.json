@@ -1,5 +1,11 @@
 {
   "note": "Hand-written text for the deck guide pages (deck-*.html and meta-decks.html). build-guides.mjs adds the numbers (field share, core list, matchups, grade) from data.json, meta-cards.json, matchups.json and tests/grade-baseline.json. Every card claim here is read from the card's own text. No em or en dashes.",
+  "watchNote": "watch and watchLists (3.7.4 Watch Real Games): top cut games on the Play Pokémon YouTube channel, links only. Each opponent deck is the archetype Limitless TCG lists for that player at that event (the decks link). No timestamps, since none were verified. watchLists holds games for deck list pages that have no written guide, keyed by page slug.",
+  "watchLists": {
+    "seaking-festival-lead": [
+      {"title":"Top 4: Oscar Rivas vs Luc Gantner","round":"Top 4","players":["Oscar Rivas","Luc Gantner"],"opp":"Basic Box","channel":"Play Pokémon","event":"Nice Regional Championships","date":"2026-10-17","url":"https://www.youtube.com/watch?v=B3Afo-ykHA0","decks":"https://limitlesstcg.com/tournaments/582","checked":"2026-12-06"}
+    ]
+  },
   "decks": [
     {
       "id": "mega-rayquaza-ex",
@@ -39,6 +45,18 @@
       "id": "dragapult-ex",
       "desc": "Dragapult ex deck guide: Phantom Dive does 200 and spreads 6 damage counters on the Bench. Core list from top finishes, key cards and matchups.",
       "slug": "dragapult",
+      "watch": [
+        {"title":"Finals: Leander Andreichuk vs Ye Wang Chen","round":"Finals","players":["Ye Wang Chen","Leander Andreichuk"],"opp":"Slowking","channel":"Play Pokémon","event":"Stuttgart Regional Championships","date":"2026-11-28","url":"https://www.youtube.com/watch?v=cwoLIoEqASo","decks":"https://limitlesstcg.com/tournaments/586","checked":"2026-12-06"},
+        {"title":"Top 4: Alberto Conti vs Leander Andreichuk","round":"Top 4","players":["Alberto Conti","Leander Andreichuk"],"opp":"Slowking","channel":"Play Pokémon","event":"Stuttgart Regional Championships","date":"2026-11-28","url":"https://www.youtube.com/watch?v=eByE9QIoiiY","decks":"https://limitlesstcg.com/tournaments/586","checked":"2026-12-06"},
+        {"title":"Top 4: Aarni Karjala vs Vincenzo Cipolla","round":"Top 4","players":["Vincenzo Cipolla","Aarni Karjala"],"opp":"Slowking","channel":"Play Pokémon","event":"Gdańsk Regional Championships","date":"2026-10-31","url":"https://www.youtube.com/watch?v=1mE79YetSrQ","decks":"https://limitlesstcg.com/tournaments/584","checked":"2026-12-06"},
+        {"title":"Finals: Andrew Hedrick vs Caleb Rogerson","round":"Finals","players":["Andrew Hedrick","Caleb Rogerson"],"opp":"Dragapult","channel":"Play Pokémon","event":"Puebla Regional Championships","date":"2026-10-24","url":"https://www.youtube.com/watch?v=bQZCF3_X6KA","decks":"https://limitlesstcg.com/tournaments/583","checked":"2026-12-06"},
+        {"title":"Top 4: Andrew Hedrick vs Yoshiyuki Yamaguchi","round":"Top 4","players":["Andrew Hedrick","Yoshiyuki Yamaguchi"],"opp":"Dragapult","channel":"Play Pokémon","event":"Puebla Regional Championships","date":"2026-10-24","url":"https://www.youtube.com/watch?v=TnNgdVVlepQ","decks":"https://limitlesstcg.com/tournaments/583","checked":"2026-12-06"},
+        {"title":"Top 4: Nathan Ginsburg vs Caleb Rogerson","round":"Top 4","players":["Caleb Rogerson","Nathan Ginsburg"],"opp":"Alakazam Dudunsparce","channel":"Play Pokémon","event":"Puebla Regional Championships","date":"2026-10-24","url":"https://www.youtube.com/watch?v=FLwx-9hf8Ow","decks":"https://limitlesstcg.com/tournaments/583","checked":"2026-12-06"},
+        {"title":"Finals: Riley McKay vs Austin Charles","round":"Finals","players":["Riley McKay","Austin Charles"],"opp":"Dragapult Blaziken","channel":"Play Pokémon","event":"Louisville Regional Championships","date":"2026-10-10","url":"https://www.youtube.com/watch?v=o5Slm-Z8lfY","decks":"https://limitlesstcg.com/tournaments/581","checked":"2026-12-06"},
+        {"title":"Top 4: Riley McKay vs Evan Campbell","round":"Top 4","players":["Riley McKay","Evan Campbell"],"opp":"Sharpedo Toxtricity","channel":"Play Pokémon","event":"Louisville Regional Championships","date":"2026-10-10","url":"https://www.youtube.com/watch?v=eY9zOHxh22I","decks":"https://limitlesstcg.com/tournaments/581","checked":"2026-12-06"},
+        {"title":"Top 4: Dylan Kasturi vs Rohit Potti","round":"Top 4","players":["Rohit Potti","Dylan Kasturi"],"opp":"Basic Box","channel":"Play Pokémon","event":"Baltimore Regional Championships","date":"2026-09-19","url":"https://www.youtube.com/watch?v=pvRsQIYy5A4","decks":"https://limitlesstcg.com/tournaments/577","checked":"2026-12-06"},
+        {"title":"Finals: Andrew Hedrick vs Diego Cassiraga","round":"Finals","players":["Andrew Hedrick","Diego Cassiraga"],"opp":"Alakazam Dudunsparce","channel":"Play Pokémon","event":"World Championships","date":"2026-08-28","url":"https://www.youtube.com/watch?v=KQ-32rHXKM8","decks":"https://limitlesstcg.com/tournaments/515","checked":"2026-12-06"}
+      ],
       "title": "Dragapult",
       "lead": "Dragapult ex wins by spreading damage. Every Phantom Dive does 200 to the Active Pokémon and puts 6 more damage counters wherever you like on the Bench. Over the last two sets it has one of the best records of any widely played deck.",
       "plan": [
@@ -72,6 +90,12 @@
       "id": "basic-box-m",
       "desc": "Basic Box deck guide: only Basic Pokémon, a new attacker every turn and up to 8 on the Bench with Area Zero. Core list, key cards and matchups.",
       "slug": "basic-box",
+      "watch": [
+        {"title":"Finals: Maxime Launay vs Luc Gantner","round":"Finals","players":["Luc Gantner","Maxime Launay"],"opp":"Dhelmise","channel":"Play Pokémon","event":"Nice Regional Championships","date":"2026-10-17","url":"https://www.youtube.com/watch?v=o-iUyl5ewiI","decks":"https://limitlesstcg.com/tournaments/582","checked":"2026-12-06"},
+        {"title":"Top 4: Oscar Rivas vs Luc Gantner","round":"Top 4","players":["Luc Gantner","Oscar Rivas"],"opp":"Seaking Festival Lead","channel":"Play Pokémon","event":"Nice Regional Championships","date":"2026-10-17","url":"https://www.youtube.com/watch?v=B3Afo-ykHA0","decks":"https://limitlesstcg.com/tournaments/582","checked":"2026-12-06"},
+        {"title":"Finals: Ben Dobberstein vs Dylan Kasturi","round":"Finals","players":["Dylan Kasturi","Ben Dobberstein"],"opp":"Ogerpon Meganium Hydrapple","channel":"Play Pokémon","event":"Baltimore Regional Championships","date":"2026-09-19","url":"https://www.youtube.com/watch?v=yCYfZA3AOxQ","decks":"https://limitlesstcg.com/tournaments/577","checked":"2026-12-06"},
+        {"title":"Top 4: Dylan Kasturi vs Rohit Potti","round":"Top 4","players":["Dylan Kasturi","Rohit Potti"],"opp":"Dragapult","channel":"Play Pokémon","event":"Baltimore Regional Championships","date":"2026-09-19","url":"https://www.youtube.com/watch?v=pvRsQIYy5A4","decks":"https://limitlesstcg.com/tournaments/577","checked":"2026-12-06"}
+      ],
       "title": "Basic Box",
       "lead": "Basic Box plays only Basic Pokémon and picks a different attacker every turn. With Area Zero Underdepths and a Tera Pokémon in play it can hold up to 8 Pokémon on the Bench, so the right answer is usually already waiting.",
       "plan": [
@@ -104,6 +128,15 @@
       "id": "slowking-scr",
       "desc": "Slowking deck guide: stack your own deck so Seek Inspiration copies Kyurem's Trifrost and other big attacks. Core list, game plan and matchups.",
       "slug": "slowking",
+      "watch": [
+        {"title":"Finals: Leander Andreichuk vs Ye Wang Chen","round":"Finals","players":["Leander Andreichuk","Ye Wang Chen"],"opp":"Dragapult","channel":"Play Pokémon","event":"Stuttgart Regional Championships","date":"2026-11-28","url":"https://www.youtube.com/watch?v=cwoLIoEqASo","decks":"https://limitlesstcg.com/tournaments/586","checked":"2026-12-06"},
+        {"title":"Top 4: Alberto Conti vs Leander Andreichuk","round":"Top 4","players":["Leander Andreichuk","Alberto Conti"],"opp":"Dragapult","channel":"Play Pokémon","event":"Stuttgart Regional Championships","date":"2026-11-28","url":"https://www.youtube.com/watch?v=eByE9QIoiiY","decks":"https://limitlesstcg.com/tournaments/586","checked":"2026-12-06"},
+        {"title":"Top 8: Tord Reklev vs Leander Andreichuk","round":"Top 8","players":["Leander Andreichuk","Tord Reklev"],"opp":"Dragapult Dudunsparce","channel":"Play Pokémon","event":"Stuttgart Regional Championships","date":"2026-11-28","url":"https://www.youtube.com/watch?v=5hjkJsbllX0","decks":"https://limitlesstcg.com/tournaments/586","checked":"2026-12-06"},
+        {"title":"Finals: Aarni Karjala vs Finn Lasse Fries","round":"Finals","players":["Aarni Karjala","Finn Lasse Fries"],"opp":"Rocket's Honchkrow","channel":"Play Pokémon","event":"Gdańsk Regional Championships","date":"2026-10-31","url":"https://www.youtube.com/watch?v=tjlWKW1f2Hg","decks":"https://limitlesstcg.com/tournaments/584","checked":"2026-12-06"},
+        {"title":"Top 4: Aarni Karjala vs Vincenzo Cipolla","round":"Top 4","players":["Aarni Karjala","Vincenzo Cipolla"],"opp":"Dragapult","channel":"Play Pokémon","event":"Gdańsk Regional Championships","date":"2026-10-31","url":"https://www.youtube.com/watch?v=1mE79YetSrQ","decks":"https://limitlesstcg.com/tournaments/584","checked":"2026-12-06"},
+        {"title":"Top 8: Tomás Malaca vs Alberto Conti","round":"Top 8","players":["Tomás Malaca","Alberto Conti"],"opp":"Dragapult Dusknoir","channel":"Play Pokémon","event":"Frankfurt Regional Championships","date":"2026-09-26","url":"https://www.youtube.com/watch?v=R38oDj-Znog","decks":"https://limitlesstcg.com/tournaments/579","checked":"2026-12-06"},
+        {"title":"Top 4: Mark Dreitzler vs Ben Dobberstein","round":"Top 4","players":["Mark Dreitzler","Ben Dobberstein"],"opp":"Ogerpon Meganium Hydrapple","channel":"Play Pokémon","event":"Baltimore Regional Championships","date":"2026-09-19","url":"https://www.youtube.com/watch?v=Bgapl4qGHmU","decks":"https://limitlesstcg.com/tournaments/577","checked":"2026-12-06"}
+      ],
       "title": "Slowking",
       "lead": "Slowking borrows other Pokémon's attacks. Its Seek Inspiration discards the top card of your deck and, if that card is a Pokémon without a Rule Box, uses one of its attacks. The deck sets up the top of its own deck so it knows what Slowking will copy.",
       "plan": [
@@ -136,6 +169,10 @@
       "id": "alakazam-dudunsparce",
       "desc": "Alakazam Dudunsparce deck guide: draw a big hand, then Powerful Hand places 2 damage counters per card. Core list, key cards and matchups.",
       "slug": "alakazam-dudunsparce",
+      "watch": [
+        {"title":"Top 4: Nathan Ginsburg vs Caleb Rogerson","round":"Top 4","players":["Nathan Ginsburg","Caleb Rogerson"],"opp":"Dragapult","channel":"Play Pokémon","event":"Puebla Regional Championships","date":"2026-10-24","url":"https://www.youtube.com/watch?v=FLwx-9hf8Ow","decks":"https://limitlesstcg.com/tournaments/583","checked":"2026-12-06"},
+        {"title":"Finals: Andrew Hedrick vs Diego Cassiraga","round":"Finals","players":["Diego Cassiraga","Andrew Hedrick"],"opp":"Dragapult","channel":"Play Pokémon","event":"World Championships","date":"2026-08-28","url":"https://www.youtube.com/watch?v=KQ-32rHXKM8","decks":"https://limitlesstcg.com/tournaments/515","checked":"2026-12-06"}
+      ],
       "title": "Alakazam Dudunsparce",
       "lead": "Alakazam's Powerful Hand places 2 damage counters on your opponent's Active Pokémon for each card in your hand. This deck draws as many cards as it can, and the more it holds, the harder it hits.",
       "plan": [
@@ -157,6 +194,10 @@
       "id": "ogerpon-meganium-hydrapple",
       "desc": "Ogerpon Meganium Hydrapple guide: Wild Growth doubles each Basic Grass Energy and Syrup Storm grows with them. Core list, game plan and matchups.",
       "slug": "ogerpon-meganium-hydrapple",
+      "watch": [
+        {"title":"Finals: Ben Dobberstein vs Dylan Kasturi","round":"Finals","players":["Ben Dobberstein","Dylan Kasturi"],"opp":"Basic Box","channel":"Play Pokémon","event":"Baltimore Regional Championships","date":"2026-09-19","url":"https://www.youtube.com/watch?v=yCYfZA3AOxQ","decks":"https://limitlesstcg.com/tournaments/577","checked":"2026-12-06"},
+        {"title":"Top 4: Mark Dreitzler vs Ben Dobberstein","round":"Top 4","players":["Ben Dobberstein","Mark Dreitzler"],"opp":"Slowking","channel":"Play Pokémon","event":"Baltimore Regional Championships","date":"2026-09-19","url":"https://www.youtube.com/watch?v=Bgapl4qGHmU","decks":"https://limitlesstcg.com/tournaments/577","checked":"2026-12-06"}
+      ],
       "title": "Ogerpon Meganium Hydrapple",
       "lead": "This Grass deck puts as many Basic Grass Energy into play as it can. Meganium's Wild Growth makes each one provide two Grass Energy, and Hydrapple ex's Syrup Storm grows with every Grass Energy on your board.",
       "plan": [
@@ -191,6 +232,10 @@
       "id": "dragapult-dudunsparce",
       "desc": "Dragapult Dudunsparce deck guide: Phantom Dive spread plus Dudunsparce ex's Tenacious Tail against Pokémon ex decks. Core list and matchups.",
       "slug": "dragapult-dudunsparce",
+      "watch": [
+        {"title":"Top 8: Tord Reklev vs Leander Andreichuk","round":"Top 8","players":["Tord Reklev","Leander Andreichuk"],"opp":"Slowking","channel":"Play Pokémon","event":"Stuttgart Regional Championships","date":"2026-11-28","url":"https://www.youtube.com/watch?v=5hjkJsbllX0","decks":"https://limitlesstcg.com/tournaments/586","checked":"2026-12-06"},
+        {"title":"Top 8: Tord Reklev vs Maxime Launay","round":"Top 8","players":["Tord Reklev","Maxime Launay"],"opp":"Dhelmise","channel":"Play Pokémon","event":"Nice Regional Championships","date":"2026-10-17","url":"https://www.youtube.com/watch?v=kE7J7Zu-OFI","decks":"https://limitlesstcg.com/tournaments/582","checked":"2026-12-06"}
+      ],
       "title": "Dragapult Dudunsparce",
       "lead": "A Dragapult ex build that always plays Dudunsparce ex as a second attacker, beside the regular Dudunsparce that draws cards. It has one of the best online win rates in RdyDeck's data over the last two sets, from fewer games than the main Dragapult build.",
       "plan": [
@@ -217,6 +262,11 @@
       "id": "dhelmise-pbl",
       "desc": "Dhelmise deck guide: fill your discard pile with Hide 'n' Sneak Pokémon and Vengeful Anchor does 170 for one Energy. Core list and matchups.",
       "slug": "dhelmise",
+      "watch": [
+        {"title":"Finals: Maxime Launay vs Luc Gantner","round":"Finals","players":["Maxime Launay","Luc Gantner"],"opp":"Basic Box","channel":"Play Pokémon","event":"Nice Regional Championships","date":"2026-10-17","url":"https://www.youtube.com/watch?v=o-iUyl5ewiI","decks":"https://limitlesstcg.com/tournaments/582","checked":"2026-12-06"},
+        {"title":"Top 8: Tord Reklev vs Maxime Launay","round":"Top 8","players":["Maxime Launay","Tord Reklev"],"opp":"Dragapult Dudunsparce","channel":"Play Pokémon","event":"Nice Regional Championships","date":"2026-10-17","url":"https://www.youtube.com/watch?v=kE7J7Zu-OFI","decks":"https://limitlesstcg.com/tournaments/582","checked":"2026-12-06"},
+        {"title":"Top 4: Rahul Reddy vs Austin Charles","round":"Top 4","players":["Rahul Reddy","Austin Charles"],"opp":"Dragapult Blaziken","channel":"Play Pokémon","event":"Louisville Regional Championships","date":"2026-10-10","url":"https://www.youtube.com/watch?v=-7e0o1jJMpY","decks":"https://limitlesstcg.com/tournaments/581","checked":"2026-12-06"}
+      ],
       "title": "Dhelmise",
       "lead": "Dhelmise's Vengeful Anchor does 170 damage for a single Psychic Energy once you have 4 Pokémon with the Hide 'n' Sneak Ability in your discard pile. The deck fills its own discard pile on purpose.",
       "plan": [
@@ -238,6 +288,9 @@
       "id": "n-zoroark",
       "desc": "N's Zoroark ex deck guide: Night Joker uses N's Zekrom and N's Reshiram attacks for two Darkness Energy. Core list, game plan and matchups.",
       "slug": "ns-zoroark",
+      "watch": [
+        {"title":"Finals: Vinícius Fernandez vs Damian Fernandez Urroz","round":"Finals","players":["Vinícius Fernandez","Damian Fernandez Urroz"],"opp":"Talonflame Dusknoir","channel":"Play Pokémon","event":"Latin America International Championships","date":"2026-11-20","url":"https://www.youtube.com/watch?v=Yk8oyJGco1E","decks":"https://limitlesstcg.com/tournaments/574","checked":"2026-12-06"}
+      ],
       "title": "N's Zoroark",
       "lead": "N's Zoroark ex copies attacks. Night Joker uses an attack from one of your Benched N's Pokémon for just two Darkness Energy, so the deck benches N's Zekrom and N's Reshiram and borrows their biggest hits.",
       "plan": [
@@ -271,6 +324,9 @@
       "id": "crustle-dri",
       "desc": "Crustle deck guide: Mysterious Rock Inn stops all damage from your opponent's Pokémon ex attacks. Core list from top finishes, plan and matchups.",
       "slug": "crustle",
+      "watch": [
+        {"title":"Top 4: Miloslav Posledni vs Finn Lasse Fries","round":"Top 4","players":["Miloslav Posledni","Finn Lasse Fries"],"opp":"Rocket's Honchkrow","channel":"Play Pokémon","event":"Gdańsk Regional Championships","date":"2026-10-31","url":"https://www.youtube.com/watch?v=KLVvK8uwelQ","decks":"https://limitlesstcg.com/tournaments/584","checked":"2026-12-06"}
+      ],
       "title": "Crustle",
       "lead": "Crustle walls Pokémon ex. Its Mysterious Rock Inn prevents all damage done to it by attacks from your opponent's Pokémon ex, so a deck built around them has to find another way to Knock it Out while Crustle keeps attacking.",
       "plan": [
@@ -301,6 +357,9 @@
       "id": "festival-lead",
       "desc": "Festival Lead deck guide: with Festival Grounds in play, Dipplin and Seaking attack twice a turn. Core list from top finishes, game plan and matchups.",
       "slug": "festival-lead",
+      "watch": [
+        {"title":"Top 4: Tomasz Chałupka vs Eliot Duclos","round":"Top 4","players":["Eliot Duclos","Tomasz Chałupka"],"opp":"Alakazam Dusknoir","channel":"Play Pokémon","event":"Frankfurt Regional Championships","date":"2026-09-26","url":"https://www.youtube.com/watch?v=avMjtAg0zYY","decks":"https://limitlesstcg.com/tournaments/579","checked":"2026-12-06"}
+      ],
       "title": "Festival Lead",
       "lead": "Festival Lead decks attack twice a turn. With Festival Grounds in play, Dipplin, Goldeen and Seaking may each use an attack twice, and if the first one Knocks Out the Active Pokémon, the second hits the new one.",
       "plan": [
@@ -357,6 +416,10 @@
       "id": "dragapult-dusknoir",
       "desc": "Dragapult Dusknoir deck guide: Phantom Dive spread plus Dusknoir's Cursed Blast for 13 damage counters. Core list from top finishes and matchups.",
       "slug": "dragapult-dusknoir",
+      "watch": [
+        {"title":"Top 8: Tomás Malaca vs Alberto Conti","round":"Top 8","players":["Alberto Conti","Tomás Malaca"],"opp":"Slowking","channel":"Play Pokémon","event":"Frankfurt Regional Championships","date":"2026-09-26","url":"https://www.youtube.com/watch?v=R38oDj-Znog","decks":"https://limitlesstcg.com/tournaments/579","checked":"2026-12-06"},
+        {"title":"Finals: James Kowalski vs Neddy Kosek","round":"Finals","players":["Neddy Kosek","James Kowalski"],"opp":"Lillie's Clefairy","channel":"Play Pokémon","event":"North America International Championships","date":"2026-06-10","url":"https://www.youtube.com/watch?v=IWA_e9ff_EA","decks":"https://limitlesstcg.com/tournaments/518","checked":"2026-12-06"}
+      ],
       "title": "Dragapult Dusknoir",
       "lead": "A Dragapult ex build that adds Dusknoir. Dusclops and Dusknoir can Knock themselves Out to put 5 or 13 damage counters on any of your opponent's Pokémon, finishing what Phantom Dive starts.",
       "plan": [
@@ -384,6 +447,10 @@
       "id": "dragapult-blaziken",
       "desc": "Dragapult Blaziken deck guide: Blaziken ex's Seething Spirit reattaches Energy every turn for Phantom Dive. Core list from top finishes and matchups.",
       "slug": "dragapult-blaziken",
+      "watch": [
+        {"title":"Finals: Riley McKay vs Austin Charles","round":"Finals","players":["Austin Charles","Riley McKay"],"opp":"Dragapult","channel":"Play Pokémon","event":"Louisville Regional Championships","date":"2026-10-10","url":"https://www.youtube.com/watch?v=o5Slm-Z8lfY","decks":"https://limitlesstcg.com/tournaments/581","checked":"2026-12-06"},
+        {"title":"Top 4: Rahul Reddy vs Austin Charles","round":"Top 4","players":["Austin Charles","Rahul Reddy"],"opp":"Dhelmise","channel":"Play Pokémon","event":"Louisville Regional Championships","date":"2026-10-10","url":"https://www.youtube.com/watch?v=-7e0o1jJMpY","decks":"https://limitlesstcg.com/tournaments/581","checked":"2026-12-06"}
+      ],
       "title": "Dragapult Blaziken",
       "lead": "A Dragapult ex build with Blaziken ex. Seething Spirit attaches a Basic Energy from your discard pile every turn, so Dragapult ex can attack again soon after it is Knocked Out.",
       "plan": [
@@ -417,6 +484,9 @@
       "id": "sharpedo-toxtricity",
       "desc": "Sharpedo Toxtricity deck guide: Toxtricity damages your own Mega Sharpedo ex so Hungry Jaws does 270. Core list from top finishes, plan and matchups.",
       "slug": "sharpedo-toxtricity",
+      "watch": [
+        {"title":"Top 4: Riley McKay vs Evan Campbell","round":"Top 4","players":["Evan Campbell","Riley McKay"],"opp":"Dragapult","channel":"Play Pokémon","event":"Louisville Regional Championships","date":"2026-10-10","url":"https://www.youtube.com/watch?v=eY9zOHxh22I","decks":"https://limitlesstcg.com/tournaments/581","checked":"2026-12-06"}
+      ],
       "title": "Sharpedo Toxtricity",
       "lead": "Mega Sharpedo ex hits harder once it is damaged: Hungry Jaws does 120, or 270 if Sharpedo has any damage counters on it. Toxtricity puts those damage counters on it on purpose.",
       "plan": [
@@ -438,6 +508,9 @@
       "id": "talonflame-dusknoir",
       "desc": "Talonflame Dusknoir deck guide: Mega Kangaskhan ex lets Talonflame ex dive onto the Bench, and Cursed Blast adds 130. Core list, game plan, matchups.",
       "slug": "talonflame-dusknoir",
+      "watch": [
+        {"title":"Finals: Vinícius Fernandez vs Damian Fernandez Urroz","round":"Finals","players":["Damian Fernandez Urroz","Vinícius Fernandez"],"opp":"N's Zoroark","channel":"Play Pokémon","event":"Latin America International Championships","date":"2026-11-20","url":"https://www.youtube.com/watch?v=Yk8oyJGco1E","decks":"https://limitlesstcg.com/tournaments/574","checked":"2026-12-06"}
+      ],
       "title": "Talonflame Dusknoir",
       "lead": "Talonflame ex is a Stage 2 Pokémon this deck never evolves. Its Excited Dive Ability puts it straight onto your Bench from your hand once you have a Colorless Mega Evolution Pokémon ex in play, and Mega Kangaskhan ex is that Pokémon. Dusknoir's Cursed Blast adds 13 damage counters wherever the deck needs them.",
       "plan": [
@@ -528,6 +601,10 @@
       "id": "rockets-honchkrow",
       "desc": "Rocket's Honchkrow deck guide: discard Team Rocket Supporters for 60 each with Rocket Feathers, all single prize Pokémon. Core list and matchups.",
       "slug": "rockets-honchkrow",
+      "watch": [
+        {"title":"Finals: Aarni Karjala vs Finn Lasse Fries","round":"Finals","players":["Finn Lasse Fries","Aarni Karjala"],"opp":"Slowking","channel":"Play Pokémon","event":"Gdańsk Regional Championships","date":"2026-10-31","url":"https://www.youtube.com/watch?v=tjlWKW1f2Hg","decks":"https://limitlesstcg.com/tournaments/584","checked":"2026-12-06"},
+        {"title":"Top 4: Miloslav Posledni vs Finn Lasse Fries","round":"Top 4","players":["Finn Lasse Fries","Miloslav Posledni"],"opp":"Crustle","channel":"Play Pokémon","event":"Gdańsk Regional Championships","date":"2026-10-31","url":"https://www.youtube.com/watch?v=KLVvK8uwelQ","decks":"https://limitlesstcg.com/tournaments/584","checked":"2026-12-06"}
+      ],
       "title": "Rocket's Honchkrow",
       "lead": "A Team Rocket deck of single prize Pokémon. Team Rocket's Honchkrow does 60 damage for each Team Rocket Supporter you discard from your hand, and most of the Trainers in the list either are those Supporters or find them.",
       "plan": [
@@ -623,6 +700,10 @@
       "id": "alakazam-dusknoir",
       "desc": "Alakazam Dusknoir deck guide: Powerful Hand places 2 damage counters per card in hand, and Cursed Blast adds 13. Core list, game plan and matchups.",
       "slug": "alakazam-dusknoir",
+      "watch": [
+        {"title":"Finals: Tomasz Chałupka vs Mateusz Łaszkiewicz","round":"Finals","players":["Tomasz Chałupka","Mateusz Łaszkiewicz"],"opp":"Alakazam Dusknoir","channel":"Play Pokémon","event":"Frankfurt Regional Championships","date":"2026-09-26","url":"https://www.youtube.com/watch?v=SwLR1bs4KF4","decks":"https://limitlesstcg.com/tournaments/579","checked":"2026-12-06"},
+        {"title":"Top 4: Tomasz Chałupka vs Eliot Duclos","round":"Top 4","players":["Tomasz Chałupka","Eliot Duclos"],"opp":"Festival Lead","channel":"Play Pokémon","event":"Frankfurt Regional Championships","date":"2026-09-26","url":"https://www.youtube.com/watch?v=avMjtAg0zYY","decks":"https://limitlesstcg.com/tournaments/579","checked":"2026-12-06"}
+      ],
       "title": "Alakazam Dusknoir",
       "lead": "Alakazam's Powerful Hand places 2 damage counters on your opponent's Active Pokémon for each card in your hand. This build pairs it with Dusknoir instead of Dudunsparce: Cursed Blast puts 13 damage counters on any of your opponent's Pokémon, which finishes what Alakazam starts.",
       "plan": [

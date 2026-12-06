@@ -1,0 +1,302 @@
+{
+  "asOf": "2026-12-06",
+  "note": "Hand entered for the 3.7.4 Event Calendar (js/v96-calendar.js). Each item is copied from its source page (official Pokémon press releases or championships.pokemon.com) on the day in checked. kind is set, legal, rotation or event; tag says which (release, prerelease, legal, rotation, regional, special, international, worlds). start and end are local dates (YYYY-MM-DD); start null means the official pages give no date yet, and the app says Not announced yet. Event names are of the 2027 Championship Series. No RK9 data.",
+  "items": [
+    {
+      "kind": "set",
+      "tag": "prerelease",
+      "name": "Delta Reign",
+      "start": "2026-10-24",
+      "source": "https://press.pokemon.com/en/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Mega-EvolutionDelta-Reign-Ex",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "set",
+      "tag": "release",
+      "name": "Delta Reign",
+      "start": "2026-11-06",
+      "source": "https://press.pokemon.com/en/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Mega-EvolutionDelta-Reign-Ex",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "international",
+      "name": "Latin America International Championships",
+      "start": "2026-11-20",
+      "end": "2026-11-22",
+      "place": "São Paulo",
+      "source": "https://press.pokemon.com/en/Catch-All-the-2027-Pokemon-Latin-America-Championships-Action-Live-Nov",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Stuttgart Regional Championships",
+      "start": "2026-11-28",
+      "end": "2026-11-29",
+      "place": "Messe Stuttgart",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Las Vegas Regional Championships",
+      "start": "2026-12-04",
+      "end": "2026-12-06",
+      "place": "Las Vegas Convention Center, Las Vegas, NV",
+      "source": "https://championships.pokemon.com/en-us/events/regionals/2027/las-vegas",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Atlanta Regional Championships",
+      "start": "2027-01-15",
+      "end": "2027-01-17",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Sydney Regional Championships",
+      "start": "2027-01-16",
+      "end": "2027-01-17",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "set",
+      "tag": "prerelease",
+      "name": "Flowing Fists",
+      "start": "2027-01-23",
+      "source": "https://press.pokemon.com/en/MEDIA-ALERT-Z-Mega-Evolution-Pokemon-to-Debut-in-New-Pokemon-Trading-C",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Mérida Regional Championships",
+      "start": "2027-01-23",
+      "end": "2027-01-24",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Birmingham Regional Championships",
+      "start": "2027-01-30",
+      "end": "2027-01-31",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "special",
+      "name": "Auckland Special Championships",
+      "start": "2027-01-30",
+      "end": "2027-01-31",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Seattle Regional Championships",
+      "start": "2027-02-05",
+      "end": "2027-02-07",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "set",
+      "tag": "release",
+      "name": "Flowing Fists",
+      "start": "2027-02-06",
+      "source": "https://press.pokemon.com/en/MEDIA-ALERT-Z-Mega-Evolution-Pokemon-to-Debut-in-New-Pokemon-Trading-C",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "international",
+      "name": "Europe International Championships",
+      "start": "2027-02-19",
+      "end": "2027-02-21",
+      "place": "Excel London, London, UK",
+      "source": "https://championships.pokemon.com/en-us/events/internationals/2027/london",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "San Antonio Regional Championships",
+      "start": "2027-02-26",
+      "end": "2027-02-28",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "special",
+      "name": "Johannesburg Special Championships",
+      "start": "2027-02-27",
+      "end": "2027-02-28",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Santiago Regional Championships",
+      "start": "2027-02-27",
+      "end": "2027-02-28",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Rio de Janeiro Regional Championships",
+      "start": "2027-03-06",
+      "end": "2027-03-07",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Toronto Regional Championships",
+      "start": "2027-04-02",
+      "end": "2027-04-04",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Monterrey Regional Championships",
+      "start": "2027-04-10",
+      "end": "2027-04-11",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "special",
+      "name": "Lisbon Special Championships",
+      "start": "2027-04-10",
+      "end": "2027-04-11",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Milwaukee Regional Championships",
+      "start": "2027-04-16",
+      "end": "2027-04-18",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "special",
+      "name": "Lima Special Championships",
+      "start": "2027-04-24",
+      "end": "2027-04-25",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Prague Regional Championships",
+      "start": "2027-05-08",
+      "end": "2027-05-09",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Porto Alegre Regional Championships",
+      "start": "2027-05-08",
+      "end": "2027-05-09",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Utrecht Regional Championships",
+      "start": "2027-05-22",
+      "end": "2027-05-23",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "San Diego Regional Championships",
+      "start": "2027-05-28",
+      "end": "2027-05-30",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "regional",
+      "name": "Melbourne Regional Championships",
+      "start": "2027-05-29",
+      "end": "2027-05-30",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "special",
+      "name": "Bologna Special Championships",
+      "start": "2027-06-05",
+      "end": "2027-06-06",
+      "source": "https://championships.pokemon.com/en-us/events",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "international",
+      "name": "North America International Championships",
+      "start": "2027-06-18",
+      "end": "2027-06-20",
+      "place": "McCormick Place, Chicago",
+      "source": "https://press.pokemon.com/en/Pokemon-North-America-International-Championships-Move-to-Chicago-in-2",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "legal",
+      "tag": "legal",
+      "name": "Flowing Fists",
+      "start": null,
+      "source": "https://press.pokemon.com/en/MEDIA-ALERT-Z-Mega-Evolution-Pokemon-to-Debut-in-New-Pokemon-Trading-C",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "rotation",
+      "tag": "rotation",
+      "name": "2027 Standard Rotation",
+      "start": null,
+      "source": "https://play.pokemon.com/en-us/resources/rules/",
+      "checked": "2026-12-06"
+    },
+    {
+      "kind": "event",
+      "tag": "worlds",
+      "name": "World Championships",
+      "start": null,
+      "place": "Singapore EXPO, Singapore",
+      "source": "https://press.pokemon.com/en/Pokemon-Celebrates-30-Years-with-New-Announcements-at-Inaugural-Pokemo",
+      "checked": "2026-12-06"
+    }
+  ]
+}
