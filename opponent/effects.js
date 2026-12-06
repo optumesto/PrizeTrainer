@@ -116,7 +116,7 @@ const self = (s, c) => { const f = I.findMon(s, c.mon); return f && f.m; };
 const upTo = (c, done, o) => !o.length ? null : c.atk || done ? o.concat([null]) : o;
 function hit(s, att, target, n, noWR) {
   const isA = s.players.some(p => p.active === target);
-  const d = E.damageTo(s, att, { base: n, noWR: noWR || !isA }, target, isA && !noWR);
+  const d = E.damageTo(s, att, { base: n, noWR: noWR || !isA, bench: !isA }, target, isA && !noWR);
   target.dmg += d;
   I.log(s, I.hitLine(d, target, !isA, s));
 }

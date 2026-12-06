@@ -556,7 +556,8 @@ function damageTo(s, att, R, target, isActive) {
     const A2 = abilTexts(target);
     if (isEx(A) && A2.some(a => PASSIVE.crustle.test(a.t))) d = 0;
   }
-  if (!isActive) {
+  // R.bench, when given, says where the target really is (a hit that skips Weakness still lands on the Active).
+  if (R.bench !== undefined ? R.bench : !isActive) {
     if (T.gfSubs(D).includes('tera') && isEx(D)) d = 0; // Tera Pokemon ex rule: no damage from attacks while Benched
     if (!T.gfRuleBox(D) && mons(s.players[owner]).some(z => !abilOff(s, z, owner) && abilTexts(z).some(a => PASSIVE.shaymin.test(a.t)))) d = 0;
   }
