@@ -65,6 +65,23 @@ function md94Card(what) {
       ? (what === 'grade' ? 'Expert Mode holds more data: Against the Meta, Grade vs Win Rate, Core and Flex, Copy Count and Your Results.' : 'Expert Mode holds more data: Going First or Second, Every Attacker by Scenario and Copy Counts.')
       : 'Every stat is showing. Casual Mode keeps the grade, the breakdowns and tips.'} <span>The grade is the same in both.</span></p></div>`;
 }
+// 3.7.4, Mason Dec 6, 2026 ("Do all 3"): How to Practice, shown in Casual Mode only (.cs95), at the
+// foot of the Grade tab. Habits from deck guides their authors gave him, in our own words, with buttons to
+// the tabs that practice each one. Display only.
+function hp95Sec() {
+  const deck = typeof state !== 'undefined' && state.activeDeckId != null ? '?deck=' + encodeURIComponent(String(state.activeDeckId)) : '';
+  const tips = [
+    ['Search Before You Draw', 'Play Ultra Ball, Poké Pad and other searches before a Supporter that draws, so the new cards come from a thinner deck.'],
+    ['Plan the Turn Backwards', 'Start from the attack you need this turn, then work back to the Energy, the switch and the cards that get you there.'],
+    ['Check Your Prizes', 'Look for what is prized in this order: your main attacker line, Energy, your ACE SPEC, then cards you play only one of. Odds shows how often each card is prized.'],
+    ['Ahead or Behind', 'When you are behind, take the line that can still win, even if it is risky. When you are ahead, take the safe one.'],
+    ['Test Before You Change', "Play 10 to 20 games before you cut or add a card, so one bad hand doesn't decide it."]
+  ];
+  return `<div class="g-sec cs95" id="hp95-sec"><div class="g-sec-t">How to Practice</div>
+    <div class="g-sec-i">Five habits that win games, and where to practice them here.</div>
+    <ul class="hp95-l">${tips.map(t => `<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join('')}</ul>
+    <div class="hp95-b"><button type="button" class="btn btn-sm" onclick="showReviewTab('odds')">Open Odds</button><button type="button" class="btn btn-sm" onclick="showReviewTab('drills')">Prize Game</button><button type="button" class="btn btn-sm" onclick="showReviewTab('hand')">Practice Hands</button><a class="btn btn-sm" href="opponent/play.html${deck}">Sparring (5 Turns)</a></div></div>`;
+}
 md94Apply();
 if (!document.body) document.addEventListener('DOMContentLoaded', md94Apply);
 
@@ -77,7 +94,7 @@ if (!document.body) document.addEventListener('DOMContentLoaded', md94Apply);
         const el = document.getElementById('grade-body');
         if (el && el.querySelector('.g-sec') && !el.querySelector('#md94-grade')) {
           MD94_GRADE.forEach(s => { const n = el.querySelector(s); if (n) n.classList.add('xp94'); });
-          el.insertAdjacentHTML('beforeend', md94Card('grade'));
+          el.insertAdjacentHTML('beforeend', hp95Sec() + md94Card('grade'));
         }
       } catch (e) { console.warn('[mode]', e); }
       return r;

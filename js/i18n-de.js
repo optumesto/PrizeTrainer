@@ -3421,7 +3421,22 @@ Object.assign(I18N_MORE.de.scoped, {
   "No cards found in that list.": "In dieser Liste wurden keine Karten gefunden.",
   "Deck Compare for Any Two Decks": "Deck-Vergleich für zwei beliebige Decks",
   "Compare Button on Top Lists": "Vergleichen-Knopf bei Top-Listen",
-  "Playing Tips and Matchup Notes in Deck Guides": "Spieltipps und Matchup-Notizen in den Deck-Guides"
+  "Playing Tips and Matchup Notes in Deck Guides": "Spieltipps und Matchup-Notizen in den Deck-Guides",
+  "How to Practice": "So übst du",
+  "Five habits that win games, and where to practice them here.": "Fünf Gewohnheiten, die Spiele gewinnen, und wo du sie hier üben kannst.",
+  "Search Before You Draw": "Erst suchen, dann ziehen",
+  "Play Ultra Ball, Poké Pad and other searches before a Supporter that draws, so the new cards come from a thinner deck.": "Spiel Ultra Ball, Poké Pad und andere Suchkarten vor einem Unterstützer, der Karten ziehen lässt. So kommen die neuen Karten aus einem dünneren Deck.",
+  "Plan the Turn Backwards": "Den Zug rückwärts planen",
+  "Start from the attack you need this turn, then work back to the Energy, the switch and the cards that get you there.": "Fang bei der Attacke an, die du in diesem Zug brauchst, und arbeite dich zurück zur Energie, zum Wechsel und zu den Karten, die dich dorthin bringen.",
+  "Check Your Prizes": "Preiskarten prüfen",
+  "Look for what is prized in this order: your main attacker line, Energy, your ACE SPEC, then cards you play only one of. Odds shows how often each card is prized.": "Schau in dieser Reihenfolge, was in den Preiskarten liegt: die Linie deines Hauptangreifers, Energie, deine ASS-KLASSE-Karte, dann Karten, die du nur einmal spielst. Chancen zeigt, wie oft jede Karte in den Preiskarten landet.",
+  "Ahead or Behind": "In Führung oder im Rückstand",
+  "When you are behind, take the line that can still win, even if it is risky. When you are ahead, take the safe one.": "Liegst du im Rückstand, nimm den Weg, der noch gewinnen kann, auch wenn er riskant ist. Liegst du in Führung, nimm den sicheren.",
+  "Test Before You Change": "Testen vor dem Ändern",
+  "Play 10 to 20 games before you cut or add a card, so one bad hand doesn't decide it.": "Spiel 10 bis 20 Partien, bevor du eine Karte streichst oder hinzufügst, damit nicht eine schlechte Hand entscheidet.",
+  "Open Odds": "Chancen öffnen",
+  "Prize Game": "Preiskartenspiel",
+  "Practice Hands": "Hände üben"
 };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

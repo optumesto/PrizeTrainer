@@ -3379,7 +3379,22 @@ Object.assign(I18N_MORE.fr.scoped, {
   "No cards found in that list.": "Aucune carte trouvée dans cette liste.",
   "Deck Compare for Any Two Decks": "Comparer des decks, pour deux decks au choix",
   "Compare Button on Top Lists": "Bouton Comparer sur les listes top",
-  "Playing Tips and Matchup Notes in Deck Guides": "Conseils de jeu et notes de matchups dans les guides de decks"
+  "Playing Tips and Matchup Notes in Deck Guides": "Conseils de jeu et notes de matchups dans les guides de decks",
+  "How to Practice": "Comment s'entraîner",
+  "Five habits that win games, and where to practice them here.": "Cinq habitudes qui font gagner des parties, et où les travailler ici.",
+  "Search Before You Draw": "Chercher avant de piocher",
+  "Play Ultra Ball, Poké Pad and other searches before a Supporter that draws, so the new cards come from a thinner deck.": "Jouez Ultra Ball, Poké Pad et vos autres recherches avant un Supporter qui fait piocher : les nouvelles cartes viennent alors d'un deck plus mince.",
+  "Plan the Turn Backwards": "Préparer le tour à l'envers",
+  "Start from the attack you need this turn, then work back to the Energy, the switch and the cards that get you there.": "Partez de l'attaque dont vous avez besoin ce tour-ci, puis remontez jusqu'à l'Énergie, au changement et aux cartes qui vous y mènent.",
+  "Check Your Prizes": "Vérifier vos Récompenses",
+  "Look for what is prized in this order: your main attacker line, Energy, your ACE SPEC, then cards you play only one of. Odds shows how often each card is prized.": "Cherchez ce qui est en Récompense dans cet ordre : la lignée de votre attaquant principal, l'Énergie, votre carte HIGH-TECH, puis les cartes jouées en un seul exemplaire. Probas montre à quelle fréquence chaque carte finit en Récompense.",
+  "Ahead or Behind": "En avance ou en retard",
+  "When you are behind, take the line that can still win, even if it is risky. When you are ahead, take the safe one.": "Quand vous êtes en retard, jouez la ligne qui peut encore gagner, même si elle est risquée. Quand vous êtes en avance, jouez la plus sûre.",
+  "Test Before You Change": "Tester avant de changer",
+  "Play 10 to 20 games before you cut or add a card, so one bad hand doesn't decide it.": "Jouez 10 à 20 parties avant de retirer ou d'ajouter une carte, pour qu'une mauvaise main ne décide pas à votre place.",
+  "Open Odds": "Ouvrir Probas",
+  "Prize Game": "Jeu des Récompenses",
+  "Practice Hands": "S'entraîner aux mains"
 };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

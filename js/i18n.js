@@ -7780,7 +7780,22 @@ Object.assign(I18N_PT, {
   "No cards found in that list.": "No se encontraron cartas en esa lista.",
   "Deck Compare for Any Two Decks": "Comparar barajas para dos barajas cualesquiera",
   "Compare Button on Top Lists": "Botón Comparar en las listas top",
-  "Playing Tips and Matchup Notes in Deck Guides": "Consejos de juego y notas de enfrentamientos en las guías de barajas"
+  "Playing Tips and Matchup Notes in Deck Guides": "Consejos de juego y notas de enfrentamientos en las guías de barajas",
+  "How to Practice": "Cómo practicar",
+  "Five habits that win games, and where to practice them here.": "Cinco hábitos que ganan partidas y dónde practicarlos aquí.",
+  "Search Before You Draw": "Busca antes de robar",
+  "Play Ultra Ball, Poké Pad and other searches before a Supporter that draws, so the new cards come from a thinner deck.": "Juega Ultra Ball, Poké Pad y otras búsquedas antes de un Partidario que roba, para que las cartas nuevas salgan de una baraja con menos cartas.",
+  "Plan the Turn Backwards": "Planea el turno al revés",
+  "Start from the attack you need this turn, then work back to the Energy, the switch and the cards that get you there.": "Parte del ataque que necesitas este turno y luego piensa hacia atrás: la Energía, el cambio y las cartas que te llevan hasta ahí.",
+  "Check Your Prizes": "Revisa tus Premios",
+  "Look for what is prized in this order: your main attacker line, Energy, your ACE SPEC, then cards you play only one of. Odds shows how often each card is prized.": "Busca qué quedó en los Premios en este orden: la línea de tu atacante principal, la Energía, tu carta AS TÁCTICO y luego las cartas de las que juegas una sola copia. Probabilidades muestra con qué frecuencia queda cada carta en los Premios.",
+  "Ahead or Behind": "Por delante o por detrás",
+  "When you are behind, take the line that can still win, even if it is risky. When you are ahead, take the safe one.": "Cuando vas por detrás, juega la línea que aún puede ganar, aunque sea arriesgada. Cuando vas por delante, juega la segura.",
+  "Test Before You Change": "Prueba antes de cambiar",
+  "Play 10 to 20 games before you cut or add a card, so one bad hand doesn't decide it.": "Juega de 10 a 20 partidas antes de quitar o añadir una carta, para que una mala mano no decida por ti.",
+  "Open Odds": "Abrir Probabilidades",
+  "Prize Game": "Juego de Premios",
+  "Practice Hands": "Practicar manos"
 });
   add(I18N_PT, {
   "Deck Compare": "Comparar decks",
@@ -7867,7 +7882,22 @@ Object.assign(I18N_PT, {
   "No cards found in that list.": "Nenhuma carta encontrada nessa lista.",
   "Deck Compare for Any Two Decks": "Comparar decks para quaisquer dois decks",
   "Compare Button on Top Lists": "Botão Comparar nas listas top",
-  "Playing Tips and Matchup Notes in Deck Guides": "Dicas de jogo e notas de confrontos nos guias de decks"
+  "Playing Tips and Matchup Notes in Deck Guides": "Dicas de jogo e notas de confrontos nos guias de decks",
+  "How to Practice": "Como praticar",
+  "Five habits that win games, and where to practice them here.": "Cinco hábitos que ganham partidas e onde praticá-los aqui.",
+  "Search Before You Draw": "Busque antes de comprar",
+  "Play Ultra Ball, Poké Pad and other searches before a Supporter that draws, so the new cards come from a thinner deck.": "Jogue Ultra Ball, Poké Pad e outras buscas antes de um Apoiador que compra cartas, para que as cartas novas venham de um baralho com menos cartas.",
+  "Plan the Turn Backwards": "Planeje o turno de trás para frente",
+  "Start from the attack you need this turn, then work back to the Energy, the switch and the cards that get you there.": "Comece pelo ataque de que você precisa neste turno e volte até a Energia, a troca e as cartas que levam você até ele.",
+  "Check Your Prizes": "Confira seus Prêmios",
+  "Look for what is prized in this order: your main attacker line, Energy, your ACE SPEC, then cards you play only one of. Odds shows how often each card is prized.": "Veja o que ficou nos Prêmios nesta ordem: a linha do seu atacante principal, a Energia, sua carta ÁS TÁTICO e depois as cartas de que você joga só uma cópia. Chances mostra com que frequência cada carta fica nos Prêmios.",
+  "Ahead or Behind": "Na frente ou atrás",
+  "When you are behind, take the line that can still win, even if it is risky. When you are ahead, take the safe one.": "Quando estiver atrás, jogue a linha que ainda pode vencer, mesmo que seja arriscada. Quando estiver na frente, jogue a segura.",
+  "Test Before You Change": "Teste antes de mudar",
+  "Play 10 to 20 games before you cut or add a card, so one bad hand doesn't decide it.": "Jogue de 10 a 20 partidas antes de tirar ou pôr uma carta, para que uma mão ruim não decida por você.",
+  "Open Odds": "Abrir Chances",
+  "Prize Game": "Jogo de Prêmios",
+  "Practice Hands": "Praticar mãos"
 });
 })();
 I18N_PAT.unshift(

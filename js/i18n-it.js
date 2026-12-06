@@ -3352,7 +3352,22 @@ Object.assign(I18N_MORE.it.scoped, {
   "No cards found in that list.": "Nessuna carta trovata in questa lista.",
   "Deck Compare for Any Two Decks": "Confronta mazzi per due mazzi qualsiasi",
   "Compare Button on Top Lists": "Pulsante Confronta nelle liste top",
-  "Playing Tips and Matchup Notes in Deck Guides": "Consigli di gioco e note sui matchup nelle guide dei mazzi"
+  "Playing Tips and Matchup Notes in Deck Guides": "Consigli di gioco e note sui matchup nelle guide dei mazzi",
+  "How to Practice": "Come allenarsi",
+  "Five habits that win games, and where to practice them here.": "Cinque abitudini che fanno vincere partite, e dove allenarle qui.",
+  "Search Before You Draw": "Cerca prima di pescare",
+  "Play Ultra Ball, Poké Pad and other searches before a Supporter that draws, so the new cards come from a thinner deck.": "Gioca Ultra Ball, Poké Pad e le altre ricerche prima di un Aiuto che fa pescare, così le carte nuove arrivano da un mazzo più snello.",
+  "Plan the Turn Backwards": "Pianifica il turno a ritroso",
+  "Start from the attack you need this turn, then work back to the Energy, the switch and the cards that get you there.": "Parti dall'attacco che ti serve in questo turno, poi risali all'Energia, al cambio e alle carte che ti ci portano.",
+  "Check Your Prizes": "Controlla le carte Premio",
+  "Look for what is prized in this order: your main attacker line, Energy, your ACE SPEC, then cards you play only one of. Odds shows how often each card is prized.": "Guarda cosa è finito tra le carte Premio in quest'ordine: la linea del tuo attaccante principale, l'Energia, la tua carta ASSO TATTICO, poi le carte che giochi in una sola copia. Probabilità mostra quanto spesso ogni carta finisce tra le carte Premio.",
+  "Ahead or Behind": "In vantaggio o in svantaggio",
+  "When you are behind, take the line that can still win, even if it is risky. When you are ahead, take the safe one.": "Quando sei in svantaggio, scegli la linea che può ancora vincere, anche se è rischiosa. Quando sei in vantaggio, scegli quella sicura.",
+  "Test Before You Change": "Prova prima di cambiare",
+  "Play 10 to 20 games before you cut or add a card, so one bad hand doesn't decide it.": "Gioca da 10 a 20 partite prima di togliere o aggiungere una carta, così una mano sfortunata non decide per te.",
+  "Open Odds": "Apri Probabilità",
+  "Prize Game": "Gioco dei Premi",
+  "Practice Hands": "Allena le mani"
 };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
