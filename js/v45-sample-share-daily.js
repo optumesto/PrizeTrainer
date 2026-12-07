@@ -261,7 +261,7 @@ async function gs45Draw(deck, R, size, info, art) {
   x.fillText(sc, 58, gY);
   const sw = x.measureText(sc).width;
   x.font = `700 ${Math.round(gSize * 0.3)}px ${D}`; x.fillStyle = GS45.text2;
-  x.fillText('/10', 58 + sw + 10, gY);
+  x.fillText('/' + '10', 58 + sw + 10, gY);
   x.font = `700 ${Math.round(gSize * 0.23)}px ${D}`; x.fillStyle = col;
   x.fillText(band, 64, gY + Math.round(gSize * 0.33));
 

@@ -6666,7 +6666,7 @@ function handModeBar() {
   return `<div class="seg hm-seg" role="group" aria-label="Hand practice mode">
     <div class="mode-opt${handMode === 'line' ? ' active' : ''}" onclick="setHandMode('line')">Turn 1 Line</div>
     <div class="mode-opt${handMode === 'gold' ? ' active' : ''}" onclick="setHandMode('gold')">Goldfish (3 Turns)</div>
-    <a class="mode-opt hm-spar" href="opponent/play.html${state.activeDeckId != null ? '?deck=' + encodeURIComponent(String(state.activeDeckId)) : ''}">Sparring (5 Turns)</a>
+    <a class="mode-opt hm-spar" href="${rdFile('opponent/play.html')}${state.activeDeckId != null ? '?deck=' + encodeURIComponent(String(state.activeDeckId)) : ''}">Sparring (5 Turns)</a>
   </div>`;
 }
 function gfIsBasic(x) { const c = x.card; return cardCategory(c) === 'pokemon' && (c.stage === 'basic' || (!c.stage && !c.evolvesFrom)); }
@@ -9699,7 +9699,9 @@ function wnGo(k) { try { closeSheet(); } catch (_) {} if (WN_GO[k]) WN_GO[k](); 
 function wnBlock(w, first) {
   return `<div class="wn-ver${first ? ' first' : ''}"><div class="wn-sub"><span>${esc(wnName(w))}</span>${w.date ? `<span class="wn-date">${esc(w.date)}</span>` : ''}</div>${wnList(w)}</div>`;
 }
-function wnMarkSeen() { try { localStorage.setItem(WN_KEY, PT_VERSION); } catch (_) {} }
+// 3.7.5: seen is the What's New version, not the app version, so a release with nothing new to show (3.7.5,
+// search fixes only) keeps the 3.7.4 card for players who have not seen it, and hides it for those who have.
+function wnMarkSeen() { try { localStorage.setItem(WN_KEY, WHATS_NEW.version); } catch (_) {} }
 function openWhatsNew() {
   wnMarkSeen(); renderWhatsNewCard();
   openSheet(`<div class="modal-title">What's New</div>
@@ -9707,10 +9709,9 @@ function openWhatsNew() {
     <div class="modal-actions"><button class="btn btn-primary" onclick="closeSheet()">Got it</button></div>`);
 }
 function wnShouldShow() {
-  if (WHATS_NEW.version !== PT_VERSION) return false;
   let seen;
   try { seen = localStorage.getItem(WN_KEY); } catch (_) { return false; }
-  if (seen === PT_VERSION) return false;
+  if (seen === WHATS_NEW.version) return false;
   if (seen === null) {
     // No version seen yet: someone who already has decks or scores used an
     // older version, so they get the card. Anyone else is new.
@@ -12745,8 +12746,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.7.4';
-const PT_BUILD = 226;
+const PT_VERSION = 'v3.7.5';
+const PT_BUILD = 227;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

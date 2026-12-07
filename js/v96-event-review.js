@@ -206,7 +206,7 @@ function er96Summary(deck) {
   b += `<div class="er96-list">` + keys.map(k => {
     const tip = tips ? ER96_TIP[k] : null;
     const go = tip && tip.go.length ? `<div class="er96-go">${tip.go.map(([g, t]) => g === 'spar'
-      ? `<a class="btn btn-sm" href="opponent/play.html?deck=${encodeURIComponent(String(deck.id))}">${t}</a>`
+      ? `<a class="btn btn-sm" href="${rdFile('opponent/play.html')}?deck=${encodeURIComponent(String(deck.id))}">${t}</a>`
       : `<button type="button" class="btn btn-sm" onclick="er96Go('${g}')">${t}</button>`).join('')}</div>` : '';
     return `<div class="er96-r"><div class="er96-h"><span class="er96-k">${er96Label(k)}</span><span class="er96-n">${n[k]}</span></div>${tip && tip.t ? `<p class="er96-tip">${tip.t}</p>` : ''}${go}</div>`;
   }).join('') + `</div>`;

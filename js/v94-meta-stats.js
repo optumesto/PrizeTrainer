@@ -80,7 +80,7 @@ function hp95Sec() {
   return `<div class="g-sec cs95" id="hp95-sec"><div class="g-sec-t">How to Practice</div>
     <div class="g-sec-i">Five habits that win games, and where to practice them here.</div>
     <ul class="hp95-l">${tips.map(t => `<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join('')}</ul>
-    <div class="hp95-b"><button type="button" class="btn btn-sm" onclick="showReviewTab('odds')">Open Odds</button><button type="button" class="btn btn-sm" onclick="showReviewTab('drills')">Prize Game</button><button type="button" class="btn btn-sm" onclick="showReviewTab('hand')">Practice Hands</button><a class="btn btn-sm" href="opponent/play.html${deck}">Sparring (5 Turns)</a></div></div>`;
+    <div class="hp95-b"><button type="button" class="btn btn-sm" onclick="showReviewTab('odds')">Open Odds</button><button type="button" class="btn btn-sm" onclick="showReviewTab('drills')">Prize Game</button><button type="button" class="btn btn-sm" onclick="showReviewTab('hand')">Practice Hands</button><a class="btn btn-sm" href="${rdFile('opponent/play.html')}${deck}">Sparring (5 Turns)</a></div></div>`;
 }
 md94Apply();
 if (!document.body) document.addEventListener('DOMContentLoaded', md94Apply);

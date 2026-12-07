@@ -265,7 +265,7 @@ function cd31RulHtml(list, R) {
     const where = [s && s.edition, r.where].filter(Boolean).join(', ');
     return `<div class="cd31-rul"><p class="cd31-q" data-no-tr>${esc(r.q)}</p><p class="cd31-a" data-no-tr>${esc(r.a)}</p>
       <p class="cd31-src">${s ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" data-no-tr>${esc(s.title)}</a>` : ''}${where ? ` <span data-no-tr>(${esc(where)})</span>` : ''}</p></div>`;
-  }).join('')}<a class="btn btn-sm cd31-all" href="rulings.html${typeof PT_PLAY !== 'undefined' && PT_PLAY ? '?src=play' : ''}#${esc(list[0].id)}" target="_blank" rel="noopener">All rules</a></div>`;
+  }).join('')}<a class="btn btn-sm cd31-all" href="${rdFile('rulings.html')}${typeof PT_PLAY !== 'undefined' && PT_PLAY ? '?src=play' : ''}#${esc(list[0].id)}" target="_blank" rel="noopener">All rules</a></div>`;
 }
 
 // 3.4.35: cards with a guide page (card-guides.json, written by build-pages.mjs) get a Read the guide link.
@@ -281,7 +281,7 @@ function cd31GuideList() {
 function cd31GuideHtml(c, G) {
   const slug = G && (G[cd31Nm(c.apiName || c.name)] || G[cd31Nm(c.name)]);
   if (!slug || !/^[a-z0-9-]+$/.test(slug)) return '';
-  return `<div class="cd31-sec"><a class="btn btn-sm cd31-guide" href="cards/${slug}.html${typeof PT_PLAY !== 'undefined' && PT_PLAY ? '?src=play' : ''}" target="_blank" rel="noopener">Read the guide</a></div>`;
+  return `<div class="cd31-sec"><a class="btn btn-sm cd31-guide" href="${rdFile('cards/' + slug + '.html')}${typeof PT_PLAY !== 'undefined' && PT_PLAY ? '?src=play' : ''}" target="_blank" rel="noopener">Read the guide</a></div>`;
 }
 
 function cd31Deck() { return state.decks.find(d => String(d.id) === String(state.activeDeckId)) || (typeof _op30Deck !== 'undefined' ? _op30Deck : null); }

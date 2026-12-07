@@ -47,8 +47,8 @@ function openSettings() {
       ${age}
       ${row('closeSheet();openWhatsNew()', "What's New", wnName())}
       ${row('closeSheet();openHelpSheet()', 'Help and Feedback', '')}
-      ${link('terms.html', 'Terms of Service')}
-      ${link('privacy.html', 'Privacy Policy')}
+      ${link(rdFile('terms.html'), 'Terms of Service')}
+      ${link(rdFile('privacy.html'), 'Privacy Policy')}
     </div>
     <div class="st38-sec st38-rows">
       ${row('closeSheet();clearAllData()', 'Clear All Data', 'Deletes every deck and score saved in this browser', 'st38-danger')}
@@ -113,7 +113,7 @@ function rd38Fit() {
     if (list && !document.getElementById('lg38')) {
       const li = document.createElement('li');
       li.id = 'lg38';
-      li.innerHTML = '<b>Terms and privacy</b><span><a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a></span>';
+      li.innerHTML = '<b>Terms and privacy</b><span><a href="' + rdFile('terms.html') + '">Terms of Service</a> and <a href="' + rdFile('privacy.html') + '">Privacy Policy</a></span>';
       list.appendChild(li);
     }
   };

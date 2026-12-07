@@ -92,7 +92,7 @@ let _td91Open = null;
 function td91Sheet(id) {
   const t = td91Deck(id), name = (t && t.name) || id;
   const guide = typeof TD90_GUIDES === 'object' && TD90_GUIDES[id];
-  const guideBtn = guide ? `<a class="btn" href="deck-${guide}.html">Read the guide</a>` : '';
+  const guideBtn = guide ? `<a class="btn" href="${rdFile('deck-' + guide + '.html')}">Read the guide</a>` : '';
   if (!t) {
     return `<div class="modal-title"><span data-no-tr>${esc(name)}</span></div>
       <p class="td91-msg">${td91Data ? 'No top list for this deck yet. Check back after the next weekly update.' : 'Top lists did not load. Check your connection.'}</p>

@@ -114,7 +114,7 @@ function acc80Line() {
   const s = acc80.sets.slice().reverse().find(x => x.decks >= 8 && x.shown != null);
   if (!s) return '';
   const cards = s.cards != null ? ` (${s.cards.toFixed(2)} from the cards alone)` : '';
-  return `<p class="g29-about-p" id="acc80"><b>How accurate the grades are.</b> On ${esc(s.name)} results, grades put ${s.decks} decks in an order that matches their online win rates at ${s.shown.toFixed(2)}${cards}. 1.0 means exactly the order of their results. <a href="how-grading-works.html#accuracy">See every set</a></p>`;
+  return `<p class="g29-about-p" id="acc80"><b>How accurate the grades are.</b> On ${esc(s.name)} results, grades put ${s.decks} decks in an order that matches their online win rates at ${s.shown.toFixed(2)}${cards}. 1.0 means exactly the order of their results. <a href="${rdFile('how-grading-works.html')}#accuracy">See every set</a></p>`;
 }
 function acc80Place() {
   const fold = document.getElementById('g29-about');

@@ -1,3 +1,12 @@
+# RdyDeck 3.7.5 (build 227): search indexing fixes (7 Dec 2026)
+
+- Mason, 7 Dec 2026: Search Console emailed a new not-indexed reason (Alternate page with proper canonical tag) and showed the Page indexing table. Full SEO permission from Nov 28; held on branch seo-index-375 for his push.
+- Page with redirect: links the app builds while it runs (Terms, Privacy, All Rules, Read the Guide on cards and decks, How Grading Works accuracy link, Sparring from the Hand tab, How to Practice and After Event Review) were relative, so on the language home pages (/es/ and the rest) they pointed at /es/terms.html and the like, which the Worker moves to the root page with a 301. They now use rdFile, so every language links the root page straight away.
+- Not found (404): Google read the string '/10' in the share card drawing code (js/v45-sample-share-daily.js) as an address and tried rdydeck.com/10. The text drawn is the same; the string no longer looks like an address.
+- What's New: the seen mark now stores the What's New version, not the app version, so this release keeps the 3.7.4 card for players who have not seen it yet and does not show it again to those who have.
+- Not changed on purpose: the 14 thin card guides keep noindex, follow (3.4.35); offline.html and opponent/play.html keep noindex; http, www and rdydeck.app keep their 301s to https://rdydeck.com; ?src=play, ?ref= and the like keep the home page as canonical.
+- Also: PT_VERSION v3.7.5, PT_BUILD 227, softwareVersion 3.7.5, sw.js cache v227, stamps.
+
 # RdyDeck 3.7.4 (build 226): Playing Tips in 9 more deck guides, How to Practice in Casual mode, Sparring drills from guide tips, Event Day Kit, and the gap map: Copy Counts by opponent, Prize Map Planner, Brew Finder, Event Calendar, Table Tools, Tournament Basics, After Event Review, Buy List, Watch Real Games (6 Dec 2026)
 
 - Mason, 6 Dec 2026: "Is there anything else we earned from the data? Like sequencing, deck building, etc?", then "Do all 3". Held on branch drills-tips-374 for his yes.
