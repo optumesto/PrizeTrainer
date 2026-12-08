@@ -111,6 +111,9 @@ function pickLabel(s, v) {
     if (v == null) return 'Done';
     if (v === true) return 'Yes'; if (v === false) return 'No';
     if (st.t === 'bolt') return v ? `Discard ${v} Energy` : 'Discard none';
+    // 3.7.6: an attack that uses another Pokémon's attack (Night Joker, Seek Inspiration, Gemstone Mimicry) names
+    // each attack and whose it is, so you pick the attack: "Powerful Rage (20×) from your N's Reshiram".
+    if (st.t === 'copy' && v && typeof v === 'object') return copyLabel(s, v);
     if (typeof v === 'object') {
       if (v.stadium) return 'Discard the Stadium';
       if (v.tool) return 'The Tool on ' + mon(v.mon);
@@ -135,6 +138,14 @@ function pickLabel(s, v) {
     case 'splitHand': { const r = (s.pending.ctx.splitPair || []).find(y => y.uid === v.uid); return (r ? r.card.name : 'a card') + ' to Hand'; }
   }
   return String(v);
+}
+// The attack a copy choice names, with its printed damage, and the Pokémon it comes from. The top card of the deck
+// that Seek Inspiration discarded has no owner to name, so that choice is the attack alone, as the card prints it.
+function copyLabel(s, v) {
+  const id = v.mon != null ? v.mon : v.opp, f = id != null ? monById(s, id) : null, r = f ? E.topOf(f.m) : cardRef(s, v.top);
+  const a = r && r.card.attacks && r.card.attacks[v.i]; if (!a) return 'Choose';
+  const nm = a.name + (a.dmg ? ' (' + a.dmg + ')' : '');
+  return f ? nm + ' from ' + monName(s, id) : OPT_TEXT + nm;
 }
 const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
 function askText(s) {

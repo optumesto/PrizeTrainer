@@ -366,6 +366,10 @@ function retreatCost(s, m, owner) {
   if (s.stadium) texts.push(ptext(s.stadium.ref));
   mons(P).forEach(z => { if (!abilOff(s, z, owner)) abilTexts(z).forEach(a => texts.push(a.t)); });
   if (texts.some(x => /your basic pokemon in play have no retreat cost/.test(x)) && T.gfIsBasic(top)) return 0;
+  // 3.7.6: a Stadium for one trainer's Pokémon, both players' (N's Castle: "N's Pokémon in play (both yours and your
+  // opponent's) have no Retreat Cost"), read as "n's pokemon in play have no retreat cost".
+  const sw = s.stadium && /^(\w+)'s pokemon in play have no retreat cost$/.exec(ptext(s.stadium.ref));
+  if (sw && top.card.name.toLowerCase().startsWith(sw[1] + "'s ")) return 0;
   let n = base;
   const tool = toolOn(s, m);
   if (tool) { const tt = ptext(tool);

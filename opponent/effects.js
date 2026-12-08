@@ -725,7 +725,7 @@ function copyChoices(s, st, c, P, O) {
 S.copy = { run(s, st, c, P, O) { if (c.copied) return; const o = copyChoices(s, st, c, P, O); return o.length ? o : null; },
   answer(s, st, c, v, P, O) { c.copied = true;
     const src = v.mon != null ? topOf(I.findMon(s, v.mon).m) : v.opp != null ? topOf(I.findMon(s, v.opp).m) : P.discard.find(z => z.uid === v.top);
-    const a = src.card.attacks[v.i], R = E.readAttack(a), att = self(s, c); I.log(s, 'Used ' + a.name);
+    const a = src.card.attacks[v.i], R = E.readAttack(a), att = self(s, c); I.log(s, 'Used ' + src.card.name + "'s " + a.name);
     if (!R || !att) return; if (R.pre) R.pre(s, att);
     if (O.active) { const d = E.damageTo(s, att, R, O.active, true); O.active.dmg += d; I.log(s, I.hitLine(d, O.active, false, s)); }
     if (R.bench && R.bench.who === 'each') O.bench.forEach(m => { const d = E.damageTo(s, att, { base: R.bench.n }, m, false); m.dmg += d; I.log(s, I.hitLine(d, m, true, s)); });

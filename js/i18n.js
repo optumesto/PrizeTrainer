@@ -7861,7 +7861,9 @@ Object.assign(I18N_PT, {
   "Playing Tips in 9 More Deck Guides": "Consejos de juego en 9 guías de barajas más",
   "How to Practice in Casual Mode": "Cómo practicar en el modo casual",
   "Sparring Drills From Deck Guide Tips": "Ejercicios de Sparring a partir de los consejos de las guías",
-  "Sparring Oil Salvo Bug Fixed": "Error de Oil Salvo en Sparring corregido"
+  "Sparring Oil Salvo Bug Fixed": "Error de Oil Salvo en Sparring corregido",
+  "Sparring Night Joker Bug Fixed": "Error de Night Joker en Sparring corregido",
+  "Sparring N's Castle Bug Fixed": "Error de N's Castle en Sparring corregido"
 });
   add(I18N_PT, {
   "Deck Compare": "Comparar decks",
@@ -7967,7 +7969,9 @@ Object.assign(I18N_PT, {
   "Playing Tips in 9 More Deck Guides": "Dicas de jogo em mais 9 guias de decks",
   "How to Practice in Casual Mode": "Como praticar no modo casual",
   "Sparring Drills From Deck Guide Tips": "Exercícios de Sparring a partir das dicas dos guias",
-  "Sparring Oil Salvo Bug Fixed": "Erro de Oil Salvo no Sparring corrigido"
+  "Sparring Oil Salvo Bug Fixed": "Erro de Oil Salvo no Sparring corrigido",
+  "Sparring Night Joker Bug Fixed": "Erro de Night Joker no Sparring corrigido",
+  "Sparring N's Castle Bug Fixed": "Erro de N's Castle no Sparring corrigido"
 });
 })();
 I18N_PAT.unshift(

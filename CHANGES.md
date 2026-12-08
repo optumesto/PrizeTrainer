@@ -1,3 +1,12 @@
+# RdyDeck 3.7.6 (build 228): Sparring fixes for Night Joker and N's Castle (8 Dec 2026)
+
+- Mason, 8 Dec 2026, from a Sparring game (N's Zoroark ex vs Aggressive Dragapult): "It did not allow me to choose an attack for my Night Joker, lit just said N's Zekrom, which chose shred", then "I cannot retreat my n;s zekrom with N's castle in play". Held for his push.
+- Night Joker (opponent/play.js copyLabel): the game did ask which attack to use, one button per attack, but every button read "A card from your N's Zekrom" (or N's Reshiram), so the attack could not be told apart. Each button now names the attack, its printed damage and whose it is: "Powerful Rage (20×) from your N's Reshiram". The same flaw and fix for Seek Inspiration (Slowking: the attack of the Pokémon it discarded, "Shadow Bind (150)") and Gemstone Mimicry (Team Rocket's Mimikyu: "Crown Opal (180) from their Terapagos ex"). All 6 languages (the existing "from your" row); attack and card names stay English.
+- Game log (opponent/effects.js): a copied attack reads "Used N's Reshiram's Powerful Rage" instead of "Used Powerful Rage".
+- N's Castle (puzzle/engine.js retreatCost): "N's Pokémon in play (both yours and your opponent's) have no Retreat Cost" was counted as read but never applied, so N's Pokémon kept their printed Retreat Cost and could not retreat without Energy. N's Pokémon on both sides now have no Retreat Cost while it is in play; the board, the Retreat buttons and the opponent all use it. Other Pokémon keep theirs.
+- opponent/test/rules.mjs: Night Joker offers all 4 attacks of N's Zekrom and N's Reshiram, Powerful Rage counts Zoroark's damage counters, Rampaging Thunder locks Zoroark, Shred does not, the Aggressive opponent picks Powerful Rage when it Knocks Out, Seek Inspiration's log names the discarded Pokémon's attack, N's Castle on both sides, Dusknoir keeps its cost, and no retreat without N's Castle.
+- Also: What's New (Sparring Night Joker Bug Fixed, Sparring N's Castle Bug Fixed) in all 6 languages, PT_VERSION v3.7.6, PT_BUILD 228, softwareVersion 3.7.6, sw.js cache v228, stamps.
+
 # RdyDeck 3.7.5 (build 227): search indexing fixes (7 Dec 2026)
 
 - Mason, 7 Dec 2026: Search Console emailed a new not-indexed reason (Alternate page with proper canonical tag) and showed the Page indexing table. Full SEO permission from Nov 28; held on branch seo-index-375 for his push.

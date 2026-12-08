@@ -3371,7 +3371,9 @@ Object.assign(I18N_MORE.it.scoped, {
   "Playing Tips in 9 More Deck Guides": "Consigli di gioco in altre 9 guide dei mazzi",
   "How to Practice in Casual Mode": "Come allenarsi in modalità base",
   "Sparring Drills From Deck Guide Tips": "Esercizi di Sparring dai consigli delle guide",
-  "Sparring Oil Salvo Bug Fixed": "Bug di Oil Salvo nello Sparring corretto"
+  "Sparring Oil Salvo Bug Fixed": "Bug di Oil Salvo nello Sparring corretto",
+  "Sparring Night Joker Bug Fixed": "Bug di Night Joker nello Sparring corretto",
+  "Sparring N's Castle Bug Fixed": "Bug di N's Castle nello Sparring corretto"
 };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

@@ -3440,7 +3440,9 @@ Object.assign(I18N_MORE.de.scoped, {
   "Playing Tips in 9 More Deck Guides": "Spieltipps in 9 weiteren Deck-Guides",
   "How to Practice in Casual Mode": "So übst du im einfachen Modus",
   "Sparring Drills From Deck Guide Tips": "Sparring-Übungen aus den Tipps der Deck-Guides",
-  "Sparring Oil Salvo Bug Fixed": "Oil-Salvo-Fehler im Sparring behoben"
+  "Sparring Oil Salvo Bug Fixed": "Oil-Salvo-Fehler im Sparring behoben",
+  "Sparring Night Joker Bug Fixed": "Night-Joker-Fehler im Sparring behoben",
+  "Sparring N's Castle Bug Fixed": "N's-Castle-Fehler im Sparring behoben"
 };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

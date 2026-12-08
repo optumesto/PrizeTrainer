@@ -105,6 +105,41 @@ const handPlay = (s, name) => acts(s).find(a => a.t === 'trainer' && s.players[s
 // N's Zoroark ex: Night Joker uses a Benched N's Pokemon's attack.
 { let s = board([{ active: ["N's Zoroark ex", ['Darkness Energy', 'Darkness Energy']], bench: ["N's Zorua"] }, { active: ['Dusknoir'] }]);
   s = play(s, attackNamed(s, 'Night Joker')); ok(s.players[1].active.dmg === 40, "Night Joker uses N's Zorua's Scratch, 20 doubled by Dusknoir's Darkness Weakness (" + s.players[1].active.dmg + ')'); }
+// 3.7.6: Night Joker asks which Benched N's Pokemon's attack to use, one choice per attack, and the log names it.
+{ const nj = () => board([{ active: ["N's Zoroark ex", ['Darkness Energy', 'Darkness Energy'], 100], bench: ["N's Zekrom", "N's Reshiram"] }, { active: ['Mega Kangaskhan ex'] }]);
+  const ask = s => G.step(s, attackNamed(s, 'Night Joker'));
+  const s0 = ask(nj()), ch = acts(s0).map(a => a.v);
+  const nm = v => E.topOf(I.findMon(s0, v.mon).m).card.name + ': ' + E.topOf(I.findMon(s0, v.mon).m).card.attacks[v.i].name;
+  ok(acts(s0).every(a => a.t === 'pick') && ch.map(nm).join(', ') === "N's Zekrom: Shred, N's Zekrom: Rampaging Thunder, N's Reshiram: Powerful Rage, N's Reshiram: Virtuous Flame",
+    'Night Joker offers all 4 attacks of the Benched N\'s Pokemon (' + ch.map(nm).join(', ') + ')');
+  let s = play(nj(), attackNamed(nj(), 'Night Joker'), (X, st) => X.find(x => x.t === 'pick' && E.topOf(I.findMon(st, x.v.mon).m).card.attacks[x.v.i].name === 'Powerful Rage'));
+  ok(s.players[1].active.dmg === 200, "Night Joker into N's Reshiram's Powerful Rage: 20 for each of N's Zoroark ex's 10 damage counters (" + s.players[1].active.dmg + ')');
+  ok(s.log.includes("Used N's Reshiram's Powerful Rage"), "The log names N's Reshiram's Powerful Rage (" + s.log.slice(-4).join(' | ') + ')');
+  s = play(nj(), attackNamed(nj(), 'Night Joker'), (X, st) => X.find(x => x.t === 'pick' && E.topOf(I.findMon(st, x.v.mon).m).card.attacks[x.v.i].name === 'Rampaging Thunder'));
+  ok(s.players[1].active.dmg === 250 && s.players[0].active.lockAtk && s.players[0].active.lockAtk.all, "Night Joker into Rampaging Thunder: 250, and N's Zoroark ex can't attack next turn");
+  s = play(nj(), attackNamed(nj(), 'Night Joker'), (X, st) => X.find(x => x.t === 'pick' && E.topOf(I.findMon(st, x.v.mon).m).card.attacks[x.v.i].name === 'Shred'));
+  ok(s.players[1].active.dmg === 70 && !s.players[0].active.lockAtk, 'Night Joker into Shred: 70, no lock');
+  // The Aggressive opponent picks the attack that wins: Powerful Rage Knocks Out a 200 HP Active, Rampaging Thunder only for 250 HP.
+  const AI = require('../ai.js');
+  const aiPick = (def, dmg) => { let t = board([{ active: ["N's Zoroark ex", ['Darkness Energy', 'Darkness Energy'], dmg], bench: ["N's Zekrom", "N's Reshiram"] }, { active: [def] }]);
+    t = G.step(t, attackNamed(t, 'Night Joker')); const P = new AI.Player('aggressive', 7), a = P.choose(t, 0); return E.topOf(I.findMon(t, a.v.mon).m).card.attacks[a.v.i].name; };
+  const hp = n => C.card(n).hp;
+  ok(aiPick('Mega Kangaskhan ex', 150) === 'Powerful Rage', "Aggressive opponent's Night Joker with 15 damage counters on Zoroark into a 300 HP Active picks Powerful Rage (" + aiPick('Mega Kangaskhan ex', 150) + ', HP ' + hp('Mega Kangaskhan ex') + ')');
+}
+// 3.7.6: Seek Inspiration asks which of the discarded Pokemon's attacks to use, and the log names whose attack it was.
+{ let s = board([{ active: ['Slowking', ['Psychic Energy', 'Psychic Energy']], deck: ['Dusknoir'] }, { active: ['Mega Kangaskhan ex'] }]);
+  s = play(s, attackNamed(s, 'Seek Inspiration'));
+  ok(s.log.some(l => /^Used Dusknoir's /.test(l)), "Seek Inspiration's log names Dusknoir's attack (" + s.log.slice(-4).join(' | ') + ')'); }
+// 3.7.6: N's Castle: N's Pokemon in play, both players', have no Retreat Cost; other Pokemon keep theirs.
+{ const s = board([{ active: ["N's Zekrom"], bench: ["N's Zorua", 'Dusknoir'] }, { active: ["N's Reshiram"], bench: ['Dusknoir'] }], { stadium: "N's Castle" });
+  ok(E.retreatCost(s, s.players[0].active, 0) === 0, "N's Castle: your N's Zekrom has no Retreat Cost (" + E.retreatCost(s, s.players[0].active, 0) + ')');
+  ok(E.retreatCost(s, s.players[1].active, 1) === 0, "N's Castle: their N's Reshiram has no Retreat Cost too");
+  ok(E.retreatCost(s, s.players[0].bench[1], 0) === E.topOf(s.players[0].bench[1]).card.retreat && E.topOf(s.players[0].bench[1]).card.retreat > 0, "N's Castle: Dusknoir keeps its Retreat Cost");
+  const r = acts(s).filter(a => a.t === 'retreat');
+  ok(r.length === 2 && r.every(a => a.pay && a.pay.length === 0), "N's Castle: N's Zekrom with no Energy can retreat into either Benched Pokemon (" + JSON.stringify(r) + ')');
+  const t = r[0] ? play(s, r[0]) : s; ok(E.topOf(t.players[0].active).card.name !== "N's Zekrom", "N's Castle: the retreat goes through");
+  const u = board([{ active: ["N's Zekrom"], bench: ["N's Zorua"] }, { active: ['Dusknoir'] }]);
+  ok(E.retreatCost(u, u.players[0].active, 0) === 2 && !acts(u).some(a => a.t === 'retreat' && !a.why), "Without N's Castle, N's Zekrom with no Energy can't retreat"); }
 // Adventure Lantern: attaching it puts a Fire and a Lightning Energy into the hand.
 { let s = board([{ active: ['Shuppet'], hand: ['Adventure Lantern'], deck: ['Fire Energy', 'Lightning Energy'] }, { active: ['Dusknoir'] }]);
   s = play(s, acts(s).find(a => a.t === 'tool')); const h = s.players[0].hand.map(y => y.card.name).sort().join(',');
