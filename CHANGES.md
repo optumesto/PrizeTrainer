@@ -1,3 +1,11 @@
+# RdyDeck 3.7.12, pages only: search snippets for two deck guides (12 Dec 2026)
+
+- Search Console, 28 days to 8 Dec 2026: Talonflame Dusknoir had 89 views at about position 8 and Rocket's Honchkrow 57 at about position 9, both with 0 clicks. Mason, 11 Dec 2026: "Push now".
+- build-pages.mjs: a deck guide in deck-guides.json may carry searchName (the name people search, used in the page title and description) and snippetHook (one plain sentence on what the deck does, from the guide's own card text). Without them a guide's title and description are unchanged.
+- Rocket's Honchkrow: searchName "Team Rocket's Honchkrow", since most of its searches say "Team Rocket's"; title is now "Team Rocket's Honchkrow Deck List, Dec 2026 | RdyDeck". Hook: Rocket Feathers does 60 for each Team Rocket Supporter you discard.
+- Talonflame Dusknoir: title unchanged (it already matched the searches). Hook: Talonflame ex dives in with Mega Kangaskhan ex, and Cursed Blast adds 130.
+- Only these two pages are rebuilt. App unchanged, so the app version stays 3.7.11 (build 232).
+
 # RdyDeck 3.7.11 (build 232): language pages arrive translated, and who runs RdyDeck (11 Dec 2026)
 
 - Mason, 11 Dec 2026 (voice): "Let's do those, the ... AdSense and socials and privacy policy and the pre rendering. all in a smaller update. And then we can do a larger 3.8 update". Held for his push.

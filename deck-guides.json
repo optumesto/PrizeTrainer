@@ -506,6 +506,7 @@
     },
     {
       "id": "talonflame-dusknoir",
+      "snippetHook": "Talonflame ex dives in with Mega Kangaskhan ex, and Cursed Blast adds 130.",
       "desc": "Talonflame Dusknoir deck guide: Mega Kangaskhan ex lets Talonflame ex dive onto the Bench, and Cursed Blast adds 130. Core list, game plan, matchups.",
       "slug": "talonflame-dusknoir",
       "watch": [
@@ -599,6 +600,8 @@
     },
     {
       "id": "rockets-honchkrow",
+      "searchName": "Team Rocket's Honchkrow",
+      "snippetHook": "Rocket Feathers does 60 for each Team Rocket Supporter you discard.",
       "desc": "Rocket's Honchkrow deck guide: discard Team Rocket Supporters for 60 each with Rocket Feathers, all single prize Pokémon. Core list and matchups.",
       "slug": "rockets-honchkrow",
       "watch": [

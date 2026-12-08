@@ -639,7 +639,7 @@ ${LISTS.map(x => `  <li><a href="deck-${x.slug}.html">${esc(x.title)}</a></li>`)
   return page({
     file: `deck-${g.slug}.html`,
     og: existsSync(path.join(ROOT, `og/deck-${g.slug}.png`)) ? `og/deck-${g.slug}.png` : 'og/deck-guide.png', ogAlt: `RdyDeck. ${g.title} deck guide.`,
-    title: guideTitle(g.title),
+    title: guideTitle(g.searchName || g.title),
     desc: guideDesc(g, s),
     updated: mu.asOf,
     crumb: ['Deck guides', 'meta-decks.html'],
@@ -734,8 +734,16 @@ function guideDesc(g, s) {
   const c = s.c;
   const lists = c && c.tops ? `${num(c.tops)} top finishes` : 'top finishes';
   const rec = s.games ? `${pct(s.rec[0], s.games)} wins over ${num(s.games)} games` : '';
-  const head = `${g.title} deck list from ${lists}, updated ${day(mu.asOf)}.`;
+  const name = g.searchName || g.title;
+  const head = `${name} deck list from ${lists}, updated ${day(mu.asOf)}.`;
+  // 3.7.12 (SEO): a guide may carry searchName (the name people type, when it differs from the title) and
+  // snippetHook (one plain sentence on what the deck does, from the guide's own card text) so its search
+  // snippet says why to click. Without them the snippet is the numbers only, as before.
+  const hook = g.snippetHook;
   const opts = [
+    hook && rec && `${head} ${rec}. ${hook}`,
+    hook && rec && `${name} deck list from ${lists}. ${rec}. ${hook}`,
+    hook && `${head} ${hook}`,
     rec && `${head} ${rec}, core cards, matchups and game plan. Grade your own list free.`,
     rec && `${head} ${rec}, matchups and game plan. Grade your own list free.`,
     `${head} Core cards, matchups and game plan. Grade your own list free.`,
