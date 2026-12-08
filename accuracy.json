@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "asOf": "2026-12-01",
+ "asOf": "2026-12-08",
  "note": "How closely RdyDeck grades rank decks against their Limitless online win rates, per set. Rank correlation (Spearman): 1 means the grades put the decks in exactly the order of their win rates, 0 means no link. shown is the grade the app shows (it counts these same results, so it runs high), cards is the grade from the cards alone. Written by tests/grade-check.mjs --results --board.",
  "source": "Limitless online tournaments",
  "lists": 130,
@@ -10,20 +10,20 @@
    "from": "2026-09-16",
    "to": "2026-11-05",
    "decks": 32,
-   "games": 48820,
+   "games": 48525,
    "min": 300,
    "shown": 0.66,
-   "cards": 0.43
+   "cards": 0.45
   },
   {
    "name": "Delta Reign",
    "from": "2026-11-06",
-   "to": "2026-12-01",
-   "decks": 38,
-   "games": 24694,
+   "to": "2026-12-08",
+   "decks": 39,
+   "games": 30395,
    "min": 100,
-   "shown": 0.75,
-   "cards": 0.51
+   "shown": 0.7,
+   "cards": 0.44
   }
  ]
 }

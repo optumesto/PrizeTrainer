@@ -1,114 +1,114 @@
 {
   "schema": 1,
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-07",
   "note": "Prize Trainer data file. Refreshed weekly by .github/workflows/refresh-data.yml. Edit rotation by hand when Pokemon announces it. The prerelease block is kept by .github/workflows/watch-sets.yml twice a day: it moves to the next set once pokemon-tcg-data or TCGdex has the whole card list, and only when both agree on every name they share. No hand edits needed.",
   "starters": [
     {
       "id": "dragapult-ex",
       "name": "Dragapult",
-      "by": "PokeWolfNZ",
+      "by": "ThatsPeak04",
       "place": "1st",
-      "event": "TOURNAMENT OF DOOM! Uhm.... yep. (445 players, online)",
-      "date": "28 Nov 2026",
-      "list": "Pokémon: 20\n4 Dreepy TWM 128\n4 Drakloak TWM 129\n3 Dragapult ex TWM 130\n2 Munkidori TWM 95\n2 Budew ASC 16\n1 Dunsparce TEF 128\n1 Dudunsparce TEF 129\n1 Dudunsparce ex JTG 121\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n\nTrainer: 31\n4 Lillie's Determination MEG 119\n3 Boss's Orders MEG 114\n2 Crispin SCR 133\n1 Rosa's Encouragement POR 84\n1 Judge POR 76\n4 Crushing Hammer POR 71\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n3 Ultra Ball MEG 131\n2 Night Stretcher ASC 196\n1 Unfair Stamp TWM 165\n2 Risky Ruins MEG 127\n\nEnergy: 9\n3 Psychic Energy MEE 13\n3 Fire Energy MEE 10\n3 Darkness Energy MEE 15"
-    },
-    {
-      "id": "n-zoroark",
-      "name": "N's Zoroark",
-      "by": "Andyfraser87",
-      "place": "5th",
-      "event": "🏆Moujii's Dojo🏆 (Late Registration Available!) (217 players, online)",
-      "date": "30 Nov 2026",
-      "list": "Pokémon: 17\n4 N's Zorua JTG 97\n4 N's Zoroark ex JTG 98\n2 Pecharunt ex SFA 39\n2 Munkidori TWM 95\n2 N's Zekrom ASC 155\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n1 Budew ASC 16\n\nTrainer: 35\n4 Lillie's Determination MEG 119\n3 Boss's Orders MEG 114\n2 Judge POR 76\n1 Black Belt's Training JTG 143\n1 Cyrano SSP 170\n4 N's PP Up JTG 153\n4 Ultra Ball MEG 131\n4 Buddy-Buddy Poffin TEF 144\n2 Night Stretcher ASC 196\n2 Poké Pad POR 81\n1 Special Red Card CRI 82\n1 Secret Box TWM 163\n2 Binding Mochi PRE 95\n2 Team Rocket's Watchtower DRI 180\n1 N's Castle JTG 152\n1 Gravity Mountain SSP 177\n\nEnergy: 8\n8 Darkness Energy MEE 15"
-    },
-    {
-      "id": "basic-box-m",
-      "name": "Basic Box",
-      "by": "BirdNerdTCG",
-      "place": "1st",
-      "event": "Rare Candy Club Showdown #54 DELTA REIGN LEGAL (299 players, online)",
-      "date": "30 Nov 2026",
-      "list": "Pokémon: 21\n4 Mega Kangaskhan ex MEG 104\n3 Meowth ex POR 62\n2 Lillie's Clefairy ex JTG 56\n2 Teal Mask Ogerpon ex TWM 25\n2 Latias ex SSP 76\n1 Fezandipiti ex ASC 142\n1 Iron Leaves ex TEF 25\n1 Wellspring Mask Ogerpon ex TWM 64\n1 Raging Bolt ex TEF 123\n1 Koraidon ex ASC 121\n1 Talonflame ex DLR 88\n1 Chien-Pao SSP 56\n1 Paldean Tauros SSP 18\n\nTrainer: 25\n4 Crispin SCR 133\n2 Cyrano SSP 170\n2 Boss's Orders MEG 114\n1 Ciphermaniac's Codebreaking TEF 145\n4 Ultra Ball MEG 131\n3 Energy Switch MEG 115\n2 Night Stretcher ASC 196\n1 Glass Trumpet SCR 135\n1 Unfair Stamp TWM 165\n1 Special Red Card CRI 82\n1 Lillie's Pearl JTG 151\n3 Area Zero Underdepths SCR 131\n\nEnergy: 14\n6 Grass Energy MEE 9\n3 Psychic Energy MEE 13\n2 Fighting Energy MEE 14\n1 Lightning Energy MEE 12\n1 Water Energy MEE 11\n1 Fire Energy MEE 10"
-    },
-    {
-      "id": "mega-rayquaza-ex",
-      "name": "Mega Rayquaza",
-      "by": "Arthur Taylor",
-      "place": "5th",
-      "event": "🪎Vault Of Games #13 🪙|REGIONAL FORMAT🏆|WEEKLY (214 players, online)",
-      "date": "29 Nov 2026",
-      "list": "Pokémon: 15\n4 Mega Kangaskhan ex MEG 104\n2 Talonflame ex DLR 88\n2 Ethan's Ho-Oh ex DRI 39\n2 Mega Rayquaza ex DLR 84\n2 Latias ex SSP 76\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n1 Iron Thorns ex TWM 77\n\nTrainer: 30\n3 Judge POR 76\n2 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Crispin SCR 133\n1 Cyrano SSP 170\n1 Ciphermaniac's Codebreaking TEF 145\n4 Energy Switch MEG 115\n4 Ultra Ball MEG 131\n3 Dusk Ball SSP 175\n1 Unfair Stamp TWM 165\n1 Adventure Lantern DLR 90\n1 Switch MEG 130\n1 Special Red Card CRI 82\n2 Legendary Pyroduct DLR 94\n2 Legendary Pyroduct DLR 95\n\nEnergy: 15\n10 Fire Energy MEE 10\n5 Lightning Energy MEE 12"
-    },
-    {
-      "id": "mega-excadrill-ex",
-      "name": "Mega Excadrill",
-      "by": "BirdNerdTCG",
-      "place": "6th",
-      "event": "🪎Vault Of Games #13 🪙|REGIONAL FORMAT🏆|WEEKLY (214 players, online)",
-      "date": "29 Nov 2026",
-      "list": "Pokémon: 19\n4 Beldum TEF 113\n4 Metang TEF 114\n1 Metagross CRI 61\n3 Drilbur PBL 46\n2 Mega Excadrill ex PBL 65\n2 Genesect ex BLK 67\n1 Mega Skarmory ex POR 55\n1 Fezandipiti ex ASC 142\n1 Shaymin DRI 10\n\nTrainer: 25\n4 Team Rocket's Petrel DRI 176\n4 Brock's Scouting JTG 146\n2 Judge POR 76\n1 Kieran TWM 154\n4 Buddy-Buddy Poffin TEF 144\n4 Jumbo Ice Cream PFL 91\n1 Ultra Ball MEG 131\n1 Energy Recycler DRI 164\n1 Special Red Card CRI 82\n1 Switch MEG 130\n1 Hero's Cape TEF 152\n1 Gravity Mountain SSP 177\n\nEnergy: 16\n16 Metal Energy MEE 16"
+      "event": "Monster Collectibles After Hours season 2 #7 (132 players, online)",
+      "date": "6 Dec 2026",
+      "list": "Pokémon: 20\n4 Dreepy TWM 128\n4 Drakloak TWM 129\n3 Dragapult ex TWM 130\n2 Munkidori TWM 95\n2 Budew ASC 16\n1 Dunsparce TEF 128\n1 Dudunsparce ex JTG 121\n1 Dudunsparce TEF 129\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n\nTrainer: 32\n4 Lillie's Determination MEG 119\n3 Boss's Orders MEG 114\n2 Crispin SCR 133\n1 Rosa's Encouragement POR 84\n1 Judge POR 76\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n4 Crushing Hammer POR 71\n3 Night Stretcher ASC 196\n3 Ultra Ball MEG 131\n1 Unfair Stamp TWM 165\n2 Risky Ruins MEG 127\n\nEnergy: 8\n3 Psychic Energy MEE 13\n3 Fire Energy MEE 10\n2 Darkness Energy MEE 15"
     },
     {
       "id": "slowking-scr",
       "name": "Slowking",
-      "by": "oOCarnageOo",
-      "place": "3rd",
-      "event": "Pumpkaweekly (101 players, online)",
-      "date": "30 Nov 2026",
-      "list": "Pokémon: 20\n4 Slowpoke SCR 57\n3 Slowking SCR 58\n3 Mega Kangaskhan ex MEG 104\n2 Latias ex SSP 76\n2 Kyurem SFA 47\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n1 Lillie's Clefairy ex JTG 56\n1 Annihilape SSP 100\n1 Zeraora DRI 78\n1 Metagross CRI 61\n\nTrainer: 30\n4 Ciphermaniac's Codebreaking TEF 145\n4 Lillie's Determination MEG 119\n1 Surfer SSP 187\n4 Poké Pad POR 81\n4 Wondrous Patch PFL 94\n3 Ultra Ball MEG 131\n2 Night Stretcher ASC 196\n1 Secret Box TWM 163\n1 Sacred Ash DRI 168\n1 Switch MEG 130\n1 Powerglass SFA 63\n4 Academy at Night SFA 54\n\nEnergy: 10\n4 Telepathic Psychic Energy POR 88\n4 Psychic Energy MEE 13\n2 Boomerang Energy TWM 166"
+      "by": "Saul C",
+      "place": "7th",
+      "event": "Monster Collectibles After Hours season 2 #7 (132 players, online)",
+      "date": "6 Dec 2026",
+      "list": "Pokémon: 22\n3 Slowpoke SCR 57\n3 Slowking SCR 58\n2 Latias ex SSP 76\n2 Kyurem SFA 47\n2 Mega Kangaskhan ex MEG 104\n2 Metagross CRI 61\n1 Meowth ex POR 62\n1 Mew ex 30C 66\n1 Fezandipiti ex ASC 142\n1 Shaymin DRI 10\n1 Lillie's Clefairy ex JTG 56\n1 Spectrier ASC 98\n1 Annihilape SSP 100\n1 Zeraora DRI 78\n\nTrainer: 27\n4 Lillie's Determination MEG 119\n3 Ciphermaniac's Codebreaking TEF 145\n4 Ultra Ball MEG 131\n4 Poké Pad POR 81\n3 Wondrous Patch PFL 94\n2 Night Stretcher ASC 196\n1 Switch MEG 130\n1 Secret Box TWM 163\n1 Brave Bangle WHT 80\n4 Academy at Night SFA 54\n\nEnergy: 11\n4 Telepathic Psychic Energy POR 88\n4 Psychic Energy MEE 13\n3 Boomerang Energy TWM 166"
+    },
+    {
+      "id": "basic-box-m",
+      "name": "Basic Box",
+      "by": "Schlafelkuchen22",
+      "place": "1st",
+      "event": "🏆Moujii's Dojo🏆 (Late Registration Available!) (197 players, online)",
+      "date": "3 Dec 2026",
+      "list": "Pokémon: 20\n4 Mega Kangaskhan ex MEG 104\n3 Meowth ex POR 62\n2 Teal Mask Ogerpon ex TWM 25\n2 Lillie's Clefairy ex JTG 56\n2 Latias ex SSP 76\n1 Wellspring Mask Ogerpon ex TWM 64\n1 Iron Leaves ex TEF 25\n1 Fezandipiti ex ASC 142\n1 Chien-Pao SSP 56\n1 Passimian SSP 111\n1 Talonflame ex DLR 88\n1 Moltres PFL 14\n\nTrainer: 28\n4 Crispin SCR 133\n3 Boss's Orders MEG 114\n2 Cyrano SSP 170\n1 Ciphermaniac's Codebreaking TEF 145\n1 Judge POR 76\n4 Ultra Ball MEG 131\n4 Energy Switch MEG 115\n2 Night Stretcher ASC 196\n1 Unfair Stamp TWM 165\n2 Lillie's Pearl JTG 151\n4 Area Zero Underdepths SCR 131\n\nEnergy: 12\n5 Grass Energy MEE 9\n3 Prism Energy ASC 216\n2 Psychic Energy MEE 13\n1 Water Energy MEE 11\n1 Fighting Energy MEE 14"
+    },
+    {
+      "id": "ogerpon-meganium-hydrapple",
+      "name": "Ogerpon Meganium Hydrapple",
+      "by": "jstrange",
+      "place": "5th",
+      "event": "🏆Moujii's Dojo🏆 (Late Registration Available!) (197 players, online)",
+      "date": "3 Dec 2026",
+      "list": "Pokémon: 20\n4 Teal Mask Ogerpon ex TWM 25\n2 Chikorita MEG 8\n2 Bayleef MEG 9\n2 Meganium MEG 10\n2 Applin TWM 17\n2 Dipplin TWM 18\n2 Hydrapple ex SCR 14\n2 Meowth ex POR 62\n1 Tapu Bulu SFA 6\n1 Fezandipiti ex ASC 142\n\nTrainer: 26\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n1 Lana's Aid TWM 155\n1 Dawn PFL 87\n1 Team Rocket's Petrel DRI 176\n4 Ultra Ball MEG 131\n4 Bug Catching Set TWM 143\n2 Poké Pad POR 81\n1 Special Red Card CRI 82\n1 Night Stretcher ASC 196\n1 Unfair Stamp TWM 165\n4 Forest of Vitality MEG 117\n\nEnergy: 14\n14 Grass Energy MEE 9"
+    },
+    {
+      "id": "n-zoroark",
+      "name": "N's Zoroark",
+      "by": "AmazingPassion",
+      "place": "4th",
+      "event": "Monster Collectibles After Hours season 2 #7 (132 players, online)",
+      "date": "6 Dec 2026",
+      "list": "Pokémon: 14\n4 N's Zorua JTG 97\n4 N's Zoroark ex JTG 98\n2 Munkidori TWM 95\n1 N's Zekrom ASC 155\n1 N's Reshiram JTG 116\n1 Pecharunt ex SFA 39\n1 Yveltal MEG 88\n\nTrainer: 38\n4 Lillie's Determination MEG 119\n4 Cyrano SSP 170\n4 Boss's Orders MEG 114\n1 Xerosic's Machinations SFA 64\n1 Janine's Secret Art PRE 112\n1 Black Belt's Training JTG 143\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n3 N's PP Up JTG 153\n2 Night Stretcher ASC 196\n2 Ultra Ball MEG 131\n1 Secret Box TWM 163\n1 Special Red Card CRI 82\n1 Air Balloon ASC 181\n1 Custom Vest DLR 91\n4 Team Rocket's Watchtower DRI 180\n\nEnergy: 8\n8 Darkness Energy MEE 15"
+    },
+    {
+      "id": "mega-excadrill-ex",
+      "name": "Mega Excadrill",
+      "by": "Pikathan",
+      "place": "2nd",
+      "event": "Elite Four Fridays ($100 CASH TOURNAMENT) (128 players, online)",
+      "date": "5 Dec 2026",
+      "list": "Pokémon: 18\n4 Beldum TEF 113\n4 Metang TEF 114\n1 Metagross CRI 61\n3 Drilbur PBL 46\n2 Mega Excadrill ex PBL 65\n2 Genesect ex BLK 67\n1 Fezandipiti ex ASC 142\n1 Mega Skarmory ex POR 55\n\nTrainer: 26\n4 Brock's Scouting JTG 146\n3 Judge POR 76\n2 Team Rocket's Petrel DRI 176\n1 Kieran TWM 154\n4 Pokégear 3.0 SVI 186\n4 Buddy-Buddy Poffin TEF 144\n2 Jumbo Ice Cream PFL 91\n1 Energy Recycler DRI 164\n1 Switch MEG 130\n1 Hero's Cape TEF 152\n3 Team Rocket's Watchtower DRI 180\n\nEnergy: 16\n16 Metal Energy MEE 16"
     }
   ],
   "meta": {
-    "asOf": "2026-12-01",
-    "from": "Limitless online tournaments, 5 events and 1276 players in the last 14 days",
+    "asOf": "2026-12-07",
+    "from": "Limitless online tournaments, 5 events and 730 players in the last 14 days",
     "src": "https://play.limitlesstcg.com/decks?game=PTCG",
     "decks": [
       {
         "name": "Dragapult",
-        "share": 8.9
+        "share": 8.1
       },
       {
-        "name": "N's Zoroark",
-        "share": 5.8
+        "name": "Slowking",
+        "share": 7.3
       },
       {
         "name": "Basic Box",
-        "share": 5.7
+        "share": 5.9
       },
       {
-        "name": "Mega Rayquaza",
+        "name": "Ogerpon Meganium Hydrapple",
+        "share": 5.5
+      },
+      {
+        "name": "N's Zoroark",
         "share": 5.3
       },
       {
         "name": "Mega Excadrill",
-        "share": 5.2
+        "share": 4.7
       },
       {
-        "name": "Slowking",
-        "share": 5
-      },
-      {
-        "name": "Talonflame Dusknoir",
-        "share": 4.2
-      },
-      {
-        "name": "Ogerpon Meganium Hydrapple",
-        "share": 4.1
-      },
-      {
-        "name": "Crustle",
-        "share": 3.7
+        "name": "Mega Rayquaza",
+        "share": 4
       },
       {
         "name": "Alakazam Dudunsparce",
         "share": 3.6
       },
       {
-        "name": "Dhelmise",
-        "share": 2.7
+        "name": "Lucario Hariyama",
+        "share": 3.2
       },
       {
-        "name": "Mega Lucario",
+        "name": "Talonflame Dusknoir",
+        "share": 3
+      },
+      {
+        "name": "Mega Venusaur",
+        "share": 2.6
+      },
+      {
+        "name": "Rocket's Honchkrow",
         "share": 2.6
       }
     ]
