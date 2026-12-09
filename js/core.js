@@ -1728,7 +1728,7 @@ function g273SrcF(deck, c) {
  * lock: it cannot attack (or use this attack) on its next turn, so the turn between does less.
  * self: damage it does to itself, as a share of its HP.
  */
-const G350 = { discBig: 0.7, discBigAccel: 0.85, discOne: 0.9, discOneAccel: 0.95, escN: 2, escAccelPer: 2, escAccelMax: 3, lockAll: 0.75, lockSelf: 0.8, selfK: 0.5 };
+const G350 = { discBig: 0.7, discBigAccel: 0.85, discOne: 0.9, discOneAccel: 0.95, escN: 2, escAccelPer: 2, escAccelMax: 3, lockAll: 0.75, lockSelf: 0.8, lockTwin: 0.8, selfK: 0.5 };
 function g350Sus(a, c, r, accel) {
   if (!a || !c || !r || !(r.top > 0)) return null;
   let f = 1, why = '', worst = 1;
@@ -2141,7 +2141,16 @@ function gViability(deck, coh, main) {
   // with whatever fits, so nothing there is left out.
   const sidePre = r => { const c = cardOf(r); return !!c && (gSupportMon(c, r.top) || sideEng(c)); };
   // 3.5: a lock is weighed against the best hit another attacking Pokemon in the list has for the turn between.
-  reach.forEach(r => { if (r.lockA) g350Lock(r, Math.max(0, ...reach.filter(o => o.name !== r.name && !sidePre(o)).map(o => o.top * (o.sus ? o.sus.f : 1) * (o.srcF || 1)))); });
+  // 3.7.8 (Mason, 9 Dec 2026: "we need to make sure that N's Zoroark is properly understood for the deck power"): when
+  // the lock stops the Pokemon attacking at all next turn (Rampaging Thunder, also copied by Night Joker), a second copy
+  // of it can take the turn between, once the list runs 2 or more of it and 2 or more ways to switch it in: switching
+  // cards and Abilities, or a Stadium that takes away the Retreat Cost (N's Castle, for N's Pokemon only). It needs its
+  // own Energy, so it counts as G350.lockTwin of the hit.
+  const twinOk = r => { const c = cardOf(r); if (!c || r.lockA.k !== 'all') return false;
+    const nm = gtNorm(c.key), qt = f => deck.reduce((t, e) => t + (e.card && f(e.card) ? e.qty : 0), 0);
+    const sw = qt(x => x.t === 'trainer' ? (x.provides || []).includes('switch_own') || (x.tt === 'stadium' && (m => !!m && (!m[1] || nm.startsWith(m[1])))(gtNorm(x.rt || '').match(/(?:^|\b)((?:[a-z]+'s )?)pokemon in play[^.]*have no retreat cost/))) : x.t === 'pkmn' && (x.swab || (x.provides || []).includes('switch_own')));
+    return qt(x => x.key === c.key) >= 2 && sw >= G350.escN; };
+  reach.forEach(r => { if (r.lockA) g350Lock(r, Math.max(0, twinOk(r) ? r.top * G350.lockTwin : 0, ...reach.filter(o => o.name !== r.name && !sidePre(o)).map(o => o.top * (o.sus ? o.sus.f : 1) * (o.srcF || 1)))); });
   const boxy = reach.filter(r => !sidePre(r) && effC(r) * 2 >= FMT.threatHP[1]).length >= 4;
   const sideSup = r => { const c = cardOf(r);
     if (boxy) return false;
@@ -4345,7 +4354,9 @@ function g80Row(deck, r) {
   const sw = deck.find(x => x.card && x.name === r.name), cw = sw && sw.card;
   const bench = r.copy && r.copy.bench, src = bench ? (deck.find(x => x.card && x.name === r.copy.who) || {}).card : cw;
   const at = src && (src.attacks || []).find(x => x.name === (r.copy && !bench ? r.copy.via : r.atk));
-  return { cw, at };
+  // 3.7.8: the Pokemon a copied attack comes from (Night Joker, Memory Helix) has to be on the Bench to copy it.
+  const cp = r.copy && r.copy.who ? (deck.find(x => x.card && x.name === r.copy.who) || {}).card : null;
+  return { cw, at, cp };
 }
 // 3.6.28 (Mason, 1 Dec 2026: a Dhelmise deck read 0 of 100 going first and second): the Going First or
 // Second panel measures the main attacker the deck tab names (the player's pick, else the grade's own read),
@@ -4358,9 +4369,9 @@ function g80MainSpeed(R) {
   let r = null;
   (via.reach || []).forEach(x => { if (x.name.toLowerCase() === m.key && (!r || (x.eff || 0) > (r.eff || 0))) r = x; });
   if (!r) return null;
-  const { cw, at } = g80Row(E, r);
+  const { cw, at, cp } = g80Row(E, r);
   if (!cw || !at) return null;
-  const sp = g80Speed(E, cw, at, 1);
+  const sp = g80Speed(E, cw, at, 1, null, cp);
   // The Ability's name as the card prints it, for the note under the panel.
   const nk = s => String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u00e9/g, 'e');
   let need = at.need ? Object.assign({}, at.need) : null;
@@ -4435,10 +4446,10 @@ const G80_XW = [0, 0, 0, 0.1, 0.1, 0.1];
 // than chance). Up to 6, the costliest first. When none does, the attacker lines the grade names are used (roleKeys).
 function g80All(deck, rows, roleKeys) {
   const E = deck.filter(e => e.card), out = [];
-  const pre = rows.map(x => { const { cw, at } = g80Row(deck, x.r); return cw && at ? { x, cw, at, turn: cw.stage === 'stage2' ? 3 : 2 } : null; }).filter(Boolean);
+  const pre = rows.map(x => { const { cw, at, cp } = g80Row(deck, x.r); return cw && at ? { x, cw, at, cp, turn: cw.stage === 'stage2' ? 3 : 2 } : null; }).filter(Boolean);
   if (!pre.length) return null;
   const m0 = pre.find(o => o.x.main) || pre[0];
-  const nat = g80Speed(deck, m0.cw, m0.at, 1, { turn: m0.turn, nat: true });
+  const nat = g80Speed(deck, m0.cw, m0.at, 1, { turn: m0.turn, nat: true }, m0.cp);
   if (!nat || !nat.bits) return null;
   const N = nat.N, base = nat.base, imp = [];
   E.forEach((e, k) => { let a = 0, an = 0, b = 0, bn = 0;
@@ -4450,7 +4461,7 @@ function g80All(deck, rows, roleKeys) {
   imp.sort((p, q) => q.d - p.d);
   const pickd = imp.slice(0, 6), byData = pickd.length > 0;
   const key = new Set(byData ? pickd.map(x => x.key) : (roleKeys || [])), ksig = [...key].sort().join(',');
-  pre.forEach(o => { const sp = g80Speed(deck, o.cw, o.at, 1, { turn: o.turn, key, ksig, main: o === m0, ko: m0.turn }); if (!sp || !sp.bits) return;
+  pre.forEach(o => { const sp = g80Speed(deck, o.cw, o.at, 1, { turn: o.turn, key, ksig, main: o === m0, ko: m0.turn }, o.cp); if (!sp || !sp.bits) return;
     out.push({ name: o.x.r.name, atk: o.at.name, main: !!o.x.main, w: o.x.w, stage: o.cw.stage, need: !!o.at.need, turn: o.turn, sp }); });
   if (!out.length) return null;
   const n = out[0].sp.n, ns = out[0].sp.ns, natW = (v, k) => v.slice(0, 3).reduce((t, x, c) => t + n[c] * x[k], 0);
@@ -4466,13 +4477,13 @@ function g80All(deck, rows, roleKeys) {
     keyN: E.reduce((t, e) => t + (key.has(e.card.key) ? e.qty : 0), 0) };
 }
 
-function g80Speed(deck, att, at, board, keep) {
+function g80Speed(deck, att, at, board, keep, cpSrc) {
   if (!att || !at) return null;
   board = Math.max(1, Math.min(6, board || 1));
   const cost = at.cost || [];
   // 3.6.28: keep ({ turn, key, ksig }) is g80All's call: every attacker on the same games, each game's result kept.
   const dsig = deck.filter(e => e.card).map(e => e.qty + 'x' + e.card.key).join('|');
-  const sig = dsig + '#' + att.key + '#' + at.name + (board > 1 ? '#b' + board : '') + (keep ? '#k' + keep.turn + '#' + (keep.nat ? 'nat' : keep.ksig + '#ko' + keep.ko + (keep.main ? 'm' : '')) : '');
+  const sig = dsig + '#' + att.key + '#' + at.name + (board > 1 ? '#b' + board : '') + (keep ? '#k' + keep.turn + '#' + (keep.nat ? 'nat' : keep.ksig + '#ko' + keep.ko + (keep.main ? 'm' : '')) : '') + (cpSrc ? '#cp' + cpSrc.key : '');
   if (_g80Cache.has(sig)) return _g80Cache.get(sig);
   const gk = k => gtNorm(normalizeCardName(k || ''));
   // The attacker's line, Basic first. A missing Stage 1 leaves Basic to Stage 2 by Rare Candy.
@@ -4491,6 +4502,30 @@ function g80Speed(deck, att, at, board, keep) {
   if (wgSrc && wgOn < 0) { wl.push(wgSrc.card.key);
     for (let c = wgSrc.card, g = 0; c && c.from && c.stage !== 'basic' && g < 3; g++) {
       const m = deck.find(x => x.card && gk(x.card.key) === gk(c.from)); if (!m) break; wl.unshift(m.card.key); c = m.card; } }
+  // 3.7.8 (Mason, 9 Dec 2026: "we need to make sure that N's Zoroark is properly understood for the deck power"): a
+  // copied attack (Night Joker copying N's Zekrom's Rampaging Thunder, Mew ex's Memory Helix) needs the Pokemon it
+  // copies on the Bench. That Pokemon's line (pl) is played out next to the attacker's, like the Wild Growth line,
+  // and the attack is ready only once it is in play. Its own line is skipped when the attacker's line holds it.
+  const pl = [];
+  if (cpSrc && !line.some(k => gk(k) === gk(cpSrc.key))) { pl.push(cpSrc.key);
+    for (let c = cpSrc, g = 0; c && c.from && c.stage !== 'basic' && g < 3; g++) {
+      const m = deck.find(x => x.card && gk(x.card.key) === gk(c.from)); if (!m) break; pl.unshift(m.card.key); c = m.card; } }
+  // 3.7.8: what a search card's own text lets it find: Basic Pokemon only (Nest Ball), with an HP cap (Buddy-Buddy
+  // Poffin's 70 HP or less), no Rule Box (Poke Pad), Pokemon ex only (Cyrano), Evolution Pokemon only, or one type.
+  // Before, a card that could search for any Pokemon in some way (Poffin) was read as finding every Pokemon.
+  const fkOf = rt => { const m = gtNorm(rt).match(/search your deck for ([^.]*)/); if (!m) return null;
+    const q = m[1].split(/,? and (?:put|reveal)|, reveal|, and put/)[0], f = {};
+    const ks = (q.match(/\b(?:basic|stage 1|stage 2|evolution) pokemon/g) || []).map(x => x.replace(/ pokemon$/, ''));
+    if (ks.length === 1) f.st = ks[0] === 'stage 1' ? 'stage1' : ks[0] === 'stage 2' ? 'stage2' : ks[0];
+    const hp = q.match(/with (\d+) hp or less/); if (hp) f.hp = +hp[1];
+    if (/(?:doesn't|does not) have a rule box/.test(q)) f.noRule = true;
+    if (/pokemon ex\b/.test(q)) f.ex = true;
+    const ty = q.match(/\b(grass|fire|water|lightning|psychic|fighting|darkness|metal|dragon|fairy|colorless) pokemon/); if (ty) f.type = ty[1];
+    return Object.keys(f).length ? f : null; };
+  const pcOf = c => ({ st: c.stage === 'basic' || !c.from ? 'basic' : c.stage, hp: c.hp || 0, ex: !!c.isEx,
+    rule: c.p > 1 || !!c.isEx || (c.sub || []).some(x => G115_RULE.has(String(x).toLowerCase())), types: (c.types || []).map(x => String(x).toLowerCase()) });
+  const fkOk = (f, pc) => !f || !pc || ((!f.st || (f.st === 'evolution' ? pc.st !== 'basic' : pc.st === f.st)) && (!f.hp || (pc.hp > 0 && pc.hp <= f.hp))
+    && (!f.noRule || !pc.rule) && (!f.ex || pc.ex) && (!f.type || pc.types.includes(f.type)));
   const stg = { 'basic': 'basic', 'stage 1': 'stage1', 'stage 2': 'stage2' };
   // Who an Energy names: "Basic", "Stage 2", "Evolution", or an owner like "Team Rocket's".
   const isX = x => x === 'evolution' ? stage > 0 : stg[x] ? String(att.stage || '').toLowerCase().replace(/\s+/g, '') === stg[x] : gtNorm(att.key || '').startsWith(x);
@@ -4505,6 +4540,10 @@ function g80Speed(deck, att, at, board, keep) {
     const c = e.card, pv = c.provides || [], li = line.findIndex(k => gk(k) === gk(c.key));
     const o = { line: li, basic: c.t === 'pkmn' && (c.stage === 'basic' || !c.from), sup: c.tt === 'supporter', ck: c.key };
     if (li < 0 && wl.length) o.wl = wl.findIndex(k => gk(k) === gk(c.key));
+    if (li < 0 && pl.length) o.pl = pl.findIndex(k => gk(k) === gk(c.key));
+    if (c.t === 'pkmn') o.pc = pcOf(c);
+    // 3.7.8: an Ability that has you discard a card from your hand to use it (N's Zoroark ex's Trade).
+    if (c.t === 'pkmn' && /must discard a card from your hand in order to use this ability/.test(gtNorm(c.atx || ''))) o.dAb = true;
     if (c.t === 'energy' && fits(c)) {
       const ts = c.etypes && c.etypes.length ? c.etypes : (c.etype ? [c.etype] : ['colorless']), et = gtNorm(c.et || ''), u = up(c);
       // 2.6.8: Neo Upper Energy gives 2 on a Stage 2, Ignition Energy 3 Colorless on an Evolution Pokemon, and
@@ -4516,10 +4555,19 @@ function g80Speed(deck, att, at, board, keep) {
     if (c.t === 'trainer') {
       if (pv.includes('search_pokemon')) o.find = 'any'; else if (pv.includes('search_basic')) o.find = 'basic';
       // 2.6.7: how many Basics a search card puts down at once (Buddy-Buddy Poffin finds 2), for the bench of a toolbox deck.
-      if (o.find) { const fm = gtNorm(c.rt || '').match(/up to (\d+) basic pokemon/); o.findN = fm ? +fm[1] : 1; o.findB = pv.includes('search_basic'); }
+      if (o.find) { const fm = gtNorm(c.rt || '').match(/up to (\d+) basic pokemon/); o.findN = fm ? +fm[1] : 1; o.findB = pv.includes('search_basic'); o.fk = fkOf(c.rt || ''); }
       if (pv.includes('evolution_access')) o.candy = true;
       if (pv.includes('draw') && o.sup) o.draw = true;
       const rt = gtNorm(c.rt || '');
+      // 3.7.8: an Item or Supporter that attaches Basic Energy from your discard pile (N's PP Up, Wondrous Patch) counts
+      // once an Energy is there, when the attacker fits who it may go to (Benched N's Pokemon, Benched Psychic Pokemon).
+      // A Benched target is fine: the attacker is moved up afterward.
+      const dm = rt.match(/attach (?:up to (\d+) |an? )?basic ([a-z{}]+ )?energy cards? from your discard pile to (?:1 of )?your (?:benched )?([a-z{}' ]*?)pokemon/);
+      if (pv.includes('energy_accel') && dm) { const ty = (dm[3] || '').trim(), own = (dm[3] || '').match(/^([a-z]+'s) /);
+        const tyOk = !ty || (own ? gtNorm(att.key).startsWith(own[1] + ' ') : (att.types || []).map(x => gtNorm(x)).some(x => ty === x || ty === '{' + x[0] + '}'));
+        if (tyOk) o.accD = { n: dm[1] ? +dm[1] : 1 }; }
+      // 3.7.8: a card that has you discard cards from your hand to play it (Ultra Ball) can put a spare Energy there.
+      if (/discard (?:\d+|a|an) (?:other )?cards? from your hand/.test(rt)) o.dc = true;
       if (pv.includes('energy_accel') && !/discard pile|only if|only during/.test(rt)) {
         const m = rt.match(/attach (?:up to )?(\d+)/);
         if (/\battach/.test(rt)) o.acc = { n: m ? +m[1] : 1, hand: /your hand/.test(rt) && !/your deck/.test(rt) };
@@ -4540,6 +4588,9 @@ function g80Speed(deck, att, at, board, keep) {
   const arr = Int32Array.from(ids), DEPTH = Math.min(N, 13 + 3 + 3 * G80_DRAW);
   // Copies of each line piece in the list, counted once (3.6.28: g80All plays many attackers).
   const lineN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].line === s).length), wlN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].wl === s).length);
+  // 3.7.8: the card each step of a line is, for what a search card may find; and the copy source's line pieces.
+  const pcAt = f => (K.find(f) || {}).pc, LC = [0, 1, 2].map(s => pcAt(k => k.line === s)), WC = [0, 1, 2].map(s => pcAt(k => k.wl === s)),
+    PC = [0, 1, 2].map(s => pcAt(k => k.pl === s)), plN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].pl === s).length);
   // One game: true when the attack can be paid on turn T.
   // 3.6.28: opt.dis is hand disruption played on you before your second turn (the game's number picks which card, and
   // seeds the shuffle, so every attacker meets the same one); opt.ko is the turn whose end the main attacker is Knocked Out.
@@ -4554,10 +4605,17 @@ function g80Speed(deck, att, at, board, keep) {
     const has = pred => hand.some(i => pred(K[i]));
     const left = s => { const inDeck = N - hand.length - 6; return inDeck > 0 && lineN[s] > hand.filter(i => K[i].line === s).length + inPrize.filter(i => K[i].line === s).length + gone[s] + (bk[s] ? 1 : 0); };
     // Fetch a line piece: from hand, else with a search card (Basic search finds only Basics).
+    // 3.7.8: a search card finds only what its text allows (fkOk), and a Supporter that searches (Cyrano) is the
+    // turn's one Supporter.
+    let supUsed = false, disc = 0;
+    // 3.7.8: a spare Basic Energy (2 or more in hand) goes to the discard pile when a card or Ability asks for a discard.
+    const spare = () => { const es = hand.filter(i => i >= 0 && K[i].en && K[i].en.n === 1 && !K[i].en.once && !K[i].en.dbl);
+      if (es.length >= 2) { hand.splice(hand.indexOf(es[0]), 1); disc++; } };
+    const fnd = pc => { const j = take(k => !!k.find && (k.find === 'any' || (!!pc && pc.st === 'basic')) && fkOk(k.fk, pc) && !(k.sup && supUsed));
+      if (j >= 0 && K[j].sup) supUsed = true; if (j >= 0 && K[j].dc) spare(); return j >= 0; };
     const get = s => { if (take(k => k.line === s) >= 0) return true;
       if (!left(s)) return false;
-      const isB = s === 0;
-      return take(k => k.find === 'any' || (isB && k.find === 'basic')) >= 0; };
+      return fnd(LC[s]); };
     let placed = [0, 0, 0].map(() => 0), units = [], abUsed = new Set(), others = 0;
     // 3.6.23: the Wild Growth line, and the Energy it doubles while it is in play.
     const wp = [0, 0, 0];
@@ -4565,7 +4623,18 @@ function g80Speed(deck, att, at, board, keep) {
     const grow = us => wgUp() ? us.flatMap(u => u.dbl ? [u, u] : [u]) : us;
     const unit = ts => ts.dbl ? ts : wgType && ts.length === 1 && ts[0] === wgType && ts === fromDeck ? Object.assign(ts.slice(), { dbl: 1 }) : ts;
     const wLeft = s => wlN[s] > hand.filter(i => K[i].wl === s).length + inPrize.filter(i => K[i].wl === s).length;
-    const wGet = (s, search) => take(k => k.wl === s) >= 0 || (search && wLeft(s) && take(k => k.find === 'any' || (s === 0 && k.find === 'basic')) >= 0);
+    const wGet = (s, search) => take(k => k.wl === s) >= 0 || (search && wLeft(s) && fnd(WC[s]));
+    // 3.7.8: the copy source's line (pl), the same way: from hand, or a search card once the attacker is in play.
+    const pp = [0, 0, 0];
+    const pLeft = s => plN[s] > hand.filter(i => K[i].pl === s).length + inPrize.filter(i => K[i].pl === s).length;
+    const pGet = (s, search) => take(k => k.pl === s) >= 0 || (search && pLeft(s) && fnd(PC[s]));
+    const pStep = t => { if (!pl.length) return; const pt = pl.length - 1, pc = s => pp[s] && pp[s] < t && t >= 2, free = !!placed[top];
+      if (!pp[0]) { if (pGet(0, free)) pp[0] = t; return; }
+      if (pt === 1 && !pp[1] && pc(0) && pGet(1, free)) pp[1] = t;
+      if (pt === 2 && !pp[2]) {
+        if (pc(1) && pGet(2, free)) pp[2] = t;
+        else if (pc(0) && !pp[1] && free && has(k => k.candy) && pGet(2, free)) { take(k => k.candy); pp[2] = t; }
+        else if (pc(0) && !pp[1] && pGet(1, free)) pp[1] = t; } };
     // The attacker comes first: the Wild Growth line takes a search card or Rare Candy only once the attacker is in play.
     const wgStep = t => { if (!wl.length) return; const wt = wl.length - 1, wc = s => wp[s] && wp[s] < t && t >= 2, free = !!placed[top];
       if (!wp[0]) { if (wGet(0, free)) { wp[0] = t; if (board > 1) others++; } return; }
@@ -4582,7 +4651,8 @@ function g80Speed(deck, att, at, board, keep) {
       while (boardShort()) {
         if (take(bb) >= 0) { others++; continue; }
         const pool = ids.filter(i => bb(K[i])).length - inPrize.filter(i => bb(K[i])).length - hand.filter(i => bb(K[i])).length - others - (K.some(k => k.line === 0 && bb(k)) ? 1 : 0);
-        const j = pool > 0 ? take(k => k.find) : -1; if (j < 0) break;
+        const j = pool > 0 ? take(k => !!k.find && (!k.fk || !k.fk.st || k.fk.st === 'basic') && !(k.fk && k.fk.ex) && !(k.sup && supUsed)) : -1; if (j < 0) break;
+        if (K[j].sup) supUsed = true;
         // The search card brings Basics straight to the Bench (Nest Ball, Poffin) or to hand and down the same turn.
         const n = Math.min(pool, K[j].findN || 1, board - 1 - others); others += n; } };
     let curT = 0;
@@ -4595,7 +4665,7 @@ function g80Speed(deck, att, at, board, keep) {
       if (best < 0) return false; const e = K[hand.splice(best, 1)[0]].en; for (let q = 0; q < e.n; q++) units.push(e.dbl ? Object.assign(e.ts.slice(), { dbl: 1 }) : e.ts); return true; };
     const short = () => grow(units).length < cost.length;
     const bkStep = t => { if (!bkOn || t > opt.ko || !placed[0]) return;
-      const sr = !!placed[top], bget = q => take(k => k.line === q) >= 0 || (sr && left(q) && lineN[q] > (placed[q] ? 1 : 0) + hand.filter(i => K[i].line === q).length + inPrize.filter(i => K[i].line === q).length + (bk[q] ? 1 : 0) && take(k => k.find === 'any' || (q === 0 && k.find === 'basic')) >= 0);
+      const sr = !!placed[top], bget = q => take(k => k.line === q) >= 0 || (sr && left(q) && lineN[q] > (placed[q] ? 1 : 0) + hand.filter(i => K[i].line === q).length + inPrize.filter(i => K[i].line === q).length + (bk[q] ? 1 : 0) && fnd(LC[q]));
       const bc = q => bk[q] && bk[q] < t && t >= 2;
       if (!bk[0]) { if (bget(0)) bk[0] = t; return; }
       if (top === 1 && !bk[1] && bc(0) && bget(1)) bk[1] = t;
@@ -4603,7 +4673,7 @@ function g80Speed(deck, att, at, board, keep) {
         else if (bc(0) && has(k => k.candy) && bget(2)) { take(k => k.candy); bk[2] = t; }
         else if (bc(0) && !bk[1] && line.length === 3 && bget(1)) bk[1] = t; } };
     for (let t = 1; t <= T; t++) {
-      curT = t;
+      curT = t; supUsed = first && t === 1;
       // 3.6.28: the hand disruption Standard decks play, before your second turn, a third of the games each. Judge: shuffle
       // your hand in and draw 4. Unfair Stamp: shuffle it in and draw 2; it needs one of their Pokemon Knocked Out on your
       // last turn, so it only comes when you go second, and going first those games are Judge. Xerosic's Machinations:
@@ -4644,9 +4714,7 @@ function g80Speed(deck, att, at, board, keep) {
         if (can(1) && get(2)) placed[2] = t;
         else if (can(0) && has(k => k.candy) && get(2)) { take(k => k.candy); placed[2] = t; }
         else if (can(0) && !placed[1] && line.length === 3 && get(1)) placed[1] = t; }
-      wgStep(t);
-      const supOk = !(first && t === 1);
-      let supUsed = !supOk;
+      wgStep(t); pStep(t);
       // A Supporter that attaches Energy, when the attacker's Basic is down and still short.
       if (!supUsed && placed[0] && short() && has(k => k.acc && k.sup)) { const j = take(k => k.acc && k.sup); supUsed = true;
         for (let q = 0; q < K[j].acc.n; q++) { if (K[j].acc.hand) attachHand(); else units.push(unit(fromDeck)); } }
@@ -4655,14 +4723,19 @@ function g80Speed(deck, att, at, board, keep) {
         if (!placed[0] && get(0)) placed[0] = t;
         if (top === 1 && placed[0] && !placed[1] && can(0) && get(1)) placed[1] = t;
         if (top === 2 && placed[0] && !placed[2] && ((can(1) && get(2)) || (can(0) && has(k => k.candy) && get(2) && take(k => k.candy) >= 0))) placed[2] = t;
-        wgStep(t); }
+        wgStep(t); pStep(t); }
       bkStep(t);
       if (!placed[0]) continue;
+      // 3.7.8: the attacker line's own discard Ability (Trade), once a turn while that Pokemon is in play.
+      if (short() && K.some((k, i) => k.dAb && k.line >= 0 && placed[k.line])) spare();
       if (board > 1) benchUp();
       // 3.6.28: once the main attacker has its Energy, the turn's attachment goes on the backup on the Bench.
       if (bkOn && t <= opt.ko && bk[0] && !short()) { const u = units; units = bkU; attachHand(); bkU = units; units = u; } else attachHand();
       // Items that attach Energy.
       for (let j; short() && (j = take(k => k.acc && !k.sup)) >= 0;) for (let q = 0; q < K[j].acc.n; q++) { if (K[j].acc.hand) attachHand(); else units.push(unit(fromDeck)); }
+      // 3.7.8: Items and Supporters that attach Energy from the discard pile, once one is there.
+      for (let j; short() && disc > 0 && (j = take(k => k.accD && (!k.sup || !supUsed))) >= 0;) { if (K[j].sup) supUsed = true;
+        for (let q = 0; q < K[j].accD.n && disc > 0; q++) { disc--; units.push(unit(fromDeck)); } }
       // Pokemon whose Ability attaches Energy: a Basic one in hand goes down; the attacker's own line counts once it is in play.
       K.forEach((k, i) => { if (!k.ab || !short()) return;
         let on = false;
@@ -4675,7 +4748,7 @@ function g80Speed(deck, att, at, board, keep) {
       // Ability Pokemon left in hand go to the Bench too once the attacker has its Energy.
       if (board > 1) { benchUp(); for (let j; boardShort() && (j = take(k => k.basic && k.line <= 0)) >= 0;) others++; }
     }
-    if (!placed[top] || short() || boardShort()) return false;
+    if (!placed[top] || short() || boardShort() || (pl.length && !pp[pl.length - 1])) return false;
     const pool = grow(units).slice();
     for (const x of ty) { const j = pool.findIndex(u => u.includes(x) || u.includes('any')); if (j < 0) return false; pool.splice(j, 1); }
     return true; };
@@ -9513,16 +9586,20 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.7.7',
+  version: 'v3.7.8',
   date: 'Dec 9, 2026',
   kind: 'small',
   items: [
-    { t: 'User Reported Bug Fixed: Goldfish Special Energy' }
+    { t: "N's Zoroark Grading Bug Fixed" },
+    { t: 'Search Card Setup Speed Bug Fixed' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.7.7', date: 'Dec 9, 2026', kind: 'small', items: [
+    { t: 'User Reported Bug Fixed: Goldfish Special Energy' }
+  ] },
   { version: 'v3.7.6', date: 'Dec 8, 2026', kind: 'small', items: [
     { t: 'Sparring Night Joker Bug Fixed' },
     { t: "Sparring N's Castle Bug Fixed" }
@@ -12778,8 +12855,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.7.7';
-const PT_BUILD = 229;
+const PT_VERSION = 'v3.7.8';
+const PT_BUILD = 230;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

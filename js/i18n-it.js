@@ -3374,7 +3374,9 @@ Object.assign(I18N_MORE.it.scoped, {
   "Sparring Oil Salvo Bug Fixed": "Bug di Oil Salvo nello Sparring corretto",
   "Sparring Night Joker Bug Fixed": "Bug di Night Joker nello Sparring corretto",
   "Sparring N's Castle Bug Fixed": "Bug di N's Castle nello Sparring corretto",
-  "User Reported Bug Fixed: Goldfish Special Energy": "Bug segnalato dagli utenti corretto: Energie speciali nel Goldfish"
+  "User Reported Bug Fixed: Goldfish Special Energy": "Bug segnalato dagli utenti corretto: Energie speciali nel Goldfish",
+  "N's Zoroark Grading Bug Fixed": "Bug nel voto di N's Zoroark corretto",
+  "Search Card Setup Speed Bug Fixed": "Bug della velocità di preparazione con le carte di ricerca corretto"
 };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

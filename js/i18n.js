@@ -7864,7 +7864,9 @@ Object.assign(I18N_PT, {
   "Sparring Oil Salvo Bug Fixed": "Error de Oil Salvo en Sparring corregido",
   "Sparring Night Joker Bug Fixed": "Error de Night Joker en Sparring corregido",
   "Sparring N's Castle Bug Fixed": "Error de N's Castle en Sparring corregido",
-  "User Reported Bug Fixed: Goldfish Special Energy": "Error reportado por usuarios corregido: Energía Especial en Goldfish"
+  "User Reported Bug Fixed: Goldfish Special Energy": "Error reportado por usuarios corregido: Energía Especial en Goldfish",
+  "N's Zoroark Grading Bug Fixed": "Error en la calificación de N's Zoroark corregido",
+  "Search Card Setup Speed Bug Fixed": "Error de velocidad de preparación con cartas de búsqueda corregido"
 });
   add(I18N_PT, {
   "Deck Compare": "Comparar decks",
@@ -7973,7 +7975,9 @@ Object.assign(I18N_PT, {
   "Sparring Oil Salvo Bug Fixed": "Erro de Oil Salvo no Sparring corrigido",
   "Sparring Night Joker Bug Fixed": "Erro de Night Joker no Sparring corrigido",
   "Sparring N's Castle Bug Fixed": "Erro de N's Castle no Sparring corrigido",
-  "User Reported Bug Fixed: Goldfish Special Energy": "Erro relatado por usuários corrigido: Energia Especial no Goldfish"
+  "User Reported Bug Fixed: Goldfish Special Energy": "Erro relatado por usuários corrigido: Energia Especial no Goldfish",
+  "N's Zoroark Grading Bug Fixed": "Erro na nota do N's Zoroark corrigido",
+  "Search Card Setup Speed Bug Fixed": "Erro de velocidade de montagem com cartas de busca corrigido"
 });
 })();
 I18N_PAT.unshift(
