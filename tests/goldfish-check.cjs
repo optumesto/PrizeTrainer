@@ -53,7 +53,7 @@ const CARDS = [
   const G = () => w.eval('gf'), body = () => d.getElementById('hand-body').textContent.replace(/\s+/g, ' ');
   // 3.4.6: the Hand tab's mode bar links to Sparring next to Goldfish.
   const spar = d.querySelector('.hm-seg a.hm-spar');
-  ok(spar && spar.getAttribute('href') === 'opponent/play.html' && spar.textContent.trim() === 'Sparring (5 Turns)' && /Goldfish \(3 Turns\)/.test(d.querySelector('.hm-seg').textContent), 'the Hand tab links to Sparring (5 Turns) next to Goldfish (3 Turns)');
+  ok(spar && new URL(spar.getAttribute('href'), 'https://rdydeck.com/').pathname === '/opponent/play.html' && spar.textContent.trim() === 'Sparring (5 Turns)' && /Goldfish \(3 Turns\)/.test(d.querySelector('.hm-seg').textContent), 'the Hand tab links to Sparring (5 Turns) next to Goldfish (3 Turns)');
   // Rig a board: the hand and the top of the deck are set by name.
   const rig = (hand, top) => w.eval(`(() => { const all = gf.hand.concat(gf.deck, gf.prizes); const take = n => { const i = all.findIndex(x => x.card.name === n); return all.splice(i, 1)[0]; };
     gf.hand = ${JSON.stringify(hand)}.map(take); const tp = ${JSON.stringify(top || [])}.map(take); gf.deck = tp.concat(all.slice(6)); gf.prizes = all.slice(0, 6);
@@ -161,6 +161,40 @@ const CARDS = [
   ok(G().hand.length === t0 - 2 && !G().hand.some(x => x.uid === T1 || x.uid === T2), 'both Tomes leave the hand in one play');
   ok(G().discard.length >= dd + 1 && G().discard.some(x => x.uid === T2), 'the second Tome goes to the discard pile');
   ok(/Played 2 Transformation Tome/.test(G().log.map(l => l.s).join(' | ')), 'the log says Played 2 Transformation Tome');
+  // 12. 3.7.7: Special Energy that provide more, or other types, on some Pokémon. Feedback: Talon Hunt (CC) on
+  // Talonflame ex (Stage 2, benched by Excited Dive) with Neo Upper Energy showed as not enough Energy.
+  const SE = (name, etext) => ({ name, supertype: 'Energy', section: 'energy', sub: ['special'], tx: 1, etext });
+  const NEO = SE('Neo Upper Energy', 'As long as this card is attached to a Pokémon, it provides Colorless Energy. If this card is attached to a Stage 2 Pokémon, this card provides every type of Energy but provides only 2 Energy at a time. ACE SPEC: You can\'t have more than 1 ACE SPEC card in your deck.');
+  const IGN = SE('Ignition Energy', 'If this card is attached to 1 of your Pokémon, discard it at the end of your turn. As long as this card is attached to a Pokémon, it provides Colorless Energy. If this card is attached to an Evolution Pokémon, it provides ColorlessColorlessColorless Energy instead.');
+  const PRISM = SE('Prism Energy', 'As long as this card is attached to a Pokémon, it provides Colorless Energy. If this card is attached to a Basic Pokémon, this card provides every type of Energy but provides only 1 Energy at a time.');
+  const LUM = SE('Luminous Energy', 'As long as this card is attached to a Pokémon, it provides every type of Energy but provides only 1 Energy at a time. If the Pokémon this card is attached to has any other Special Energy attached, this card provides Colorless Energy instead.');
+  const TRE = SE("Team Rocket's Energy", "This card can only be attached to a Team Rocket's Pokémon. If this card is attached to anything other than a Team Rocket's Pokémon, discard this card. As long as this card is attached to a Pokémon, it provides 2 in any combination of Psychic Energy and Darkness Energy.");
+  const TALON = P('Talonflame ex', { stage: 'stage2', evolvesFrom: 'Fletchinder', types: ['colorless'], hp: 280, sub: ['stage 2', 'ex'],
+    attacks: [{ name: 'Talon Hunt', cost: ['colorless', 'colorless'], pd: '150', text: 'You may search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck.' }] });
+  const KANG = P('Mega Kangaskhan ex', { types: ['colorless'], hp: 300, sub: ['basic', 'mega', 'ex'] });
+  const DUSCLOPS = P('Dusclops', { stage: 'stage1', evolvesFrom: 'Duskull', hp: 90 });
+  const ROCKET = P("Team Rocket's Mimikyu", { hp: 70 });
+  const pays = (mc, ens, cost) => w.eval(`(() => { const mk = c => ({ uid: 0, card: c }); let u = 9e6;
+    const m = { id: -77, stack: [mk(${JSON.stringify(mc)})], energy: ${JSON.stringify(ens)}.map(c => ({ uid: ++u, card: c })) };
+    return gfCostMet(m.energy, ${JSON.stringify(cost)}, m); })()`);
+  const C2 = ['colorless', 'colorless'];
+  ok(pays(TALON, [NEO], C2), 'Neo Upper Energy on a Stage 2 pays Talon Hunt (2 Colorless)');
+  ok(pays(TALON, [NEO], ['psychic', 'fire']), 'Neo Upper Energy on a Stage 2 gives 2 of any type');
+  ok(!pays(TALON, [NEO], ['colorless', 'colorless', 'colorless']), 'Neo Upper Energy gives only 2 at a time');
+  ok(pays(KANG, [NEO], ['colorless']) && !pays(KANG, [NEO], C2) && !pays(KANG, [NEO], ['psychic']), 'Neo Upper Energy on a Basic gives 1 Colorless');
+  ok(!pays(DUSCLOPS, [NEO], ['psychic']), 'Neo Upper Energy on a Stage 1 gives Colorless, not every type');
+  ok(pays(TALON, [IGN], ['colorless', 'colorless', 'colorless']) && !pays(TALON, [IGN], ['colorless', 'colorless', 'colorless', 'colorless']), 'Ignition Energy on an Evolution Pokémon gives 3 Colorless');
+  ok(pays(DUSCLOPS, [IGN], ['colorless', 'colorless', 'colorless']), 'Ignition Energy on a Stage 1 gives 3 Colorless');
+  ok(pays(KANG, [IGN], ['colorless']) && !pays(KANG, [IGN], C2), 'Ignition Energy on a Basic gives 1 Colorless');
+  ok(pays(KANG, [PRISM], ['fire']) && !pays(TALON, [PRISM], ['fire']) && pays(TALON, [PRISM], ['colorless']), 'Prism Energy gives every type on a Basic only');
+  ok(pays(KANG, [LUM], ['fire']) && !pays(KANG, [LUM, IGN], ['fire']) && pays(KANG, [LUM, IGN], C2), 'Luminous Energy gives Colorless next to another Special Energy');
+  ok(pays(ROCKET, [TRE], ['psychic', 'darkness']) && pays(ROCKET, [TRE], ['darkness', 'darkness']) && !pays(ROCKET, [TRE], ['fire']) && !pays(ROCKET, [TRE], ['colorless', 'colorless', 'colorless']), "Team Rocket's Energy gives 2, each Psychic or Darkness");
+  // The reported board: Talonflame ex Active with Neo Upper Energy on turn 2.
+  const why = w.eval(`(() => { const s = { active: gf.active, turn: gf.turn, turnOver: gf.turnOver, first: gf.first, attacked: gf.attacked };
+    const m = { id: -78, stack: [{ uid: 9e7, card: ${JSON.stringify(TALON)} }], energy: [{ uid: 9e7 + 1, card: ${JSON.stringify(NEO)} }] };
+    gf.active = m; gf.turn = 2; gf.turnOver = false; gf.first = true;
+    const r = gfAttackWhy(m, m.stack[0].card.attacks[0]); Object.assign(gf, s); return r; })()`);
+  ok(why === '', 'Talonflame ex with Neo Upper Energy can use Talon Hunt: ' + JSON.stringify(why));
   w.eval('gfShut && gfShut()');
   ok(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' / ') : ''));
   console.log(fails ? fails + ' failed' : 'all passed');

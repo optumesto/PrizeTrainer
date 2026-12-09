@@ -7191,7 +7191,7 @@ function gfGo() {
         R.wait = s; renderHand(); return;
       case 'discardEnergy': {
         const m = gfMon(R.mon); if (!m) break;
-        const pool = m.energy.filter(e => !s.etype || gfEProv(e).includes(s.etype));
+        const pool = m.energy.filter(e => gfEIs(e, m, s.etype));
         if (!pool.length) { gfLog('No Energy to discard from ' + gfMonNm(m)); break; }
         if (s.may || (pool.length > s.n && new Set(pool.map(gfKey)).size > 1)) { s.left = Math.min(s.n, pool.length); R.wait = s; renderHand(); return; }
         pool.slice(0, s.n).forEach(e => { m.energy.splice(m.energy.indexOf(e), 1); gf.discard.push(e); });
@@ -7327,21 +7327,46 @@ function gfDoPickUp(id) {
 }
 /* ---------- 3.4: attacks ---------- */
 /** The Energy types a card attached to a Pokemon provides. 'any' stands for every type, and a Special
- * Energy whose text the app cannot read counts as 'any' too, so it never wrongly blocks an attack. */
-function gfEProv(e) {
+ * Energy whose text the app cannot read counts as 'any' too, so it never wrongly blocks an attack.
+ * 3.7.7: m is the Pokemon the card is attached to. Some Special Energy provide more, or other types, on some
+ * Pokemon: Neo Upper Energy gives 2 of every type on a Stage 2, Ignition Energy 3 Colorless on an Evolution
+ * Pokemon, Prism Energy every type on a Basic. Off those Pokemon they give Colorless. Luminous Energy gives
+ * Colorless while another Special Energy is attached, and Team Rocket's Energy gives 2, each Psychic or
+ * Darkness ('psychic|darkness'). Before, the "if attached to" sentence was read on every Pokemon and only
+ * ever as 1 Energy, so Talon Hunt on Talonflame ex with Neo Upper Energy showed as not enough Energy. */
+function gfEProv(e, m) {
   const t = gfEType(e); if (t) return [t];
-  const x = gfNorm(e.card.etext || gfInfo(e.card).rtext || '').toLowerCase();
-  if (/provides every type of energy/.test(x)) return ['any'];
-  const m = x.match(new RegExp('provides (\\d+ )?(' + GF_TY + ') energy'));
-  if (m) return Array(m[1] ? +m[1] : 1).fill(m[2]);
+  let x = gfNorm(e.card.etext || gfInfo(e.card).rtext || '').toLowerCase()
+    .replace(/\{([a-z])\}/g, (q, ch) => ch === 'c' ? 'colorless' : GF_ELET[ch] || q);
+  const top = m && m.stack && m.stack.length ? gfTop(m) : null;
+  const on = k => !!top && (k === 'evolution' ? gfIsEvo(top) : k === 'basic' ? gfIsBasic(top) : top.card.stage === k.replace(' ', ''));
+  const units = w => { w = w.replace(/\s+/g, ''); const l = w.match(new RegExp(GF_TY, 'g')); return l && l.join('') === w ? l : null; };
+  if (m && /has any other special energy attached, this card provides colorless energy instead/.test(x)
+    && m.energy.some(z => z !== e && cardCategory(z.card) === 'energy' && !gfEType(z))) return ['colorless'];
+  const cond = x.match(/if this card is attached to (?:an? )?(evolution|basic|stage 1|stage 2) pokemon, (?:this card|it) provides ([^.]+?) energy(?: but provides only (\d+) energy at a time| instead)?(?:\.|$)/);
+  if (cond) {
+    if (on(cond[1])) {
+      if (/^every type of$/.test(cond[2])) return Array(+(cond[3] || 1)).fill('any');
+      const l = units(cond[2]); if (l) return l;
+    }
+    x = x.replace(cond[0], ' ');
+  }
+  let r;
+  if ((r = x.match(/provides every type of energy(?: but provides only (\d+) energy at a time)?/))) return Array(+(r[1] || 1)).fill('any');
+  if ((r = x.match(new RegExp('provides (\\d+) in any combination of (' + GF_TY + ') energy and (' + GF_TY + ') energy')))) return Array(+r[1]).fill(r[2] + '|' + r[3]);
+  if ((r = x.match(new RegExp('provides (\\d+ )?((?:' + GF_TY + ')(?:\\s*(?:' + GF_TY + '))*) energy')))) { const l = units(r[2]); if (l) return r[1] ? Array(+r[1]).fill(l[0]) : l; }
   return ['any'];
 }
-/** Can the Energy on this Pokemon pay this attack's cost? */
-function gfCostMet(energy, cost) {
-  const pool = [].concat(...energy.map(gfEProv));
+/** 3.7.7: does this attached card count as Energy of type t ("discard a Fire Energy")? */
+function gfEIs(e, m, t) { return !t || gfEProv(e, m).some(p => p === t || p.split('|').includes(t)); }
+/** Can the Energy on this Pokemon pay this attack's cost? m is the Pokemon, for Energy that depend on it. */
+function gfCostMet(energy, cost, m) {
+  const pool = [].concat(...energy.map(e => gfEProv(e, m)));
   const need = (cost || []).map(c => String(c).toLowerCase());
   for (const c of need.filter(c => c !== 'colorless')) {
-    let i = pool.indexOf(c); if (i < 0) i = pool.indexOf('any');
+    let i = pool.indexOf(c);
+    if (i < 0) i = pool.findIndex(p => p.includes('|') && p.split('|').includes(c));
+    if (i < 0) i = pool.indexOf('any');
     if (i < 0) return false;
     pool.splice(i, 1);
   }
@@ -7375,7 +7400,7 @@ function gfAttackWhy(m, a) {
   if (gf.active !== m) return 'Only your Active Pokémon can attack.';
   if (gf.turn === 1 && gf.first) return 'The player going first cannot attack on turn 1.';
   if (m.lock && m.lock.turn === gf.turn && (m.lock.what === 'all' || m.lock.what === String(a.name || '').toLowerCase())) return 'It cannot use this attack this turn, because of the attack it used last turn.';
-  if (!gfCostMet(m.energy, a.cost)) return 'Not enough Energy attached.';
+  if (!gfCostMet(m.energy, a.cost, m)) return 'Not enough Energy attached.';
   return '';
 }
 function gfAttack(i) {
@@ -7420,7 +7445,7 @@ function gfDoDiscardEnergy(uid) {
   const e = m.energy.splice(i, 1)[0]; gf.discard.push(e);
   gfLog('Discarded ' + gfNm(e) + ' from ' + gfMonNm(m));
   s.left--;
-  if (s.left > 0 && m.energy.some(z => !s.etype || gfEProv(z).includes(s.etype))) { renderHand(); return; }
+  if (s.left > 0 && m.energy.some(z => gfEIs(z, m, s.etype))) { renderHand(); return; }
   gfGo();
 }
 function gfDoStadiumDiscard() {
@@ -7770,7 +7795,7 @@ function gfRunHTML() {
     body = `<div class="gf-acts">${opts.slice(0, 12).join('')}<button class="btn btn-sm" onclick="gfSkip()">Skip</button></div>`;
   } else if (s && s.t === 'discardEnergy') {
     const me = gfMon(R.mon), seen = new Set();
-    const opts = (me ? me.energy : []).filter(e => (!s.etype || gfEProv(e).includes(s.etype)) && !seen.has(gfKey(e)) && seen.add(gfKey(e)))
+    const opts = (me ? me.energy : []).filter(e => gfEIs(e, me, s.etype) && !seen.has(gfKey(e)) && seen.add(gfKey(e)))
       .map(e => `<button class="btn btn-sm btn-primary" onclick="gfDoDiscardEnergy(${e.uid})">Discard ${gfNm(e)}</button>`);
     body = `<div class="gf-acts">${opts.join('')}${s.may ? `<button class="btn btn-sm" onclick="gfSkip()">${s.left < Math.min(s.n, 99) ? 'Done' : 'Skip'}</button>` : ''}</div>`;
   } else if (s && s.t === 'discardStadium') {
@@ -9488,17 +9513,20 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.7.6',
-  date: 'Dec 8, 2026',
+  version: 'v3.7.7',
+  date: 'Dec 9, 2026',
   kind: 'small',
   items: [
-    { t: 'Sparring Night Joker Bug Fixed' },
-    { t: "Sparring N's Castle Bug Fixed" }
+    { t: 'User Reported Bug Fixed: Goldfish Special Energy' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.7.6', date: 'Dec 8, 2026', kind: 'small', items: [
+    { t: 'Sparring Night Joker Bug Fixed' },
+    { t: "Sparring N's Castle Bug Fixed" }
+  ] },
   { version: 'v3.7.4', date: 'Dec 6, 2026', kind: 'small', items: [
     { t: 'Playing Tips in 9 More Deck Guides' },
     { t: 'How to Practice in Casual Mode' },
@@ -12750,8 +12778,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.7.6';
-const PT_BUILD = 228;
+const PT_VERSION = 'v3.7.7';
+const PT_BUILD = 229;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

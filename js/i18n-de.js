@@ -3442,7 +3442,8 @@ Object.assign(I18N_MORE.de.scoped, {
   "Sparring Drills From Deck Guide Tips": "Sparring-Übungen aus den Tipps der Deck-Guides",
   "Sparring Oil Salvo Bug Fixed": "Oil-Salvo-Fehler im Sparring behoben",
   "Sparring Night Joker Bug Fixed": "Night-Joker-Fehler im Sparring behoben",
-  "Sparring N's Castle Bug Fixed": "N's-Castle-Fehler im Sparring behoben"
+  "Sparring N's Castle Bug Fixed": "N's-Castle-Fehler im Sparring behoben",
+  "User Reported Bug Fixed: Goldfish Special Energy": "Von Nutzern gemeldeter Fehler behoben: Spezial-Energie im Goldfish"
 };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

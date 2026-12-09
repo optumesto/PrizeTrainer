@@ -1,3 +1,12 @@
+# RdyDeck 3.7.7 (build 229): Goldfish Special Energy fix (9 Dec 2026)
+
+- In-app feedback, 9 Dec 2026 (Bug, v3.7.6 build 228, Windows, English, Talonflame Dusknoir list): "In goldfish mode, The app incorrectly shows insufficient energy to use Talon Hunt on Talonflame ex with Neo Upper Energy attached." Held for Mason's push.
+- Cause (js/core.js gfEProv): Goldfish read every Special Energy as 1 Energy and ignored "If this card is attached to a ... Pokémon". Neo Upper Energy gave 1 Energy of any type on every Pokémon, so Talon Hunt (Colorless Colorless) on Talonflame ex (Stage 2, 280 HP, DLR 88) showed "Not enough Energy attached." Benching it with Excited Dive does not change its Stage.
+- Goldfish now reads the Pokémon the Energy is on: Neo Upper Energy gives 2 Energy of every type on a Stage 2 and Colorless on anything else; Ignition Energy gives 3 Colorless on an Evolution Pokémon (it gave 1) and 1 on a Basic; Prism Energy gives every type on a Basic only (it gave every type on any Pokémon); Luminous Energy gives Colorless while another Special Energy is attached; Team Rocket's Energy gives 2, each Psychic or Darkness (it gave 1). Attacks that discard Energy of one type read the same.
+- Sparring and Quickest Win (puzzle/engine.js, opponent/effects.js) already read Neo Upper, Ignition, Prism and Team Rocket's Energy by the Pokémon they are on; checked on the reported board. Luminous Energy now gives Colorless there too while another Special Energy is attached (it always gave every type).
+- tests/goldfish-check.cjs: the reported board (Talonflame ex, Neo Upper Energy, Talon Hunt) and each Energy above on a Basic, Stage 1 and Stage 2, card text copied word for word. Its Sparring link check now reads the link's path, since 3.7.5 made it a full address with ?deck= (the check failed on 3.7.6 too).
+- Also: What's New (User Reported Bug Fixed: Goldfish Special Energy; Mason, 9 Dec 2026: "I wanted it to note that that was a User Reported Bug Fix, that way it shows we are responsive") in all 6 languages, PT_VERSION v3.7.7, PT_BUILD 229, softwareVersion 3.7.7, sw.js cache v229, stamps.
+
 # RdyDeck 3.7.6 (build 228): Sparring fixes for Night Joker and N's Castle (8 Dec 2026)
 
 - Mason, 8 Dec 2026, from a Sparring game (N's Zoroark ex vs Aggressive Dragapult): "It did not allow me to choose an attack for my Night Joker, lit just said N's Zekrom, which chose shred", then "I cannot retreat my n;s zekrom with N's castle in play". Held for his push.

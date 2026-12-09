@@ -7863,7 +7863,8 @@ Object.assign(I18N_PT, {
   "Sparring Drills From Deck Guide Tips": "Ejercicios de Sparring a partir de los consejos de las guías",
   "Sparring Oil Salvo Bug Fixed": "Error de Oil Salvo en Sparring corregido",
   "Sparring Night Joker Bug Fixed": "Error de Night Joker en Sparring corregido",
-  "Sparring N's Castle Bug Fixed": "Error de N's Castle en Sparring corregido"
+  "Sparring N's Castle Bug Fixed": "Error de N's Castle en Sparring corregido",
+  "User Reported Bug Fixed: Goldfish Special Energy": "Error reportado por usuarios corregido: Energía Especial en Goldfish"
 });
   add(I18N_PT, {
   "Deck Compare": "Comparar decks",
@@ -7971,7 +7972,8 @@ Object.assign(I18N_PT, {
   "Sparring Drills From Deck Guide Tips": "Exercícios de Sparring a partir das dicas dos guias",
   "Sparring Oil Salvo Bug Fixed": "Erro de Oil Salvo no Sparring corrigido",
   "Sparring Night Joker Bug Fixed": "Erro de Night Joker no Sparring corrigido",
-  "Sparring N's Castle Bug Fixed": "Erro de N's Castle no Sparring corrigido"
+  "Sparring N's Castle Bug Fixed": "Erro de N's Castle no Sparring corrigido",
+  "User Reported Bug Fixed: Goldfish Special Energy": "Erro relatado por usuários corrigido: Energia Especial no Goldfish"
 });
 })();
 I18N_PAT.unshift(

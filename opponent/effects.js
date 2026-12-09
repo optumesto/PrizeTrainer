@@ -256,6 +256,10 @@ H.provides.push((ref, mon) => {
   const m = t.match(/it provides (\w+?) energy/);
   return m && ETYPE.test(m[1]) ? [m[1]] : null;
 });
+// 3.7.7: Luminous Energy provides Colorless while its Pokemon has any other Special Energy attached. Read first,
+// ahead of its "every type" sentence above.
+H.provides.unshift((ref, mon) => mon && /if the pokemon this card is attached to has any other special energy attached, this card provides colorless energy instead/.test(I.ptext(ref))
+  && mon.energy.some(z => z.uid !== ref.uid && !T.gfEType(z)) ? ['colorless'] : null);
 // Telepathic Psychic Energy: on attaching to a Psychic Pokemon, 2 Basic Psychic Pokemon onto the Bench.
 H.onEnergy.push((s, x, m) => /when you attach this card from your hand to a psychic pokemon, search your deck for up to 2 basic psychic pokemon and put them onto your bench/.test(I.ptext(x)) && T.gfTypes(topOf(m)).includes('psychic')
   ? [{ t: 'search', spec: T.gfThings('up to 2 basic psychic pokemon'), dest: 'bench' }] : null);
@@ -267,6 +271,7 @@ H.energyText.push(
   /^as long as this card is attached to a pokemon, it provides /,
   /^(?:ace spec: )?you can't have more than 1 ace spec card in your deck$/,
   /^if this card is attached to (?:a basic|an evolution|a stage 2) pokemon, (?:this card|it) provides /,
+  /^if the pokemon this card is attached to has any other special energy attached, this card provides colorless energy instead$/,
   /^this card can only be attached to a team rocket's pokemon$/,
   /^if this card is attached to anything other than a team rocket's pokemon, discard this card$/,
   /^if this card is attached to 1 of your pokemon, discard it at the end of your turn$/,
