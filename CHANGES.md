@@ -1,3 +1,12 @@
+# RdyDeck 3.7.9, pages only: card guides out of search for AdSense (9 Dec 2026)
+
+- AdSense turned rdydeck.com down a second time on 9 Dec 2026 with no named reason. Mason asked to work out the likely cause and fix what can be fixed, held for his push.
+- Checked against Google's four reasons: the verification tag (ca-pub-9707407610376267) is on every home page and ads.txt is live; robots.txt allows every crawler and Search Console shows 203 pages in Google search, so the site is reachable; deck guides, How Grading Works, FAQ and About serve their text in plain HTML; every guide links to About, Privacy and Contact; no page in the sitemap carries noindex.
+- Likely cause: card guides. 166 of the 232 sitemap pages were card guides built from one template; about 69% of their sentences repeat on 5 or more other card guides (draw odds, rulebook answers, the byline), with a median of about 190 words of their own. That is the pattern AdSense calls low value content. Deck guides repeat 37%, with a median of about 575 words of their own.
+- build-pages.mjs: CARD_GUIDES_IN_SEARCH = false. All 180 card guides stay up and linked, with noindex, follow, and leave the sitemap (232 to 66 pages). The card guide list (cards/) stays in search. In the 28 days to 9 Dec, card guides drew about 11 of the site's roughly 125 search clicks.
+- The full build also brings deck guides, card guides, Meta Decks and Improve Your Deck up to the 8 Dec data.
+- App unchanged, so the app version stays 3.7.8 (build 230).
+
 # RdyDeck 3.7.8 (build 230): N's Zoroark grading and search card setup speed (9 Dec 2026)
 
 - Mason, 9 Dec 2026: "we need to make sure that N's Zoroark is properly understood for the deck power." Held for his push.

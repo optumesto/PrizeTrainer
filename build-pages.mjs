@@ -1059,6 +1059,11 @@ ${sets.map(x => `    <tr><td>${esc(x.name)}</td><td>${day(x.from)} to ${day(x.to
 // sitemap. 3.4.35 keeps out the thinnest ones (see thinCard): they stay up and linked, with noindex,
 // follow, and leave the sitemap until they have more to say.
 const NOINDEX_HERE = '<meta name="robots" content="noindex, follow">';
+// 3.7.9 (9 Dec 2026, AdSense said no a second time): card guides are built from one template, and about 69% of
+// their sentences repeat on 5 or more other card guides (median about 190 words of their own). They were 72% of the
+// sitemap, the pattern AdSense calls low value content. All card guides now stay up and linked but out of search
+// (noindex, follow) and out of the sitemap; the card guide list (cards/) stays in search. Set true to bring them back.
+const CARD_GUIDES_IN_SEARCH = false;
 const THIN_FILES = new Set();
 
 // ── 3.2: one guide page per card (cards/*.html), from .github/card-pages.json ──────────────────
@@ -1288,7 +1293,7 @@ ${rules.map(r => `  <dt><a href="${up}rulings.html#${esc(r.id)}">${esc(r.q)}</a>
   ];
   const desc = descs.find(d => [...d].length <= 155) || descs[descs.length - 1];
   return page({
-    file, desc, updated: mc.asOf, crumb: ['Card guides', 'cards/'], kicker: 'Card guide', h1: esc(c.name), body, index: !thin, by: true,
+    file, desc, updated: mc.asOf, crumb: ['Card guides', 'cards/'], kicker: 'Card guide', h1: esc(c.name), body, index: CARD_GUIDES_IN_SEARCH && !thin, by: true,
     og: 'og/card-guide.png', ogAlt: `RdyDeck. ${c.name} card guide.`,
     // 3.6.22 (SEO): titles lead with the words searchers type (the card name, Pokémon Card, what it does).
     title: [`${c.name} Pokémon Card: What It Does and Decks | RdyDeck`, `${c.name} Pokémon Card: What It Does | RdyDeck`, `${c.name} Pokémon Card Guide | RdyDeck`, `${c.name} Card Guide | RdyDeck`].find(t => [...t].length <= 60) || `${c.name} | RdyDeck`,
