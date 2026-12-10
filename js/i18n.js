@@ -8729,6 +8729,55 @@ I18N_SCOPED['Other'][0] += ', .er96-chip, .er96-tag, .er96-sum';
 I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
 
 
+// 3.7.10: Move and Sort while checking prizes and in Quickest Win (js/v97-move-sort.js).
+// Added only where a key is missing, so no earlier translation changes.
+(function () {
+  const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };
+  add(I18N_ES, {
+  "Shuffled": "Barajadas",
+  "A to Z": "De la A a la Z",
+  "As Dealt": "Como salieron",
+  "Pokémon First": "Pokémon primero",
+  "Sort: Shuffled": "Ordenar: barajadas",
+  "Sort: Deck List": "Ordenar: lista de la baraja",
+  "Sort: A to Z": "Ordenar: de la A a la Z",
+  "Sort: As Dealt": "Ordenar: como salieron",
+  "Sort: Pokémon First": "Ordenar: Pokémon primero",
+  "Move": "Mover",
+  "Place": "Soltar",
+  "Move this card": "Mover esta carta",
+  "Place this card": "Soltar esta carta",
+  "Move card": "Mover carta",
+  "Move cards": "Mover cartas",
+  "Tap where it goes, or swipe to carry it and tap Place.": "Toca donde va, o desliza para llevarla y toca Soltar.",
+  "Tap a card, then tap where it goes.": "Toca una carta y luego toca donde va.",
+  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Mueve y ordena las cartas al revisar los Premios y en Victoria relámpago"
+  });
+  add(I18N_PT, {
+  "Shuffled": "Embaralhadas",
+  "A to Z": "De A a Z",
+  "As Dealt": "Como saíram",
+  "Pokémon First": "Pokémon primeiro",
+  "Sort: Shuffled": "Ordenar: embaralhadas",
+  "Sort: Deck List": "Ordenar: lista do deck",
+  "Sort: A to Z": "Ordenar: de A a Z",
+  "Sort: As Dealt": "Ordenar: como saíram",
+  "Sort: Pokémon First": "Ordenar: Pokémon primeiro",
+  "Move": "Mover",
+  "Place": "Soltar",
+  "Move this card": "Mover esta carta",
+  "Place this card": "Soltar esta carta",
+  "Move card": "Mover carta",
+  "Move cards": "Mover cartas",
+  "Tap where it goes, or swipe to carry it and tap Place.": "Toque onde ela vai, ou deslize para levá-la e toque em Soltar.",
+  "Tap a card, then tap where it goes.": "Toque em uma carta e depois toque onde ela vai.",
+  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Mova e ordene as cartas ao checar os Prêmios e na Vitória relâmpago"
+  });
+})();
+I18N_PAT.unshift(
+  [/^Moving Card (\d+) of (\d+)$/, 'Moviendo la carta $1 de $2', 'Movendo a carta $1 de $2']
+);
+
 const rdI18n = (function () {
   const DICT = { es: I18N_ES, pt: I18N_PT };
   const PAT = { es: I18N_PAT.map(p => [p[0], p[1]]), pt: I18N_PAT.map(p => [p[0], p[2]]) };

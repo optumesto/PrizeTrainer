@@ -3790,3 +3790,31 @@ I18N_MORE.fr.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+// 3.7.10: Move and Sort while checking prizes and in Quickest Win (js/v97-move-sort.js).
+(function () {
+  const d = I18N_MORE.fr.dict;
+  const o = {
+  "Shuffled": "Mélangées",
+  "A to Z": "De A à Z",
+  "As Dealt": "Comme distribuées",
+  "Pokémon First": "Pokémon d'abord",
+  "Sort: Shuffled": "Trier : mélangées",
+  "Sort: Deck List": "Trier : liste du deck",
+  "Sort: A to Z": "Trier : de A à Z",
+  "Sort: As Dealt": "Trier : comme distribuées",
+  "Sort: Pokémon First": "Trier : Pokémon d'abord",
+  "Move": "Déplacer",
+  "Place": "Poser",
+  "Move this card": "Déplacer cette carte",
+  "Place this card": "Poser cette carte",
+  "Move card": "Déplacer la carte",
+  "Move cards": "Déplacer les cartes",
+  "Tap where it goes, or swipe to carry it and tap Place.": "Touchez l'endroit où elle va, ou balayez pour la déplacer puis touchez Poser.",
+  "Tap a card, then tap where it goes.": "Touchez une carte, puis l'endroit où elle va.",
+  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Déplacez et triez les cartes en contrôlant les Récompenses et dans Victoire éclair"
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.fr.pat.unshift(
+  [/^Moving Card (\d+) of (\d+)$/, "Déplacement de la carte $1 sur $2"]
+);

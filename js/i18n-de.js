@@ -3832,3 +3832,31 @@ I18N_MORE.de.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+// 3.7.10: Move and Sort while checking prizes and in Quickest Win (js/v97-move-sort.js).
+(function () {
+  const d = I18N_MORE.de.dict;
+  const o = {
+  "Shuffled": "Gemischt",
+  "A to Z": "A bis Z",
+  "As Dealt": "Wie gezogen",
+  "Pokémon First": "Pokémon zuerst",
+  "Sort: Shuffled": "Sortieren: gemischt",
+  "Sort: Deck List": "Sortieren: Deckliste",
+  "Sort: A to Z": "Sortieren: A bis Z",
+  "Sort: As Dealt": "Sortieren: wie gezogen",
+  "Sort: Pokémon First": "Sortieren: Pokémon zuerst",
+  "Move": "Verschieben",
+  "Place": "Ablegen",
+  "Move this card": "Diese Karte verschieben",
+  "Place this card": "Diese Karte ablegen",
+  "Move card": "Karte verschieben",
+  "Move cards": "Karten verschieben",
+  "Tap where it goes, or swipe to carry it and tap Place.": "Tippe auf die Stelle, wo sie hin soll, oder wische, um sie mitzunehmen, und tippe dann auf Ablegen.",
+  "Tap a card, then tap where it goes.": "Tippe auf eine Karte und dann auf die Stelle, wo sie hin soll.",
+  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Karten beim Preiskarten-Check und im Blitzsieg verschieben und sortieren"
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.de.pat.unshift(
+  [/^Moving Card (\d+) of (\d+)$/, "Karte $1 von $2 wird verschoben"]
+);

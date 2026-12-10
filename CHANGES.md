@@ -1,3 +1,13 @@
+# RdyDeck 3.7.10 (build 231): move and sort cards when checking prizes and in Quickest Win (9 Dec 2026)
+
+- Mason, 9 Dec 2026: "A new feature: Allow cards to be moved/sorted during prize checking and mini game". Held for his push.
+- Prize game screen (Prize Check, deck Play, drills, Table Check and tournaments): a Sort button and a Move button sit on each side of the card count, in the same row, so the card art keeps its size. Under 380px wide they show only their icons.
+- Sort steps through Shuffled, Deck List (Pokémon, then Trainer, then Energy, in the deck's own list order) and A to Z, and back to Shuffled, which puts back the dealt order. Each sort starts at the first card.
+- Move picks up the middle card. Swiping, the arrows or the dot track carry it along, and Place, a tap on it, or Escape puts it down. A tap on a side card puts it down there. On a computer, M picks up or puts down, and the middle card can be dragged left or right with the mouse. The count reads "Moving Card N of M" while a card is picked up, and the card sits a little higher with an outline. No animation or flashing was added.
+- Quickest Win: Sort (As Dealt, Pokémon First, A to Z) and Move beside "Your hand". In Move mode a tap picks a card and the next tap puts it in that spot; outside Move mode a tap still opens the card. On a computer a card can be dragged onto another at any time. The face down Prize card tile stays last.
+- Only the order cards are shown in changes. Prize Check scoring reads pile totals and guesses, and Quickest Win counts plays, so neither can change, and no Prize card is shown. A new deal or a new puzzle starts as dealt.
+- New words in all 6 languages; card names stay English. New file js/v97-move-sort.js; core.js gains a slot number on each carousel card and a hook in the Quickest Win hand.
+
 # RdyDeck 3.7.9, pages only: card guides out of search for AdSense (9 Dec 2026)
 
 - AdSense turned rdydeck.com down a second time on 9 Dec 2026 with no named reason. Mason asked to work out the likely cause and fix what can be fixed, held for his push.

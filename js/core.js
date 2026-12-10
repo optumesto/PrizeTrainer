@@ -9586,17 +9586,20 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.7.8',
+  version: 'v3.7.10',
   date: 'Dec 9, 2026',
   kind: 'small',
   items: [
-    { t: "N's Zoroark Grading Bug Fixed" },
-    { t: 'Search Card Setup Speed Bug Fixed' }
+    { t: 'Move and Sort Cards When Checking Prizes and in Quickest Win' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.7.8', date: 'Dec 9, 2026', kind: 'small', items: [
+    { t: "N's Zoroark Grading Bug Fixed" },
+    { t: 'Search Card Setup Speed Bug Fixed' }
+  ] },
   { version: 'v3.7.7', date: 'Dec 9, 2026', kind: 'small', items: [
     { t: 'User Reported Bug Fixed: Goldfish Special Energy' }
   ] },
@@ -10068,10 +10071,13 @@ function pzMonTile(s, m, owner, isActive) {
 function pzHandHTML(list) {
   const g = new Map(); let hidden = 0;
   list.forEach(r => { if (r.card.cat === 'hidden') { hidden++; return; } const k = r.card.key; if (!g.has(k)) g.set(k, { c: r.card, n: 0 }); g.get(k).n++; });
-  const tiles = [...g.values()].map(x => `<button class="mt-card" onclick="pzHandSheet('${esc(x.c.key)}')"><span class="mt-cimg">${x.c.img ? `<img src="${esc(x.c.img)}" alt="" loading="lazy">` : `<span class="mt-cph">${esc(x.c.name)}</span>`}${x.n > 1 ? `<span class="mt-cnt">×${x.n}</span>` : ''}</span><span class="mt-cnm">${esc(x.c.name)}</span></button>`);
+  // 3.7.10: the player can sort or move the tiles (js/v97-move-sort.js); the hidden Prize tile stays last.
+  let vals = [...g.values()];
+  if (typeof mv97PzOrder === 'function') vals = mv97PzOrder(vals);
+  const tiles = vals.map(x => `<button class="mt-card" data-k="${esc(x.c.key)}" onclick="pzHandSheet('${esc(x.c.key)}')"><span class="mt-cimg">${x.c.img ? `<img src="${esc(x.c.img)}" alt="" loading="lazy">` : `<span class="mt-cph">${esc(x.c.name)}</span>`}${x.n > 1 ? `<span class="mt-cnt">×${x.n}</span>` : ''}</span><span class="mt-cnm">${esc(x.c.name)}</span></button>`);
   // 3.4.22: the face-down cards in your hand are the Prize cards you took this turn, so say so.
   if (hidden) tiles.push(`<span class="mt-card off"><span class="mt-cimg mt-back"></span><span class="mt-cnm">${hidden === 1 ? '1 Prize card taken' : hidden + ' Prize cards taken'}</span></span>`);
-  return tiles.length ? `<div class="mt-hand">${tiles.join('')}</div>` : '<span class="pz-none">Empty</span>';
+  return tiles.length ? `<div class="mt-hand${typeof mv97PzOn === 'function' && mv97PzOn() ? ' mv97-on' : ''}">${tiles.join('')}</div>` : '<span class="pz-none">Empty</span>';
 }
 function pzCards(list, opts) {
   const g = new Map(); let hidden = 0;
@@ -10092,10 +10098,15 @@ function pzSide(s, k) {
     ${P.bench.length ? `<div class="mt-bench pz-bench">${P.bench.map(m => pzMonTile(s, m, who, false)).join('')}</div>` : '<div class="mt-open">Empty</div>'}</div>`;
   return `<div class="mt-half pz-side ${who}">${head}${mine ? main + bench : bench + main}</div>`;
 }
+/** The hand zone's heading and cards; 3.7.10 adds Sort and Move beside the heading when there is more than one tile. */
+function pzHandInner(P) {
+  const head = `<div class="pz-zt">Your hand (${P.hand.length})</div>`;
+  return (typeof mv97PzHead === 'function' ? mv97PzHead(P, head) : head) + pzHandHTML(P.hand);
+}
 /** Below the mat: your hand as cards, then what is in your deck and discard pile. */
 function pzMine(s) {
   const P = s.players[s.cur];
-  let h = `<div class="pz-zone mt-handw"><div class="pz-zt">Your hand (${P.hand.length})</div>${pzHandHTML(P.hand)}</div>`;
+  let h = `<div class="pz-zone mt-handw">${pzHandInner(P)}</div>`;
   h += `<details class="pz-zone"><summary>Deck: ${P.deck.length} cards, ${P.deck.filter(r => r.card.cat !== 'hidden' && !r.unsure).length} you know are there</summary><div>${pzCards(P.deck)}</div></details>`;
   h += `<details class="pz-zone"><summary>Discard pile: ${P.discard.length}</summary><div>${pzCards(P.discard, { empty: 'Empty' })}</div></details>`;
   return h;
@@ -11515,6 +11526,7 @@ function renderCard(direction = 0) {
 
     const div = document.createElement('div');
     div.className = 'card-display' + (offset === 0 ? ' is-center' : '');
+    div.dataset.off = offset; // 3.7.10: Move reads which slot was tapped
     div.style.transform = `translateX(${x}px) translateZ(${offset ? -80 : 0}px) rotateY(${ry}deg) scale(${scale})`;
     div.style.opacity = card ? opacity : 0;
     div.style.zIndex = 10 - Math.abs(offset);
@@ -12855,8 +12867,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.7.8';
-const PT_BUILD = 230;
+const PT_VERSION = 'v3.7.10';
+const PT_BUILD = 231;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.
