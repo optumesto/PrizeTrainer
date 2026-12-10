@@ -5,8 +5,8 @@
 
 /* ═══════════ Prize game viewer (Prize Check, deck Play, drills, Table Check, tournaments) ═══════════ */
 
-const MV97_SORTS = ['shuffled', 'list', 'az'];
-const MV97_SORT_NAME = { shuffled: 'Shuffled', list: 'Deck List', az: 'A to Z' };
+const MV97_SORTS = ['shuffled', 'list', 'alpha'];
+const MV97_SORT_NAME = { shuffled: 'Shuffled', list: 'Deck List', alpha: 'A to Z' };
 
 /** A new deal gives game.visible a new array, so that is when the order, sort and moving card reset. */
 function mv97Sync() {
@@ -32,7 +32,7 @@ function mv97Apply(mode) {
   const di = new Map(dealt.map((c, i) => [c, i]));
   const at = c => (di.has(c) ? di.get(c) : 1e6);
   if (mode === 'shuffled') { v.sort((a, b) => at(a) - at(b)); return; }
-  if (mode === 'az') { v.sort((a, b) => mv97Name(a).localeCompare(mv97Name(b)) || at(a) - at(b)); return; }
+  if (mode === 'alpha') { v.sort((a, b) => mv97Name(a).localeCompare(mv97Name(b)) || at(a) - at(b)); return; }
   // Deck List: Pokémon, then Trainer, then Energy, each in the deck's own list order.
   const deck = typeof findDeck === 'function' && typeof state !== 'undefined' ? findDeck(state.activeDeckId) : null;
   const li = new Map();
@@ -180,8 +180,8 @@ function mv97Paint() {
 
 /* ═══════════ Quickest Win: your hand ═══════════ */
 
-const MV97_PZ_SORTS = ['dealt', 'poke', 'az'];
-const MV97_PZ_NAME = { dealt: 'As Dealt', poke: 'Pokémon First', az: 'A to Z' };
+const MV97_PZ_SORTS = ['dealt', 'poke', 'alpha'];
+const MV97_PZ_NAME = { dealt: 'As Dealt', poke: 'Pokémon First', alpha: 'A to Z' };
 
 /** The hand's sort lives on pzS, so each new puzzle starts as dealt. */
 function mv97Pz() {
@@ -202,7 +202,7 @@ function mv97PzOrder(vals) {
     const p = o => (at.has(o.x.c.key) ? at.get(o.x.c.key) : 1e5 + o.i);
     return base.sort((a, b) => p(a) - p(b)).map(o => o.x);
   }
-  if (st.sort === 'az') return base.sort((a, b) => nm(a.x).localeCompare(nm(b.x)) || a.i - b.i).map(o => o.x);
+  if (st.sort === 'alpha') return base.sort((a, b) => nm(a.x).localeCompare(nm(b.x)) || a.i - b.i).map(o => o.x);
   if (st.sort === 'poke') {
     const cat = { pokemon: 0, trainer: 1, energy: 2 };
     const ci = o => (o.x.c.cat in cat ? cat[o.x.c.cat] : 1);
