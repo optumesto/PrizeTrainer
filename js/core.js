@@ -1728,7 +1728,7 @@ function g273SrcF(deck, c) {
  * lock: it cannot attack (or use this attack) on its next turn, so the turn between does less.
  * self: damage it does to itself, as a share of its HP.
  */
-const G350 = { discBig: 0.7, discBigAccel: 0.85, discOne: 0.9, discOneAccel: 0.95, escN: 2, escAccelPer: 2, escAccelMax: 3, lockAll: 0.75, lockSelf: 0.8, lockTwin: 0.8, selfK: 0.5 };
+const G350 = { discBig: 0.7, discBigAccel: 0.85, discOne: 0.9, discOneAccel: 0.95, escN: 2, escAccelPer: 2, escAccelMax: 3, lockAll: 0.75, lockSelf: 0.8, lockTwin: 0.8, lockTwinPer: 0.05, lockTwinMax: 0.9, selfK: 0.5 };
 function g350Sus(a, c, r, accel) {
   if (!a || !c || !r || !(r.top > 0)) return null;
   let f = 1, why = '', worst = 1;
@@ -2146,11 +2146,18 @@ function gViability(deck, coh, main) {
   // of it can take the turn between, once the list runs 2 or more of it and 2 or more ways to switch it in: switching
   // cards and Abilities, or a Stadium that takes away the Retreat Cost (N's Castle, for N's Pokemon only). It needs its
   // own Energy, so it counts as G350.lockTwin of the hit.
+  // 3.8.0 (Mason, 11 Dec 2026, on decks that "channel attacks through Pokemon"): that Energy is what the attack costs
+  // as the Pokemon pays it, so a cheap copy (Night Joker's 2 Darkness for Rampaging Thunder's 4 Energy) has the second
+  // copy ready sooner: 1 less G350.lockTwinPer for each Energy in the cost, between G350.lockTwin and G350.lockTwinMax.
+  const twinF = r => { const c = cardOf(r), own = r.copy && !r.copy.bench ? r.copy.via : r.atk;
+    const src = r.copy && r.copy.bench ? (((deck.find(x => x.card && x.name === r.copy.who) || {}).card || {}).attacks || []).find(x => x.name === r.atk) : ((c && c.attacks) || []).find(x => x.name === own);
+    const n = src ? (src.cost || []).length : 99;
+    return gClamp(1 - G350.lockTwinPer * n, G350.lockTwin, G350.lockTwinMax); };
   const twinOk = r => { const c = cardOf(r); if (!c || r.lockA.k !== 'all') return false;
     const nm = gtNorm(c.key), qt = f => deck.reduce((t, e) => t + (e.card && f(e.card) ? e.qty : 0), 0);
     const sw = qt(x => x.t === 'trainer' ? (x.provides || []).includes('switch_own') || (x.tt === 'stadium' && (m => !!m && (!m[1] || nm.startsWith(m[1])))(gtNorm(x.rt || '').match(/(?:^|\b)((?:[a-z]+'s )?)pokemon in play[^.]*have no retreat cost/))) : x.t === 'pkmn' && (x.swab || (x.provides || []).includes('switch_own')));
     return qt(x => x.key === c.key) >= 2 && sw >= G350.escN; };
-  reach.forEach(r => { if (r.lockA) g350Lock(r, Math.max(0, twinOk(r) ? r.top * G350.lockTwin : 0, ...reach.filter(o => o.name !== r.name && !sidePre(o)).map(o => o.top * (o.sus ? o.sus.f : 1) * (o.srcF || 1)))); });
+  reach.forEach(r => { if (r.lockA) g350Lock(r, Math.max(0, twinOk(r) ? r.top * twinF(r) : 0, ...reach.filter(o => o.name !== r.name && !sidePre(o)).map(o => o.top * (o.sus ? o.sus.f : 1) * (o.srcF || 1)))); });
   const boxy = reach.filter(r => !sidePre(r) && effC(r) * 2 >= FMT.threatHP[1]).length >= 4;
   const sideSup = r => { const c = cardOf(r);
     if (boxy) return false;
@@ -3836,7 +3843,14 @@ function g351Factors(deck, via, main) {
   const reach2 = q(prov('evolution_access')) + tq(/search your deck for [^.]*(?:stage 1|stage 2|evolves from)[^.]*(?:put it onto|evolve)/i);
   F.evoRisk = st2 ? st2 / Math.max(1, st1 + reach2) : 0;
   // Draw and search.
-  F.draw = q(prov('draw'));
+  // 3.8.0 (Mason, 11 Dec 2026: N's Zoroark ex is "one of the relatively stronger ... draw engines in the entire format"):
+  // a Trainer draws once, but a Pokemon whose Ability draws every turn with no condition, stays in play (the list does
+  // not evolve it further, and it does not shuffle or discard itself) and stacks (no "can't use more than 1" line)
+  // draws again on each turn and with each copy in play (N's Zoroark ex's Trade). Each such copy counts as 2.
+  const rept = c => kind(c) === 'P' && !rows.some(e => e.card.evolvesFrom && gtNorm(e.card.evolvesFrom) === gtNorm(c.name || '')) &&
+    (c.atext || []).some(x => { const t = gtNorm(String((x && x[1]) || ''));
+      return /once during your turn, you may (?:use this ability\. )?draw \d+ cards?/.test(t) && !/\bif\b|\bwhen\b|can't use more than 1|each player|shuffle this pok|discard this pok/.test(t); });
+  F.draw = q(prov('draw')) + q(c => prov('draw')(c) && rept(c));
   F.search = q(prov('search'));
   F.drawEng = q(c => kind(c) === 'P' && (c.provides || []).includes('draw'));
   // Deck-out: draw volume per turn a long game would burn (only big counts matter).

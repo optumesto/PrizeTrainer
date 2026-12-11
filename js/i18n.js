@@ -8755,7 +8755,9 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
   "Tap a card, then tap where it goes.": "Toca una carta y luego toca donde va.",
   "Move and Sort Cards When Checking Prizes and in Quickest Win": "Mueve y ordena las cartas al revisar los Premios y en Victoria relámpago",
   "Language Pages Now Open Already Translated": "Las páginas en otros idiomas ahora abren ya traducidas",
-  "About RdyDeck Now Says Who Runs It": "Acerca de RdyDeck ahora dice quién lo gestiona"
+  "About RdyDeck Now Says Who Runs It": "Acerca de RdyDeck ahora dice quién lo gestiona",
+  "Draw Ability Card Strength Bug Fixed": "Error en la Fuerza de las cartas con Habilidades de robo corregido",
+  "Night Joker Lock Grading Bug Fixed": "Error en la calificación del bloqueo de Night Joker corregido"
   });
   add(I18N_PT, {
   "Shuffled": "Embaralhadas",
@@ -8777,7 +8779,9 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
   "Tap a card, then tap where it goes.": "Toque em uma carta e depois toque onde ela vai.",
   "Move and Sort Cards When Checking Prizes and in Quickest Win": "Mova e ordene as cartas ao checar os Prêmios e na Vitória relâmpago",
   "Language Pages Now Open Already Translated": "As páginas em outros idiomas agora abrem já traduzidas",
-  "About RdyDeck Now Says Who Runs It": "Sobre o RdyDeck agora diz quem o administra"
+  "About RdyDeck Now Says Who Runs It": "Sobre o RdyDeck agora diz quem o administra",
+  "Draw Ability Card Strength Bug Fixed": "Erro na Força das cartas com Habilidades de compra corrigido",
+  "Night Joker Lock Grading Bug Fixed": "Erro na nota do bloqueio do Night Joker corrigido"
   });
 })();
 I18N_PAT.unshift(

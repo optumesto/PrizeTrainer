@@ -3814,7 +3814,9 @@ I18N_MORE.fr.pat.unshift(
   "Tap a card, then tap where it goes.": "Touchez une carte, puis l'endroit où elle va.",
   "Move and Sort Cards When Checking Prizes and in Quickest Win": "Déplacez et triez les cartes en contrôlant les Récompenses et dans Victoire éclair",
   "Language Pages Now Open Already Translated": "Les pages dans les autres langues s'ouvrent maintenant déjà traduites",
-  "About RdyDeck Now Says Who Runs It": "À propos de RdyDeck indique maintenant qui le gère"
+  "About RdyDeck Now Says Who Runs It": "À propos de RdyDeck indique maintenant qui le gère",
+  "Draw Ability Card Strength Bug Fixed": "Bug de Force des cartes avec les talents de pioche corrigé",
+  "Night Joker Lock Grading Bug Fixed": "Bug de notation du blocage de Night Joker corrigé"
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
