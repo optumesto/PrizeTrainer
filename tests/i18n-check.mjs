@@ -320,6 +320,8 @@ const SCREENS = [
   ['odds tab: opening hand', async w => { olAsk(w, 0); await tick(300); }],
   ['practice tab', async w => { w.showReviewTab('practice'); await tick(300); }],
   ['hand', async w => { w.showReviewTab('hand'); await tick(300); }],
+  // 3.8.0: How to Play This Hand, under the odds once a line is locked in.
+  ['hand: locked in', async w => { w.eval('handState.pick = 0; lockHandLine()'); await tick(300); }],
   ['goldfish', async w => { w.setHandMode('gold'); await tick(300); }],
   ['drills', async w => { w.showReviewTab('drills'); await tick(300); }],
   ['resource drill', async w => { w.newResDrill(); await tick(300); }],
@@ -371,6 +373,9 @@ const SCREENS = [
   ['meta stats: grid', async w => { shut(w); w.showScreen('home'); w.openMetaStats('grid'); await tick(400); }],
   ['meta stats: grid, a square', async w => { w.eval('gr94Cell = [ms94.ids[0], ms94.ids[1]]; ms94Render()'); await tick(100); }],
   ['meta stats: grid, too few', async w => { w.eval(`(() => { for (const a of ms94.ids) for (const b of ms94.ids) { const r = a !== b && ms94Sum((ms94.pairs[a] || {})[b]); if (r && r[0] + r[1] + r[2] < MS94_FEW) { gr94Cell = [a, b]; break; } } ms94Render(); })()`); await tick(100); }],
+  // 3.8.0: Top 8 Rate, both windows and both sorts.
+  ['meta stats: top 8 rate', async w => { w.eval('gr94Cell = null; t898.win = "cur"; t898.sort = "rate"'); w.ms94SetTab('top8'); await tick(300); }],
+  ['meta stats: top 8 rate, last two sets by play', async w => { w.t898Set('win', 'all'); w.t898Set('sort', 'play'); await tick(100); }],
   ['meta stats: trends', async w => { w.eval('gr94Cell = null'); w.ms94SetTab('trend'); await tick(200); }],
   ['meta stats: trends, no lines', async w => { w.eval('tr94Sel = []; ms94Render()'); await tick(100); w.eval('tr94Sel = null; safeLocalSet(TR94_KEY, "null"); ms94Render()'); }],
   ['meta stats: copy counts', async w => { w.ms94SetTab('copies'); await tick(400); }],

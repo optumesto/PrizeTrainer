@@ -3859,3 +3859,115 @@ I18N_MORE.fr.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.0: Top 8 Rate (js/v98-top8.js) and How to Play This Hand (js/v98-hand-tips.js).
+// Added only where a key is missing, so no earlier translation changes.
+(function () {
+  const d = I18N_MORE.fr.dict;
+  const o = {
+  "Top 8 Rate": "Taux de Top 8",
+  "Last Two Sets": "Deux dernières extensions",
+  "Played": "Joué",
+  "Tournament results": "Résultats de tournois",
+  "Field Average:": "Moyenne du terrain :",
+  "Well above average": "Bien au-dessus de la moyenne",
+  "Above average": "Au-dessus de la moyenne",
+  "About average": "Dans la moyenne",
+  "Below average": "Sous la moyenne",
+  "Well below average": "Bien sous la moyenne",
+  "How often each deck makes Top 8 when it is played, next to how much it is played.": "À quelle fréquence chaque deck atteint le Top 8 quand il est joué, à côté de sa part de jeu.",
+  "Played is a deck's share of all lists. Top 8 Rate is how many of its lists finished in the Top 8.": "Joué est la part de toutes les listes que représente un deck. Le taux de Top 8 est la part de ses listes qui ont fini dans le Top 8.",
+  "A deck above the field average makes Top 8 more often than a typical list.": "Un deck au-dessus de la moyenne du terrain atteint le Top 8 plus souvent qu'une liste typique.",
+  "Online events with 64 or more players only, so Top 8 is the same cut in every event.": "Uniquement les événements en ligne de 64 joueurs ou plus, donc le Top 8 est la même coupe partout.",
+  "Tap a deck to see its top list.": "Touchez un deck pour voir sa meilleure liste.",
+  "No online Top 8 results to show yet.": "Pas encore de résultats de Top 8 en ligne à afficher.",
+  "No deck has enough lists here yet.": "Aucun deck n'a encore assez de listes ici.",
+  "How to Play This Hand": "Comment jouer cette main",
+  "Built around your pick, which matches the best odds from this hand.": "Basé sur votre choix, qui égale les meilleures chances de cette main.",
+  "Built around the line with the best odds from this hand.": "Basé sur la ligne qui a les meilleures chances avec cette main.",
+  "Commit to:": "Misez sur :",
+  "Bench now:": "Sur le Banc maintenant :",
+  "Search first:": "Cherchez d'abord :",
+  "Still missing:": "Il manque encore :",
+  "Dig with:": "Piochez avec :",
+  "Play your search cards and bench your Basics before a Supporter that discards or shuffles away your hand.": "Jouez vos cartes de recherche et posez vos Pokémon de base sur le Banc avant un Supporter qui défausse ou mélange votre main.",
+  "Play search cards before your Supporter, so you know what you still need.": "Jouez les cartes de recherche avant votre Supporter, pour savoir ce qu'il vous manque.",
+  "If you go first, you cannot play a Supporter on your first turn, so that search waits for turn 2.": "Si vous commencez, vous ne pouvez pas jouer de Supporter à votre premier tour, donc cette recherche attend le tour 2.",
+  "Rare Candy says it cannot be used on your first turn or on a Basic put into play that turn, so bench the Basic now and Candy next turn.": "Rare Candy indique qu'on ne peut pas l'utiliser à votre premier tour ni sur un Pokémon de base mis en jeu ce tour-ci, donc posez le Pokémon de base maintenant et Rare Candy au tour suivant.",
+  "Every piece of this line is already in your hand.": "Toutes les pièces de cette ligne sont déjà dans votre main.",
+  "Everything this line still needs can be searched out from this hand.": "Tout ce qui manque à cette ligne peut être cherché avec cette main.",
+  "Nothing in this hand finds the missing pieces, so draw cards are your way in.": "Rien dans cette main ne trouve les pièces manquantes, donc les cartes de pioche sont votre porte d'entrée.",
+  "Nothing in this hand finds or draws the missing pieces, so it rests on your draw each turn.": "Rien dans cette main ne trouve ni ne pioche les pièces manquantes, donc tout dépend de votre pioche à chaque tour.",
+  "Top 8 Rate in Meta Stats": "Taux de Top 8 dans Stats de la méta",
+  "How to Play Your Opening Hand": "Comment jouer votre main de départ"
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.fr.pat.unshift(
+  [/^Decks with fewer than (\d+) lists are left out\.$/, "Les decks de moins de $1 listes sont exclus."]
+);
+
+// 3.8.0: the Hand tab after Lock In (odds tiles, verdict and How This Deal Fell), English in every language until now.
+(function () {
+  const d = I18N_MORE.fr.dict;
+  if (!("None of its pieces were prized." in d)) d["None of its pieces were prized."] = "Aucune de ses pièces n'était dans les Récompenses.";
+})();
+I18N_MORE.fr.pat.unshift(
+  [/^(\S+) on raw draws$/, (m, a) => a + ' en piochant seulement'],
+  [/^([\d,.]+) shuffles of the other (\d+) cards for each line\. Same hand, same numbers\.$/, (m, a, b) => a + ' mélanges des ' + b + ' autres cartes pour chaque ligne. Même main, mêmes chiffres.'],
+  [/^Good read: (.+) is the best line from this hand$/, (m, n) => 'Bonne lecture : ' + n + ' est la meilleure ligne de cette main'],
+  [/^Good read: (.+) is level with the best line from this hand$/, (m, n) => 'Bonne lecture : ' + n + ' fait jeu égal avec la meilleure ligne de cette main'],
+  [/^(.+) had better odds from this hand$/, (m, n) => n + ' avait de meilleures chances avec cette main'],
+  [/^(\S+) to be ready by your (second|third) turn\.( With no Rare Candy in the list, turn 3 is the earliest it can be in play\.)?(?: (.+) edges it at (\S+)\.)?$/, (m, a, t, r, e, f) => a + ' de chances d\'être prête à votre ' + (t === 'second' ? 'deuxième' : 'troisième') + ' tour.' + (r ? " Sans Rare Candy dans la liste, le tour 3 est le plus tôt possible pour l'avoir en jeu." : '') + (e ? ' ' + e + ' la devance avec ' + f + '.' : '')],
+  [/^(\S+) by turn (\d) against (\S+) for (.+)\. Look at which pieces are already in your hand and which search cards can reach the rest\.$/, (m, a, t, b, n) => a + ' au tour ' + t + ' contre ' + b + ' pour ' + n + '. Regardez quelles pièces sont déjà dans votre main et quelles cartes de recherche trouvent le reste.'],
+  [/^(.+) was ready by turn 2 on draws alone$/, (m, n) => n + ' était prête au tour 2 rien qu\'en piochant'],
+  [/^(.+) was ready by turn 2 using your search cards$/, (m, n) => n + ' était prête au tour 2 grâce à vos cartes de recherche'],
+  [/^(.+) was ready by turn 3, the earliest it can be$/, (m, n) => n + ' était prête au tour 3, le plus tôt possible'],
+  [/^(.+) was not ready by turn (\d) this time$/, (m, n, t) => n + ' n\'était pas prête au tour ' + t + ' cette fois'],
+  [/^Prized: (.+)\.$/, (m, n) => 'Dans les Récompenses : ' + n + '.']
+);
+
+// 3.8.0: Top 8 Rate (js/v98-top8.js) and How to Play This Hand (js/v98-hand-tips.js).
+// Added only where a key is missing, so no earlier translation changes.
+(function () {
+  const d = I18N_MORE.fr.dict;
+  const o = {
+  "Top 8 Rate": "Taux de Top 8",
+  "Last Two Sets": "Deux dernières extensions",
+  "Played": "Joué",
+  "Tournament results": "Résultats de tournois",
+  "Field Average:": "Moyenne du terrain :",
+  "Well above average": "Bien au-dessus de la moyenne",
+  "Above average": "Au-dessus de la moyenne",
+  "About average": "Dans la moyenne",
+  "Below average": "Sous la moyenne",
+  "Well below average": "Bien sous la moyenne",
+  "How often each deck makes Top 8 when it is played, next to how much it is played.": "À quelle fréquence chaque deck atteint le Top 8 quand il est joué, à côté de sa part de jeu.",
+  "Played is a deck's share of all lists. Top 8 Rate is how many of its lists finished in the Top 8.": "Joué est la part de toutes les listes que représente un deck. Le taux de Top 8 est la part de ses listes qui ont fini dans le Top 8.",
+  "A deck above the field average makes Top 8 more often than a typical list.": "Un deck au-dessus de la moyenne du terrain atteint le Top 8 plus souvent qu'une liste typique.",
+  "Online events with 64 or more players only, so Top 8 is the same cut in every event.": "Uniquement les événements en ligne de 64 joueurs ou plus, donc le Top 8 est la même coupe partout.",
+  "Tap a deck to see its top list.": "Touchez un deck pour voir sa meilleure liste.",
+  "No online Top 8 results to show yet.": "Pas encore de résultats de Top 8 en ligne à afficher.",
+  "No deck has enough lists here yet.": "Aucun deck n'a encore assez de listes ici.",
+  "How to Play This Hand": "Comment jouer cette main",
+  "Built around your pick, which matches the best odds from this hand.": "Basé sur votre choix, qui égale les meilleures chances de cette main.",
+  "Built around the line with the best odds from this hand.": "Basé sur la ligne qui a les meilleures chances avec cette main.",
+  "Commit to:": "Misez sur :",
+  "Bench now:": "Sur le Banc maintenant :",
+  "Search first:": "Cherchez d'abord :",
+  "Still missing:": "Il manque encore :",
+  "Dig with:": "Piochez avec :",
+  "Play your search cards and bench your Basics before a Supporter that discards or shuffles away your hand.": "Jouez vos cartes de recherche et posez vos Pokémon de base sur le Banc avant un Supporter qui défausse ou mélange votre main.",
+  "Play search cards before your Supporter, so you know what you still need.": "Jouez les cartes de recherche avant votre Supporter, pour savoir ce qu'il vous manque.",
+  "If you go first, you cannot play a Supporter on your first turn, so that search waits for turn 2.": "Si vous commencez, vous ne pouvez pas jouer de Supporter à votre premier tour, donc cette recherche attend le tour 2.",
+  "Rare Candy says it cannot be used on your first turn or on a Basic put into play that turn, so bench the Basic now and Candy next turn.": "Rare Candy indique qu'on ne peut pas l'utiliser à votre premier tour ni sur un Pokémon de base mis en jeu ce tour-ci, donc posez le Pokémon de base maintenant et Rare Candy au tour suivant.",
+  "Every piece of this line is already in your hand.": "Toutes les pièces de cette ligne sont déjà dans votre main.",
+  "Everything this line still needs can be searched out from this hand.": "Tout ce qui manque à cette ligne peut être cherché avec cette main.",
+  "Nothing in this hand finds the missing pieces, so draw cards are your way in.": "Rien dans cette main ne trouve les pièces manquantes, donc les cartes de pioche sont votre porte d'entrée.",
+  "Nothing in this hand finds or draws the missing pieces, so it rests on your draw each turn.": "Rien dans cette main ne trouve ni ne pioche les pièces manquantes, donc tout dépend de votre pioche à chaque tour."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.fr.pat.unshift(
+  [/^Decks with fewer than (\d+) lists are left out\.$/, "Les decks de moins de $1 listes sont exclus."]
+);

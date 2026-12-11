@@ -2,7 +2,7 @@
 // Mason, 4 Dec 2026: "Build all four" (a matchup grid, win rates by copy count for any deck, a bracket
 // predictor and trend charts), then "Add it to the release" (Casual and Expert modes). Both ship in the
 // next 3.x.0 release.
-//   Meta Stats (home): one screen with four tabs.
+//   Meta Stats (home): one screen with five tabs.
 //     Matchup Grid: every pair of the 16 decks played most since the newest set, from meta-stats.json
 //       (built weekly with matchups.json from the same Limitless events). A pair under MU60_FEW matches
 //       shows no number.
@@ -175,7 +175,8 @@ function ms94Redraw() {
 }
 
 // ─── The screen ───
-const MS94_TABS = [['grid', 'Matchup Grid'], ['trend', 'Trends'], ['copies', 'Copy Counts'], ['bracket', 'Bracket']];
+// 3.8.0: Top 8 Rate (js/v98-top8.js) after the grid.
+const MS94_TABS = [['grid', 'Matchup Grid'], ['top8', 'Top 8 Rate'], ['trend', 'Trends'], ['copies', 'Copy Counts'], ['bracket', 'Bracket']];
 const MS94_TAB = 'rd_ms94_tab';
 let ms94Tab = 'grid';
 try { const t = safeLocalGet(MS94_TAB); if (MS94_TABS.some(x => x[0] === t)) ms94Tab = t; } catch (_) {}
@@ -204,7 +205,7 @@ function ms94Render() {
   const tabs = `<div class="td90-tabs ms94-tabs" role="group" aria-label="Meta Stats">${MS94_TABS.map(([k, n]) => `<button type="button" aria-pressed="${k === ms94Tab}" onclick="ms94SetTab('${k}')">${n}</button>`).join('')}</div>`;
   let body = '';
   try {
-    body = ms94Tab === 'grid' ? gr94Html() : ms94Tab === 'trend' ? tr94Html() : ms94Tab === 'copies' ? cc94Html() : br94Html();
+    body = ms94Tab === 'grid' ? gr94Html() : ms94Tab === 'top8' && typeof t898Html === 'function' ? t898Html() : ms94Tab === 'trend' ? tr94Html() : ms94Tab === 'copies' ? cc94Html() : br94Html();
   } catch (e) { console.warn('[meta stats]', e); body = `<p class="ms94-note">Something went wrong drawing this tab.</p>`; }
   el.innerHTML = `<div class="ms94-wrap">${tabs}${body}</div>`;
 }
@@ -470,10 +471,10 @@ function br94Html() {
 const ic94 = n => typeof ic23 === 'function' ? ic23(n) : '';
 const rdT94 = s => { try { return rdI18n.t(s); } catch (_) { return s; } };
 
-// ─── #stats links: #stats, #stats=grid, #stats=trend, #stats=copies, #stats=bracket ───
+// ─── #stats links: #stats, #stats=grid, #stats=top8, #stats=trend, #stats=copies, #stats=bracket ───
 (function () {
   const hash = () => {
-    const m = /^#stats(?:=(grid|trend|copies|bracket))?$/.exec(location.hash || '');
+    const m = /^#stats(?:=(grid|top8|trend|copies|bracket))?$/.exec(location.hash || '');
     if (!m) return;
     try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
     openMetaStats(m[1]);

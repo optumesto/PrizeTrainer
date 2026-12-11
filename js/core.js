@@ -5604,6 +5604,8 @@ function renderHand() {
       <p>${oPct(sc(best))} by turn ${tH} against ${oPct(sc(pick))} for ${esc(pick.l.name)}. Look at which pieces are already in your hand and which search cards can reach the rest.</p></div>`;
   }
 
+  // 3.8.0: How to Play This Hand (js/v98-hand-tips.js), for the best line (your pick when it is level).
+  if (typeof hp98Tips === 'function') { const tl = best.i === pick.i || gap < 0.02 ? pick : best; h += hp98Tips(deck, groups, handCount, H.hand, tl.l, tl.i === pick.i); }
   h += `<div class="g-sec" style="margin-top:1rem"><div class="g-sec-t">Every Line from This Hand</div>
     <div class="o-table-wrap"><table class="o-table"><thead><tr><th>Line</th><th>T2 raw</th><th>T2 search</th><th>T3</th></tr></thead><tbody>`;
   res.forEach(r => {

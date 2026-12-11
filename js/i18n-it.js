@@ -3832,3 +3832,115 @@ I18N_MORE.it.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.0: Top 8 Rate (js/v98-top8.js) and How to Play This Hand (js/v98-hand-tips.js).
+// Added only where a key is missing, so no earlier translation changes.
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Top 8 Rate": "Tasso di Top 8",
+  "Last Two Sets": "Ultime due espansioni",
+  "Played": "Giocato",
+  "Tournament results": "Risultati dei tornei",
+  "Field Average:": "Media del campo:",
+  "Well above average": "Molto sopra la media",
+  "Above average": "Sopra la media",
+  "About average": "Nella media",
+  "Below average": "Sotto la media",
+  "Well below average": "Molto sotto la media",
+  "How often each deck makes Top 8 when it is played, next to how much it is played.": "Quanto spesso ogni mazzo arriva in Top 8 quando viene giocato, accanto a quanto viene giocato.",
+  "Played is a deck's share of all lists. Top 8 Rate is how many of its lists finished in the Top 8.": "Giocato è la quota di tutte le liste che appartiene a un mazzo. Il tasso di Top 8 è quante delle sue liste sono finite in Top 8.",
+  "A deck above the field average makes Top 8 more often than a typical list.": "Un mazzo sopra la media del campo arriva in Top 8 più spesso di una lista tipica.",
+  "Online events with 64 or more players only, so Top 8 is the same cut in every event.": "Solo eventi online con 64 o più giocatori, quindi la Top 8 è lo stesso taglio in ogni evento.",
+  "Tap a deck to see its top list.": "Tocca un mazzo per vedere la sua lista migliore.",
+  "No online Top 8 results to show yet.": "Ancora nessun risultato di Top 8 online da mostrare.",
+  "No deck has enough lists here yet.": "Nessun mazzo ha ancora abbastanza liste qui.",
+  "How to Play This Hand": "Come giocare questa mano",
+  "Built around your pick, which matches the best odds from this hand.": "Basato sulla tua scelta, che pareggia le probabilità migliori di questa mano.",
+  "Built around the line with the best odds from this hand.": "Basato sulla linea con le probabilità migliori di questa mano.",
+  "Commit to:": "Punta su:",
+  "Bench now:": "In Panchina ora:",
+  "Search first:": "Cerca prima:",
+  "Still missing:": "Manca ancora:",
+  "Dig with:": "Pesca con:",
+  "Play your search cards and bench your Basics before a Supporter that discards or shuffles away your hand.": "Gioca le carte di ricerca e metti i Pokémon Base in Panchina prima di un Aiuto che scarta o rimescola la tua mano.",
+  "Play search cards before your Supporter, so you know what you still need.": "Gioca le carte di ricerca prima del tuo Aiuto, così sai cosa ti manca ancora.",
+  "If you go first, you cannot play a Supporter on your first turn, so that search waits for turn 2.": "Se inizi tu, non puoi giocare un Aiuto al tuo primo turno, quindi quella ricerca aspetta il turno 2.",
+  "Rare Candy says it cannot be used on your first turn or on a Basic put into play that turn, so bench the Basic now and Candy next turn.": "Rare Candy dice che non si può usare al tuo primo turno né su un Pokémon Base messo in gioco in quel turno, quindi metti ora il Base in Panchina e usa Rare Candy al turno dopo.",
+  "Every piece of this line is already in your hand.": "Tutti i pezzi di questa linea sono già nella tua mano.",
+  "Everything this line still needs can be searched out from this hand.": "Tutto ciò che manca a questa linea si può cercare con questa mano.",
+  "Nothing in this hand finds the missing pieces, so draw cards are your way in.": "Niente in questa mano trova i pezzi mancanti, quindi le carte che fanno pescare sono la tua strada.",
+  "Nothing in this hand finds or draws the missing pieces, so it rests on your draw each turn.": "Niente in questa mano cerca o pesca i pezzi mancanti, quindi dipende dalla tua pescata di ogni turno.",
+  "Top 8 Rate in Meta Stats": "Tasso di Top 8 nelle Statistiche del meta",
+  "How to Play Your Opening Hand": "Come giocare la tua mano iniziale"
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.it.pat.unshift(
+  [/^Decks with fewer than (\d+) lists are left out\.$/, "I mazzi con meno di $1 liste sono esclusi."]
+);
+
+// 3.8.0: the Hand tab after Lock In (odds tiles, verdict and How This Deal Fell), English in every language until now.
+(function () {
+  const d = I18N_MORE.it.dict;
+  if (!("None of its pieces were prized." in d)) d["None of its pieces were prized."] = "Nessuno dei suoi pezzi era nei Premi.";
+})();
+I18N_MORE.it.pat.unshift(
+  [/^(\S+) on raw draws$/, (m, a) => a + ' solo pescando'],
+  [/^([\d,.]+) shuffles of the other (\d+) cards for each line\. Same hand, same numbers\.$/, (m, a, b) => a + ' mescolate delle altre ' + b + ' carte per ogni linea. Stessa mano, stessi numeri.'],
+  [/^Good read: (.+) is the best line from this hand$/, (m, n) => 'Buona lettura: ' + n + ' è la linea migliore di questa mano'],
+  [/^Good read: (.+) is level with the best line from this hand$/, (m, n) => 'Buona lettura: ' + n + ' è alla pari con la linea migliore di questa mano'],
+  [/^(.+) had better odds from this hand$/, (m, n) => n + ' aveva probabilità migliori con questa mano'],
+  [/^(\S+) to be ready by your (second|third) turn\.( With no Rare Candy in the list, turn 3 is the earliest it can be in play\.)?(?: (.+) edges it at (\S+)\.)?$/, (m, a, t, r, e, f) => a + ' di probabilità di essere pronta entro il tuo ' + (t === 'second' ? 'secondo' : 'terzo') + ' turno.' + (r ? " Senza Rare Candy nella lista, il turno 3 è il primo in cui può essere in gioco." : '') + (e ? ' ' + e + ' la supera con ' + f + '.' : '')],
+  [/^(\S+) by turn (\d) against (\S+) for (.+)\. Look at which pieces are already in your hand and which search cards can reach the rest\.$/, (m, a, t, b, n) => a + ' entro il turno ' + t + ' contro ' + b + ' per ' + n + '. Guarda quali pezzi hai già in mano e quali carte di ricerca trovano il resto.'],
+  [/^(.+) was ready by turn 2 on draws alone$/, (m, n) => n + ' era pronta entro il turno 2 solo pescando'],
+  [/^(.+) was ready by turn 2 using your search cards$/, (m, n) => n + ' era pronta entro il turno 2 con le tue carte di ricerca'],
+  [/^(.+) was ready by turn 3, the earliest it can be$/, (m, n) => n + ' era pronta entro il turno 3, il prima possibile'],
+  [/^(.+) was not ready by turn (\d) this time$/, (m, n, t) => n + ' questa volta non era pronta entro il turno ' + t],
+  [/^Prized: (.+)\.$/, (m, n) => 'Nei Premi: ' + n + '.']
+);
+
+// 3.8.0: Top 8 Rate (js/v98-top8.js) and How to Play This Hand (js/v98-hand-tips.js).
+// Added only where a key is missing, so no earlier translation changes.
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Top 8 Rate": "Tasso di Top 8",
+  "Last Two Sets": "Ultime due espansioni",
+  "Played": "Giocato",
+  "Tournament results": "Risultati dei tornei",
+  "Field Average:": "Media del campo:",
+  "Well above average": "Molto sopra la media",
+  "Above average": "Sopra la media",
+  "About average": "Nella media",
+  "Below average": "Sotto la media",
+  "Well below average": "Molto sotto la media",
+  "How often each deck makes Top 8 when it is played, next to how much it is played.": "Quanto spesso ogni mazzo arriva in Top 8 quando viene giocato, accanto a quanto viene giocato.",
+  "Played is a deck's share of all lists. Top 8 Rate is how many of its lists finished in the Top 8.": "Giocato è la quota di tutte le liste che appartiene a un mazzo. Il tasso di Top 8 è quante delle sue liste sono finite in Top 8.",
+  "A deck above the field average makes Top 8 more often than a typical list.": "Un mazzo sopra la media del campo arriva in Top 8 più spesso di una lista tipica.",
+  "Online events with 64 or more players only, so Top 8 is the same cut in every event.": "Solo eventi online con 64 o più giocatori, quindi la Top 8 è lo stesso taglio in ogni evento.",
+  "Tap a deck to see its top list.": "Tocca un mazzo per vedere la sua lista migliore.",
+  "No online Top 8 results to show yet.": "Ancora nessun risultato di Top 8 online da mostrare.",
+  "No deck has enough lists here yet.": "Nessun mazzo ha ancora abbastanza liste qui.",
+  "How to Play This Hand": "Come giocare questa mano",
+  "Built around your pick, which matches the best odds from this hand.": "Basato sulla tua scelta, che pareggia le probabilità migliori di questa mano.",
+  "Built around the line with the best odds from this hand.": "Basato sulla linea con le probabilità migliori di questa mano.",
+  "Commit to:": "Punta su:",
+  "Bench now:": "In Panchina ora:",
+  "Search first:": "Cerca prima:",
+  "Still missing:": "Manca ancora:",
+  "Dig with:": "Pesca con:",
+  "Play your search cards and bench your Basics before a Supporter that discards or shuffles away your hand.": "Gioca le carte di ricerca e metti i Pokémon Base in Panchina prima di un Aiuto che scarta o rimescola la tua mano.",
+  "Play search cards before your Supporter, so you know what you still need.": "Gioca le carte di ricerca prima del tuo Aiuto, così sai cosa ti manca ancora.",
+  "If you go first, you cannot play a Supporter on your first turn, so that search waits for turn 2.": "Se inizi tu, non puoi giocare un Aiuto al tuo primo turno, quindi quella ricerca aspetta il turno 2.",
+  "Rare Candy says it cannot be used on your first turn or on a Basic put into play that turn, so bench the Basic now and Candy next turn.": "Rare Candy dice che non si può usare al tuo primo turno né su un Pokémon Base messo in gioco in quel turno, quindi metti ora il Base in Panchina e usa Rare Candy al turno dopo.",
+  "Every piece of this line is already in your hand.": "Tutti i pezzi di questa linea sono già nella tua mano.",
+  "Everything this line still needs can be searched out from this hand.": "Tutto ciò che manca a questa linea si può cercare con questa mano.",
+  "Nothing in this hand finds the missing pieces, so draw cards are your way in.": "Niente in questa mano trova i pezzi mancanti, quindi le carte che fanno pescare sono la tua strada.",
+  "Nothing in this hand finds or draws the missing pieces, so it rests on your draw each turn.": "Niente in questa mano cerca o pesca i pezzi mancanti, quindi dipende dalla tua pescata di ogni turno."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.it.pat.unshift(
+  [/^Decks with fewer than (\d+) lists are left out\.$/, "I mazzi con meno di $1 liste sono esclusi."]
+);
