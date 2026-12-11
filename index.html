@@ -965,6 +965,9 @@
   .mv97-b.on { color:var(--text); border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
   .card-display { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
   #screen-game .card-display.is-center { cursor:grab; }
+  /* 3.7.12: the side cards sit behind the track's flat plane in 3D, so the track lets taps through to them */
+  .carousel-track { pointer-events:none; }
+  .carousel-track .card-display { pointer-events:auto; }
   #screen-game .card-display.is-center.mv97-lift { cursor:grabbing; border-width:3px; box-shadow:0 26px 54px rgba(0,0,0,0.6), 0 0 0 6px var(--accent-soft); }
   .card-viewer.has-hand .mv97-row { margin-bottom:0.4rem; }
   @media (max-width:379px) { .mv97-b .mv97-t { display:none; } .mv97-b { padding:0 0.6rem; } }
@@ -4089,6 +4092,9 @@ document.documentElement.classList.add('rd-boot');
   .tl93-ph .mv92-h { margin:0; }
   .tl93-n { font-size:var(--fs-sm); color:var(--text-3); font-variant-numeric:tabular-nums; }
   .tl93-done { font-size:var(--fs-sm); color:var(--text-3); padding:0.3rem; }
+  /* 3.7.12: Top Decks hides its Show more button on wider screens, where it lists everything; the tier list
+     shows only the most played decks until tapped, so its button stays at every width */
+  .td90-more.tl93-more { display:block; }
   .tl93-note { font-size:var(--fs-sm); color:var(--text-3); line-height:1.5; margin:0.75rem 0 0; }
   .tl93-wrap > .tl93-note:first-child { margin:0 0 0.75rem; }
   .tl93-note.tl93-warn { margin:0.4rem 0 0; }
@@ -5069,7 +5075,7 @@ document.documentElement.classList.add('rd-boot');
       <div class="dl-sub" id="dl-sub"></div>
       <label for="dl-link">Deck link</label>
       <input type="text" class="dl-link" id="dl-link" readonly onclick="this.select()">
-      <div class="modal-hint">Put it in a video description or send it to a friend. Opening it fills Import with this list, and nothing saves until they tap Import. The list lives in the link itself, not on a server.</div>
+      <div class="modal-hint">Put it in a video description or send it to a friend. Opening it fills Import with this list, and nothing saves until they tap Import. The list lives in the link itself, not on a server. <span>If they already have this list, their saved copy opens instead.</span></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="closeDeckShare()">Close</button>
         <button class="btn" id="dl-native" onclick="nativeShareDeckLink()"><svg class="ic ic-sm"><use href="#i-share"/></svg>Share</button>

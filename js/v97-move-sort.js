@@ -6,7 +6,8 @@
 /* ═══════════ Prize game viewer (Prize Check, deck Play, drills, Table Check, tournaments) ═══════════ */
 
 const MV97_SORTS = ['shuffled', 'list', 'alpha'];
-const MV97_SORT_NAME = { shuffled: 'Shuffled', list: 'Deck List', alpha: 'A to Z' };
+// 3.7.12: once a card is moved by hand the label says Custom Order; the next tap starts over at Shuffled.
+const MV97_SORT_NAME = { shuffled: 'Shuffled', list: 'Deck List', alpha: 'A to Z', custom: 'Custom Order' };
 
 /** A new deal gives game.visible a new array, so that is when the order, sort and moving card reset. */
 function mv97Sync() {
@@ -73,7 +74,7 @@ function mv97Carry() {
   const v = game.visible, from = v.indexOf(c);
   if (from < 0) { game._mvCard = null; return; }
   const to = Math.max(0, Math.min(v.length - 1, game.currentIdx));
-  if (from !== to) { v.splice(from, 1); v.splice(to, 0, c); }
+  if (from !== to) { v.splice(from, 1); v.splice(to, 0, c); game._mvSort = 'custom'; }
 }
 
 function mv97Paint() {
@@ -121,11 +122,25 @@ function mv97Paint() {
   let drag = null, eatClick = false;
 
   // A tap on a side card while one is picked up puts it down there; a tap on the lifted card puts it down.
+  // 3.7.12: the side cards sit behind the track's flat plane in 3D, so some browsers send a tap on them to
+  // the track. The track no longer takes taps (index.html), and the card under the pointer is looked up here too.
+  const slotAt = e => {
+    const t = e.target.closest && e.target.closest('.card-display');
+    if (t) return t;
+    if (typeof document.elementsFromPoint !== 'function' || !isFinite(e.clientX)) return null;
+    return document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains('card-display') && stage.contains(el)) || null;
+  };
   stage.addEventListener('click', e => {
     if (eatClick) { eatClick = false; e.stopPropagation(); e.preventDefault(); return; }
-    if (!mv97Sync() || !game._mvCard) return;
-    const slot = e.target.closest('.card-display');
+    if (!mv97Sync()) return;
+    const slot = slotAt(e);
     if (!slot || !stage.contains(slot)) return;
+    if (!game._mvCard) {
+      // Not moving: a tap that missed the side card's own handler still steps to it.
+      const off = parseInt(slot.dataset.off, 10) || 0;
+      if (off && !e.target.closest('.card-display')) { e.stopPropagation(); e.preventDefault(); navigate(off); }
+      return;
+    }
     e.stopPropagation(); e.preventDefault();
     const off = parseInt(slot.dataset.off, 10) || 0;
     if (off) { game.currentIdx = Math.max(0, Math.min(game.visible.length - 1, game.currentIdx + off)); renderCard(); }
@@ -133,32 +148,36 @@ function mv97Paint() {
     renderCard();
   }, true);
 
-  // Mouse: drag the middle card left or right to move it.
+  // Mouse: dragging the middle card works like a swipe, one card per drag (left for the next card, right for
+  // the one before), so the count always names the card in the middle. 3.7.12: a drag used to pick the card up
+  // and carry it several places, which read as the count and the card coming apart.
+  // While a card is picked up (Move or M), the drag carries it instead, one place for each card width.
   stage.addEventListener('dragstart', e => { if (e.target.closest('.card-display')) e.preventDefault(); });
   stage.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     if (!e.target.closest('.card-display.is-center') || !mv97Sync() || game.visible.length < 2) return;
     const { centerW } = typeof getCarouselMetrics === 'function' ? getCarouselMetrics() : { centerW: 190 };
-    drag = { x: e.clientX, start: game.currentIdx, step: Math.max(24, Math.round(centerW * 0.72 * 0.75)), on: false };
+    drag = { x: e.clientX, dx: 0, start: game.currentIdx, step: Math.max(24, Math.round(centerW * 0.72 * 0.75)), on: false, carry: !!game._mvCard };
   });
   document.addEventListener('pointermove', e => {
     if (!drag) return;
-    const dx = e.clientX - drag.x;
+    const dx = drag.dx = e.clientX - drag.x;
     if (!drag.on) {
       if (Math.abs(dx) < 6) return;
       drag.on = true;
-      if (!game._mvCard) game._mvCard = game.visible[game.currentIdx] || null;
     }
+    if (!drag.carry || !game._mvCard) return;
     const to = Math.max(0, Math.min(game.visible.length - 1, drag.start + Math.round(dx / drag.step)));
-    if (to !== game.currentIdx || !document.querySelector('#carousel-track .mv97-lift')) { game.currentIdx = to; renderCard(); }
+    if (to !== game.currentIdx) { game.currentIdx = to; renderCard(); }
   });
   const end = () => {
     if (!drag) return;
-    const was = drag.on;
+    const d = drag;
     drag = null;
-    if (!was) return;
+    if (!d.on) return;
     eatClick = true;
     setTimeout(() => { eatClick = false; }, 400);
+    if (!d.carry) { if (Math.abs(d.dx) > 50) navigate(d.dx < 0 ? 1 : -1); return; }
     game._mvCard = null;
     renderCard();
   };
@@ -181,7 +200,8 @@ function mv97Paint() {
 /* ═══════════ Quickest Win: your hand ═══════════ */
 
 const MV97_PZ_SORTS = ['dealt', 'poke', 'alpha'];
-const MV97_PZ_NAME = { dealt: 'As Dealt', poke: 'Pokémon First', alpha: 'A to Z' };
+// 3.7.12: a hand ordered by moving cards reads Custom Order; the next tap starts over at As Dealt.
+const MV97_PZ_NAME = { dealt: 'As Dealt', poke: 'Pokémon First', alpha: 'A to Z', custom: 'Custom Order' };
 
 /** The hand's sort lives on pzS, so each new puzzle starts as dealt. */
 function mv97Pz() {
@@ -256,7 +276,7 @@ function mv97PzPut(hand, a, b) {
   const i = keys.indexOf(a), j = keys.indexOf(b);
   if (!st || i < 0 || j < 0 || i === j) return;
   keys.splice(i, 1); keys.splice(j, 0, a);
-  st.order = keys; st.pick = null;
+  st.order = keys; st.pick = null; st.sort = 'custom';
   mv97PzDraw();
 }
 

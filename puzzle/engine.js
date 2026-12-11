@@ -602,7 +602,9 @@ function checkKOs(s) {
         const n = prizeValue(s, m), taker = s.players[1 - k], got = Math.min(n, taker.prizes.length);
         if (s.kos) s.kos[k]++;
         if (k !== s.cur) s.koIds.push(m.id);
-        log(s, `${who} is Knocked Out (${got} Prize card${got !== 1 ? 's' : ''} taken)`);
+        // 3.7.12: a Pokémon worth more Prize cards than are left says so, rather than reading as a 1 Prize Pokémon.
+        if (got < n && got > 0) log(s, `${who} is Knocked Out (worth ${n} Prize cards, only ${got} ${got === 1 ? 'was' : 'were'} left to take)`);
+        else log(s, `${who} is Knocked Out (${got} Prize card${got !== 1 ? 's' : ''} taken)`);
         if (wasActive && P.bench.length) s.promote = (s.promote || []).concat(k);
         out.push({ m, k, wasActive, got });
       }

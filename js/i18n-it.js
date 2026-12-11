@@ -2912,6 +2912,10 @@ I18N_MORE.it.pat.unshift(...i18nA29Pats({
   tlPg: (m, d, t, g, n) => `${d}: ${i18nPl(t, 'Premio preso', 'Premi presi')}, ${g} ${+g === 1 ? 'concesso' : 'concessi'} in ${i18nPl(n, 'partita', 'partite')}`,
   tlPl: (m, d, t, g) => `${d}: ${i18nPl(t, 'Premio preso', 'Premi presi')}, ${g} ${+g === 1 ? 'concesso' : 'concessi'} nell'ultima partita`,
   tlPn: '$1: Premi non registrati',
+  tlPu: (m, d, t) => `${d}: ${i18nPl(t, 'Premio preso', 'Premi presi')}, concessi non registrati`,
+  tlPgu: (m, d, t, n) => `${d}: ${i18nPl(t, 'Premio preso', 'Premi presi')} in ${i18nPl(n, 'partita', 'partite')}, concessi non registrati`,
+  tlPt: (m, d, g) => `${d}: presi non registrati, ${g} ${+g === 1 ? 'concesso' : 'concessi'}`,
+  tlPgt: (m, d, g, n) => `${d}: presi non registrati, ${g} ${+g === 1 ? 'concesso' : 'concessi'} in ${i18nPl(n, 'partita', 'partite')}`,
   recG: (m, r, n) => r + ' in ' + i18nPl(n, 'partita', 'partite'),
   recNm: '$1, $2 non segnate',
   recIn: '($1 nelle partite)',
@@ -3811,3 +3815,17 @@ I18N_MORE.it.pat.unshift(
 I18N_MORE.it.pat.unshift(
   [/^Moving Card (\d+) of (\d+)$/, "Spostamento della carta $1 di $2"]
 );
+// 3.7.12: audit fixes (Custom Order after a move, the Deck Compare mode card, share link copy).
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Custom Order": "Ordine personalizzato",
+  "Sort: Custom Order": "Ordina: ordine personalizzato",
+  "Every comparison is showing. Casual Mode keeps the grades, Head to Head and Card Differences.": "Tutti i confronti sono visibili. La modalità base tiene i voti, Testa a testa e Differenze di carte.",
+  "If they already have this list, their saved copy opens instead.": "Se ha già questa lista, si apre invece la copia salvata.",
+  "It fills Import with the list, and nothing saves until they tap Import.": "Riempie Importa con la lista, e niente viene salvato finché non tocca Importa.",
+  "That deck link could not be read. It may be cut short, so copy the whole link again or ask for the list as text.": "Impossibile leggere quel link del mazzo. Potrebbe essere troncato: copia di nuovo il link intero o chiedi la lista come testo."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.it.pat.unshift([/^Taken a game, (\d+(?:[.,]\d+)?) given$/, "Presi a partita, $1 concessi"]);

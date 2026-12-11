@@ -48,6 +48,12 @@ function md94Set(m) {
   try { safeLocalSet(MD94_KEY, m === 'expert' ? 'expert' : 'casual'); } catch (_) {}
   md94Apply();
   document.querySelectorAll('.md94-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === md94Get())));
+  // 3.7.12: a mode card that carries its own words (data-cas, data-exp), such as Deck Compare's, follows the mode too.
+  document.querySelectorAll('.md94-card[data-cas]').forEach(c => {
+    const x = md94Expert(), h = c.querySelector('.md94-h'), p = c.querySelector('.md94-p');
+    if (h) h.textContent = x ? 'Expert Mode' : 'Casual Mode';
+    if (p) p.textContent = x ? c.dataset.exp : c.dataset.cas;
+  });
   const scr = document.getElementById('screen-review');
   if (scr && scr.classList.contains('active')) {
     try { const g = document.getElementById('grade-body'); if (g && g.style.display !== 'none') renderGrade(); } catch (_) {}

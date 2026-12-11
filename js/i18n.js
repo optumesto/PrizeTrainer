@@ -5782,6 +5782,9 @@ const I18N_FT_ROWS = [
   [/^The attack failed, and (.+?) took 3 damage counters$/, 'El ataque falló y $1 recibió 3 contadores de daño', 'O ataque falhou e $1 recebeu 3 contadores de dano', 'L\'attaque a échoué et $1 a reçu 3 marqueurs de dégâts', 'Der Angriff ist fehlgeschlagen, und $1 hat 3 Schadensmarken erhalten', 'L\'attacco è fallito e $1 ha ricevuto 3 segnalini danno'],
   [/^(.+?) is Knocked Out \(1 Prize card taken\)$/, '$1 queda Fuera de Combate (se tomó 1 carta de Premio)', '$1 foi Nocauteado (1 carta de Prêmio pega)', '$1 est K.O. (1 carte Récompense prise)', '$1 ist kampfunfähig (1 Preiskarte genommen)', '$1 è KO (presa 1 carta Premio)'],
   [/^(.+?) is Knocked Out \((\d+) Prize cards taken\)$/, '$1 queda Fuera de Combate (se tomaron $2 cartas de Premio)', '$1 foi Nocauteado ($2 cartas de Prêmio pegas)', '$1 est K.O. ($2 cartes Récompense prises)', '$1 ist kampfunfähig ($2 Preiskarten genommen)', '$1 è KO (prese $2 carte Premio)'],
+  // 3.7.12: a Knock Out worth more Prize cards than were left (a Pokémon ex on the last Prize card).
+  [/^(.+?) is Knocked Out \(worth (\d+) Prize cards, only 1 was left to take\)$/, '$1 queda Fuera de Combate (vale $2 cartas de Premio, solo quedaba 1 por tomar)', '$1 foi Nocauteado (vale $2 cartas de Prêmio, só restava 1 para pegar)', '$1 est K.O. (vaut $2 cartes Récompense, il n\'en restait qu\'une à prendre)', '$1 ist kampfunfähig (bringt $2 Preiskarten, es war nur noch 1 übrig)', '$1 è KO (vale $2 carte Premio, ne restava solo 1 da prendere)'],
+  [/^(.+?) is Knocked Out \(worth (\d+) Prize cards, only (\d+) were left to take\)$/, '$1 queda Fuera de Combate (vale $2 cartas de Premio, solo quedaban $3 por tomar)', '$1 foi Nocauteado (vale $2 cartas de Prêmio, só restavam $3 para pegar)', '$1 est K.O. (vaut $2 cartes Récompense, il n\'en restait que $3 à prendre)', '$1 ist kampfunfähig (bringt $2 Preiskarten, es waren nur noch $3 übrig)', '$1 è KO (vale $2 carte Premio, ne restavano solo $3 da prendere)'],
   [/^(.+?) is Knocked Out by the effect$/, '$1 queda Fuera de Combate por el efecto', '$1 foi Nocauteado pelo efeito', '$1 est K.O. à cause de l\'effet', '$1 ist durch den Effekt kampfunfähig', '$1 è KO per l\'effetto'],
   [/^(.+?) is now Active$/, '$1 ahora es el Pokémon Activo', '$1 agora é o Pokémon Ativo', '$1 est maintenant le Pokémon Actif', '$1 ist jetzt das Aktive Pokémon', '$1 ora è il Pokémon Attivo'],
   [/^(.+?) is now Poisoned$/, '$1 ahora está Envenenado', '$1 agora está Envenenado', '$1 est maintenant Empoisonné', '$1 ist jetzt vergiftet', '$1 ora è Avvelenato'],
@@ -7452,6 +7455,11 @@ const I18N_A29 = {
   tlPg: /^(.+): (\d+) taken, (\d+) given in (\d+) games?$/,
   tlPl: /^(.+): (\d+) taken, (\d+) given in the last game$/,
   tlPn: /^(.+): prizes not logged$/,
+  // 3.7.12: one side of a match's prizes left blank.
+  tlPu: /^(.+): (\d+) taken, given not logged$/,
+  tlPgu: /^(.+): (\d+) taken in (\d+) games?, given not logged$/,
+  tlPt: /^(.+): taken not logged, (\d+) given$/,
+  tlPgt: /^(.+): taken not logged, (\d+) given in (\d+) games?$/,
   recG: /^(\d+(?:-\d+)+) in (\d+) games?$/,
   recNm: /^(\d+(?:-\d+)+), (\d+) not marked$/,
   recIn: /^\((\d+(?:-\d+)+) in games\)$/,
@@ -7526,6 +7534,10 @@ const I18N_A29_ES = {
   tlPg: (m, d, t, g, n) => `${d}: ${i18nPl(t, 'Premio tomado', 'Premios tomados')}, ${g} ${+g === 1 ? 'cedido' : 'cedidos'} en ${i18nPl(n, 'partida', 'partidas')}`,
   tlPl: (m, d, t, g) => `${d}: ${i18nPl(t, 'Premio tomado', 'Premios tomados')}, ${g} ${+g === 1 ? 'cedido' : 'cedidos'} en la última partida`,
   tlPn: '$1: Premios sin anotar',
+  tlPu: (m, d, t) => `${d}: ${i18nPl(t, 'Premio tomado', 'Premios tomados')}, cedidos sin anotar`,
+  tlPgu: (m, d, t, n) => `${d}: ${i18nPl(t, 'Premio tomado', 'Premios tomados')} en ${i18nPl(n, 'partida', 'partidas')}, cedidos sin anotar`,
+  tlPt: (m, d, g) => `${d}: tomados sin anotar, ${g} ${+g === 1 ? 'cedido' : 'cedidos'}`,
+  tlPgt: (m, d, g, n) => `${d}: tomados sin anotar, ${g} ${+g === 1 ? 'cedido' : 'cedidos'} en ${i18nPl(n, 'partida', 'partidas')}`,
   recG: (m, r, n) => r + ' en ' + i18nPl(n, 'partida', 'partidas'),
   recNm: '$1, $2 sin marcar',
   recIn: '($1 en partidas)',
@@ -7583,6 +7595,10 @@ const I18N_A29_PT = {
   tlPg: (m, d, t, g, n) => `${d}: ${i18nPl(t, 'Prêmio pego', 'Prêmios pegos')}, ${g} ${+g === 1 ? 'cedido' : 'cedidos'} em ${i18nPl(n, 'partida', 'partidas')}`,
   tlPl: (m, d, t, g) => `${d}: ${i18nPl(t, 'Prêmio pego', 'Prêmios pegos')}, ${g} ${+g === 1 ? 'cedido' : 'cedidos'} na última partida`,
   tlPn: '$1: Prêmios não registrados',
+  tlPu: (m, d, t) => `${d}: ${i18nPl(t, 'Prêmio pego', 'Prêmios pegos')}, cedidos não registrados`,
+  tlPgu: (m, d, t, n) => `${d}: ${i18nPl(t, 'Prêmio pego', 'Prêmios pegos')} em ${i18nPl(n, 'partida', 'partidas')}, cedidos não registrados`,
+  tlPt: (m, d, g) => `${d}: pegos não registrados, ${g} ${+g === 1 ? 'cedido' : 'cedidos'}`,
+  tlPgt: (m, d, g, n) => `${d}: pegos não registrados, ${g} ${+g === 1 ? 'cedido' : 'cedidos'} em ${i18nPl(n, 'partida', 'partidas')}`,
   recG: (m, r, n) => r + ' em ' + i18nPl(n, 'partida', 'partidas'),
   recNm: '$1, $2 sem marcação',
   recIn: '($1 em jogos)',
@@ -8826,6 +8842,30 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
 I18N_PAT.unshift(
   [/^Moving Card (\d+) of (\d+)$/, 'Moviendo la carta $1 de $2', 'Movendo a carta $1 de $2']
 );
+
+// 3.7.12: audit fixes (Custom Order after a move, the Deck Compare mode card, share link copy).
+// Added only where a key is missing, so no earlier translation changes.
+(function () {
+  const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };
+  add(I18N_ES, {
+  "Custom Order": "Orden personalizado",
+  "Sort: Custom Order": "Ordenar: orden personalizado",
+  "Every comparison is showing. Casual Mode keeps the grades, Head to Head and Card Differences.": "Se muestran todas las comparaciones. El modo casual mantiene las calificaciones, Cara a cara y Diferencias de cartas.",
+  "If they already have this list, their saved copy opens instead.": "Si ya tienen esta lista, se abre su copia guardada.",
+  "It fills Import with the list, and nothing saves until they tap Import.": "Llena Importar con la lista, y nada se guarda hasta que toque Importar.",
+  "That deck link could not be read. It may be cut short, so copy the whole link again or ask for the list as text.": "No se pudo leer ese enlace de baraja. Puede que esté cortado: copia el enlace completo otra vez o pide la lista en texto."
+  });
+  add(I18N_PT, {
+  "Custom Order": "Ordem personalizada",
+  "Sort: Custom Order": "Ordenar: ordem personalizada",
+  "Every comparison is showing. Casual Mode keeps the grades, Head to Head and Card Differences.": "Todas as comparações estão à mostra. O modo casual mantém as notas, Frente a frente e Diferenças de cartas.",
+  "If they already have this list, their saved copy opens instead.": "Se já tiverem esta lista, abre a cópia salva.",
+  "It fills Import with the list, and nothing saves until they tap Import.": "Ele preenche o Importar com a lista, e nada é salvo até tocarem em Importar.",
+  "That deck link could not be read. It may be cut short, so copy the whole link again or ask for the list as text.": "Não deu para ler esse link de deck. Ele pode estar cortado: copie o link inteiro de novo ou peça a lista em texto."
+  });
+})();
+// 3.7.12: the Tournament Log's Prizes tile ("Taken a game, 5.0 given") was English in every language.
+I18N_PAT.unshift([/^Taken a game, (\d+(?:[.,]\d+)?) given$/, 'Tomados por partida, $1 cedidos', 'Pegos por partida, $1 cedidos']);
 
 const rdI18n = (function () {
   const DICT = { es: I18N_ES, pt: I18N_PT };

@@ -57,7 +57,7 @@ async function ck31Run() {
   if (!h || !h.code) { ck31Msg('This card needs a deck link. Make one from Share grade, Creator kit.'); return; }
   ck31Msg('Grading…');
   const shared = await decodeDeckShare(h.code);
-  if (!shared || shared.unsupported) { ck31Msg('That deck link could not be read.'); return; }
+  if (!shared || shared.unsupported) { ck31Msg('That deck link could not be read. It may be cut short, so copy the whole link again or ask for the list as text.'); return; }
   const cards = parseDeckList(shared.list);
   let cov = null;
   try { cov = await enrichDeckCards(cards); } catch (_) {}

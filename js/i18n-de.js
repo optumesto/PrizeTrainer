@@ -2980,6 +2980,10 @@ I18N_MORE.de.pat.unshift(...i18nA29Pats({
   tlPg: (m, d, t, g, n) => `${d}: ${t} ${+t === 1 ? 'Preiskarte' : 'Preiskarten'} genommen, ${g} abgegeben in ${i18nPl(n, 'Spiel', 'Spielen')}`,
   tlPl: (m, d, t, g) => `${d}: ${t} ${+t === 1 ? 'Preiskarte' : 'Preiskarten'} genommen, ${g} abgegeben im letzten Spiel`,
   tlPn: '$1: Preiskarten nicht eingetragen',
+  tlPu: (m, d, t) => `${d}: ${t} ${+t === 1 ? 'Preiskarte' : 'Preiskarten'} genommen, abgegebene nicht eingetragen`,
+  tlPgu: (m, d, t, n) => `${d}: ${t} ${+t === 1 ? 'Preiskarte' : 'Preiskarten'} in ${i18nPl(n, 'Spiel', 'Spielen')} genommen, abgegebene nicht eingetragen`,
+  tlPt: (m, d, g) => `${d}: genommene nicht eingetragen, ${g} abgegeben`,
+  tlPgt: (m, d, g, n) => `${d}: genommene nicht eingetragen, ${g} abgegeben in ${i18nPl(n, 'Spiel', 'Spielen')}`,
   recG: (m, r, n) => r + ' in ' + i18nPl(n, 'Spiel', 'Spielen'),
   recNm: '$1, $2 ohne Angabe',
   recIn: '($1 in Spielen)',
@@ -3880,3 +3884,17 @@ I18N_MORE.de.pat.unshift(
 I18N_MORE.de.pat.unshift(
   [/^Moving Card (\d+) of (\d+)$/, "Karte $1 von $2 wird verschoben"]
 );
+// 3.7.12: audit fixes (Custom Order after a move, the Deck Compare mode card, share link copy).
+(function () {
+  const d = I18N_MORE.de.dict;
+  const o = {
+  "Custom Order": "Eigene Reihenfolge",
+  "Sort: Custom Order": "Sortieren: eigene Reihenfolge",
+  "Every comparison is showing. Casual Mode keeps the grades, Head to Head and Card Differences.": "Alle Vergleiche werden angezeigt. Der einfache Modus behält die Noten, den Direktvergleich und die Kartenunterschiede.",
+  "If they already have this list, their saved copy opens instead.": "Wer die Liste schon gespeichert hat, sieht stattdessen die gespeicherte Kopie.",
+  "It fills Import with the list, and nothing saves until they tap Import.": "Er füllt Importieren mit der Liste, und nichts wird gespeichert, bis dort Importieren getippt wird.",
+  "That deck link could not be read. It may be cut short, so copy the whole link again or ask for the list as text.": "Dieser Deck-Link konnte nicht gelesen werden. Vielleicht ist er abgeschnitten: Kopiere den ganzen Link noch einmal oder frag nach der Liste als Text."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.de.pat.unshift([/^Taken a game, (\d+(?:[.,]\d+)?) given$/, "Pro Spiel genommen, $1 abgegeben"]);

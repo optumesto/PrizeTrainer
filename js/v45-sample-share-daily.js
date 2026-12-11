@@ -272,7 +272,12 @@ async function gs45Draw(deck, R, size, info, art) {
   const part = (lbl, v, px, y, pw, big) => {
     const t = v == null ? 'N/A' : v.toFixed(1);
     x.font = `800 ${big ? 60 : 44}px ${D}`; const tw = x.measureText(t).width;
-    x.font = `600 ${big ? 30 : 26}px ${B}`; x.fillStyle = GS45.text2; x.fillText(gs45Fit(x, lbl, pw - tw - 16), px, y);
+    // 3.7.12: the label steps its type down (to 20px) before it is cut, so "Tournament Strength" fits beside
+    // the value on the wide card with art, where each block is 320px ("Tournament Stren... 9.0").
+    let ls = big ? 30 : 26;
+    x.font = `600 ${ls}px ${B}`;
+    while (ls > 20 && x.measureText(lbl).width > pw - tw - 16) x.font = `600 ${--ls}px ${B}`;
+    x.fillStyle = GS45.text2; x.fillText(gs45Fit(x, lbl, pw - tw - 16), px, y);
     x.font = `800 ${big ? 60 : 44}px ${D}`; x.fillStyle = v == null ? GS45.text2 : GS45.band[gs45Band(v)];
     x.fillText(t, px + pw - tw, y + 4);
     const by = y + (big ? 22 : 16), bh = big ? 12 : 8;
@@ -335,7 +340,7 @@ async function v45ShareGrade() {
   openSheet(`<div class="modal-title">Share Your Grade</div>
     <div class="seg gs261-seg" role="group" aria-label="Picture size">${opt('wide')}${opt('square')}</div>
     <div class="gs261-pic" id="gs261-pic" style="aspect-ratio:${GS261_SIZES[size].join(' / ')}"><span>Making your card</span></div>
-    <div class="modal-hint" style="margin-bottom:0.9rem">The link opens this list in RdyDeck, so anyone can see its grade and odds for themselves.</div>
+    <div class="modal-hint" style="margin-bottom:0.9rem">The link opens this list in RdyDeck, so anyone can see its grade and odds for themselves. <span>It fills Import with the list, and nothing saves until they tap Import.</span> <span>If they already have this list, their saved copy opens instead.</span></div>
     <div class="modal-actions gs45-actions">
       <button class="btn" id="gs261-save" onclick="gs45Save()" disabled>${ic23('save')}Save image</button>
       <button class="btn" onclick="gs45Copy()">${ic23('copy')}Copy link</button>

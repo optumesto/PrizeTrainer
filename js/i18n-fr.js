@@ -2939,6 +2939,10 @@ I18N_MORE.fr.pat.unshift(...i18nA29Pats({
   tlPg: (m, d, t, g, n) => `${d} : ${i18nPl(t, 'Récompense prise', 'Récompenses prises')}, ${g} ${+g <= 1 ? 'cédée' : 'cédées'} en ${i18nPl(n, 'partie', 'parties')}`,
   tlPl: (m, d, t, g) => `${d} : ${i18nPl(t, 'Récompense prise', 'Récompenses prises')}, ${g} ${+g <= 1 ? 'cédée' : 'cédées'} lors de la dernière partie`,
   tlPn: '$1 : Récompenses non notées',
+  tlPu: (m, d, t) => `${d} : ${i18nPl(t, 'Récompense prise', 'Récompenses prises')}, cédées non notées`,
+  tlPgu: (m, d, t, n) => `${d} : ${i18nPl(t, 'Récompense prise', 'Récompenses prises')} en ${i18nPl(n, 'partie', 'parties')}, cédées non notées`,
+  tlPt: (m, d, g) => `${d} : prises non notées, ${g} ${+g <= 1 ? 'cédée' : 'cédées'}`,
+  tlPgt: (m, d, g, n) => `${d} : prises non notées, ${g} ${+g <= 1 ? 'cédée' : 'cédées'} en ${i18nPl(n, 'partie', 'parties')}`,
   recG: (m, r, n) => r + ' en ' + i18nPl(n, 'partie', 'parties'),
   recNm: '$1, $2 non notées',
   recIn: '($1 en parties)',
@@ -3838,3 +3842,17 @@ I18N_MORE.fr.pat.unshift(
 I18N_MORE.fr.pat.unshift(
   [/^Moving Card (\d+) of (\d+)$/, "Déplacement de la carte $1 sur $2"]
 );
+// 3.7.12: audit fixes (Custom Order after a move, the Deck Compare mode card, share link copy).
+(function () {
+  const d = I18N_MORE.fr.dict;
+  const o = {
+  "Custom Order": "Ordre personnalisé",
+  "Sort: Custom Order": "Trier : ordre personnalisé",
+  "Every comparison is showing. Casual Mode keeps the grades, Head to Head and Card Differences.": "Toutes les comparaisons sont affichées. Le mode simple garde les notes, Face-à-face et Différences de cartes.",
+  "If they already have this list, their saved copy opens instead.": "Si la personne a déjà cette liste, sa copie enregistrée s'ouvre à la place.",
+  "It fills Import with the list, and nothing saves until they tap Import.": "Il remplit Importer avec la liste, et rien n'est enregistré avant de toucher Importer.",
+  "That deck link could not be read. It may be cut short, so copy the whole link again or ask for the list as text.": "Ce lien de deck n'a pas pu être lu. Il est peut-être coupé : copiez à nouveau le lien en entier ou demandez la liste en texte."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.fr.pat.unshift([/^Taken a game, (\d+(?:[.,]\d+)?) given$/, "Prises par partie, $1 cédées"]);

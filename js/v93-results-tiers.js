@@ -231,7 +231,7 @@ function tl93Render() {
     ${tl93Board(L, true)}
     <div class="tl93-ph"><h3 class="mv92-h">Decks to Place</h3><span class="tl93-n">${all.length}</span></div>
     <div class="tl93-zone tl93-pool" data-tier="pool">${pool.map(d => tl93Chip(d.id, true)).join('') || '<span class="tl93-done">Every deck is placed.</span>'}</div>
-    ${all.length > TL93_POOL ? `<button type="button" class="td90-more" aria-expanded="${tl93All}" onclick="tl93All=!tl93All;tl93Render()">${tl93All ? 'Show Fewer Decks' : 'Show All Decks'}</button>` : ''}
+    ${all.length > TL93_POOL ? `<button type="button" class="td90-more tl93-more" aria-expanded="${tl93All}" onclick="tl93All=!tl93All;tl93Render()">${tl93All ? 'Show Fewer Decks' : 'Show All Decks'}</button>` : ''}
     <p class="tl93-note">${tl93Pick ? 'Tap a tier to move the deck there, or tap the deck again to put it back.' : 'Drag a deck into a tier, or tap a deck and then a tier.'} <span>Most played decks first, from tournament results.</span></p>
     <div class="hp-actions tl93-acts">
       <button type="button" class="btn btn-primary" onclick="tl93Share()"${empty ? ' disabled' : ''}>${ic93('link')}Share Link</button>

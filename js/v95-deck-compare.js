@@ -265,8 +265,16 @@ function cp95Body(A, B) {
   if (tr) h += `<section class="cp95-sec xp94"><h3 class="cp95-h">Tournament Results</h3>${tr}</section>`;
   const atm = cp95Meta(A, B);
   if (atm) h += `<section class="cp95-sec xp94"><h3 class="cp95-h">Against the Meta</h3>${atm}</section>`;
-  if (typeof md94Expert === 'function' && !md94Expert()) h += `<div class="md94-card"><div class="md94-top"><span class="md94-h">Casual Mode</span>${md94Seg()}</div>
-    <p class="md94-p">Expert Mode adds the odds, the scenarios, tournament results and Against the Meta for both decks.</p></div>`;
+  // 3.7.12: the mode card shows in both modes and names the one in use, so its heading, its toggle and the
+  // sections above always agree (it read Casual Mode with Expert sections showing). md94Set updates it.
+  if (typeof md94Expert === 'function') {
+    if (typeof md94Apply === 'function') md94Apply();
+    const cas = 'Expert Mode adds the odds, the scenarios, tournament results and Against the Meta for both decks.';
+    const exp = 'Every comparison is showing. Casual Mode keeps the grades, Head to Head and Card Differences.';
+    const x = md94Expert();
+    h += `<div class="md94-card" id="md94-cmp" data-cas="${esc(cas)}" data-exp="${esc(exp)}"><div class="md94-top"><span class="md94-h">${x ? 'Expert Mode' : 'Casual Mode'}</span>${md94Seg()}</div>
+    <p class="md94-p">${x ? exp : cas}</p></div>`;
+  }
   h += `<p class="ms94-note">Nothing here is saved. Both lists are graded on this device, the same way as on the Grade tab.</p>`;
   return h;
 }

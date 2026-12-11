@@ -5782,7 +5782,8 @@ async function handleShareHash() {
   const shared = await decodeDeckShare(raw);
   _shareHashOpen = true;
   if (!shared || shared.unsupported) clearShareHash();
-  if (!shared) { showToast('That deck link could not be read.'); return; }
+  // 3.7.12: a link cut short (a chat app trimming it) says how to get the deck another way.
+  if (!shared) { showToast('That deck link could not be read. It may be cut short, so copy the whole link again or ask for the list as text.'); return; }
   if (shared.unsupported) { showToast('This browser cannot open compressed deck links. Try an up to date browser.'); return; }
   showScreen('home');
   const have = state.decks.find(d => deckListText(d.cards) === deckListText(parseDeckList(shared.list)));
@@ -10419,33 +10420,44 @@ function tlogRecord(list, f) {
   const xs = (list || []).filter(f);
   // Prizes are an average per game: a best of three match adds each game it
   // has prizes for, so a 2-0 sweep counts as two games of 6, not one of 12.
-  const r = { n: xs.length, w: 0, l: 0, t: 0, avgTaken: 0, avgGiven: 0, pgames: 0 };
+  // 3.7.12: a side left blank (a won game fills in 6 taken and leaves "They took" empty) is not a 0, so each
+  // average counts only the games that side was logged for: pgames for taken, ggames for given.
+  const r = { n: xs.length, w: 0, l: 0, t: 0, avgTaken: 0, avgGiven: 0, pgames: 0, ggames: 0 };
   xs.forEach(x => {
     if (x.result === 'W') r.w++; else if (x.result === 'L') r.l++; else r.t++;
-    tlPrizeGames(x).forEach(g => { r.pgames++; r.avgTaken += g.pt; r.avgGiven += g.pg; });
+    tlPrizeGames(x).forEach(g => {
+      if (g.pt != null) { r.pgames++; r.avgTaken += g.pt; }
+      if (g.pg != null) { r.ggames++; r.avgGiven += g.pg; }
+    });
   });
-  if (r.pgames) { r.avgTaken /= r.pgames; r.avgGiven /= r.pgames; }
+  if (r.pgames) r.avgTaken /= r.pgames;
+  if (r.ggames) r.avgGiven /= r.ggames;
   return r;
 }
-// Prizes for each game of a match that has them, as { pt, pg }. Best of
+// Prizes for each game of a match that has them, as { pt, pg }, null where that side was left blank. Best of
 // three matches saved before per game prizes only kept the last game's.
 const tlNum = v => v !== '' && v != null && Number.isFinite(+v) ? Math.max(0, Math.min(6, +v | 0)) : null;
 function tlPrizeGames(x) {
   if (!x) return [];
   if (x.bo === 3 && Array.isArray(x.games) && x.games.some(g => g && (tlNum(g.pt) != null || tlNum(g.pg) != null))) {
     return x.games.filter(g => g && ['W', 'L', 'T'].includes(g.r) && (tlNum(g.pt) != null || tlNum(g.pg) != null))
-      .map(g => ({ pt: tlNum(g.pt) || 0, pg: tlNum(g.pg) || 0 }));
+      .map(g => ({ pt: tlNum(g.pt), pg: tlNum(g.pg) }));
   }
   if (tlNum(x.taken) == null && tlNum(x.given) == null) return [];
-  return [{ pt: tlNum(x.taken) || 0, pg: tlNum(x.given) || 0 }];
+  return [{ pt: tlNum(x.taken), pg: tlNum(x.given) }];
 }
 function tlPrizeText(x) {
   const gs = tlPrizeGames(x);
   if (!gs.length) return 'prizes not logged';
-  const t = gs.reduce((a, g) => a + g.pt, 0), g = gs.reduce((a, g) => a + g.pg, 0);
+  const t = gs.reduce((a, g) => a + (g.pt || 0), 0), g = gs.reduce((a, g) => a + (g.pg || 0), 0);
+  const noT = !gs.some(z => z.pt != null), noG = !gs.some(z => z.pg != null);
+  const perGame = x.bo === 3 && Array.isArray(x.games) && x.games.some(z => z && (tlNum(z.pt) != null || tlNum(z.pg) != null));
+  const games = perGame ? ` in ${gs.length} game${gs.length === 1 ? '' : 's'}` : '';
+  // 3.7.12: a side nobody filled in says so instead of reading 0.
+  if (noG) return perGame ? `${t} taken${games}, given not logged` : `${t} taken, given not logged`;
+  if (noT) return `taken not logged, ${g} given${games}`;
   if (x.bo !== 3) return `${t} taken, ${g} given`;
-  const perGame = Array.isArray(x.games) && x.games.some(z => z && tlNum(z.pt) != null);
-  return perGame ? `${t} taken, ${g} given in ${gs.length} game${gs.length === 1 ? '' : 's'}` : `${t} taken, ${g} given in the last game`;
+  return perGame ? `${t} taken, ${g} given${games}` : `${t} taken, ${g} given in the last game`;
 }
 function openTlog(deckId) {
   _tlogDeck = deckId || '';
@@ -10467,7 +10479,7 @@ function renderTlog() {
     <div class="pg-tiles" style="margin-top:0.75rem">
       <div class="pg-tile"><div class="pl">Record</div><div class="pv">${rec.w}-${rec.l}-${rec.t}</div><div class="ps">${rec.n} match${rec.n !== 1 ? 'es' : ''}</div></div>
       <div class="pg-tile"><div class="pl">Win rate</div><div class="pv">${rec.n ? Math.round(rec.w / rec.n * 100) + '%' : '?'}</div><div class="ps">Ties count as not won</div></div>
-      <div class="pg-tile"><div class="pl">Prizes</div><div class="pv">${rec.pgames ? rec.avgTaken.toFixed(1) : '?'}</div><div class="ps">${rec.pgames ? 'Taken a game, ' + rec.avgGiven.toFixed(1) + ' given' : 'Taken a game'}</div></div>
+      <div class="pg-tile"><div class="pl">Prizes</div><div class="pv">${rec.pgames ? rec.avgTaken.toFixed(1) : '?'}</div><div class="ps">${rec.ggames ? 'Taken a game, ' + rec.avgGiven.toFixed(1) + ' given' : 'Taken a game'}</div></div>
     </div>
     <div class="hp-actions"><button class="btn btn-primary" id="tl-add" onclick="openTlogForm()">${ic23('plus')}Log a match</button>${list.length ? `<button class="btn" onclick="exportTlog()">${ic23('file')}Export CSV</button>` : ''}</div>`;
   if (!list.length) h += `<div class="nt-empty">No matches logged${dk ? ' for this deck' : ''} yet. Log each round at your next event: who you played, the result and how many prizes each of you took.</div>`;
