@@ -459,7 +459,7 @@ function parseDeckList(raw) {
   return cards;
 }
 /** 2.5.1: the import and edit box line under the list: card count, and any lines not read. */
-function parsePreviewText(parsed, want) {
+function parsePreviewText(parsed, want, fmt) {
   const total = parsed.reduce((a, c) => a + c.count, 0), n = parsed.skipped || 0;
   const skip = n ? ` ${n} line${n === 1 ? ' was' : 's were'} not read. Check ${n === 1 ? 'it' : 'them'} against the list.` : '';
   // 3.2.8: unique cards by name, and what the rules flag before any card is read: more than 4 with one name,
@@ -473,8 +473,11 @@ function parsePreviewText(parsed, want) {
   const old = parsed.filter(c => c.set && ((typeof r29OldSet === 'function' && r29OldSet(c.set)) || (typeof r29PocketSet === 'function' && r29PocketSet(c.set))))
     .reduce((a, c) => a + c.count, 0);
   const oldT = old ? ` ${old} card${old === 1 ? ' is' : 's are'} from a set that is not Standard legal now.` : '';
-  return { warn: !!n || total !== want || !!over.length || !!old,
-    t: `Parsed ${byName.size} unique cards, ${total} total.${total !== want ? ' Expected ' + want + '.' : ' ' + want + ' cards, ready.'}${overT}${oldT}${skip}` };
+  // 3.7.12: the printing each line will get (js/v82-copy-tcg-live.js): a name with no Standard legal card, and
+  // lines whose set and number were another card's.
+  const rsT = typeof rs3712Say === 'function' ? rs3712Say(parsed, fmt || (typeof importFormat === 'string' ? importFormat : 'standard')) : '';
+  return { warn: !!n || total !== want || !!over.length || !!old || !!rsT,
+    t: `Parsed ${byName.size} unique cards, ${total} total.${total !== want ? ' Expected ' + want + '.' : ' ' + want + ' cards, ready.'}${overT}${oldT}${rsT}${skip}` };
 }
 
 /** Deck list text grouped under section headers, for the edit box. */
@@ -5148,13 +5151,20 @@ function startGameFromReview() {
  * Silence here would be worse than a warning: a partial read still
  * groups every card somewhere, so the screen looks complete either way.
  */
+/** 3.7.12: card copies read and in all, the unit the Grade tab counts in ("4 cards not read"). The import
+ *  toast and the note above the cards said "3/4 entries" (lines) beside it (Muse audit, 11 Dec 2026). */
+function covCopies(cards) {
+  let all = 0, read = 0;
+  (cards || []).forEach(c => { const n = +(c && c.count) || 0; if (n <= 0) return; all += n; if (c.supertype) read += n; });
+  return { all, read };
+}
 function renderCoverageNote(deck) {
   const el = document.getElementById('review-coverage');
   if (!el) return;
   // 3.3.2: while this deck's cards are being read, the reading note stays; any other note replaces it.
   if (el.dataset.reading) { if (_dataBusy.has(deck.id) && el.dataset.reading === String(deck.id)) return; delete el.dataset.reading; }
-  const cov = deck.coverage;
-  if (!cov || !cov.total || cov.unresolved === 0) { el.style.display = 'none'; return; }
+  const cov = deck.coverage, k = covCopies(deck.cards);
+  if (!cov || !cov.total || cov.unresolved === 0 || k.read >= k.all) { el.style.display = 'none'; return; }
   const fromList = deck.cards.some(c => c.section);
   // v59: when the read finished and cards were still not found, name them: usually a spelling slip.
   const miss = !cov.partial && Array.isArray(cov.missing) ? cov.missing : [];
@@ -5163,7 +5173,7 @@ function renderCoverageNote(deck) {
     el.style.display = 'block';
     return;
   }
-  el.textContent = `\u26A0 Card data read for ${cov.resolved}/${cov.total} entries. `
+  el.textContent = `\u26A0 Card data read for ${k.read} of ${k.all} cards. `
     + (fromList ? `Cards are grouped by your list's sections.`
                 : `Grouping for the rest is based on card names.`);
   el.style.display = 'block';
@@ -10984,7 +10994,7 @@ function openEditModal(deckId) {
     const prev = document.getElementById('edit-preview');
     if (!parsed.length) { prev.textContent = ''; prev.classList.remove('warn'); return; }
     const want = editFormat === 'prerelease' ? 40 : 60;
-    const pv = parsePreviewText(parsed, want);
+    const pv = parsePreviewText(parsed, want, editFormat);
     prev.textContent = pv.t; prev.classList.toggle('warn', pv.warn);
   };
   document.getElementById('edit-modal').classList.add('active');
@@ -11015,6 +11025,7 @@ async function saveEditDeck() {
   deck.format = editFormat;
   closeEditModal();
   showLoading('Updating deck…');
+  if (typeof rs3712Apply === 'function') { try { await rs3712Apply(cards); } catch (_) {} }   // 3.7.12
   deck.cards = await Promise.all(cards.map(c => fetchCardImage(c)));
   deck.coverage = await enrichDeckCards(deck.cards);
   deck.enrichVer = ENRICH_VER;
@@ -11037,6 +11048,7 @@ async function duplicateDeckFromEdit() {
   const fmt = editFormat || orig.format || 'standard';
   closeEditModal();
   showLoading('Saving…');
+  if (parsed.length && typeof rs3712Apply === 'function') { try { await rs3712Apply(parsed); } catch (_) {} }   // 3.7.12
   const newCards = await Promise.all((parsed.length ? parsed : orig.cards).map(c => fetchCardImage(c)));
   const cov = await enrichDeckCards(newCards);
   hideLoading();
@@ -11067,7 +11079,7 @@ function initImportListener() {
     if (!preview) return;
     if (parsed.length === 0) { preview.textContent = ''; preview.classList.remove('warn'); return; }
     const want = importFormat === 'prerelease' ? 40 : 60;
-    const pv = parsePreviewText(parsed, want);
+    const pv = parsePreviewText(parsed, want, importFormat);
     preview.textContent = pv.t; preview.classList.toggle('warn', pv.warn);
   });
 }
@@ -11257,6 +11269,8 @@ async function importDeck() {
 
   closeImportModal();
   showLoading('Preparing deck…');
+  // 3.7.12: a line with no set and number, or one whose set and number are another card's, gets a legal printing.
+  if (typeof rs3712Apply === 'function') { try { await rs3712Apply(cards); } catch (_) {} }
 
   const fetched = await Promise.all(cards.map(c => fetchCardImage(c)));
   showLoading('Reading card data\u2026');
@@ -11276,8 +11290,9 @@ async function importDeck() {
   await saveState();
   renderHome();
   // Say plainly when card data is incomplete rather than looking fully loaded.
-  showToast(cov.unresolved > 0
-    ? `"${name}" imported (${total} cards). Card data read for ${cov.resolved}/${cov.total} entries.`
+  const k = covCopies(fetched);
+  showToast(cov.unresolved > 0 && k.read < k.all
+    ? `"${name}" imported (${total} cards). Card data read for ${k.read} of ${total} cards.`
     : `"${name}" imported! ${total} cards.`);
 }
 

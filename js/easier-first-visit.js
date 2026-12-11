@@ -202,7 +202,9 @@ function tf265Items(deck) {
   raise.forEach(s => out.push({ t: `Swap 1 ${s.out} for 1 ${s.in}`, n: `grade ${g(s.from, s.to)}`, j: 'up75-sec', sw: s }));
   probs.filter(f => f.sev !== 'crit').forEach(f => out.push({ t: f.t, tone: 'warn', j: 'g29-fix' }));
   lift.forEach(s => {
-    const n = s.syn[1] > s.syn[0] ? `Synergy ${g(s.syn[0], s.syn[1])}` : s.pow[1] > s.pow[0] ? `Power ${g(s.pow[0], s.pow[1])}` : '';
+    // 3.7.12: a swap that lifts Synergy or Power but not the grade says so, so Try It is not read as a grade change.
+    const n0 = s.syn[1] > s.syn[0] ? `Synergy ${g(s.syn[0], s.syn[1])}` : s.pow[1] > s.pow[0] ? `Power ${g(s.pow[0], s.pow[1])}` : '';
+    const n = n0 && s.to === s.from ? `${n0}, grade stays ${s.from.toFixed(1)}` : n0;
     out.push({ t: `Swap 1 ${s.out} for 1 ${s.in}`, n, j: 'up75-sec', sw: s });
   });
   // 3.3.1 (Muse 3.3 retest): the list waits for Upgrades, so it settles once instead of reordering

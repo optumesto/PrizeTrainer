@@ -327,7 +327,19 @@ const _g29Cache = new Map();
 function g29Sig(deck) {
   // 2.6.2: the Main attacker pick is part of what the grade read.
   return (deck.enrichVer || 0) + '|' + (typeof deck.atk === 'string' ? deck.atk : '') + '|' + ((deck.coverage && deck.coverage.resolved) || 0) + '|' +
-    (deck.cards || []).map(c => c.count + 'x' + c.name + ':' + (c.supertype || '') + ':' + (c.stage || '')).join('|');
+    (deck.cards || []).map(c => c.count + 'x' + c.name + ':' + (c.supertype || '') + ':' + (c.stage || '')).join('|') + '|d' + g29DataSig(deck);
+}
+// 3.7.12: and the card data the grade reads. A card read again (a card read by name is tried again on a
+// later visit) could change its HP, attacks or printing without changing anything above, so home kept a
+// grade made from the older data while the deck page, opened later, showed another (Muse audit, 11 Dec 2026).
+const G29_DATA_KEYS = ['set', 'num', 'hp', 'evolvesFrom', 'types', 'weak', 'retreat', 'provides', 'requires', 'ace', 'abilities', 'attacks', 'ttype', 'atext', 'rtext', 'etext', 'sub', 'tx', 'byName', 'pocket'];
+function g29DataSig(deck) {
+  let h = 2166136261;
+  (deck.cards || []).forEach(c => {
+    const s = JSON.stringify(G29_DATA_KEYS.map(k => (c[k] === undefined ? null : c[k])));
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  });
+  return (h >>> 0).toString(36);
 }
 function g29Grade(deck) {
   if (!deck || !(deck.cards || []).some(c => c.supertype)) return null;
@@ -354,8 +366,10 @@ function g29Verdict(R, means) {
   if (probs.length) return means + ' ' + (probs.length === 1 ? 'Fix first shows the one problem found.' : `Fix first shows the ${probs.length} problems found.`);
   // v60: a card the app could not read is left out of the grade, so "no problems" would overstate it.
   const un = (R.entries || []).filter(e => !e.card).length;
-  if (un) return means + ` No problems found in what was read, but ${un === 1 ? 'one card was' : un + ' cards were'} not, so check ${un === 1 ? 'its' : 'their'} spelling in Edit deck.`;
-  return means + ' No problems found.';
+  // 3.7.12: says what was checked (the Stops the deck and Worth fixing checks), since a Top Fix swap or
+  // "Synergy is what holds it back" can sit beside it and "No problems found" read as nothing to improve.
+  if (un) return means + ` In what was read, the grade's checks found nothing that stops the deck or is worth fixing, but ${un === 1 ? 'one card was' : un + ' cards were'} not read, so check ${un === 1 ? 'its' : 'their'} spelling in Edit deck.`;
+  return means + " The grade's checks found nothing that stops the deck or is worth fixing.";
 }
 
 // v57: the verdict for a list that breaks a deck building rule.
@@ -619,9 +633,20 @@ function go37HowSay(R, synV, powV) {
   if (S && S.deck != null) return `<span class="r38-line">Synergy ${synV.toFixed(1)} and Power ${powV.toFixed(1)} make Card Strength ${S.deck.toFixed(1)}.</span>`;
   return `<span class="r38-line">Synergy ${synV.toFixed(1)} and Power ${powV.toFixed(1)}.</span>`;
 }
+/** 3.7.12: why Card Strength shows 0.0 beside a Synergy and a Power above 0 (Muse audit, 11 Dec 2026). The card
+ *  factors (G351) are added after Synergy times Power, and the grade goes no lower than 0 (gradeDeck). */
+function g3712Zero(R) {
+  try {
+    const S = typeof g338Split === 'function' ? g338Split(R) : null, st = R && R.steps;
+    if (!S || S.deck !== 0 || !st || st.cohF == null || st.viaF == null || !(st.f351 < 0)) return '';
+    const prod = st.cohF * st.viaF * 10;
+    if (!(gR1(prod) > 0) || prod + st.f351 > 0) return '';
+    return `Card Strength is 0.0: Synergy times Power, divided by 10, is ${gR1(prod).toFixed(1)}, and draw and search, knockout payoffs, damage cuts and gusts take off ${Math.abs(st.f351).toFixed(1)}, so it stops at 0.`;
+  } catch (_) { return ''; }
+}
 function g36KeyLine(R, weak) {
   const held = R.rawOverall != null ? ` It is held at ${R.overall.toFixed(1)} because some cards are not Standard legal now.` : '';
-  const t = (weak + held).trim();
+  const t = (g3712Zero(R) + ' ' + weak + held).trim();
   return t ? `<p class="g36-key">${t}</p>` : '';
 }
 

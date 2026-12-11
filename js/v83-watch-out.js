@@ -158,7 +158,8 @@ function wo83Lines(deck, R, data, arch) {
       say: ['Your attacker does more damage the more cards you hold.', 'These cards shrink your hand.'], cards: chips(N), decks: byCards(N) });
   }
   // 3. Rare Candy, against Item lock.
-  if (qty(c => /^rare candy$/i.test(c.name || '')) >= 2) {
+  // 3.7.12: only when the list has a Stage 2 Pokemon for Rare Candy to evolve into (Muse audit, 11 Dec 2026).
+  if (qty(c => /^rare candy$/i.test(c.name || '')) >= 2 && qty(c => mon(c) && /^stage ?2$/i.test(String(c.stage || ''))) > 0) {
     const N = ['Budew'];
     lines.push({ id: 'item', sev: any(N) * 0.5, head: 'Item lock',
       say: ['Your Stage 2 Pokemon lean on Item cards to evolve.', 'This Pokemon stops you playing Items for a turn.'], cards: chips(N), decks: byCards(N) });

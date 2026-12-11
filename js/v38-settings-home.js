@@ -159,7 +159,15 @@ function dm38Open(id) {
     // shows only when it is not 60, since a legal deck always has 60.
     h = h.replace(/<div class="deck-meta">([\s\S]*?)<\/div>/, (m, inner) => {
       const txt = inner.replace(/<[^>]+>/g, ' ');
-      const fmt = /Expanded/.test(txt) ? 'Expanded' : /Standard/.test(txt) ? 'Standard' : '';
+      let fmt = /Expanded/.test(txt) ? 'Expanded' : /Standard/.test(txt) ? 'Standard' : '';
+      // 3.7.12: a Standard deck with cards that are not Standard legal now says so, as its Grade tab does
+      // (the same check, R.rot from js/v40-audit-fixes.js), instead of "Standard" (Muse audit, 11 Dec 2026).
+      if (fmt === 'Standard') {
+        try {
+          const R = typeof g71Wait === 'function' && g71Wait(deck) ? null : g29Grade(deck);
+          if (R && R.rot && R.rot.out > 0) fmt = 'Not Standard legal now';
+        } catch (_) {}
+      }
       const cm = txt.match(/(\d+)\s*cards?/), gm = txt.match(/(\d+)\s*(?:prize game|session)/);
       const cards = cm ? +cm[1] : 60, games = gm ? +gm[1] : 0;
       const parts = [fmt, cards !== 60 ? cards + ' cards' : '', games ? games + ' prize game' + (games !== 1 ? 's' : '') + ' played' : 'no prize games yet'].filter(Boolean);

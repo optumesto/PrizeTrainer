@@ -54,6 +54,14 @@ function up75Swap(deck, outKey, add) {
   });
   if (!took) return null;
   if (!put) cards.push(Object.assign({}, add.card, { count: 1 }));
+  // 3.7.12: in the order the saved list will have. Edit deck saves the list grouped as Pokemon, Trainers and
+  // Energy (deckListText), with a new card last in its group, and Setup speed deals its practice hands in list
+  // order, so a swap graded with the new card at the very end could show a grade the saved list did not get
+  // (Top Fix said 9.5 to 9.6, the saved list said Grade stays 9.5: Muse audit, 11 Dec 2026).
+  const G = { pokemon: 0, trainer: 1, energy: 2 };
+  cards.forEach((c, i) => { c._o = i; });
+  cards.sort((a, b) => ((G[cardCategory(a)] || 0) - (G[cardCategory(b)] || 0)) || (a._o - b._o));
+  cards.forEach(c => { delete c._o; });
   const d = Object.assign({}, deck, { cards, rot29: deck.rot29 ? JSON.parse(JSON.stringify(deck.rot29)) : deck.rot29 });
   if (rules34Breaches(d).length) return null;
   return d;

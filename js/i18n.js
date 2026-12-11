@@ -557,6 +557,7 @@ const I18N_ES = {
   "One problem also stops this deck from working.": "Además, un problema impide que esta baraja funcione.",
   "One other change would make it stronger.": "Otro cambio la haría más fuerte.",
   "No problems found.": "No se encontraron problemas.",
+  "The grade's checks found nothing that stops the deck or is worth fixing.": "Las comprobaciones de la calificación no encontraron nada que frene la baraja o que valga la pena corregir.",
   "Top fix": "Arreglo principal",
   "Top three fixes": "Los tres arreglos principales",
   "Top fixes": "Arreglos principales",
@@ -1811,6 +1812,7 @@ const I18N_PT = {
   "One problem also stops this deck from working.": "Além disso, um problema impede este deck de funcionar.",
   "One other change would make it stronger.": "Outra mudança o deixaria mais forte.",
   "No problems found.": "Nenhum problema encontrado.",
+  "The grade's checks found nothing that stops the deck or is worth fixing.": "As verificações da nota não encontraram nada que trave o deck ou que valha corrigir.",
   "Top fix": "A principal correção",
   "Top three fixes": "As três principais correções",
   "Top fixes": "Principais correções",
@@ -2615,7 +2617,7 @@ const I18N_PAT = [
   [/^A card counts as safe only when its mark is confirmed, so check the (\d+) not confirmed before an event\.$/, 'Una carta cuenta como segura solo cuando su marca está confirmada, así que revisa las $1 sin confirmar antes de un evento.', 'Uma carta só conta como segura quando a marca está confirmada, então confira as $1 não confirmadas antes de um evento.'],
   [/^(\d+) cards? (?:was|were) read from pokemontcg\.io, the backup card database, because TCGdex could not read (?:it|them)\.$/, (m, n) => n === '1' ? '1 carta se leyó de pokemontcg.io, la base de datos de respaldo, porque TCGdex no pudo leerla.' : n + ' cartas se leyeron de pokemontcg.io, la base de datos de respaldo, porque TCGdex no pudo leerlas.', (m, n) => n === '1' ? '1 carta foi lida no pokemontcg.io, o banco de dados de reserva, porque o TCGdex não conseguiu lê-la.' : n + ' cartas foram lidas no pokemontcg.io, o banco de dados de reserva, porque o TCGdex não conseguiu lê-las.'],
   [/^"(.+)" imported! (\d+) cards\.$/, 'Se importó "$1": $2 cartas.', '"$1" importado. $2 cartas.'],
-  [/^"(.+)" imported \((\d+) cards\)\. Card data read for (\d+)\/(\d+) entries\.$/, 'Se importó "$1" ($2 cartas). Datos de cartas leídos para $3/$4 entradas.', '"$1" importado ($2 cartas). Dados das cartas lidos para $3/$4 entradas.'],
+  [/^"(.+)" imported \((\d+) cards\)\. Card data read for (\d+) of (\d+) cards\.$/, 'Se importó "$1" ($2 cartas). Datos de cartas leídos para $3 de $4 cartas.', '"$1" importado ($2 cartas). Dados das cartas lidos para $3 de $4 cartas.'],
   [/^You already have this list as "(.+)"\.$/, 'Ya tienes esta lista como "$1".', 'Você já tem esta lista como "$1".'],
   [/^The (\d+) problems that cost you the most, worst first\.$/, 'Los $1 problemas que más te cuestan, del peor al menor.', 'Os $1 problemas que mais custam, do mais grave para o menos grave.'],
   [/^(\d+) problems stop this deck from working\. Fix those first\.$/, '$1 problemas impiden que esta baraja funcione. Corrígelos primero.', '$1 problemas impedem este deck de funcionar. Corrija esses primeiro.'],
@@ -2701,6 +2703,10 @@ const I18N_PAT = [
   [/^([\d.]+) to ([\d.]+)$/, '$1 a $2', '$1 a $2'],
   [/^((?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}|\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2})$/, m => i18nGtDate(m, 'es') || m, m => i18nGtDate(m, 'pt') || m],
   [/^Synergy shows ([\d.]+) after a cut for how tightly the list fits, but that cut lowers the grade only when the fit is loose, so the grade uses Synergy before the cut, ([\d.]+): ([\d.]+) times ([\d.]+), divided by 10, is ([\d.]+)\.$/, 'Sinergia muestra $1 tras un recorte por lo compacta que es la lista, pero ese recorte solo baja la calificación cuando la lista está dispersa, así que la calificación usa Sinergia antes del recorte, que es $2: $3 por $4 entre 10 da $5.', 'A Sinergia mostra $1 depois de um corte pela coesão da lista, mas esse corte só baixa a nota quando a lista está espalhada, então a nota usa a Sinergia antes do corte, que é $2: $3 vezes $4 dividido por 10 dá $5.'],
+  [/^Card Strength is 0\.0: Synergy times Power, divided by 10, is ([\d.]+), and draw and search, knockout payoffs, damage cuts and gusts take off ([\d.]+), so it stops at 0\.$/, 'La Fuerza de las cartas es 0.0: Sinergia por Poder, entre 10, da $1, y robo y búsqueda, cartas que pagan tras un K.O., recortes de daño y cambios del rival restan $2, así que se queda en 0.', 'A Força das cartas é 0.0: Sinergia vezes Poder, dividido por 10, dá $1, e compra e busca, cartas que rendem após um Nocaute, cortes de dano e trocas do oponente tiram $2, então ela fica em 0.'],
+  [/^In what was read, the grade's checks found nothing that stops the deck or is worth fixing, but (?:one card was|(\d+) cards were) not read, so check (?:its|their) spelling in Edit deck\.$/,
+    (m, n) => 'En lo que se leyó, las comprobaciones de la calificación no encontraron nada que frene la baraja o que valga la pena corregir, pero ' + (n ? n + ' cartas no se leyeron' : 'una carta no se leyó') + ', así que revisa su ortografía en Editar baraja.',
+    (m, n) => 'No que foi lido, as verificações da nota não encontraram nada que trave o deck ou que valha corrigir, mas ' + (n ? n + ' cartas não foram lidas, então confira a ortografia delas' : 'uma carta não foi lida, então confira a ortografia dela') + ' em Editar deck.'],
   [/^Draw and search, knockout payoffs, damage cuts and gusts (add|take off) ([\d.]+), so the grade is ([\d.]+)\.$/, (m, a, n, g) => 'Robo y búsqueda, cartas que pagan tras un K.O., recortes de daño y cambios del rival ' + (a === 'add' ? 'suman' : 'restan') + ' ' + n + ', así que la calificación es ' + g + '.', (m, a, n, g) => 'Compra e busca, cartas que rendem após um Nocaute, cortes de dano e trocas do oponente ' + (a === 'add' ? 'somam' : 'tiram') + ' ' + n + ', então a nota é ' + g + '.'],
   [/^The grade is Synergy times Power, divided by 10, so the weaker one pulls the whole grade down: ([\d.]+) times ([\d.]+), divided by 10, is ([\d.]+)\.$/, 'La calificación es el producto de Sinergia y Poder, dividido entre 10, así que el valor más bajo de los dos arrastra toda la calificación hacia abajo: $1 por $2 entre 10 da $3.', 'A nota é o produto de Sinergia e Poder, dividido por 10, então o valor mais baixo dos dois puxa a nota toda para baixo: $1 vezes $2 dividido por 10 dá $3.'],
   [/^(\d+)% of the grade comes from (.+)'s online tournament results(?: since (.+?))?(?: \(as of (.+?)\))?: ([\d.]+%) wins over ([\d,]+) games(, with games since the newest set counted three times)?\.$/, (m, p, n, s, a, w, g, x) => p + '% de la calificación viene de los resultados de ' + n + ' en torneos online' + (s ? ' desde ' + s : '') + (a ? ' (hasta el ' + a + ')' : '') + ': ' + w + ' de victorias en ' + g + ' partidas' + (x ? ', con las partidas desde la expansión más reciente contadas tres veces' : '') + '.', (m, p, n, s, a, w, g, x) => p + '% da nota vem dos resultados de ' + n + ' em torneios online' + (s ? ' desde ' + s : '') + (a ? ' (em ' + a + ')' : '') + ': ' + w + ' de vitórias em ' + g + ' partidas' + (x ? ', com as partidas desde a coleção mais nova contando três vezes' : '') + '.'],
@@ -2805,7 +2811,7 @@ const I18N_PAT = [
   [/^(.+?) can only reach the board when (.+?) brings (it|them) back from your discard pile(?: with (.+?))?, but nothing in the list discards cards from your hand or deck, like Ultra Ball or Brilliant Blender\.$/, (m, l, r, p, v) => l.replace(/ and /g, ' y ') + (p === 'it' ? ' solo puede' : ' solo pueden') + ' llegar a la mesa si ' + r + (p === 'it' ? ' lo' : ' los') + ' trae de vuelta de tu pila de descartes' + (v ? ' con ' + v : '') + ', pero nada en la lista descarta cartas de tu mano o de tu baraja, como Ultra Ball o Brilliant Blender.', (m, l, r, p, v) => l.replace(/ and /g, ' e ') + (p === 'it' ? ' só consegue' : ' só conseguem') + ' chegar à mesa quando ' + r + (p === 'it' ? ' o' : ' os') + ' traz de volta da sua pilha de descarte' + (v ? ' com ' + v : '') + ', mas nada na lista descarta cartas da sua mão ou do deck, como Ultra Ball ou Brilliant Blender.'],
   // 3.2.7: the card data note above a grade read from part of the list.
   [/^(\d+) cards? (?:are|is) not legal in Standard now\. (?:They stay|It stays) in the list, and the grade counts (?:them|it) as not legal\.$/, (m, n) => n + (n === '1' ? ' carta no es legal en Estándar ahora. Se queda en la lista, y la calificación la cuenta como no legal.' : ' cartas no son legales en Estándar ahora. Se quedan en la lista, y la calificación las cuenta como no legales.'), (m, n) => n + (n === '1' ? ' carta não é legal no Padrão agora. Ela fica na lista, e a nota a conta como não legal.' : ' cartas não são legais no Padrão agora. Elas ficam na lista, e a nota as conta como não legais.')],
-  [/^⚠ Card data read for (\d+)\/(\d+) entries\. (Cards are grouped by your list's sections|Grouping for the rest is based on card names)\.$/, (m, a, b, k) => '\u26A0 Datos de cartas leídos para ' + a + '/' + b + ' entradas. ' + (k[0] === 'C' ? 'Las cartas se agrupan por las secciones de tu lista.' : 'El resto se agrupa por el nombre de la carta.'), (m, a, b, k) => '\u26A0 Dados das cartas lidos para ' + a + '/' + b + ' entradas. ' + (k[0] === 'C' ? 'As cartas são agrupadas pelas seções da sua lista.' : 'O restante é agrupado pelo nome da carta.')],
+  [/^⚠ Card data read for (\d+) of (\d+) cards\. (Cards are grouped by your list's sections|Grouping for the rest is based on card names)\.$/, (m, a, b, k) => '\u26A0 Datos de cartas leídos para ' + a + ' de ' + b + ' cartas. ' + (k[0] === 'C' ? 'Las cartas se agrupan por las secciones de tu lista.' : 'El resto se agrupa por el nombre de la carta.'), (m, a, b, k) => '\u26A0 Dados das cartas lidos para ' + a + ' de ' + b + ' cartas. ' + (k[0] === 'C' ? 'As cartas são agrupadas pelas seções da sua lista.' : 'O restante é agrupado pelo nome da carta.')],
   [/^⚠ RdyDeck could not find (.+)\. Check the spelling in Edit deck, because the grade cannot read what (these cards do|this card does)\.$/, (m, n, k) => '\u26A0 RdyDeck no encontró ' + n + '. Revisa la ortografía en Editar baraja, porque la calificación no puede leer lo que ' + (k === 'these cards do' ? 'hacen estas cartas.' : 'hace esta carta.'), (m, n, k) => '\u26A0 O RdyDeck não encontrou ' + n + '. Confira a grafia em Editar deck, porque a nota não consegue ler o que ' + (k === 'these cards do' ? 'essas cartas fazem.' : 'essa carta faz.')],
   // 3.2.7: a discard pile revival line that rarely comes together, and the cap on lists with cards not Standard legal now.
   [/^(.+?) rarely reaches the board$/, (m, x) => x + ' casi nunca llega a la mesa', (m, x) => x + ' quase nunca chega à mesa'],
@@ -2851,6 +2857,10 @@ const I18N_PAT = [
   [/^(.+): the cards most top lists run, at their usual counts\.$/, '$1: las cartas que llevan la mayoría de las listas top, en sus cantidades habituales.', '$1: as cartas que a maioria das listas top usa, nas quantidades de sempre.'],
   [/^Updated to RdyDeck (.+)$/, 'Actualizado a RdyDeck $1', 'Atualizado para RdyDeck $1'],
   [/^and (\d+) more in What's new$/, 'y $1 más en Novedades', 'e mais $1 em Novidades'],
+  // 3.7.12: the home line of a Standard deck with cards that are not Standard legal now.
+  [/^Not Standard legal now, (?:(\d+) cards, )?(?:no prize games yet|(\d+) prize games? played)$/,
+    (m, c, n) => 'No legal en Estándar ahora, ' + (c ? c + ' cartas, ' : '') + (!n ? 'sin partidas de Premios aún' : n === '1' ? '1 partida de Premios jugada' : n + ' partidas de Premios jugadas'),
+    (m, c, n) => 'Não legal no Padrão agora, ' + (c ? c + ' cartas, ' : '') + (!n ? 'ainda sem jogos de Prêmios' : n === '1' ? '1 jogo de Prêmios jogado' : n + ' jogos de Prêmios jogados')],
   [/^Standard, (\d+) prize games? played$/, (m, n) => n === '1' ? 'Estándar, 1 partida de Premios jugada' : 'Estándar, ' + n + ' partidas de Premios jugadas', (m, n) => n === '1' ? 'Padrão, 1 jogo de Prêmios jogado' : 'Padrão, ' + n + ' jogos de Prêmios jogados'],
   [/^Session (\d+) of (\d+)$/, 'Sesión $1 de $2', 'Sessão $1 de $2'],
   [/^Game (\d+) of (\d+)$/, 'Partida $1 de $2', 'Partida $1 de $2'],
@@ -3188,6 +3198,12 @@ I18N_PAT.unshift(
   [/^(\d+) cards have no price and are not counted\.$/, '$1 cartas no tienen precio y no se cuentan.', '$1 cartas não têm preço e não são contadas.'],
   [/^The prices of (\d+) cards could not be read yet, so they are not counted\.$/, 'Todavía no se pudieron leer los precios de $1 cartas, así que no se cuentan.', 'Ainda não foi possível ler os preços de $1 cartas, então elas não são contadas.'],
   [/^You have guessed (\d+) of (\d+)\.$/, 'Respuestas dadas: $1 de $2.', 'Palpites dados: $1 de $2.'],
+  // 3.7.12: the import box on a name with no Standard legal card, and on a set code and number that were another card's.
+  [/^RdyDeck found no Standard legal card named (.+?)(?: and (\d+) more)?\.$/, (m, x, n) => 'RdyDeck no encontró ninguna carta legal en Estándar llamada ' + x + (n ? ' y ' + n + ' más' : '') + '.', (m, x, n) => 'O RdyDeck não encontrou nenhuma carta legal no Padrão chamada ' + x + (n ? ' e mais ' + n : '') + '.'],
+  [/^Add the set code and number, or check the spelling\.$/, 'Agrega el código de expansión y el número, o revisa la ortografía.', 'Adicione o código da coleção e o número, ou confira a ortografia.'],
+  [/^(\d+) lines? had a set code and number that did not match the card name, so RdyDeck went by the name\.$/,
+    (m, n) => n === '1' ? '1 línea tenía un código de expansión y un número que no coincidían con el nombre de la carta, así que RdyDeck se guio por el nombre.' : n + ' líneas tenían un código de expansión y un número que no coincidían con el nombre de la carta, así que RdyDeck se guio por el nombre.',
+    (m, n) => n === '1' ? '1 linha tinha um código de coleção e um número que não batiam com o nome da carta, então o RdyDeck seguiu o nome.' : n + ' linhas tinham um código de coleção e um número que não batiam com o nome da carta, então o RdyDeck seguiu o nome.'],
   [/^Parsed (\d+) unique cards, (\d+) total\.$/, 'Se leyeron $1 cartas distintas, $2 en total.', 'Foram lidas $1 cartas diferentes, $2 no total.'],
   [/^(\d+) cards, ready\.$/, '$1 cartas, todo listo.', '$1 cartas, tudo pronto.'],
   [/^Expected (\d+)\.$/, 'Se esperaban $1.', 'Eram esperadas $1.'],
@@ -4977,6 +4993,10 @@ function i18nGtPats(l) {
     [/^(Synergy|Power|Grade|grade) ([\d.]+) to ([\d.]+)(?:, (Synergy|Power) ([\d.]+) to ([\d.]+))?(\.?)$/, (m, k, a, b, k2, c, d, dot) => {
       const x = upMove(k, a, b), y = k2 ? upMove(k2, c, d) : '';
       return x && (!k2 || y) && x + (y ? ', ' + y : '') + dot; }],
+    // 3.7.12: a Top Fix swap that lifts Synergy or Power while the grade stays where it is.
+    [/^(Synergy|Power) ([\d.]+) to ([\d.]+), grade stays ([\d.]+)$/, (m, k, a, b, g) => {
+      const x = upMove(k, a, b), st = { es: 'la calificación se queda en ', pt: 'a nota continua em ', fr: 'la note reste à ', de: 'die Note bleibt bei ', it: 'il voto resta ' }[l];
+      return x && st && x + ', ' + st + g; }],
     [/^(\d+)% of (?:(.+) )?top lists run (?!it, )(.+)\.$/, (m, p, d, x) => UP && UP.run(p, d || '', x)],
     [/^Right now (.+)\.$/, (m, g) => { const gp = G(g); return UP && gp && UP.now(T().gap(gp)); }],
     [/^Best (\d+) swaps together$/, (m, n) => UP && UP.best(n)],
