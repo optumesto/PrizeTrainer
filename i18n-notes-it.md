@@ -6,7 +6,7 @@ Reviewed in the 3.0.2 audit. "Tu" throughout. Card, attack and Ability names sta
 - Allenatore, Aiuto, Strumento, Oggetto Pokémon, Stadio, Energia base, Energia speciale, "assegnare" for attach, "rimischiare" for shuffling cards back into the deck (all as on current Italian cards).
 - Pokémon-ex in sentences (the Italian rulebook's rule box: "Regola dei Pokémon-ex").
 - Formats: "Standard" and "Esteso" (pokemon.com/it writes "formato standard" and "formato esteso").
-- "posizione attiva" lowercase inside sentences, as printed on cards; "Posizione attiva" as a label. "panchina", "pila degli scarti", "segnalini danno", "carte Premio", PS, KO. ACE SPEC stays `ACE SPEC`, as printed on the English cards the app shows (3.7.12; was ASSO TATTICO).
+- "posizione attiva" lowercase inside sentences, as printed on cards; "Posizione attiva" as a label. "panchina", "pila degli scarti", "segnalini danno", "carte Premio", PS, KO, ASSO TATTICO.
 
 ## Still open
 - Regulation mark: the app says "simbolo di regolamento". The official Italian wording could not be read (the pokemon.com PDFs are not reachable from here); it may be "simbolo di regolamentazione".

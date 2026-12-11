@@ -2,7 +2,7 @@
 
 The German strings live in `js/i18n-de.js`. The player is addressed as "du". Card, attack and Ability names stay English.
 
-Settled in the 3.0.2 audit (checked against German card text on Limitless TCG's German card pages, pokewiki.de and pokezentrum.de): Preiskarten, Aktive Position, Aktives Pokémon, Bank, Ablagestapel, Basis-Pokémon, Phase 1 / Phase 2, Unterstützer, Item, Pokémon-Ausrüstung, Stadion, Basis-Energie / Spezial-Energie, Fähigkeit, Attacke, KP, Schadensmarken, kampfunfähig, Schwäche / Resistenz, Standardformat / Erweitert, energy types (Feuer-Energie and so on). ACE SPEC stays `ACE SPEC` as printed on the English cards the app shows, `ACE-SPEC-Karte` in compounds (3.7.12; was `ASS-KLASSE`), regulation mark is `Regelzeichen` (was `Regulierungszeichen`).
+Settled in the 3.0.2 audit (checked against German card text on Limitless TCG's German card pages, pokewiki.de and pokezentrum.de): Preiskarten, Aktive Position, Aktives Pokémon, Bank, Ablagestapel, Basis-Pokémon, Phase 1 / Phase 2, Unterstützer, Item, Pokémon-Ausrüstung, Stadion, Basis-Energie / Spezial-Energie, Fähigkeit, Attacke, KP, Schadensmarken, kampfunfähig, Schwäche / Resistenz, Standardformat / Erweitert, energy types (Feuer-Energie and so on). ACE SPEC is now `ASS-KLASSE` (was `ASS-SPEC`), regulation mark is `Regelzeichen` (was `Regulierungszeichen`).
 
 ## Still open
 
