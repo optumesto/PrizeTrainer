@@ -186,7 +186,8 @@ ok(gOtherRef.asked === 1 && gOtherRef.script, 'another site linking with ?src=pl
   // The All rules link carries ?src=play only in the Play app.
   const src = fs.readFileSync(path.join(ROOT, 'js/card-details.js'), 'utf8');
   const fn = src.match(/function cd31RulHtml\(list, R\) \{[\s\S]*?\n\}\n/)[0];
-  const make = playOn => new Function('PT_PLAY', 'esc', 'cd31Source', fn + '; return cd31RulHtml;')(playOn, x => String(x), () => null);
+  // 3.7.11: the link now goes through rdFile (js/core.js), which keeps a plain file name as it is on rdydeck.com.
+  const make = playOn => new Function('PT_PLAY', 'esc', 'cd31Source', 'rdFile', fn + '; return cd31RulHtml;')(playOn, x => String(x), () => null, p => p);
   const list = [{ id: 'r1', q: 'q', a: 'a', src: 's' }];
   ok(/href="rulings\.html\?src=play#r1"/.test(make(true)(list, {})), 'All rules link in the Play app: rulings.html?src=play');
   ok(/href="rulings\.html#r1"/.test(make(false)(list, {})), 'All rules link on the website: rulings.html, unchanged');
