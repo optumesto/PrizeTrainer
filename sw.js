@@ -58,6 +58,8 @@ const CORE_ASSETS = [
   './meta-cards.json',
   // 3.1: the official rules the card details show, and their page.
   './rulings.json',
+  // 3.8.0: the deck guide notes Top Cut Prep reads (top-cut-data.mjs).
+  './top-cut.json',
   './rulings.html',
   // 3.4.35: which cards have a guide, for the card details' Read the guide link.
   './card-guides.json',

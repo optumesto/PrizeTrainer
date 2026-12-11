@@ -8783,6 +8783,77 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
 I18N_PAT.unshift(
   [/^Moving Card (\d+) of (\d+)$/, 'Moviendo la carta $1 de $2', 'Movendo a carta $1 de $2']
 );
+// 3.8.0: Top Cut Prep (js/v98-top-cut.js).
+// Added only where a key is missing, so no earlier translation changes.
+(function () {
+  const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };
+  add(I18N_ES, {
+  "Top Cut Prep": "Preparación para el top cut",
+  "Your Next Opponent": "Tu próximo rival",
+  "Between Rounds Only": "Solo entre rondas",
+  "Phones, outside help and notes written before the match are not allowed during a match. Read this before your round starts.": "Durante una partida no se permiten teléfonos, ayuda externa ni notas escritas antes de la partida. Léelo antes de que empiece tu ronda.",
+  "In top cut at some events at Regionals and above, Masters players read the other player's list at the table, with no notes, and hand it back before opening hands. So this screen works from their deck type.": "En el top cut de algunos eventos de nivel Regional o superior, los jugadores de la categoría Máster leen la lista del rival en la mesa, sin tomar notas, y la devuelven antes de robar la mano inicial. Por eso esta pantalla trabaja con su tipo de baraja.",
+  "Tournament Rules": "Reglas de torneo",
+  "Pick your deck and the deck you play next. See the matchup record, what our deck guides say about it, and the Prize race.": "Elige tu baraja y la baraja contra la que juegas a continuación. Mira el historial del enfrentamiento, lo que dicen nuestras guías de barajas y la carrera de Premios.",
+  "Something went wrong drawing this matchup.": "Algo salió mal al mostrar este enfrentamiento.",
+  "Your deck doesn't match a known deck type, so there is no record for it.": "Tu baraja no coincide con un tipo de baraja conocido, así que no hay historial para ella.",
+  "Both decks are the same deck type, so tournaments have no record between them.": "Las dos barajas son del mismo tipo, así que los torneos no tienen historial entre ellas.",
+  "Too few matches between these deck types to trust.": "Muy pocas partidas entre estos tipos de baraja para fiarse.",
+  "Your deck type is favored against theirs.": "Tu tipo de baraja tiene ventaja contra el suyo.",
+  "Your deck type is slightly favored against theirs.": "Tu tipo de baraja tiene ligera ventaja contra el suyo.",
+  "Your deck type is even with theirs.": "Tu tipo de baraja está parejo con el suyo.",
+  "Your deck type is slightly unfavored against theirs.": "Tu tipo de baraja tiene ligera desventaja contra el suyo.",
+  "Your deck type is unfavored against theirs.": "Tu tipo de baraja tiene desventaja contra el suyo.",
+  "Tournament matches between these deck types:": "Partidas de torneo entre estos tipos de baraja:",
+  "Written for": "Escrita para",
+  "Matchup Record": "Historial del enfrentamiento",
+  "Your Path to Win": "Tu camino a la victoria",
+  "Our Matchup Note": "Nuestra nota del enfrentamiento",
+  "Our guide has no matchup note for this deck type yet.": "Nuestra guía aún no tiene una nota para este tipo de baraja.",
+  "Playing Tips": "Consejos de juego",
+  "No deck guide for your deck type yet.": "Aún no hay guía para tu tipo de baraja.",
+  "What They Want to Do": "Lo que quiere hacer el rival",
+  "No deck guide for their deck type yet.": "Aún no hay guía para su tipo de baraja.",
+  "Key Cards": "Cartas clave",
+  "Their Guide on Your Deck": "Su guía sobre tu baraja",
+  "Deck guide notes are in English.": "Las notas de las guías de barajas están en inglés.",
+  "Prize Race": "Carrera de Premios",
+  "Display only. Nothing here changes a grade, and nothing is saved.": "Solo informativo. Nada de esto cambia una calificación y no se guarda nada."
+  });
+  add(I18N_PT, {
+  "Top Cut Prep": "Preparação para o top cut",
+  "Your Next Opponent": "Seu próximo oponente",
+  "Between Rounds Only": "Só entre rodadas",
+  "Phones, outside help and notes written before the match are not allowed during a match. Read this before your round starts.": "Durante uma partida não são permitidos celulares, ajuda de fora nem anotações escritas antes da partida. Leia isto antes de sua rodada começar.",
+  "In top cut at some events at Regionals and above, Masters players read the other player's list at the table, with no notes, and hand it back before opening hands. So this screen works from their deck type.": "No top cut de alguns eventos de nível Regional ou acima, os jogadores da categoria Masters leem a lista do oponente na mesa, sem fazer anotações, e a devolvem antes de comprar a mão inicial. Por isso esta tela usa o tipo de deck dele.",
+  "Tournament Rules": "Regras de torneio",
+  "Pick your deck and the deck you play next. See the matchup record, what our deck guides say about it, and the Prize race.": "Escolha seu deck e o deck que você enfrenta a seguir. Veja o histórico do confronto, o que nossos guias de decks dizem sobre ele e a corrida de Prêmios.",
+  "Something went wrong drawing this matchup.": "Algo deu errado ao mostrar este confronto.",
+  "Your deck doesn't match a known deck type, so there is no record for it.": "Seu deck não corresponde a um tipo de deck conhecido, então não há histórico para ele.",
+  "Both decks are the same deck type, so tournaments have no record between them.": "Os dois decks são do mesmo tipo, então os torneios não têm histórico entre eles.",
+  "Too few matches between these deck types to trust.": "Poucas partidas entre estes tipos de deck para confiar.",
+  "Your deck type is favored against theirs.": "Seu tipo de deck tem vantagem contra o dele.",
+  "Your deck type is slightly favored against theirs.": "Seu tipo de deck tem leve vantagem contra o dele.",
+  "Your deck type is even with theirs.": "Seu tipo de deck está equilibrado com o dele.",
+  "Your deck type is slightly unfavored against theirs.": "Seu tipo de deck tem leve desvantagem contra o dele.",
+  "Your deck type is unfavored against theirs.": "Seu tipo de deck tem desvantagem contra o dele.",
+  "Tournament matches between these deck types:": "Partidas de torneio entre estes tipos de deck:",
+  "Written for": "Escrita para",
+  "Matchup Record": "Histórico do confronto",
+  "Your Path to Win": "Seu caminho para a vitória",
+  "Our Matchup Note": "Nossa nota do confronto",
+  "Our guide has no matchup note for this deck type yet.": "Nosso guia ainda não tem uma nota para este tipo de deck.",
+  "Playing Tips": "Dicas de jogo",
+  "No deck guide for your deck type yet.": "Ainda não há guia para seu tipo de deck.",
+  "What They Want to Do": "O que o oponente quer fazer",
+  "No deck guide for their deck type yet.": "Ainda não há guia para o tipo de deck dele.",
+  "Key Cards": "Cartas-chave",
+  "Their Guide on Your Deck": "O guia dele sobre seu deck",
+  "Deck guide notes are in English.": "As notas dos guias de decks estão em inglês.",
+  "Prize Race": "Corrida de Prêmios",
+  "Display only. Nothing here changes a grade, and nothing is saved.": "Apenas informativo. Nada aqui muda uma nota, e nada é salvo."
+  });
+})();
 
 const rdI18n = (function () {
   const DICT = { es: I18N_ES, pt: I18N_PT };

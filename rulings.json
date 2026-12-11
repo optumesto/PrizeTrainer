@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "asOf": "2026-11-16",
+ "asOf": "2026-12-11",
  "note": "Only rules The Pokémon Company International publishes itself, written in our own words. A card by card ruling is added only when TPCi has published it publicly.",
  "sources": [
   {
@@ -37,6 +37,22 @@
    "url": "https://professorprogram.pokemon.com/news/11484373",
    "checked": "2026-11-16",
    "pdf": "https://d21hwc2yj2s6ok.cloudfront.net/shrine_store/uploads/networks/1531/communication_news/11484373/07bb7950bdfc1346ab49ec3744c403d3.pdf"
+  },
+  {
+   "id": "trh",
+   "title": "Play! Pokémon Tournament Rules Handbook",
+   "edition": "revised 21 May 2026",
+   "publisher": "The Pokémon Company International",
+   "url": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/play-pokemon/rules/play-pokemon-tournament-rules-handbook-en.pdf",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "pg",
+   "title": "Play! Pokémon Penalty Guidelines",
+   "edition": "revised 21 May 2026",
+   "publisher": "The Pokémon Company International",
+   "url": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/play-pokemon/rules/play-pokemon-penalty-guidelines-en.pdf",
+   "checked": "2026-12-11"
   }
  ],
  "rulings": [
@@ -463,6 +479,106 @@
    "q": "Can you play Boss's Orders on your first turn?",
    "a": "Not if you go first: the player going first cannot play a Supporter on their first turn. The player going second can.",
    "checked": "2026-11-16"
+  },
+  {
+   "id": "tr-phone",
+   "topic": "Tournament Rules",
+   "tags": [],
+   "src": "trh",
+   "where": "section 3.2.1",
+   "q": "Can I use my phone or get help during a match?",
+   "a": "No. During a match, unless tournament staff allow it, you can't use a phone or other cellular device or wear headphones, and you can't get information about your match or other players' matches from anyone else.",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "tr-notes-before",
+   "topic": "Tournament Rules",
+   "tags": [],
+   "src": "trh",
+   "where": "section 3.2.1",
+   "q": "Can I bring notes to the table?",
+   "a": "No notes written before the match, on paper or on a screen. You may use a blank note-taking outline with only lines and simple shapes. Don't look at notes from an earlier match during your current one.",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "tr-notes-during",
+   "topic": "Tournament Rules",
+   "tags": [],
+   "src": "th",
+   "where": "section 7.4.6",
+   "q": "Can I take notes during a match?",
+   "a": "Yes. Your note sheet has to be blank when each match starts, and notes can't be in code. You can't take notes on a device that sends or receives messages, look at notes from earlier rounds while the event is still running, or give your notes to other players.",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "tr-watching",
+   "topic": "Tournament Rules",
+   "tags": [],
+   "src": "trh",
+   "where": "section 3.3.2.1",
+   "q": "Can I watch other players' matches?",
+   "a": "Yes, as a spectator. Stay a reasonable distance from matches in progress, don't talk about a match where its players can hear, and don't get in the way of a match.",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "tr-open-lists",
+   "topic": "Tournament Rules",
+   "tags": [],
+   "src": "th",
+   "where": "sections 3.3 and 3.3.1",
+   "q": "When do I get to see my opponent's deck list?",
+   "a": "Only at events that use open deck lists, which can be some Championship Series events at Regionals and above, announced at registration. In Masters asymmetrical top cut, each player gets a printed copy of their own list and gives it to their opponent at the start of the match.",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "tr-list-preview",
+   "topic": "Tournament Rules",
+   "tags": [],
+   "src": "th",
+   "where": "section 3.3.1",
+   "q": "What are the rules while I read my opponent's list?",
+   "a": "You read it while you set up, inside the 3 minutes before the game starts, and you can't take notes. Both lists go back to their owners and are put away before either player draws an opening hand, and they stay put away until the match slip is filled in. If you don't know a card on the list, call a judge.",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "tr-list-return",
+   "topic": "Tournament Rules",
+   "tags": [],
+   "src": "pg",
+   "where": "section 5.1.1",
+   "q": "What if I don't give back my opponent's list?",
+   "a": "Not returning it by the end of the review time is listed as a Major Procedural Error. The recommended starting penalty is a Warning.",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "tr-published",
+   "topic": "Tournament Rules",
+   "tags": [],
+   "src": "trh",
+   "where": "section 2.3.1",
+   "q": "Are other players' deck lists made public?",
+   "a": "The organizer can publish lists once the event has begun, for something like a stream or an article. Otherwise lists are kept confidential for the whole event.",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "tr-outside-info",
+   "topic": "Tournament Rules",
+   "tags": [],
+   "src": "pg",
+   "where": "section 5.4",
+   "q": "Can someone outside the game tell me what my opponent has?",
+   "a": "No. Asking an outside source for private game information during a game and acting on it is an example of Cheating, and every case of Cheating is a Disqualification.",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "tr-penalties",
+   "topic": "Tournament Rules",
+   "tags": [],
+   "src": "pg",
+   "where": "section 3",
+   "q": "What penalties can a judge give?",
+   "a": "From least to most serious: Caution, Warning, Double Prize Card Penalty, Quadruple Prize Card Penalty, Game Loss, Match Loss and Disqualification. The two Prize card penalties are for the TCG only.",
+   "checked": "2026-12-11"
   }
  ]
 }

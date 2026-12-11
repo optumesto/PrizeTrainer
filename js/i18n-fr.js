@@ -3821,3 +3821,41 @@ I18N_MORE.fr.pat.unshift(
 I18N_MORE.fr.pat.unshift(
   [/^Moving Card (\d+) of (\d+)$/, "Déplacement de la carte $1 sur $2"]
 );
+// 3.8.0: Top Cut Prep (js/v98-top-cut.js).
+(function () {
+  const d = I18N_MORE.fr.dict;
+  const o = {
+  "Top Cut Prep": "Préparation du top cut",
+  "Your Next Opponent": "Votre prochain adversaire",
+  "Between Rounds Only": "Seulement entre les rondes",
+  "Phones, outside help and notes written before the match are not allowed during a match. Read this before your round starts.": "Les téléphones, l'aide extérieure et les notes écrites avant le match sont interdits pendant un match. Lisez ceci avant le début de votre ronde.",
+  "In top cut at some events at Regionals and above, Masters players read the other player's list at the table, with no notes, and hand it back before opening hands. So this screen works from their deck type.": "Dans le top cut de certains événements de niveau Régional ou plus, les joueurs de la catégorie Masters lisent la liste de l'adversaire à la table, sans prendre de notes, et la rendent avant de piocher la main de départ. Cet écran part donc de son type de deck.",
+  "Tournament Rules": "Règles des tournois",
+  "Pick your deck and the deck you play next. See the matchup record, what our deck guides say about it, and the Prize race.": "Choisissez votre deck et celui que vous affrontez ensuite. Voyez le bilan du match-up, ce qu'en disent nos guides de decks et la course aux Récompenses.",
+  "Something went wrong drawing this matchup.": "Un problème est survenu en affichant ce match-up.",
+  "Your deck doesn't match a known deck type, so there is no record for it.": "Votre deck ne correspond à aucun type de deck connu, il n'a donc pas de bilan.",
+  "Both decks are the same deck type, so tournaments have no record between them.": "Les deux decks sont du même type, les tournois n'ont donc aucun bilan entre eux.",
+  "Too few matches between these deck types to trust.": "Trop peu de matchs entre ces types de deck pour s'y fier.",
+  "Your deck type is favored against theirs.": "Votre type de deck est favori contre le sien.",
+  "Your deck type is slightly favored against theirs.": "Votre type de deck est légèrement favori contre le sien.",
+  "Your deck type is even with theirs.": "Votre type de deck est à égalité avec le sien.",
+  "Your deck type is slightly unfavored against theirs.": "Votre type de deck est légèrement défavorisé contre le sien.",
+  "Your deck type is unfavored against theirs.": "Votre type de deck est défavorisé contre le sien.",
+  "Tournament matches between these deck types:": "Matchs de tournoi entre ces types de deck :",
+  "Written for": "Écrite pour",
+  "Matchup Record": "Bilan du match-up",
+  "Your Path to Win": "Votre chemin vers la victoire",
+  "Our Matchup Note": "Notre note de match-up",
+  "Our guide has no matchup note for this deck type yet.": "Notre guide n'a pas encore de note pour ce type de deck.",
+  "Playing Tips": "Conseils de jeu",
+  "No deck guide for your deck type yet.": "Pas encore de guide pour votre type de deck.",
+  "What They Want to Do": "Ce que l'adversaire veut faire",
+  "No deck guide for their deck type yet.": "Pas encore de guide pour son type de deck.",
+  "Key Cards": "Cartes clés",
+  "Their Guide on Your Deck": "Son guide sur votre deck",
+  "Deck guide notes are in English.": "Les notes des guides de decks sont en anglais.",
+  "Prize Race": "Course aux Récompenses",
+  "Display only. Nothing here changes a grade, and nothing is saved.": "Pour information seulement. Rien ici ne change une note, et rien n'est enregistré."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();

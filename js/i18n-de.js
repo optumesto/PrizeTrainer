@@ -3863,3 +3863,41 @@ I18N_MORE.de.pat.unshift(
 I18N_MORE.de.pat.unshift(
   [/^Moving Card (\d+) of (\d+)$/, "Karte $1 von $2 wird verschoben"]
 );
+// 3.8.0: Top Cut Prep (js/v98-top-cut.js).
+(function () {
+  const d = I18N_MORE.de.dict;
+  const o = {
+  "Top Cut Prep": "Top-Cut-Vorbereitung",
+  "Your Next Opponent": "Dein nächster Gegner",
+  "Between Rounds Only": "Nur zwischen den Runden",
+  "Phones, outside help and notes written before the match are not allowed during a match. Read this before your round starts.": "Handys, Hilfe von außen und vor dem Match geschriebene Notizen sind während eines Matches nicht erlaubt. Lies das hier, bevor deine Runde beginnt.",
+  "In top cut at some events at Regionals and above, Masters players read the other player's list at the table, with no notes, and hand it back before opening hands. So this screen works from their deck type.": "Im Top Cut mancher Events ab Regional-Niveau lesen Spieler der Masters-Kategorie die Liste des Gegners am Tisch, ohne Notizen, und geben sie vor dem Ziehen der Starthand zurück. Deshalb arbeitet dieser Bildschirm mit seinem Decktyp.",
+  "Tournament Rules": "Turnierregeln",
+  "Pick your deck and the deck you play next. See the matchup record, what our deck guides say about it, and the Prize race.": "Wähle dein Deck und das Deck, gegen das du als Nächstes spielst. Sieh dir die Matchup-Bilanz an, was unsere Deck-Guides dazu sagen, und das Preiskarten-Rennen.",
+  "Something went wrong drawing this matchup.": "Beim Anzeigen dieses Matchups ist etwas schiefgelaufen.",
+  "Your deck doesn't match a known deck type, so there is no record for it.": "Dein Deck passt zu keinem bekannten Decktyp, daher gibt es keine Bilanz dafür.",
+  "Both decks are the same deck type, so tournaments have no record between them.": "Beide Decks sind vom selben Decktyp, daher gibt es in Turnieren keine Bilanz zwischen ihnen.",
+  "Too few matches between these deck types to trust.": "Zu wenige Matches zwischen diesen Decktypen, um sich darauf zu verlassen.",
+  "Your deck type is favored against theirs.": "Dein Decktyp ist gegen seinen favorisiert.",
+  "Your deck type is slightly favored against theirs.": "Dein Decktyp ist gegen seinen leicht favorisiert.",
+  "Your deck type is even with theirs.": "Dein Decktyp ist gegen seinen ausgeglichen.",
+  "Your deck type is slightly unfavored against theirs.": "Dein Decktyp ist gegen seinen leicht im Nachteil.",
+  "Your deck type is unfavored against theirs.": "Dein Decktyp ist gegen seinen im Nachteil.",
+  "Tournament matches between these deck types:": "Turniermatches zwischen diesen Decktypen:",
+  "Written for": "Geschrieben für",
+  "Matchup Record": "Matchup-Bilanz",
+  "Your Path to Win": "Dein Weg zum Sieg",
+  "Our Matchup Note": "Unsere Matchup-Notiz",
+  "Our guide has no matchup note for this deck type yet.": "Unser Guide hat noch keine Notiz zu diesem Decktyp.",
+  "Playing Tips": "Spieltipps",
+  "No deck guide for your deck type yet.": "Noch kein Deck-Guide für deinen Decktyp.",
+  "What They Want to Do": "Was der Gegner vorhat",
+  "No deck guide for their deck type yet.": "Noch kein Deck-Guide für seinen Decktyp.",
+  "Key Cards": "Schlüsselkarten",
+  "Their Guide on Your Deck": "Sein Guide über dein Deck",
+  "Deck guide notes are in English.": "Die Notizen der Deck-Guides sind auf Englisch.",
+  "Prize Race": "Preiskarten-Rennen",
+  "Display only. Nothing here changes a grade, and nothing is saved.": "Nur zur Ansicht. Nichts hier ändert eine Note, und nichts wird gespeichert."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();

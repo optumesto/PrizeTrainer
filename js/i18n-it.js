@@ -3794,3 +3794,41 @@ I18N_MORE.it.pat.unshift(
 I18N_MORE.it.pat.unshift(
   [/^Moving Card (\d+) of (\d+)$/, "Spostamento della carta $1 di $2"]
 );
+// 3.8.0: Top Cut Prep (js/v98-top-cut.js).
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Top Cut Prep": "Preparazione al top cut",
+  "Your Next Opponent": "Il tuo prossimo avversario",
+  "Between Rounds Only": "Solo tra un turno e l'altro",
+  "Phones, outside help and notes written before the match are not allowed during a match. Read this before your round starts.": "Durante un incontro non sono ammessi telefoni, aiuti esterni e appunti scritti prima dell'incontro. Leggi qui prima che inizi il tuo turno.",
+  "In top cut at some events at Regionals and above, Masters players read the other player's list at the table, with no notes, and hand it back before opening hands. So this screen works from their deck type.": "Nel top cut di alcuni eventi di livello Regionale o superiore, i giocatori della categoria Master leggono la lista dell'avversario al tavolo, senza prendere appunti, e la restituiscono prima di pescare la mano iniziale. Per questo questa schermata parte dal suo tipo di mazzo.",
+  "Tournament Rules": "Regole dei tornei",
+  "Pick your deck and the deck you play next. See the matchup record, what our deck guides say about it, and the Prize race.": "Scegli il tuo mazzo e quello che affronti dopo. Guarda il bilancio del matchup, cosa ne dicono le nostre guide ai mazzi e la corsa ai Premi.",
+  "Something went wrong drawing this matchup.": "Qualcosa è andato storto mostrando questo matchup.",
+  "Your deck doesn't match a known deck type, so there is no record for it.": "Il tuo mazzo non corrisponde a un tipo di mazzo noto, quindi non c'è un bilancio.",
+  "Both decks are the same deck type, so tournaments have no record between them.": "I due mazzi sono dello stesso tipo, quindi i tornei non hanno un bilancio tra loro.",
+  "Too few matches between these deck types to trust.": "Troppo pochi incontri tra questi tipi di mazzo per fidarsi.",
+  "Your deck type is favored against theirs.": "Il tuo tipo di mazzo è favorito contro il suo.",
+  "Your deck type is slightly favored against theirs.": "Il tuo tipo di mazzo è leggermente favorito contro il suo.",
+  "Your deck type is even with theirs.": "Il tuo tipo di mazzo è alla pari con il suo.",
+  "Your deck type is slightly unfavored against theirs.": "Il tuo tipo di mazzo è leggermente sfavorito contro il suo.",
+  "Your deck type is unfavored against theirs.": "Il tuo tipo di mazzo è sfavorito contro il suo.",
+  "Tournament matches between these deck types:": "Incontri di torneo tra questi tipi di mazzo:",
+  "Written for": "Scritta per",
+  "Matchup Record": "Bilancio del matchup",
+  "Your Path to Win": "La tua strada verso la vittoria",
+  "Our Matchup Note": "La nostra nota sul matchup",
+  "Our guide has no matchup note for this deck type yet.": "La nostra guida non ha ancora una nota per questo tipo di mazzo.",
+  "Playing Tips": "Consigli di gioco",
+  "No deck guide for your deck type yet.": "Ancora nessuna guida per il tuo tipo di mazzo.",
+  "What They Want to Do": "Cosa vuole fare l'avversario",
+  "No deck guide for their deck type yet.": "Ancora nessuna guida per il suo tipo di mazzo.",
+  "Key Cards": "Carte chiave",
+  "Their Guide on Your Deck": "La sua guida sul tuo mazzo",
+  "Deck guide notes are in English.": "Le note delle guide ai mazzi sono in inglese.",
+  "Prize Race": "Corsa ai Premi",
+  "Display only. Nothing here changes a grade, and nothing is saved.": "Solo informativo. Niente qui cambia un voto, e non viene salvato niente."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
