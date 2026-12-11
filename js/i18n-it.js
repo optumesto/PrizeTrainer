@@ -315,6 +315,7 @@ I18N_MORE.it = {
     "Is RdyDeck free? Do I need an account?": "RdyDeck è gratis? Serve un account?",
     "RdyDeck is free and has no account. Your decks stay in your browser on your own device, it works offline once it has loaded, and you can install it to your home screen.": "RdyDeck è gratis e senza account. I tuoi mazzi restano nel browser del tuo dispositivo, funziona offline una volta caricato e puoi installarlo nella schermata Home.",
     "Unofficial fan-made app. Not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card names, text and images are © The Pokémon Company, Nintendo, Creatures and GAME FREAK.": "App non ufficiale creata da fan. Non affiliata con Nintendo, Creatures, GAME FREAK o The Pokémon Company. Nomi, testi e immagini delle carte sono © The Pokémon Company, Nintendo, Creatures e GAME FREAK.",
+    "RdyDeck is owned and run by Optume Ventures LLC. M3ttle on YouTube makes videos that promote RdyDeck and does not own it.": "RdyDeck appartiene a Optume Ventures LLC, che lo gestisce. M3ttle su YouTube fa video che promuovono RdyDeck, ma non ne è il proprietario.",
     "Deck checker": "Valutatore di mazzi",
     "Opening odds": "Probabilità di apertura",
     "Prize trainer": "Allenamento sui Premi",
@@ -3784,7 +3785,9 @@ I18N_MORE.it.pat.unshift(
   "Move cards": "Sposta le carte",
   "Tap where it goes, or swipe to carry it and tap Place.": "Tocca dove va, oppure scorri per portarla e tocca Posa.",
   "Tap a card, then tap where it goes.": "Tocca una carta, poi tocca dove va.",
-  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Sposta e ordina le carte nel controllo dei Premi e in Vittoria lampo"
+  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Sposta e ordina le carte nel controllo dei Premi e in Vittoria lampo",
+  "Language Pages Now Open Already Translated": "Le pagine nelle altre lingue ora si aprono già tradotte",
+  "About RdyDeck Now Says Who Runs It": "Info su RdyDeck ora dice chi lo gestisce"
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

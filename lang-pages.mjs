@@ -1,4 +1,5 @@
 // 3.6.8: a home page address for each language, for search engines.
+// 3.7.11: and each one now carries its own text in the HTML too (prerender-lang.mjs).
 // The app is translated in the browser (js/i18n.js), so search engines only ever saw the English home
 // page. This writes es/index.html, pt/index.html, fr/index.html, de/index.html and it/index.html from
 // index.html. Each is the same app with its own html lang, canonical, title, description, preview text and
@@ -15,6 +16,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadI18n, prerender } from './prerender-lang.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://rdydeck.com/';
@@ -102,10 +104,13 @@ export function checkPage(html, code) {
 export function langPages(check) {
   const index = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const bad = checkPage(index, 'en');
+  // 3.7.11: each page carries its own language's text in the HTML (prerender-lang.mjs).
+  let tr;
+  try { tr = loadI18n(ROOT); } catch (e) { bad.push(`i18n: ${e.message}`); return bad; }
   for (const l of LANG_PAGES) {
     const file = path.join(ROOT, l.code, 'index.html');
     let made;
-    try { made = makePage(index, l); } catch (e) { bad.push(`${l.code}: ${e.message}`); continue; }
+    try { made = prerender(makePage(index, l), l.code, tr).html; } catch (e) { bad.push(`${l.code}: ${e.message}`); continue; }
     bad.push(...checkPage(made, l.code));
     if (check) {
       if (!existsSync(file)) bad.push(`${l.code}/index.html is missing (run node lang-pages.mjs)`);

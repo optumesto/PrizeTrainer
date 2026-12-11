@@ -257,6 +257,7 @@ const I18N_ES = {
   "Is RdyDeck free? Do I need an account?": "¿RdyDeck es gratis? ¿Necesito una cuenta?",
   "RdyDeck is free and has no account. Your decks stay in your browser on your own device, it works offline once it has loaded, and you can install it to your home screen.": "RdyDeck es gratis y no usa cuentas. Tus barajas se quedan en el navegador de tu propio dispositivo, funciona sin conexión una vez que cargó y puedes instalarlo en tu pantalla de inicio.",
   "Unofficial fan-made app. Not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card names, text and images are © The Pokémon Company, Nintendo, Creatures and GAME FREAK.": "App no oficial hecha por fans. Sin afiliación con Nintendo, Creatures, GAME FREAK ni The Pokémon Company. Los nombres, textos e imágenes de las cartas son © The Pokémon Company, Nintendo, Creatures y GAME FREAK.",
+  "RdyDeck is owned and run by Optume Ventures LLC. M3ttle on YouTube makes videos that promote RdyDeck and does not own it.": "RdyDeck pertenece a Optume Ventures LLC, que lo gestiona. M3ttle en YouTube hace videos que promocionan RdyDeck, pero no es su propietario.",
   "Deck checker": "Calificador de barajas",
   "Opening odds": "Probabilidades de apertura",
   "Prize trainer": "Entrenador de Premios",
@@ -1510,6 +1511,7 @@ const I18N_PT = {
   "Is RdyDeck free? Do I need an account?": "O RdyDeck é grátis? Preciso de conta?",
   "RdyDeck is free and has no account. Your decks stay in your browser on your own device, it works offline once it has loaded, and you can install it to your home screen.": "O RdyDeck é grátis e não tem conta. Seus decks ficam no navegador do seu próprio aparelho, funciona offline depois de carregado e você pode instalar na tela inicial.",
   "Unofficial fan-made app. Not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card names, text and images are © The Pokémon Company, Nintendo, Creatures and GAME FREAK.": "App não oficial feito por fãs. Sem afiliação com Nintendo, Creatures, GAME FREAK ou The Pokémon Company. Nomes, textos e imagens das cartas são © The Pokémon Company, Nintendo, Creatures e GAME FREAK.",
+  "RdyDeck is owned and run by Optume Ventures LLC. M3ttle on YouTube makes videos that promote RdyDeck and does not own it.": "O RdyDeck pertence à Optume Ventures LLC, que o administra. M3ttle no YouTube faz vídeos que divulgam o RdyDeck, mas não é dono dele.",
   "Deck checker": "Avaliador de decks",
   "Opening odds": "Chances de abertura",
   "Prize trainer": "Treino de Prêmios",
@@ -8751,7 +8753,9 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
   "Move cards": "Mover cartas",
   "Tap where it goes, or swipe to carry it and tap Place.": "Toca donde va, o desliza para llevarla y toca Soltar.",
   "Tap a card, then tap where it goes.": "Toca una carta y luego toca donde va.",
-  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Mueve y ordena las cartas al revisar los Premios y en Victoria relámpago"
+  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Mueve y ordena las cartas al revisar los Premios y en Victoria relámpago",
+  "Language Pages Now Open Already Translated": "Las páginas en otros idiomas ahora abren ya traducidas",
+  "About RdyDeck Now Says Who Runs It": "Acerca de RdyDeck ahora dice quién lo gestiona"
   });
   add(I18N_PT, {
   "Shuffled": "Embaralhadas",
@@ -8771,7 +8775,9 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
   "Move cards": "Mover cartas",
   "Tap where it goes, or swipe to carry it and tap Place.": "Toque onde ela vai, ou deslize para levá-la e toque em Soltar.",
   "Tap a card, then tap where it goes.": "Toque em uma carta e depois toque onde ela vai.",
-  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Mova e ordene as cartas ao checar os Prêmios e na Vitória relâmpago"
+  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Mova e ordene as cartas ao checar os Prêmios e na Vitória relâmpago",
+  "Language Pages Now Open Already Translated": "As páginas em outros idiomas agora abrem já traduzidas",
+  "About RdyDeck Now Says Who Runs It": "Sobre o RdyDeck agora diz quem o administra"
   });
 })();
 I18N_PAT.unshift(
@@ -9021,8 +9027,29 @@ const rdI18n = (function () {
   }
   function refit() { try { if (typeof rd38Fit === 'function') rd38Fit(); } catch (_) {} }
 
+  // 3.7.11: a language home page (/es/ and so on) arrives already translated (prerender-lang.mjs), so a
+  // crawler reads it in its language. Its #i18n-pre list holds the English behind each translated text;
+  // this files it like a translation made here, so switching language and orig() still find the English.
+  let preDone = false, prePending = false;
+  function seedPre() {
+    if (preDone) return;
+    preDone = true;
+    let d = null;
+    try { const s = document.getElementById('i18n-pre'); d = s && JSON.parse(s.textContent); } catch (_) {}
+    if (!d || !d.en || !document.body || typeof document.createTreeWalker !== 'function') return;
+    const tw = document.createTreeWalker(document.body, 4);   // NodeFilter.SHOW_TEXT
+    while (tw.nextNode()) {
+      const node = tw.currentNode, v = node.nodeValue, k = norm(v);
+      if (!k || textMap.has(node) || !has(d.en, k)) continue;
+      const m = String(v).match(/^(\s*)[\s\S]*?(\s*)$/);
+      textMap.set(node, { o: m[1] + d.en[k] + m[2], t: v });
+      prePending = true;
+    }
+  }
+
   /** Switch language; save marks it as the player's own choice. */
   function set(lang, save) {
+    seedPre();
     if (!I18N_HTML_LANG[lang]) lang = 'en';
     if (save) { try { localStorage.setItem(I18N_KEY, lang); } catch (_) {} }
     want = lang;
@@ -9035,7 +9062,7 @@ const rdI18n = (function () {
     cur = lang;
     document.documentElement.lang = I18N_HTML_LANG[lang];
     if (lang !== 'en') loadCards();
-    if (was !== lang || lang !== 'en') walk(document.body);
+    if (was !== lang || lang !== 'en' || prePending) { prePending = false; walk(document.body); }
     watch(lang !== 'en');
     if (was !== lang) refit();
     paintPick();

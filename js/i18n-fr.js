@@ -320,6 +320,7 @@ I18N_MORE.fr = {
     "Is RdyDeck free? Do I need an account?": "RdyDeck est-il gratuit ? Faut-il un compte ?",
     "RdyDeck is free and has no account. Your decks stay in your browser on your own device, it works offline once it has loaded, and you can install it to your home screen.": "RdyDeck est gratuit et sans compte. Vos decks restent dans le navigateur de votre appareil, l'appli fonctionne hors ligne une fois chargée, et vous pouvez l'installer sur votre écran d'accueil.",
     "Unofficial fan-made app. Not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card names, text and images are © The Pokémon Company, Nintendo, Creatures and GAME FREAK.": "Appli non officielle créée par des fans. Non affiliée à Nintendo, Creatures, GAME FREAK ou The Pokémon Company. Les noms, textes et images des cartes sont © The Pokémon Company, Nintendo, Creatures et GAME FREAK.",
+    "RdyDeck is owned and run by Optume Ventures LLC. M3ttle on YouTube makes videos that promote RdyDeck and does not own it.": "RdyDeck appartient à Optume Ventures LLC, qui le gère. M3ttle sur YouTube fait des vidéos qui font la promotion de RdyDeck, mais n'en est pas le propriétaire.",
     "Deck checker": "Notation de deck",
     "Opening odds": "Probabilités d'ouverture",
     "Prize trainer": "Entraînement Récompenses",
@@ -3811,7 +3812,9 @@ I18N_MORE.fr.pat.unshift(
   "Move cards": "Déplacer les cartes",
   "Tap where it goes, or swipe to carry it and tap Place.": "Touchez l'endroit où elle va, ou balayez pour la déplacer puis touchez Poser.",
   "Tap a card, then tap where it goes.": "Touchez une carte, puis l'endroit où elle va.",
-  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Déplacez et triez les cartes en contrôlant les Récompenses et dans Victoire éclair"
+  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Déplacez et triez les cartes en contrôlant les Récompenses et dans Victoire éclair",
+  "Language Pages Now Open Already Translated": "Les pages dans les autres langues s'ouvrent maintenant déjà traduites",
+  "About RdyDeck Now Says Who Runs It": "À propos de RdyDeck indique maintenant qui le gère"
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

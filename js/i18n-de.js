@@ -316,6 +316,7 @@ I18N_MORE.de = {
     'Is RdyDeck free? Do I need an account?': 'Ist RdyDeck kostenlos? Brauche ich ein Konto?',
     'RdyDeck is free and has no account. Your decks stay in your browser on your own device, it works offline once it has loaded, and you can install it to your home screen.': 'RdyDeck ist kostenlos und braucht kein Konto. Deine Decks bleiben im Browser auf deinem eigenen Gerät, die App funktioniert nach dem Laden offline und du kannst sie auf deinem Startbildschirm installieren.',
     'Unofficial fan-made app. Not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card names, text and images are © The Pokémon Company, Nintendo, Creatures and GAME FREAK.': 'Inoffizielle Fan-App. Nicht verbunden mit Nintendo, Creatures, GAME FREAK oder The Pokémon Company. Kartennamen, Texte und Bilder sind © The Pokémon Company, Nintendo, Creatures und GAME FREAK.',
+    'RdyDeck is owned and run by Optume Ventures LLC. M3ttle on YouTube makes videos that promote RdyDeck and does not own it.': 'RdyDeck gehört der Optume Ventures LLC, die es auch betreibt. M3ttle auf YouTube macht Videos, die RdyDeck bewerben, ist aber nicht der Eigentümer.',
     'Deck checker': 'Deck-Bewerter',
     'Opening odds': 'Startchancen',
     'Prize trainer': 'Preiskarten-Trainer',
@@ -3853,7 +3854,9 @@ I18N_MORE.de.pat.unshift(
   "Move cards": "Karten verschieben",
   "Tap where it goes, or swipe to carry it and tap Place.": "Tippe auf die Stelle, wo sie hin soll, oder wische, um sie mitzunehmen, und tippe dann auf Ablegen.",
   "Tap a card, then tap where it goes.": "Tippe auf eine Karte und dann auf die Stelle, wo sie hin soll.",
-  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Karten beim Preiskarten-Check und im Blitzsieg verschieben und sortieren"
+  "Move and Sort Cards When Checking Prizes and in Quickest Win": "Karten beim Preiskarten-Check und im Blitzsieg verschieben und sortieren",
+  "Language Pages Now Open Already Translated": "Sprachseiten öffnen sich jetzt bereits übersetzt",
+  "About RdyDeck Now Says Who Runs It": "Über RdyDeck nennt jetzt, wer es betreibt"
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
