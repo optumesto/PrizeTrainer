@@ -49,6 +49,8 @@ const pct = (w, n) => n ? (100 * w / n).toFixed(1) + '%' : '';
 const num = n => Number(n).toLocaleString('en-US');
 const median = a => { const s = a.slice().sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
 const r1 = x => (Math.round(x * 10) / 10).toFixed(1);
+// 3.7.12 (audit: Mega Rayquaza "4%" next to "8.1%"): a share always shows one decimal.
+const sh1 = x => (Math.round(Number(x) * 10) / 10).toFixed(1) + '%';
 
 // 3.5.12: one capitalization rule. Headings (h1 to h3) and the site's link labels are in Title Case:
 // minor words stay lowercase unless first or last, card suffixes (ex, V) stay as printed, and a
@@ -493,7 +495,8 @@ function copyHtmlDeck(g, c) {
   const min = mc.copyMin || 20;
   const rows = c.cards.filter(x => Array.isArray(x[8]) && x[8].filter(r => r[2] >= min).length >= 2 && x[6] < 0.97).slice(0, 10);
   if (!rows.length) return '';
-  const cell = (x, k) => { const r = x[8].find(y => y[0] === k); return !r ? '' : r[2] < min ? 'N/A' : pct(r[1], r[2]); };
+  // 3.7.12 (audit: blank cells next to N/A): a count no list ran has no matches either, so it reads N/A too.
+  const cell = (x, k) => { const r = x[8].find(y => y[0] === k); return !r || r[2] < min ? 'N/A' : pct(r[1], r[2]); };
   const ks = [0, 1, 2, 3, 4].filter(k => rows.some(x => x[8].some(r => r[0] === k)));
   return `
 <h2>Copy Count</h2>
@@ -571,12 +574,15 @@ function matchupTable(g, s) {
     const link = guideById[id] ? `<a href="deck-${guideById[id].slug}.html">${esc(label)}</a>` : esc(label);
     return `    <tr${n < 20 ? ' class="thin"' : ''}><td>${link}</td><td class="n">${n ? pct(v[0], n) : 'No games'}</td><td class="n">${num(n)}</td></tr>`;
   });
+  // 3.7.12 (audit: "Other decks 70.3%" read as unexplained): Other decks is Limitless's own bucket for lists it does not
+  // sort into a named deck, all counted together, so the table says so under it.
+  const other = (mu.cols || []).includes('other') && g.id !== 'other';
   return `<div class="tw"><table>
   <thead><tr><th>Against</th><th class="n">Win rate</th><th class="n">Games</th></tr></thead>
   <tbody>
 ${rows.join('\n')}
   </tbody>
-</table></div>`;
+</table></div>${other ? `\n<p class="note">Other decks is every list Limitless does not sort into a named deck, counted together.</p>` : ''}`;
 }
 
 function deckPage(g) {
@@ -585,7 +591,7 @@ function deckPage(g) {
     ? `the top lists of events since ${esc(curName)} came out (${day(curSince)})`
     : `the top lists of events from ${day(mc.since)} to ${day(mc.until)}`;
   const facts = [];
-  if (s.share != null) facts.push(`<li><strong>Field share:</strong> ${esc(s.share)}% of players ${FIELD}.</li>`);
+  if (s.share != null) facts.push(`<li><strong>Field share:</strong> ${sh1(s.share)} of players ${FIELD}.</li>`);
   if (s.games) facts.push(`<li><strong>${MU_IP ? 'Tournament' : 'Online'} record:</strong> ${pct(s.rec[0], s.games)} wins over ${num(s.games)} games ${s.curGames >= s.games
     ? `since ${esc(curName)} came out`
     : `since ${day(mu.since)}${s.curGames ? `, and ${pct(s.cur[0], s.curGames)} over ${num(s.curGames)} games since ${esc(curName)}` : ''}`}.</li>`);
@@ -760,8 +766,15 @@ function metaDesc(byShare) {
 function indexPage() {
   const rows = [...guides.decks].sort((a, b) => (stats(b).share ?? -1) - (stats(a).share ?? -1)).map(g => {
     const s = stats(g);
-    return `    <tr><td><a href="deck-${g.slug}.html">${esc(g.title)}</a></td><td class="n">${s.share != null ? esc(s.share) + '%' : ''}</td><td class="n">${s.games ? pct(s.rec[0], s.games) : ''}</td><td class="n">${s.grade ? r1(s.grade.g) : ''}</td></tr>`;
+    return `    <tr><td><a href="deck-${g.slug}.html">${esc(g.title)}</a></td><td class="n">${s.share != null ? sh1(s.share) : 'N/A'}</td><td class="n">${s.games ? pct(s.rec[0], s.games) : 'N/A'}</td><td class="n">${s.grade ? r1(s.grade.g) : 'N/A'}</td></tr>`;
   });
+  // 3.7.12 (audit: blank cells): an empty cell reads N/A, and the note says why.
+  const metaN = (data.meta && data.meta.decks || []).length, sts = guides.decks.map(stats);
+  const naNote = [
+    sts.some(x => x.share == null) && ` N/A in Field share means the deck is not among the ${metaN} most played decks there.`,
+    sts.some(x => !x.games) && ' N/A in Win rate means no games in that time.',
+    sts.some(x => !x.grade) && " N/A in Grade means RdyDeck's grade check has no top list of the deck in its test set yet.",
+  ].filter(Boolean).join('');
   // Nov 25 2026 (SEO): a plain summary of the meta at the top, written from the same numbers as the table.
   const st = guides.decks.map(g => [g, stats(g)]);
   const byShare = st.filter(([, x]) => x.share != null).sort((a, b) => b[1].share - a[1].share).slice(0, 3);
@@ -769,7 +782,7 @@ function indexPage() {
   const best = st.filter(([, x]) => x.games >= MIN_GAMES).sort((a, b) => b[1].rec[0] / b[1].games - a[1].rec[0] / a[1].games)[0];
   const link = g => `<a href="deck-${g.slug}.html">${esc(g.title)}</a>`;
   const listOf = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join('');
-  const summary = byShare.length ? `<p>The most played decks right now are ${listOf(byShare.map(([g, x]) => `${link(g)} (${esc(x.share)}%)`))}, by share of players ${FIELD}.${best
+  const summary = byShare.length ? `<p>The most played decks right now are ${listOf(byShare.map(([g, x]) => `${link(g)} (${sh1(x.share)})`))}, by share of players ${FIELD}.${best
     ? ` Of the decks with at least ${MIN_GAMES} games since ${day(mu.since)}, ${link(best[0])} has the best win rate, ${pct(best[1].rec[0], best[1].games)} over ${num(best[1].games)} games.` : ''}</p>` : '';
   const body = `
 <p class="lead">The Pok&eacute;mon TCG meta decks winning tournaments right now: what each one runs, how it plays, what it beats, and how RdyDeck grades it. Updated every week from real tournament results.</p>
@@ -783,14 +796,14 @@ ${summary}
 ${rows.join('\n')}
   </tbody>
 </table></div>
-<p class="note">Field share is the share of players ${FIELD}. Win rate is wins over all games since ${day(mu.since)}, as of ${day(mu.asOf)}. Grade is RdyDeck's grade for the deck's top lists, out of 10.</p>
+<p class="note">Field share is the share of players ${FIELD}. Win rate is wins over all games since ${day(mu.since)}, as of ${day(mu.asOf)}. Grade is RdyDeck's grade for the deck's top lists, out of 10.${naNote}</p>
 ${LISTS.length ? `
 <h2>More Deck Lists</h2>
 <p>These decks have a list page with their core cards, flex slots and matchups, but no written guide yet.</p>
 <div class="tw"><table>
   <thead><tr><th>Deck</th><th class="n">Share of lists</th><th class="n">Win rate</th></tr></thead>
   <tbody>
-${LISTS.map(x => { const s = stats(x), m = muById[x.id]; return `    <tr><td><a href="deck-${x.slug}.html">${esc(x.title)}</a></td><td class="n">${esc(m.share)}%</td><td class="n">${s.games ? pct(s.rec[0], s.games) : ''}</td></tr>`; }).join('\n')}
+${LISTS.map(x => { const s = stats(x), m = muById[x.id]; return `    <tr><td><a href="deck-${x.slug}.html">${esc(x.title)}</a></td><td class="n">${sh1(m.share)}</td><td class="n">${s.games ? pct(s.rec[0], s.games) : 'N/A'}</td></tr>`; }).join('\n')}
   </tbody>
 </table></div>
 <p class="note">Share of lists is the share of lists in Limitless ${MU_WHERE} since ${day(mu.since)}.</p>
@@ -1198,9 +1211,10 @@ function evoHtml(c, up) {
   const into = cp.cards.filter(x => x.evolvesFrom === c.name);
   if (!c.evolvesFrom && !into.length) return '';
   const from = c.evolvesFrom ? cardByName[c.evolvesFrom] : null;
-  const back = from && from.evolvesFrom ? cardLink(from.evolvesFrom, up) + ' to ' : '';
+  const back = from && from.evolvesFrom ? cardLink(from.evolvesFrom, up) : '';
   const parts = [];
-  if (c.evolvesFrom) parts.push(`It evolves from ${back}${cardLink(c.evolvesFrom, up)}.`);
+  // 3.7.12 (audit: "It evolves from Dreepy to Drakloak"): a Stage 2 names the Stage 1 it evolves from, then that card's Basic.
+  if (c.evolvesFrom) parts.push(`It evolves from ${cardLink(c.evolvesFrom, up)}${back ? `, which evolves from ${back}` : ''}.`);
   if (into.length) parts.push(`${into.map(x => cardLink(x.name, up)).join(' and ')} ${into.length > 1 ? 'evolve' : 'evolves'} from it.`);
   return `\n<h2>Evolution Line</h2>\n<p>${parts.join(' ')}</p>\n`;
 }
@@ -1216,7 +1230,17 @@ function partnersHtml(c, decks, up) {
 ${near.map(k => `  <li>${cardLink(k[0], up)} (${k[4]})</li>`).join('\n')}
 </ul>`;
 }
-const spread = (r, name) => { const h = (r.d.cards.find(k => k[0] === name) || [])[7] || []; return h.length > 1 && h[0][1] < 0.9 ? ` Counts: ${h.filter(([, s]) => s >= 0.05).map(([n, s]) => `${n} in ${pc(s)}`).join(', ')}.` : ''; };
+// 3.7.12 (audit: Crispin's counts read 85%, 10% and 6%): the split is rounded by largest remainder, so a full split adds up to 100%.
+function lrPct(v) {
+  const t = v.reduce((a, x) => a + x, 0);
+  if (!t) return v.map(() => 0);
+  const raw = v.map(x => x / t * 100), out = raw.map(Math.floor);
+  const left = 100 - out.reduce((a, x) => a + x, 0);
+  raw.map((x, i) => [x - out[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, left).forEach(([, i]) => out[i]++);
+  return out;
+}
+const spread = (r, name) => { const h = (r.d.cards.find(k => k[0] === name) || [])[7] || []; const p = lrPct(h.map(([, s]) => s));
+  return h.length > 1 && h[0][1] < 0.9 ? ` Counts: ${h.map((x, i) => [x, p[i]]).filter(([[, s]]) => s >= 0.05).map(([[n], q]) => `${n} in ${q}%`).join(', ')}.` : ''; };
 
 /** A card guide with little of its own: played by 2 decks or fewer, and a short page (under THIN_WORDS words of
  *  its own, counted without the site header and footer). Mostly Basic Pokémon that only evolve and one-deck techs. */
