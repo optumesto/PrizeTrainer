@@ -250,7 +250,7 @@ ok(!!set && /What's Next/.test(set.textContent), "Settings has What's next");
 set.click();
 const list = d.getElementById('wx80-list');
 const items = list ? [...list.querySelectorAll('li b')].map(x => x.textContent) : [];
-ok(items.length === w.eval('WHATS_NEXT.length') && items.includes('Google Play app') && items.includes('Puzzle mode'), "What's next lists: " + items.join(', '));
+ok(items.length === w.eval('WHATS_NEXT.length') && !items.includes('Google Play app') && items.includes('Puzzle mode'), "What's next lists: " + items.join(', '));
 ok(!/discord/i.test(d.querySelector('.modal-overlay.active') ? d.querySelector('.modal-overlay.active').innerHTML : d.body.innerHTML), 'no Discord link shows');
 const fb = d.getElementById('wx80-fb');
 ok(!!fb, "What's next has Send feedback");

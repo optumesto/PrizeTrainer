@@ -11,8 +11,8 @@
 
 // ── 2. What's next: the lead edits this list ──
 // Each item: t is the name, d one short line. Shown in this order.
+// 3.7.12: the Google Play app is out (home links it), so it left this list.
 const WHATS_NEXT = [
-  { t: 'Google Play app', d: 'RdyDeck as an Android app.' },
   { t: 'Spanish and Portuguese deck guides', d: 'The deck guides in two more languages.' },
   { t: 'Regionals results', d: 'Results from Regionals and other big in-person events, once a data source allows it.' },
   { t: 'Puzzle mode', d: 'More win this turn puzzles to play whenever you like.' },

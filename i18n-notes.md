@@ -45,7 +45,7 @@ House terms, one per concept: nota (grade), chances (odds, and the Chances tab),
 
 Still open:
 - deck: official card text says baralho; the app says deck, as Brazilian players do. Switch only if the owner wants the card text word.
-- ACE SPEC as ÁS TÁTICO: from Brazilian cards as remembered, not checked against a scan.
+- ACE SPEC stays ACE SPEC, as printed on the English cards the app shows (3.7.12; was ÁS TÁTICO).
 - Prerelease as Pré-lançamento, and Build and Battle Box kept in English (the Brazilian product name was not checked).
 - "Not legal yet" (a deck that breaks a deck building rule) as Ainda não é legal: correct, but legal also means "cool" in Brazil.
 - puzzle kept as puzzle (Seu puzzle, Modo puzzle).
@@ -56,7 +56,7 @@ Still open:
 Checked against the official Spanish rulebook material on pokemon.com (es-es), the Spanish JCC Pokémon Live interface and WikiDex. One word per concept:
 
 - deck: baraja (as on Spanish cards, in the rulebook and in JCC Pokémon Live; "mazo" is gone). Feminine, so Sólida, Lista para torneo, calificada.
-- Prize cards: cartas de Premio in full, premios for short. Active Spot: Puesto Activo. Bench: Banca. Supporter: Partidario. Item: Objeto. Pokémon Tool: Herramienta Pokémon. Stadium: Estadio. ACE SPEC: AS TÁCTICO. Basic / Special Energy: Energía Básica / Especial. Knocked Out: Fuera de Combate (no "K.O."). Ability: Habilidad. Retreat: Retirar, cost: coste. HP: PS. Stage 1/2: Fase 1/2. Evolves from: Evoluciona de. Discard pile: pila de descartes.
+- Prize cards: cartas de Premio in full, premios for short. Active Spot: Puesto Activo. Bench: Banca. Supporter: Partidario. Item: Objeto. Pokémon Tool: Herramienta Pokémon. Stadium: Estadio. ACE SPEC: ACE SPEC, as on the English cards (3.7.12; was AS TÁCTICO). Basic / Special Energy: Energía Básica / Especial. Knocked Out: Fuera de Combate (no "K.O."). Ability: Habilidad. Retreat: Retirar, cost: coste. HP: PS. Stage 1/2: Fase 1/2. Evolves from: Evoluciona de. Discard pile: pila de descartes.
 - Energy words: Planta, Fuego, Agua, Rayo, Psíquica, Lucha, Oscura, Metálica, Dragón, Incolora, Hada (the Basic Energy card names, "Energía Oscura Básica").
 - Prerelease: Presentación. Build and Battle Box: Caja de Combina y Combate.
 - grade: calificación (the deck tab says Nota, see below). Score: puntuación. Win rate: porcentaje de victorias (% de victorias in table headers). Matchup: enfrentamiento. Favored / Unfavored: Favorable / Desfavorable. Setup: preparar. Deal: reparto. Dates: "Datos del 15 nov 2026", "hasta el 15 nov 2026".

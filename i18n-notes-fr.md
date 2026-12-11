@@ -2,7 +2,7 @@
 
 Settled in the 3.0.2 audit (checked against French card text and the official French terms; no need to recheck):
 - Game terms: Talent, Poste Actif, Pokémon Actif, Banc, Défausse, cartes Récompense, Supporter, Objet, Outil Pokémon, Stade, Énergie de base / Énergie spéciale, Niveau 1 / Niveau 2, "Pokémon de base" (lowercase "base", as on cards), Pokémon-ex, K.O., PV, marqueurs de dégâts, Faiblesse, Résistance, Étendu, Mort subite.
-- ACE SPEC is "HIGH-TECH" on French cards ("carte HIGH-TECH" in sentences).
+- ACE SPEC stays "ACE SPEC", as printed on the English cards the app shows ("carte ACE SPEC" in sentences). 3.7.12; it was "HIGH-TECH", the French card term.
 - Regulation mark is "marque de régulation".
 - Build and Battle Box is the "kit d'Avant-Première".
 - Card copies are "exemplaires" everywhere (the odds table header is "Qté").

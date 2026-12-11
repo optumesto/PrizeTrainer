@@ -64,7 +64,7 @@ const I18N_ES = {
   "Name an Item": "Nombra un Objeto",
   "Name a Pokémon Tool": "Nombra una Herramienta Pokémon",
   "Name a Stadium": "Nombra un Estadio",
-  "Name an ACE SPEC card": "Nombra una carta AS TÁCTICO",
+  "Name an ACE SPEC card": "Nombra una carta ACE SPEC",
   "Name a Trainer card": "Nombra una carta de Entrenador",
   "Name a Basic Pokémon": "Nombra un Pokémon Básico",
   "Name a Basic Pokémon that is not a Pokémon ex": "Nombra un Pokémon Básico que no sea Pokémon ex",
@@ -667,7 +667,7 @@ const I18N_ES = {
   "Cards that work together": "Cartas que funcionan juntas",
   "One card does little here.": "Una carta aporta poco aquí.",
   "Every one works with the list.": "Todas funcionan con la lista.",
-  "The full note on this ACE SPEC is under Trainers.": "La nota completa sobre este AS TÁCTICO está en Entrenadores.",
+  "The full note on this ACE SPEC is under Trainers.": "La nota completa sobre este ACE SPEC está en Entrenadores.",
   "For every card here:": "Para todas las cartas de aquí:",
   "Cards beat its results.": "Las cartas superan a sus resultados.",
   "The cards and the record rank this deck about the same.": "Las cartas y el historial ubican a esta baraja más o menos igual.",
@@ -712,8 +712,8 @@ const I18N_ES = {
   "Many ways to attack": "Muchas formas de atacar",
   "Might be slow off the line": "Podría arrancar lento",
   "Mostly two-prize Pokemon": "Casi todos son Pokémon de dos Premios",
-  "No ACE SPEC": "Sin AS TÁCTICO",
-  "No ACE SPEC. Every deck may run 1, and nearly every top list does.": "Sin AS TÁCTICO. Cada baraja puede llevar 1, y casi todas las listas top lo llevan.",
+  "No ACE SPEC": "Sin ACE SPEC",
+  "No ACE SPEC. Every deck may run 1, and nearly every top list does.": "Sin ACE SPEC. Cada baraja puede llevar 1, y casi todas las listas top lo llevan.",
   "No Basic Pokémon, so the game cannot start.": "Sin Pokémon Básico, así que la partida no puede empezar.",
   "No Pokémon yet.": "Todavía no hay Pokémon.",
   "No real draw engine": "Sin un motor de robo real",
@@ -1200,7 +1200,7 @@ const I18N_ES = {
   "Combos the grader found between your own cards. This is what the deck is trying to do.": "Combos que el calificador encontró entre tus propias cartas. Esto es lo que la baraja intenta hacer.",
   "It works with this list.": "Funciona con esta lista.",
   "This explains Synergy and does not change the grade.": "Esto explica Sinergia y no cambia la calificación.",
-  "How each Trainer and Special Energy fits this list, ACE SPEC first.": "Cómo encaja cada Entrenador y Energía Especial en esta lista, primero el AS TÁCTICO.",
+  "How each Trainer and Special Energy fits this list, ACE SPEC first.": "Cómo encaja cada Entrenador y Energía Especial en esta lista, primero el ACE SPEC.",
   "Every Trainer and Special Energy here works with the list.": "Cada Entrenador y Energía especial aquí funciona con la lista.",
   "It does nothing in this list.": "En esta lista no hace nada.",
   "One card does little here, with a swap idea for each.": "Una carta aporta poco aquí, con una idea de cambio para cada una.",
@@ -1237,7 +1237,7 @@ const I18N_ES = {
   "How hard the best attacker hits the format's biggest threats.": "Qué tan fuerte pega el mejor atacante contra las mayores amenazas del formato.",
   "Fine if you can take the return hit.": "Está bien si puedes aguantar el golpe de vuelta.",
   "Read the card for what that needs.": "Lee la carta para ver qué necesita.",
-  "ACE SPEC": "AS TÁCTICO",
+  "ACE SPEC": "ACE SPEC",
   "Built from": "Basada en",
   "Matchups": "Enfrentamientos",
   "Trends": "Tendencias",
@@ -1320,7 +1320,7 @@ const I18N_PT = {
   "Name an Item": "Diga um Item",
   "Name a Pokémon Tool": "Diga uma Ferramenta Pokémon",
   "Name a Stadium": "Diga um Estádio",
-  "Name an ACE SPEC card": "Diga uma carta ÁS TÁTICO",
+  "Name an ACE SPEC card": "Diga uma carta ACE SPEC",
   "Name a Trainer card": "Diga uma carta de Treinador",
   "Name a Basic Pokémon": "Diga um Pokémon Básico",
   "Name a Basic Pokémon that is not a Pokémon ex": "Diga um Pokémon Básico que não seja Pokémon ex",
@@ -1923,7 +1923,7 @@ const I18N_PT = {
   "Cards that work together": "Cartas que funcionam juntas",
   "One card does little here.": "Uma carta contribui pouco aqui.",
   "Every one works with the list.": "Todas funcionam com a lista.",
-  "The full note on this ACE SPEC is under Trainers.": "A nota completa sobre esta ÁS TÁTICO está em Treinadores.",
+  "The full note on this ACE SPEC is under Trainers.": "A nota completa sobre esta ACE SPEC está em Treinadores.",
   "For every card here:": "Para todas as cartas daqui:",
   "Cards beat its results.": "As cartas superam os resultados.",
   "The cards and the record rank this deck about the same.": "As cartas e o retrospecto colocam este deck mais ou menos no mesmo lugar.",
@@ -1968,8 +1968,8 @@ const I18N_PT = {
   "Many ways to attack": "Muitas formas de atacar",
   "Might be slow off the line": "Pode começar devagar",
   "Mostly two-prize Pokemon": "Quase só Pokémon de dois Prêmios",
-  "No ACE SPEC": "Sem ÁS TÁTICO",
-  "No ACE SPEC. Every deck may run 1, and nearly every top list does.": "Sem ÁS TÁTICO. Todo deck pode ter 1, e quase todas as listas do topo têm.",
+  "No ACE SPEC": "Sem ACE SPEC",
+  "No ACE SPEC. Every deck may run 1, and nearly every top list does.": "Sem ACE SPEC. Todo deck pode ter 1, e quase todas as listas do topo têm.",
   "No Basic Pokémon, so the game cannot start.": "Sem Pokémon Básico, então a partida não pode começar.",
   "No Pokémon yet.": "Ainda não há Pokémon.",
   "No real draw engine": "Sem motor de compra de verdade",
@@ -2456,7 +2456,7 @@ const I18N_PT = {
   "Combos the grader found between your own cards. This is what the deck is trying to do.": "Combos que o avaliador encontrou entre suas próprias cartas. Isto é o que o deck tenta fazer.",
   "It works with this list.": "Funciona com esta lista.",
   "This explains Synergy and does not change the grade.": "Isto explica a Sinergia e não muda a nota.",
-  "How each Trainer and Special Energy fits this list, ACE SPEC first.": "Como cada Treinador e Energia Especial se encaixa nesta lista, primeiro o ÁS TÁTICO.",
+  "How each Trainer and Special Energy fits this list, ACE SPEC first.": "Como cada Treinador e Energia Especial se encaixa nesta lista, primeiro o ACE SPEC.",
   "Every Trainer and Special Energy here works with the list.": "Cada Treinador e Energia especial aqui funciona com a lista.",
   "It does nothing in this list.": "Nesta lista ela não faz nada.",
   "One card does little here, with a swap idea for each.": "Uma carta faz pouco aqui, com uma ideia de troca para cada.",
@@ -2493,7 +2493,7 @@ const I18N_PT = {
   "How hard the best attacker hits the format's biggest threats.": "Quanto dano o melhor atacante causa nas maiores ameaças do formato.",
   "Fine if you can take the return hit.": "Tudo bem se você aguentar o contra-ataque.",
   "Read the card for what that needs.": "Leia a carta para ver o que isso exige.",
-  "ACE SPEC": "ÁS TÁTICO",
+  "ACE SPEC": "ACE SPEC",
   "Built from": "Montado a partir de",
   "Matchups": "Confrontos",
   "Trends": "Tendências",
@@ -2596,6 +2596,7 @@ const I18N_PAT = [
   [/^Graded (.+)$/, 'Calificada $1', 'Avaliado $1'],
   [/^(\d+) days? ago$/, (m, n) => n === '1' ? 'hace 1 día' : 'hace ' + n + ' días', (m, n) => n === '1' ? 'há 1 dia' : 'há ' + n + ' dias'],
   [/^(\d+) cards? may rotate in ([A-Z][a-z]+ \d{4})$/, (m, n, w) => n + (n === '1' ? ' carta podría rotar en ' : ' cartas podrían rotar en ') + w, (m, n, w) => n + (n === '1' ? ' carta pode rotacionar em ' : ' cartas podem rotacionar em ') + w],
+  [/^(\d+) cards? expected to rotate in ([A-Z][a-z]+ \d{4})$/, (m, n, w) => n + (n === '1' ? ' carta debería rotar en ' : ' cartas deberían rotar en ') + w, (m, n, w) => n + (n === '1' ? ' carta deve rotacionar em ' : ' cartas devem rotacionar em ') + w],   // 3.7.12: the home deck line before rotation is announced
   [/^(\d+) cards? (?:rotate|rotates) in ([A-Z][a-z]+ \d{4})$/, (m, n, w) => n + (n === '1' ? ' carta rota en ' : ' cartas rotan en ') + w, (m, n, w) => n + (n === '1' ? ' carta rotaciona em ' : ' cartas rotacionam em ') + w],
   [/^(\d+) cards? may rotate in ([A-Z][a-z]+ \d{4}) \(not announced yet\)\.$/, (m, n, w) => n + (n === '1' ? ' carta podría rotar en ' : ' cartas podrían rotar en ') + w + ' (todavía sin anunciar).', (m, n, w) => n + (n === '1' ? ' carta pode rotacionar em ' : ' cartas podem rotacionar em ') + w + ' (rotação ainda não anunciada).'],
   [/^(\d+) cards? not confirmed Standard legal$/, (m, n) => n + (n === '1' ? ' carta sin confirmar como legal en Estándar' : ' cartas sin confirmar como legales en Estándar'), (m, n) => n + (n === '1' ? ' carta sem confirmação de legalidade no Padrão' : ' cartas sem confirmação de legalidade no Padrão')],
@@ -2696,7 +2697,7 @@ const I18N_PAT = [
   [/^Disrupts your opponent: (\d+) of the (\d+) cards that do\.$/, 'Entorpece a tu rival: $1 de las $2 cartas que lo hacen.', 'Atrapalha o oponente: $1 das $2 cartas que fazem isso.'],
   [/^Helps pay Energy costs for (?!.*, \d+ of the \d+ cards that do\.$)(.+)\.$/, 'Ayuda a pagar los costes de Energía de $1.', 'Ajuda a pagar os custos de Energia de $1.'],
   [/^Key targets: (.+)\.$/, (m, a) => 'Objetivos clave: ' + a.replace(/ and ([^,]+)$/, ' y $1') + '.', (m, l) => 'Alvos principais: ' + l.replace(/ and ([^,]+)$/, ' e $1') + '.'],
-  [/^ACE SPEC: (.+)$/, 'AS TÁCTICO: $1', 'ÁS TÁTICO: $1'],
+  [/^ACE SPEC: (.+)$/, 'ACE SPEC: $1', 'ACE SPEC: $1'],
   [/^Ready by turn 2: (.+)$/, 'Listo para el turno 2: $1', 'Pronto até o turno 2: $1'],
   [/^(.+) ready by turn 2: (\d+)% to (\d+)%$/, '$1 listo para el turno 2: $2% a $3%', '$1 pronto até o turno 2: $2% a $3%'],
   [/^Line locked in prizes: (<?[\d.]+%)$/, 'Línea atascada en Premios: $1', 'Linha presa nos Prêmios: $1'],
@@ -2800,7 +2801,7 @@ const I18N_PAT = [
   [/^Gets your (.+?)( and an Energy)? together\.$/, (m, a, e) => 'Consigue ' + a.replace(/ and /g, ' y ') + (e ? ' y una Energía' : '') + ' a la vez.', (m, a, e) => 'Pega ' + a.replace(/ and /g, ' e ') + (e ? ' e uma Energia' : '') + ' de uma vez.'],
   [/^Only 1 (.+)$/, 'Solo 1 $1', 'Só 1 $1'],
   [/^(.+) comes back$/, '$1 vuelve', '$1 volta'],
-  [/^Your ACE SPEC, (.+), has nothing to work with$/, 'Tu AS TÁCTICO, $1, no tiene con qué funcionar', 'Seu ÁS TÁTICO, $1, não tem com o que funcionar'],
+  [/^Your ACE SPEC, (.+), has nothing to work with$/, 'Tu ACE SPEC, $1, no tiene con qué funcionar', 'Seu ACE SPEC, $1, não tem com o que funcionar'],
   [/^The list runs (\d+) Energy\. Most decks run 8 to 16, so a lot of your draws are Energy you cannot use that turn\. Trade some for draw or search cards\.$/, 'La lista lleva $1 Energías. La mayoría de las barajas lleva de 8 a 16, así que muchos de tus robos son Energía que no puedes usar ese turno. Cambia algunas por cartas de robo o de búsqueda.', 'A lista usa $1 Energias. A maioria dos decks usa de 8 a 16, então muitas das suas compras são Energia que você não consegue usar naquele turno. Troque algumas por cartas de compra ou de busca.'],
   [/^None of your Supporters draws cards or searches your deck, so once your opening hand is spent your only draw is (.+)\. Most decks run 4 or more Supporters that draw, like Lillie's Determination\.$/, (m, a) => 'Ninguno de tus Partidarios roba cartas ni busca en tu baraja, así que cuando se acaba tu mano inicial tu único robo es ' + a.replace(/ and /g, ' y ') + ". La mayoría de las barajas lleva 4 o más Partidarios que roban, como Lillie's Determination.", (m, a) => 'Nenhum dos seus Apoiadores compra cartas ou busca no deck, então quando sua mão inicial acaba sua única compra é ' + a.replace(/ and /g, ' e ') + ". A maioria dos decks usa 4 ou mais Apoiadores que compram, como Lillie's Determination."],
   [/^([^;()]+?) (is|are) risky at 3 prizes( each)?, yet you hit hard enough to justify the trade\.$/, (m, n, v, e) => n + (v === 'are' ? ' son arriesgados porque dan 3 Premios' : ' es arriesgado porque da 3 Premios') + (e ? ' cada uno' : '') + ', pero golpeas lo bastante fuerte para justificar el intercambio.', (m, n, v, e) => n + (v === 'are' ? ' são arriscados por valerem 3 Prêmios' : ' é arriscado por valer 3 Prêmios') + (e ? ' cada' : '') + ', mas você bate forte o bastante para justificar a troca.'],
@@ -3919,7 +3920,7 @@ function i18nAbRom(l) {
     lockOpp: (a, m) => V(m, 'anula', 'anular') + (es ? ' las Habilidades de tu rival' : ' as Habilidades do oponente'),
     lockAll: (a, m) => V(m, 'anula', 'anular') + (es ? ' las Habilidades de ambos jugadores' : ' as Habilidades dos dois jogadores'),
     itemLock: (a, m) => es ? V(m, 'impide', 'impedir') + ' que tu rival juegue Objetos' : V(m, 'impede', 'impedir') + ' o oponente de jogar Itens',
-    aceLock: (a, m) => es ? V(m, 'impide', 'impedir') + ' que tu rival juegue cartas AS TÁCTICO' : V(m, 'impede', 'impedir') + ' o oponente de jogar cartas ÁS TÁTICO',
+    aceLock: (a, m) => es ? V(m, 'impide', 'impedir') + ' que tu rival juegue cartas ACE SPEC' : V(m, 'impede', 'impedir') + ' o oponente de jogar cartas ACE SPEC',
     noRetreat: () => es ? 'tus Pokémon Básicos no tienen Coste de Retirada, así que puedes cambiar de atacante gratis' : 'seus Pokémon Básicos não têm Custo de Recuo, então você pode trocar de atacante de graça',
     weak: a => es ? `los Pokémon de tipo ${T[a.vs]} de tu rival pasan a tener Debilidad a ${T[a.ty]}, así que tus atacantes de tipo ${T[a.ty]} les hacen el doble de daño`
       : `os Pokémon do tipo ${T[a.vs]} do oponente passam a ter Fraqueza a ${T[a.ty]}, então seus atacantes do tipo ${T[a.ty]} causam o dobro de dano neles`,
@@ -5302,8 +5303,8 @@ const I18N_FT_ROWS = [
   ['A deck can have only 4 cards with the same name, except Basic Energy. This one has more of:', 'Una baraja solo puede tener 4 cartas con el mismo nombre, salvo la Energía Básica. Esta tiene más de:',
     'Um deck só pode ter 4 cartas com o mesmo nome, exceto Energia Básica. Este tem mais de:', 'Un deck ne peut avoir que 4 cartes du même nom, sauf l\'Énergie de base. Celui-ci en a plus de :',
     'Ein Deck darf nur 4 Karten mit demselben Namen haben, außer Basis-Energie. Dieses hat mehr von:', 'Un mazzo può avere solo 4 carte con lo stesso nome, tranne l\'Energia base. Questo ne ha di più di:'],
-  ['A deck can have only 1 ACE SPEC card. This one has:', 'Una baraja solo puede tener 1 carta AS TÁCTICO. Esta tiene:', 'Um deck só pode ter 1 carta ÁS TÁTICO. Este tem:',
-    'Un deck ne peut avoir qu\'1 carte HIGH-TECH. Celui-ci a :', 'Ein Deck darf nur 1 ASS-KLASSE-Karte haben. Dieses hat:', 'Un mazzo può avere solo 1 carta ASSO TATTICO. Questo ha:'],
+  ['A deck can have only 1 ACE SPEC card. This one has:', 'Una baraja solo puede tener 1 carta ACE SPEC. Esta tiene:', 'Um deck só pode ter 1 carta ACE SPEC. Este tem:',
+    'Un deck ne peut avoir qu\'1 carte ACE SPEC. Celui-ci a :', 'Ein Deck darf nur 1 ACE-SPEC-Karte haben. Dieses hat:', 'Un mazzo può avere solo 1 carta ACE SPEC. Questo ha:'],
   ['Not every card does all of its text yet:', 'No todas las cartas hacen todo lo que dice su texto todavía:', 'Nem todas as cartas fazem tudo o que o texto diz ainda:',
     'Toutes les cartes ne font pas encore tout ce que dit leur texte :', 'Noch nicht jede Karte macht alles, was ihr Text sagt:', 'Non tutte le carte fanno ancora tutto ciò che dice il loro testo:'],
   ["They still play, and the parts Sparring can't do yet are skipped.", 'Se pueden jugar igual, y Sparring se salta lo que todavía no sabe hacer.', 'Elas podem ser jogadas mesmo assim, e o Sparring pula o que ainda não sabe fazer.',
@@ -5589,7 +5590,7 @@ const I18N_FT_ROWS = [
   ['Your Bench is full.', 'Tu Banca está llena.', 'Seu Banco está cheio.', 'Votre Banc est plein.', 'Deine Bank ist voll.', 'La tua Panchina è piena.'],
   ['Your deck is empty.', 'Tu baraja está vacía.', 'Seu deck está vazio.', 'Votre deck est vide.', 'Dein Deck ist leer.', 'Il tuo mazzo è vuoto.'],
   ["Your opponent has no Benched Pokémon.", 'El rival no tiene Pokémon en Banca.', 'O oponente não tem Pokémon no Banco.', 'L\'adversaire n\'a aucun Pokémon sur son Banc.', 'Der Gegner hat keine Pokémon auf der Bank.', 'L\'avversario non ha Pokémon in Panchina.'],
-  [/^Your opponent's (.+) stops ACE SPEC cards\.$/, 'El $1 del rival bloquea las cartas AS TÁCTICO.', 'O $1 do oponente bloqueia as cartas ÁS TÁTICO.', 'Le $1 adverse bloque les cartes HIGH-TECH.', 'Das gegnerische $1 sperrt ASS-KLASSE-Karten.', 'Il $1 avversario blocca le carte ASSO TATTICO.'],
+  [/^Your opponent's (.+) stops ACE SPEC cards\.$/, 'El $1 del rival bloquea las cartas ACE SPEC.', 'O $1 do oponente bloqueia as cartas ACE SPEC.', 'Le $1 adverse bloque les cartes ACE SPEC.', 'Das gegnerische $1 sperrt ACE-SPEC-Karten.', 'Il $1 avversario blocca le carte ACE SPEC.'],
   [/^(.+)['’]s Damp stops this Ability\.$/, 'Damp de $1 bloquea esta Habilidad.', 'Damp de $1 bloqueia esta Habilidade.', 'Damp de $1 bloque ce Talent.', 'Damp von $1 blockiert diese Fähigkeit.', 'Damp di $1 blocca questa Abilità.'],
   [/^Only 1 (.+) a turn\.$/, 'Solo 1 $1 por turno.', 'Só 1 $1 por turno.', 'Seulement 1 $1 par tour.', 'Nur 1 $1 pro Zug.', 'Solo 1 $1 per turno.'],
   [/^Needs (\d+) or more Benched Pokémon\.$/, 'Necesita $1 o más Pokémon en Banca.', 'Precisa de $1 ou mais Pokémon no Banco.', 'Il faut $1 Pokémon de Banc ou plus.', 'Braucht $1 oder mehr Pokémon auf der Bank.', 'Servono $1 o più Pokémon in Panchina.'],
@@ -6377,9 +6378,9 @@ Object.assign(I18N_ES, {
   "Win rate against other popular decks": "Porcentaje de victorias contra otras barajas populares",
   "Filling the discard pile is not counted here, so the full hit this early is much less likely than this.": "Llenar la pila de descartes no se cuenta aquí, así que el golpe completo tan pronto es mucho menos probable que esto.",
   "Tool": "Herramienta",
-  "ACE SPEC: none": "AS TÁCTICO: ninguna",
+  "ACE SPEC: none": "ACE SPEC: ninguna",
   "It works with this list.": "Funciona con esta lista.",
-  "The list runs no ACE SPEC.": "La lista no lleva ninguna carta AS TÁCTICO.",
+  "The list runs no ACE SPEC.": "La lista no lleva ninguna carta ACE SPEC.",
   "Find a deck": "Buscar una baraja",
   "Your order": "Tu orden",
   "Best grade": "Mejor calificación",
@@ -6407,9 +6408,9 @@ Object.assign(I18N_PT, {
   "Win rate against other popular decks": "Taxa de vitória contra outros decks populares",
   "Filling the discard pile is not counted here, so the full hit this early is much less likely than this.": "Encher a pilha de descarte não conta aqui, então o golpe completo tão cedo é bem menos provável do que isto.",
   "Tool": "Ferramenta",
-  "ACE SPEC: none": "ÁS TÁTICO: nenhuma",
+  "ACE SPEC: none": "ACE SPEC: nenhuma",
   "It works with this list.": "Funciona com esta lista.",
-  "The list runs no ACE SPEC.": "A lista não usa nenhuma carta ÁS TÁTICO.",
+  "The list runs no ACE SPEC.": "A lista não usa nenhuma carta ACE SPEC.",
   "Find a deck": "Encontrar um deck",
   "Your order": "Sua ordem",
   "Best grade": "Melhor nota",
@@ -6448,6 +6449,10 @@ function i18nIsYear(n, before, after, l) {
   if (mon.test(before)) return true;                                    // 16 nov. 2026, April 2027, noviembre de 2026, Nov 16, 2026
   if (/(?:^|[^\p{L}])[A-I]\s+(?:(?:en|in|em|nel|im)\s+)?$/u.test(before)) return true;   // regulation mark E 2024, E en 2024
   if (/[©(]\s*$/.test(before)) return true;                             // (2025), © 2026
+  // 3.7.12: a year of this century right after a word and before a comma, a stop or "and" (D ging 2023,
+  // E 2024 und F 2025). A count there is followed by what it counts (2045 Spiele), so it is still grouped.
+  if (+n >= 2000 && +n <= 2099 && /\p{L}\s+$/u.test(before)
+    && /^(?:\s*(?:[,.;)!?]|$)|\s+(?:and|et|und|y|e|o|or|ou|oder)\b)/u.test(after)) return true;
   // in 2026, depuis 2025, seit 2024: a year when nothing it counts follows.
   return /(?:^|[^\p{L}])(?:in|en|em|im|nel|dal|desde|depuis|since|seit|ab|from|du|until|bis|au|hasta|até|al|fino al)\s+$/iu.test(before)
     && /^(?:\s*(?:[,.;:)!?]|$)|\s+(?:and|et|und|y|e|o|or|ou|oder)\b)/u.test(after);
@@ -7584,7 +7589,7 @@ const I18N_A29_ES = {
   preUnread: (m, n, l) => +n === 1 ? `1 carta aún no tiene datos, así que queda fuera de esta revisión: ${l}.` : `${n} cartas aún no tienen datos, así que quedan fuera de esta revisión: ${l}.`,
   r34Count: '$1 cartas en la lista. Una baraja Estándar tiene exactamente 60.',
   r34Same: '$1 $2. Lo máximo permitido son 4 cartas con el mismo nombre.',
-  r34Ace: '$1 cartas AS TÁCTICO ($2). Solo se permite 1.',
+  r34Ace: '$1 cartas ACE SPEC ($2). Solo se permite 1.',
   r34Rad: '$1 Pokémon Radiantes. Solo se permite 1.',
   muNone: 'Todavía no hay partidas de $1 en estos resultados.',
   mu71: 'La configuraste para compararla como $1 y, tras tu edición, ya no juega el Pokémon en el que se basa esa baraja. Hasta que elijas, la calificación deja fuera los resultados de torneos.',
@@ -7645,7 +7650,7 @@ const I18N_A29_PT = {
   preUnread: (m, n, l) => +n === 1 ? `1 carta ainda não tem dados, então fica fora desta verificação: ${l}.` : `${n} cartas ainda não têm dados, então ficam fora desta verificação: ${l}.`,
   r34Count: '$1 cartas na lista. Um deck Padrão tem exatamente 60.',
   r34Same: '$1 $2. O máximo permitido é 4 cartas com o mesmo nome.',
-  r34Ace: '$1 cartas ÁS TÁTICO ($2). Só 1 é permitida.',
+  r34Ace: '$1 cartas ACE SPEC ($2). Só 1 é permitida.',
   r34Rad: '$1 Pokémon Radiantes. Só 1 é permitido.',
   muNone: 'Ainda não há partidas de $1 nestes resultados.',
   mu71: 'Você definiu para comparar como $1 e, depois da sua edição, ele não usa mais o Pokémon em que esse deck se baseia. Até você escolher, a nota deixa de fora os resultados de torneios.',
@@ -7911,7 +7916,7 @@ Object.assign(I18N_PT, {
   "Plan the Turn Backwards": "Planea el turno al revés",
   "Start from the attack you need this turn, then work back to the Energy, the switch and the cards that get you there.": "Parte del ataque que necesitas este turno y luego piensa hacia atrás: la Energía, el cambio y las cartas que te llevan hasta ahí.",
   "Check Your Prizes": "Revisa tus Premios",
-  "Look for what is prized in this order: your main attacker line, Energy, your ACE SPEC, then cards you play only one of. Odds shows how often each card is prized.": "Busca qué quedó en los Premios en este orden: la línea de tu atacante principal, la Energía, tu carta AS TÁCTICO y luego las cartas de las que juegas una sola copia. Probabilidades muestra con qué frecuencia queda cada carta en los Premios.",
+  "Look for what is prized in this order: your main attacker line, Energy, your ACE SPEC, then cards you play only one of. Odds shows how often each card is prized.": "Busca qué quedó en los Premios en este orden: la línea de tu atacante principal, la Energía, tu carta ACE SPEC y luego las cartas de las que juegas una sola copia. Probabilidades muestra con qué frecuencia queda cada carta en los Premios.",
   "Ahead or Behind": "Por delante o por detrás",
   "When you are behind, take the line that can still win, even if it is risky. When you are ahead, take the safe one.": "Cuando vas por detrás, juega la línea que aún puede ganar, aunque sea arriesgada. Cuando vas por delante, juega la segura.",
   "Test Before You Change": "Prueba antes de cambiar",
@@ -8022,7 +8027,7 @@ Object.assign(I18N_PT, {
   "Plan the Turn Backwards": "Planeje o turno de trás para frente",
   "Start from the attack you need this turn, then work back to the Energy, the switch and the cards that get you there.": "Comece pelo ataque de que você precisa neste turno e volte até a Energia, a troca e as cartas que levam você até ele.",
   "Check Your Prizes": "Confira seus Prêmios",
-  "Look for what is prized in this order: your main attacker line, Energy, your ACE SPEC, then cards you play only one of. Odds shows how often each card is prized.": "Veja o que ficou nos Prêmios nesta ordem: a linha do seu atacante principal, a Energia, sua carta ÁS TÁTICO e depois as cartas de que você joga só uma cópia. Chances mostra com que frequência cada carta fica nos Prêmios.",
+  "Look for what is prized in this order: your main attacker line, Energy, your ACE SPEC, then cards you play only one of. Odds shows how often each card is prized.": "Veja o que ficou nos Prêmios nesta ordem: a linha do seu atacante principal, a Energia, sua carta ACE SPEC e depois as cartas de que você joga só uma cópia. Chances mostra com que frequência cada carta fica nos Prêmios.",
   "Ahead or Behind": "Na frente ou atrás",
   "When you are behind, take the line that can still win, even if it is risky. When you are ahead, take the safe one.": "Quando estiver atrás, jogue a linha que ainda pode vencer, mesmo que seja arriscada. Quando estiver na frente, jogue a segura.",
   "Test Before You Change": "Teste antes de mudar",
@@ -8363,13 +8368,13 @@ I18N_PAT.unshift(
   "Why You Lost": "Por qué perdiste",
   "Edit a loss in the Tournament Log and tap why it went that way. The reasons add up here.": "Edita una derrota en el Registro de torneos y toca por qué salió así. Los motivos se suman aquí.",
   "See Brick Hand on the Odds tab, and Upgrades on this tab for draw and search cards that may help.": "Mira Mano muerta en la pestaña Probab., y Mejoras en esta pestaña para cartas de robo y búsqueda que pueden ayudar.",
-  "See the prize odds on the Odds tab, and practice reading your Prize cards in Prize Trainer.": "Mira las probabilidades de Premios en la pestaña Probab., y practica leer tus cartas de Premio en Prize Trainer.",
+  "See the prize odds on the Odds tab, and practice reading your Prize cards in Prize Trainer.": "Mira las probabilidades de Premios en la pestaña Probab., y practica leer tus cartas de Premio en el Entrenador de Premios.",
   "See Against the Meta on this tab, and Copy Counts in Meta Stats for the counts top lists play.": "Mira Contra el meta en esta pestaña, y Número de copias en Estadísticas del meta para las cantidades que juegan las listas top.",
   "Play it out in Sparring and its drills.": "Juégalo en Sparring y sus ejercicios.",
   "Nothing to fix there. Sometimes the other deck just draws well.": "Nada que arreglar. A veces el otro mazo simplemente roba bien.",
   "Review a few more losses to see a pattern.": "Revisa algunas derrotas más para ver un patrón.",
   "A match can have more than one reason, so the counts can add up to more than the matches.": "Una partida puede tener más de un motivo, así que los conteos pueden sumar más que las partidas.",
-  "Prize Trainer": "Prize Trainer",
+  "Prize Trainer": "Entrenador de Premios",
   "Buy List": "Lista de compra",
   "This list has no cards yet.": "Esta lista aún no tiene cartas.",
   "You own every card in this list.": "Tienes todas las cartas de esta lista.",
@@ -8449,7 +8454,7 @@ I18N_PAT.unshift(
   "Trainer Kind": "Tipo de Entrenador",
   "Energy Kind": "Tipo de Energía",
   "Any Kind": "Cualquier Tipo",
-  "ACE SPEC Only": "Solo AS TÁCTICO",
+  "ACE SPEC Only": "Solo ACE SPEC",
   "Cards Found": "Cartas Encontradas",
   "No card matches.": "Ninguna carta coincide.",
   "Show More": "Ver Más",
@@ -8625,13 +8630,13 @@ I18N_PAT.unshift(
   "Why You Lost": "Por que você perdeu",
   "Edit a loss in the Tournament Log and tap why it went that way. The reasons add up here.": "Edite uma derrota no Registro de torneios e toque no motivo. Os motivos se somam aqui.",
   "See Brick Hand on the Odds tab, and Upgrades on this tab for draw and search cards that may help.": "Veja Mão travada na aba Chances, e Melhorias nesta aba para cartas de compra e busca que podem ajudar.",
-  "See the prize odds on the Odds tab, and practice reading your Prize cards in Prize Trainer.": "Veja as chances dos Prêmios na aba Chances, e pratique ler suas cartas de Prêmio no Prize Trainer.",
+  "See the prize odds on the Odds tab, and practice reading your Prize cards in Prize Trainer.": "Veja as chances dos Prêmios na aba Chances, e pratique ler suas cartas de Prêmio no Treino de Prêmios.",
   "See Against the Meta on this tab, and Copy Counts in Meta Stats for the counts top lists play.": "Veja Contra o meta nesta aba, e Número de cópias em Estatísticas do meta para as quantidades que as listas top usam.",
   "Play it out in Sparring and its drills.": "Jogue de novo no Sparring e nos treinos dele.",
   "Nothing to fix there. Sometimes the other deck just draws well.": "Nada a corrigir aí. Às vezes o outro deck só compra bem.",
   "Review a few more losses to see a pattern.": "Analise mais algumas derrotas para ver um padrão.",
   "A match can have more than one reason, so the counts can add up to more than the matches.": "Uma partida pode ter mais de um motivo, então as contagens podem somar mais que as partidas.",
-  "Prize Trainer": "Prize Trainer",
+  "Prize Trainer": "Treino de Prêmios",
   "Buy List": "Lista de compras",
   "This list has no cards yet.": "Esta lista ainda não tem cartas.",
   "You own every card in this list.": "Você tem todas as cartas desta lista.",
@@ -8711,7 +8716,7 @@ I18N_PAT.unshift(
   "Trainer Kind": "Tipo de Treinador",
   "Energy Kind": "Tipo de Energia",
   "Any Kind": "Qualquer Tipo",
-  "ACE SPEC Only": "Só ÁS TÁTICO",
+  "ACE SPEC Only": "Só ACE SPEC",
   "Cards Found": "Cartas Encontradas",
   "No card matches.": "Nenhuma carta corresponde.",
   "Show More": "Ver Mais",
@@ -9189,6 +9194,8 @@ function i18nPageLang() {
  *  page (/ for English), without reloading, so a saved or shared home link opens in that language.
  *  The Play app keeps its own address. */
 function i18nPageGo(lang) {
+  i18nPageWant = lang;
+  i18nPageTitle(lang);
   try {
     if (location.hostname !== 'rdydeck.com' || (typeof PT_PLAY !== 'undefined' && PT_PLAY)) return;
     if (!/^\/((es|pt|fr|de|it)\/)?(index\.html)?$/.test(location.pathname)) return;
@@ -9196,6 +9203,29 @@ function i18nPageGo(lang) {
     if (to !== location.pathname) history.replaceState(history.state, '', to + location.search + location.hash);
   } catch (_) {}
 }
+// 3.7.12: the home page's title in each language, the same as lang-pages.mjs writes into each page
+// (lang-pages.mjs --check compares them). A language picked on a home page now changes the tab title
+// too, so going back to English no longer keeps the Italian title.
+const I18N_PAGE_TITLE = {
+  en: 'RdyDeck: Pokémon TCG Deck Grader, Rate My Deck Free',
+  es: 'RdyDeck: califica tu baraja de Pokémon TCG gratis',
+  pt: 'RdyDeck: avalie seu deck de Pokémon TCG grátis',
+  fr: 'RdyDeck : notez votre deck du JCC Pokémon gratuitement',
+  de: 'RdyDeck: Bewerte dein Pokémon TCG Deck kostenlos',
+  it: 'RdyDeck: valuta il tuo mazzo del GCC Pokémon gratis',
+};
+function i18nPageTitle(lang) {
+  try {
+    if (!/^\/((es|pt|fr|de|it)\/)?(index\.html)?$/.test(location.pathname) || !I18N_PAGE_TITLE[lang]) return;
+    if (document.title !== I18N_PAGE_TITLE[lang]) document.title = I18N_PAGE_TITLE[lang];
+  } catch (_) {}
+}
+// 3.7.12: an open sheet (Settings) adds a Back entry (v38-settings-home.js), and the address change above
+// lands on that entry. Closing the sheet steps back to the entry under it, which still had the old address,
+// so /es/ turned into / while the app stayed Spanish. After any such step back, the address follows the
+// language picked here again.
+let i18nPageWant = null;
+if (typeof addEventListener === 'function') addEventListener('popstate', () => { if (i18nPageWant) i18nPageGo(i18nPageWant); });
 (function () {
   if (typeof openSettings !== 'function') return;
   const _o = openSettings;
@@ -9218,4 +9248,5 @@ function i18nPageGo(lang) {
 
 window.rdI18n = rdI18n;
 rdI18n.set(rdI18n.pick(), false);
+i18nPageTitle(rdI18n.pick());
 

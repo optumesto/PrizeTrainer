@@ -100,10 +100,26 @@ export function checkPage(html, code) {
   return bad;
 }
 
+/** 3.7.12: js/i18n.js keeps each home page title (I18N_PAGE_TITLE) to change the tab title when the
+ *  language changes. They must match index.html's title and the titles above. */
+export function checkTitles(index) {
+  const bad = [];
+  const src = readFileSync(path.join(ROOT, 'js', 'i18n.js'), 'utf8');
+  const block = (/const I18N_PAGE_TITLE = \{([\s\S]*?)\n\};/.exec(src) || [])[1];
+  if (!block) return ['js/i18n.js: I18N_PAGE_TITLE not found'];
+  const got = {};
+  for (const m of block.matchAll(/^\s*(\w+): '((?:[^'\\]|\\.)*)',?$/gm)) got[m[1]] = m[2].replace(/\\'/g, "'");
+  const html = (/<title>([^<]*)<\/title>/.exec(index) || [])[1] || '';
+  const want = { en: html.replace(/&amp;/g, '&'), ...Object.fromEntries(LANG_PAGES.map(l => [l.code, l.title])) };
+  for (const c in want) if (got[c] !== want[c]) bad.push(`js/i18n.js: I18N_PAGE_TITLE.${c} is "${got[c]}", want "${want[c]}"`);
+  return bad;
+}
+
 /** Write (or, with check, compare) the five pages from index.html; returns a list of problems. */
 export function langPages(check) {
   const index = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const bad = checkPage(index, 'en');
+  bad.push(...checkTitles(index));
   // 3.7.11: each page carries its own language's text in the HTML (prerender-lang.mjs).
   let tr;
   try { tr = loadI18n(ROOT); } catch (e) { bad.push(`i18n: ${e.message}`); return bad; }

@@ -2398,6 +2398,9 @@
   }
   .icon-btn { border-radius:var(--r-sm); background:transparent; border:1px solid var(--line-2); }
   .icon-btn:hover { background:var(--surface-2); }
+  /* 3.7.12: the Settings gear is a 44px target with a mouse too (touch screens already get 48px below).
+     The logo beside it is 52px tall from 768px wide, so the header keeps its height. */
+  #settings-btn { width:44px; height:44px; }
 
   /* Header: a deck box mark and the name set like a tournament header */
   .app-header { padding-top:1.1rem; }
@@ -3885,13 +3888,16 @@ document.documentElement.classList.add('rd-boot');
      the links in three groups across the full width. Each paragraph keeps a readable line length.
      Phones and tablets held upright (under 1100px) are unchanged. */
   @media (min-width:1100px) {
-    html:not(#z) body .about38 { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); grid-template-rows:auto auto auto auto 1fr auto; column-gap:48px; align-items:start; }
+    html:not(#z) body .about38 { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); grid-template-rows:auto auto auto auto auto 1fr auto; column-gap:48px; align-items:start; }
     html:not(#z) body .about38 > h2 { grid-column:1 / 7; grid-row:2; }
     html:not(#z) body .about38 > p:nth-of-type(1) { grid-column:1 / 7; grid-row:3; }
     html:not(#z) body .about38 > p:nth-of-type(2) { grid-column:1 / 7; grid-row:4; }
     html:not(#z) body .about38 > p:nth-of-type(3) { grid-column:1 / 7; grid-row:5; margin-top:0.4rem; }
-    html:not(#z) body .about38 > .about40-faq { grid-column:7 / 13; grid-row:2 / span 4; margin:0; max-width:72ch; }
-    html:not(#z) body .about38 > .about38-links { grid-row:6; margin-top:1.4rem; align-self:start; }
+    /* 3.7.12: the fan-made disclaimer is the fourth paragraph. With no place of its own it fell into one
+       of the twelve narrow columns. It sits under the owner line, and the links move down a row. */
+    html:not(#z) body .about38 > p:nth-of-type(4) { grid-column:1 / 7; grid-row:6; }
+    html:not(#z) body .about38 > .about40-faq { grid-column:7 / 13; grid-row:2 / span 5; margin:0; max-width:72ch; }
+    html:not(#z) body .about38 > .about38-links { grid-row:7; margin-top:1.4rem; align-self:start; }
     html:not(#z) body .about38 > div:nth-of-type(2) { grid-column:1 / 5; }
     html:not(#z) body .about38 > div:nth-of-type(3) { grid-column:5 / 9; }
     html:not(#z) body .about38 > div:nth-of-type(4) { grid-column:9 / 13; }

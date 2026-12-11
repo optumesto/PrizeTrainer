@@ -958,8 +958,28 @@ function rdPlayBarOff() { try { localStorage.setItem('rd_playbar_off', '1'); } c
 // 3.6.21: shows the policy in the language picked in RdyDeck (or the browser's), English otherwise. Same as delete-data.html.
 (function () {
   var all = ['en', 'es', 'pt', 'fr', 'de', 'it'];
+  // 3.7.12: the footer links read in the page's language too (the same words as the app's own links).
+  var FOOT = {
+    'meta-decks.html': { es: 'Guías de Barajas', pt: 'Guias de Decks', fr: 'Guides de Decks', de: 'Deck-Guides', it: 'Guide ai Mazzi' },
+    'how-grading-works.html': { es: 'Cómo Funciona la Calificación', pt: 'Como Funciona a Nota', fr: 'Comment Marche la Note', de: 'So funktioniert die Note', it: 'Come Funziona il Voto' },
+    'faq.html': { es: 'Preguntas Frecuentes', pt: 'Perguntas Frequentes', fr: 'FAQ', de: 'FAQ', it: 'Domande Frequenti' },
+    'about.html': { es: 'Acerca de RdyDeck', pt: 'Sobre o RdyDeck', fr: 'À Propos de RdyDeck', de: 'Über RdyDeck', it: 'Info su RdyDeck' },
+    'contact.html': { es: 'Contacto', pt: 'Contato', fr: 'Contact', de: 'Kontakt', it: 'Contatti' },
+    'terms.html': { es: 'Términos del Servicio', pt: 'Termos de Serviço', fr: "Conditions d'Utilisation", de: 'Nutzungsbedingungen', it: 'Termini di Servizio' },
+    'privacy.html': { es: 'Política de Privacidad', pt: 'Política de Privacidade', fr: 'Politique de Confidentialité', de: 'Datenschutzerklärung', it: 'Informativa sulla Privacy' },
+    'delete-data.html': { es: 'Borra tus Datos', pt: 'Apague seus Dados', fr: 'Supprimer vos Données', de: 'Deine Daten löschen', it: 'Cancella i tuoi Dati' }
+  };
+  function foot(l) {
+    document.querySelectorAll('footer a[href]').forEach(function (a) {
+      var t = FOOT[a.getAttribute('href')];
+      if (!t) return;
+      if (!a.hasAttribute('data-en')) a.setAttribute('data-en', a.textContent);
+      a.textContent = t[l] || a.getAttribute('data-en');
+    });
+  }
   function show(l) {
     if (all.indexOf(l) < 0) l = 'en';
+    foot(l);
     document.querySelectorAll('section[data-lang]').forEach(function (s) { s.hidden = s.getAttribute('data-lang') !== l; });
     document.querySelectorAll('.langs a').forEach(function (a) { if (a.getAttribute('data-lang') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
