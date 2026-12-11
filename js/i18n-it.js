@@ -3809,7 +3809,20 @@ I18N_MORE.it.pat.unshift(
   "Tap a card, then tap where it goes.": "Tocca una carta, poi tocca dove va.",
   "Move and Sort Cards When Checking Prizes and in Quickest Win": "Sposta e ordina le carte nel controllo dei Premi e in Vittoria lampo",
   "Language Pages Now Open Already Translated": "Le pagine nelle altre lingue ora si aprono già tradotte",
-  "About RdyDeck Now Says Who Runs It": "Info su RdyDeck ora dice chi lo gestisce"
+  "About RdyDeck Now Says Who Runs It": "Info su RdyDeck ora dice chi lo gestisce",
+  "Pasted Card Names Bug Fixed": "Bug dei nomi delle carte incollati corretto",
+  "Home Grade Bug Fixed": "Bug del voto nella schermata iniziale corretto",
+  "Top Fix Prediction Bug Fixed": "Bug della previsione della correzione principale corretto",
+  "Sparring Selected Deck Bug Fixed": "Bug del mazzo scelto nello Sparring corretto",
+  "Sparring Energy Count Bug Fixed": "Bug del conteggio dell'Energia nello Sparring corretto",
+  "Goldfish Search and Log Bugs Fixed": "Bug della ricerca e del registro nel Goldfish corretti",
+  "Prize Game Move Bug Fixed": "Bug di Sposta nel Gioco dei Premi corretto",
+  "Tournament Log Prize Averages Bug Fixed": "Bug delle medie dei Premi nel registro tornei corretto",
+  "Tier List Show All Decks Bug Fixed": "Bug del creatore di tier list nel mostrare tutti i mazzi corretto",
+  "Deck Compare Mode Label Bug Fixed": "Bug dell'etichetta della modalità in Confronta mazzi corretto",
+  "Language Switch Bug Fixed": "Bug del cambio di lingua corretto",
+  "Footer Disclaimer Layout Bug Fixed": "Bug dell'impaginazione dell'avviso a piè di pagina corretto",
+  "Clearer Wording in Odds, Guides and Sharing": "Testi più chiari in Probabilità, guide e condivisione"
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

@@ -1,3 +1,24 @@
+# RdyDeck 3.7.12 (build 233): fixes from the 11 Dec Muse audit (11 Dec 2026)
+
+- From the Muse audit Mason pasted on 11 Dec 2026. Clear bugs fixed here; product calls left for him. Held for his push.
+- Import and grade: a pasted line with only a card name gets a Standard legal printing (the one TCG Live copy uses), and the import box names any card with no legal printing. A line whose set code and number belong to another card goes by the name, and the import box says how many lines this changed.
+- The saved grade is worked out again when a card's data changes, so home and the deck page agree. Home says "Not Standard legal now" for a Standard deck with cards that are not. The import message and card data note count cards, like the Grade tab.
+- Card Strength 0.0 says why. The Item lock warning for Rare Candy needs a Stage 2 in the list. Upgrades grade each swap in the order the saved list will have, so Top Fix and the saved grade agree; a swap that only lifts Synergy or Power says the grade stays. "No problems found" says what the checks looked for.
+- Odds: Every Attacker by Scenario names attackers never ready on time and says Main Attacker Knocked Out is read 2 turns later. Copy Counts says the picker lists setup cards only.
+- Meta: Up and Coming shows enough decimals that the two shares differ; the last Trends week label is no longer cut off; a Bracket Predictor mirror match says it is even because it is the same deck.
+- Guides: field shares at one decimal with N/A explained; Copy Count N/A for counts no list ran; a note explains Other decks; Stage 2 lines read in order; copy count splits add up to 100%.
+- Sparring: opened from a deck, only a saved game with that deck comes back, and a finished game is not reopened. "Needs N more Energy" counts what each Energy provides. The log names each side's Active and Bench at setup. Rocket Feathers and the "for each card you discarded" attacks log the discarded Supporters, not "base 60, minus 60". At the 5-turn limit the verdict says who is ahead on Prize cards.
+- Goldfish: a search that must take a card (Recon Directive) no longer offers Take Nothing; "Cards that do not fit are dimmed" shows only when one is; the log shows the whole game, and ending a turn with the button is logged.
+- Prize game Move: a tap on a side card places the carried card there on a computer too. After a hand move the Sort button reads Custom Order. The mouse drag that carries the middle card (3.7.10, Mason's design) is kept as is.
+- Quickest Win and Sparring log: a Knock Out worth more Prize cards than are left says so.
+- Tournament Log: a blank "They took" or "You took" is no longer counted as 0.
+- Tier List Maker: Show All Decks shows at every width. Deck Compare: the mode card shows in both modes and updates on a switch.
+- Share: the wide grade picture's Tournament Strength label steps down to fit; share sheets say a list someone already has opens their saved copy, and a link that cannot be read may be cut short.
+- Languages: picking a language on a home page keeps the address and the tab title follows it; privacy and delete data footers read in the language shown; years are not grouped as numbers; the rotation line on home deck cards is translated; French Brew Finder "Recherche d'Idées" and Table Tools "Outils de Jeu". Prize Trainer stays an English feature name (as 3.7.4 set it) and ACE SPEC keeps each language's official printed term; both were product calls.
+- Home: the fan-made disclaimer sits in its own row on wide screens. Google Play left What's Next (the app is out). Settings gear is 44px with a mouse too.
+- Checked and left as is: Spiky Hopper has no bench damage (PFL 84); In play counts the Stadium once; "22 Nov" in trends is the comparison window.
+- Also: What's New (13 lines) in all 6 languages, PT_VERSION v3.7.12, PT_BUILD 233, softwareVersion 3.7.12, sw.js cache v233, stamps.
+
 # RdyDeck 3.7.11 (build 232): language pages arrive translated, and who runs RdyDeck (11 Dec 2026)
 
 - Mason, 11 Dec 2026 (voice): "Let's do those, the ... AdSense and socials and privacy policy and the pre rendering. all in a smaller update. And then we can do a larger 3.8 update". Held for his push.

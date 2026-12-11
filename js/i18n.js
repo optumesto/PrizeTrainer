@@ -5650,7 +5650,7 @@ const I18N_FT_ROWS = [
   ['Your opponent drew 1 for mulligans', 'El rival robó 1 carta por los mulligans', 'O oponente comprou 1 carta pelos mulligans', 'L\'adversaire a pioché 1 carte pour les mulligans', 'Der Gegner hat 1 Karte für die Mulligans gezogen', 'L\'avversario ha pescato 1 carta per i mulligan'],
   [/^Your opponent drew (\d+) for mulligans$/, 'El rival robó $1 cartas por los mulligans', 'O oponente comprou $1 cartas pelos mulligans', 'L\'adversaire a pioché $1 cartes pour les mulligans', 'Der Gegner hat $1 Karten für die Mulligans gezogen', 'L\'avversario ha pescato $1 carte per i mulligan'],
   // 3.4.7: the full game log. Damage says why, draws and searches say what and where, and
-  // the opponent's turn reads from your side ("Put Iono into their hand").
+  // the opponent's turn reads from your side ("Put a card into their hand").
   [/^(\d+) damage to (.+?)( on the Bench)?(?: \((base \d+, .+)\))?$/, { fn: (m, l) => i18nFtDmg(l, m[1], m[2], !!m[3], m[4], false) }],
   [/^(\d+) more damage to (.+)$/, { fn: (m, l) => i18nFtDmg(l, m[1], m[2], false, null, true) }],
   ['Drew nothing, the deck is empty', 'No robó nada, la baraja está vacía', 'Não comprou nada, o deck está vazio', 'N\'a rien pioché, le deck est vide', 'Nichts gezogen, das Deck ist leer', 'Non ha pescato nulla, il mazzo è vuoto'],
@@ -8819,7 +8819,20 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
   "Tap a card, then tap where it goes.": "Toca una carta y luego toca donde va.",
   "Move and Sort Cards When Checking Prizes and in Quickest Win": "Mueve y ordena las cartas al revisar los Premios y en Victoria relámpago",
   "Language Pages Now Open Already Translated": "Las páginas en otros idiomas ahora abren ya traducidas",
-  "About RdyDeck Now Says Who Runs It": "Acerca de RdyDeck ahora dice quién lo gestiona"
+  "About RdyDeck Now Says Who Runs It": "Acerca de RdyDeck ahora dice quién lo gestiona",
+  "Pasted Card Names Bug Fixed": "Error de nombres de cartas pegados corregido",
+  "Home Grade Bug Fixed": "Error de la calificación en el inicio corregido",
+  "Top Fix Prediction Bug Fixed": "Error de la predicción del arreglo principal corregido",
+  "Sparring Selected Deck Bug Fixed": "Error de la baraja elegida en Sparring corregido",
+  "Sparring Energy Count Bug Fixed": "Error del conteo de Energía en Sparring corregido",
+  "Goldfish Search and Log Bugs Fixed": "Errores de búsqueda y registro en Goldfish corregidos",
+  "Prize Game Move Bug Fixed": "Error de Mover en el Juego de Premios corregido",
+  "Tournament Log Prize Averages Bug Fixed": "Error de los promedios de Premios en el registro de torneos corregido",
+  "Tier List Show All Decks Bug Fixed": "Error del creador de tier lists al mostrar todas las barajas corregido",
+  "Deck Compare Mode Label Bug Fixed": "Error de la etiqueta de modo en Comparar barajas corregido",
+  "Language Switch Bug Fixed": "Error al cambiar de idioma corregido",
+  "Footer Disclaimer Layout Bug Fixed": "Error del diseño del aviso al pie de página corregido",
+  "Clearer Wording in Odds, Guides and Sharing": "Textos más claros en Probabilidades, guías y compartir"
   });
   add(I18N_PT, {
   "Shuffled": "Embaralhadas",
@@ -8841,7 +8854,20 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
   "Tap a card, then tap where it goes.": "Toque em uma carta e depois toque onde ela vai.",
   "Move and Sort Cards When Checking Prizes and in Quickest Win": "Mova e ordene as cartas ao checar os Prêmios e na Vitória relâmpago",
   "Language Pages Now Open Already Translated": "As páginas em outros idiomas agora abrem já traduzidas",
-  "About RdyDeck Now Says Who Runs It": "Sobre o RdyDeck agora diz quem o administra"
+  "About RdyDeck Now Says Who Runs It": "Sobre o RdyDeck agora diz quem o administra",
+  "Pasted Card Names Bug Fixed": "Erro de nomes de cartas colados corrigido",
+  "Home Grade Bug Fixed": "Erro da nota na tela inicial corrigido",
+  "Top Fix Prediction Bug Fixed": "Erro da previsão da correção principal corrigido",
+  "Sparring Selected Deck Bug Fixed": "Erro do deck escolhido no Sparring corrigido",
+  "Sparring Energy Count Bug Fixed": "Erro da contagem de Energia no Sparring corrigido",
+  "Goldfish Search and Log Bugs Fixed": "Erros de busca e registro no Goldfish corrigidos",
+  "Prize Game Move Bug Fixed": "Erro de Mover no Jogo de Prêmios corrigido",
+  "Tournament Log Prize Averages Bug Fixed": "Erro das médias de Prêmios no registro de torneios corrigido",
+  "Tier List Show All Decks Bug Fixed": "Erro do criador de tier lists ao mostrar todos os decks corrigido",
+  "Deck Compare Mode Label Bug Fixed": "Erro do rótulo de modo em Comparar decks corrigido",
+  "Language Switch Bug Fixed": "Erro ao trocar de idioma corrigido",
+  "Footer Disclaimer Layout Bug Fixed": "Erro do layout do aviso no rodapé corrigido",
+  "Clearer Wording in Odds, Guides and Sharing": "Textos mais claros em Chances, guias e compartilhamento"
   });
 })();
 I18N_PAT.unshift(

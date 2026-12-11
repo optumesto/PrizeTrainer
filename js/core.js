@@ -9606,17 +9606,32 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.7.11',
+  version: 'v3.7.12',
   date: 'Dec 11, 2026',
   kind: 'small',
   items: [
-    { t: 'Language Pages Now Open Already Translated' },
-    { t: 'About RdyDeck Now Says Who Runs It' }
+    { t: 'Pasted Card Names Bug Fixed' },
+    { t: 'Home Grade Bug Fixed' },
+    { t: 'Top Fix Prediction Bug Fixed' },
+    { t: 'Sparring Selected Deck Bug Fixed' },
+    { t: 'Sparring Energy Count Bug Fixed' },
+    { t: 'Goldfish Search and Log Bugs Fixed' },
+    { t: 'Prize Game Move Bug Fixed' },
+    { t: 'Tournament Log Prize Averages Bug Fixed' },
+    { t: 'Tier List Show All Decks Bug Fixed' },
+    { t: 'Deck Compare Mode Label Bug Fixed' },
+    { t: 'Language Switch Bug Fixed' },
+    { t: 'Footer Disclaimer Layout Bug Fixed' },
+    { t: 'Clearer Wording in Odds, Guides and Sharing' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.7.11', date: 'Dec 11, 2026', kind: 'small', items: [
+    { t: 'Language Pages Now Open Already Translated' },
+    { t: 'About RdyDeck Now Says Who Runs It' }
+  ] },
   { version: 'v3.7.10', date: 'Dec 9, 2026', kind: 'small', items: [
     { t: 'Move and Sort Cards When Checking Prizes and in Quickest Win' }
   ] },
@@ -12907,8 +12922,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.7.11';
-const PT_BUILD = 232;
+const PT_VERSION = 'v3.7.12';
+const PT_BUILD = 233;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

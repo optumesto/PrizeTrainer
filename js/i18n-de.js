@@ -3878,7 +3878,20 @@ I18N_MORE.de.pat.unshift(
   "Tap a card, then tap where it goes.": "Tippe auf eine Karte und dann auf die Stelle, wo sie hin soll.",
   "Move and Sort Cards When Checking Prizes and in Quickest Win": "Karten beim Preiskarten-Check und im Blitzsieg verschieben und sortieren",
   "Language Pages Now Open Already Translated": "Sprachseiten öffnen sich jetzt bereits übersetzt",
-  "About RdyDeck Now Says Who Runs It": "Über RdyDeck nennt jetzt, wer es betreibt"
+  "About RdyDeck Now Says Who Runs It": "Über RdyDeck nennt jetzt, wer es betreibt",
+  "Pasted Card Names Bug Fixed": "Fehler bei eingefügten Kartennamen behoben",
+  "Home Grade Bug Fixed": "Fehler bei der Note auf der Startseite behoben",
+  "Top Fix Prediction Bug Fixed": "Fehler bei der Vorhersage der wichtigsten Korrektur behoben",
+  "Sparring Selected Deck Bug Fixed": "Fehler beim gewählten Deck im Sparring behoben",
+  "Sparring Energy Count Bug Fixed": "Fehler beim Energie-Zählen im Sparring behoben",
+  "Goldfish Search and Log Bugs Fixed": "Fehler bei Suche und Protokoll im Goldfish behoben",
+  "Prize Game Move Bug Fixed": "Fehler beim Verschieben im Preiskartenspiel behoben",
+  "Tournament Log Prize Averages Bug Fixed": "Fehler bei den Preiskarten-Durchschnitten im Turnierprotokoll behoben",
+  "Tier List Show All Decks Bug Fixed": "Fehler beim Anzeigen aller Decks im Tierlist-Ersteller behoben",
+  "Deck Compare Mode Label Bug Fixed": "Fehler bei der Modusanzeige im Deck-Vergleich behoben",
+  "Language Switch Bug Fixed": "Fehler beim Sprachwechsel behoben",
+  "Footer Disclaimer Layout Bug Fixed": "Fehler beim Layout des Hinweises in der Fußzeile behoben",
+  "Clearer Wording in Odds, Guides and Sharing": "Klarere Texte bei Chancen, Guides und Teilen"
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
