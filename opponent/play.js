@@ -24,6 +24,10 @@ let OWN_ACTIVE = null; // the deck open in RdyDeck when you left it
 // 3.6.31: the deck whose Hand tab opened this page (opponent/play.html?deck=<id>), or null.
 let fromPlayed = false;
 const FROM_DECK = (() => { try { return new URLSearchParams(location.search).get('deck'); } catch (_) { return null; } })();
+// 3.7.12: a reload (or Back) brings the game back as it was, a finished one too. Opened afresh (from a deck's Hand tab),
+// only an unfinished game with the deck it was opened for comes back. Unknown (no Navigation Timing): a reload, as before.
+const RELOADED = (() => { try { const n = performance.getEntriesByType('navigation')[0]; if (n && n.type) return n.type !== 'navigate';
+  return performance.navigation ? performance.navigation.type !== 0 : true; } catch (_) { return true; } })();
 // 3.7.4: a drill from a deck guide (opponent/play.html?drill=<id>, opponent/drills.js): one turn on a preset board.
 // A drill is never saved, never counted as a game, and never replaces a Sparring game you have in progress.
 const DRILL_ID = (() => { try { return new URLSearchParams(location.search).get('drill'); } catch (_) { return null; } })();
@@ -216,11 +220,13 @@ function hpLine(s, m) { const hp = E.maxHp(s, m), left = Math.max(0, hp - m.dmg)
 function cond(m) { return [m.cond, m.poison ? 'poisoned' : '', m.burn ? 'burned' : ''].filter(Boolean).map(x => `<span>${x[0].toUpperCase() + x.slice(1)}</span>`).join(', '); }
 // Can this Pokémon pay for this attack now? Your Active asks the rules (what you can really do this turn);
 // any other Pokémon counts its Energy against the cost. Missing: how many more Energy it needs, at least.
+// 3.7.12: Energy is counted by what each card provides, as the attack check reads it (Team Rocket's Energy provides 2).
+function energyCount(m) { return m.energy.reduce((n, e) => n + ((E.internals.provides(e, m) || [0]).length), 0); }
 function attackState(s, m, k, i, okSet) {
   const a = E.topOf(m).card.attacks[i];
-  if (okSet && k === 0 && s.players[0].active === m) return okSet.has(i) ? { ok: true } : { ok: false, miss: Math.max(0, a.cost.length - m.energy.length) };
+  if (okSet && k === 0 && s.players[0].active === m) return okSet.has(i) ? { ok: true } : { ok: false, miss: Math.max(0, (a.cost || []).length - energyCount(m)) };
   const r = E.costMet(m.energy, a.cost || [], m);
-  return r === true ? { ok: true } : { ok: false, miss: Math.max(0, (a.cost || []).length - m.energy.length), unknown: r == null };
+  return r === true ? { ok: true } : { ok: false, miss: Math.max(0, (a.cost || []).length - energyCount(m)), unknown: r == null };
 }
 function attacksHTML(s, m, k, okSet, full) {
   const c = E.topOf(m).card, out = [];
@@ -423,7 +429,8 @@ function multiHTML(s, X, deck) {
 // The end: who won. At the turn limit, whoever took more Prize cards wins, and the same number is a draw.
 function resultText(s) {
   const R = G.result(s) || { winner: -1, took: [6 - s.players[0].prizes.length, 6 - s.players[1].prizes.length], by: 'game' }, t = R.took;
-  const head = R.by === 'prizes' ? (R.winner === 0 ? 'You win on Prize cards.' : R.winner === 1 ? 'Your opponent wins on Prize cards.' : "It's a draw.")
+  // 3.7.12: at the turn limit nobody has taken all their Prize cards, so the verdict says who is ahead, not who won.
+  const head = R.by === 'prizes' ? (R.winner === 0 ? 'You are ahead on Prize cards.' : R.winner === 1 ? 'Your opponent is ahead on Prize cards.' : "It's a draw.")
     : R.by === 'tie' ? 'Tie: a tiebreaker game decides it.' : R.winner === 0 ? 'You win.' : R.winner === 1 ? 'Your opponent wins.' : 'Game over.';
   // 3.6.25: a tie (both players won at once, the same number of ways) is settled by a tiebreaker game: a new game,
   // and the first player to take a Prize card wins. Play again starts it.
@@ -489,9 +496,10 @@ function render() {
 }
 
 /* ---------------- Playing ---------------- */
+const isOver = s => G.winner(s) >= 0 || s.gameOver != null || !!s.timeUp;
 function checkOver() {
   const s = S.s;
-  if (G.winner(s) >= 0 || s.gameOver != null || s.timeUp) {
+  if (isOver(s)) {
     // 3.4.12: the result goes in the game log too, once. 3.4.18: the game itself already logs "You win" or
     // "Your opponent wins" when a Knock Out or the last Prize card ends it, so that line is not said twice.
     if (!S.over) {
@@ -549,6 +557,8 @@ function drop() { store.del(SAVE_KEY); }
 function resume() {
   const R = store.get(SAVE_KEY);
   if (!R || R.v !== SAVE_V) return false;
+  // 3.7.12: opened from a deck's Hand tab, a saved game with another deck stays saved but does not open in its place.
+  if (FROM_DECK != null && !(R.a && R.a.o != null && String(R.a.o) === String(FROM_DECK))) return false;
   const a = deckOf(R.a), b = deckOf(R.b);
   if (!a || !b || !AI.LEVELS[R.level]) { drop(); return false; }
   try {
@@ -563,6 +573,8 @@ function resume() {
     if (!R.me) { S.setup = { active: null, bench: [] }; render(); return true; }
     s = G.setUp(s, 0, R.me.active, R.me.bench);
     for (const x of R.acts) s = G.step(s, x);
+    // 3.7.12: a finished game comes back only on a reload; opened afresh, Sparring starts at the menu.
+    if (!RELOADED && isOver(s)) { S = null; drop(); return false; }
     S.s = s; S.oppLog = R.oppLog || null; S.oppTurn = R.oppTurn || null; S.sel = R.sel || null;
   } catch (e) { S = null; drop(); return false; }
   if (checkOver()) { render(); return true; }
@@ -699,6 +711,8 @@ function menu() {
   $('m-go').onclick = () => { const a = pickDeck($('m-a').value), b = pickDeck($('m-b').value); if (a.block || b.block) return;
     store.set(MENU_KEY, { a: deckRef(a), b: deckRef(b), level: $('m-level').value });
     fromPlayed = true;   // after a game here, the menu keeps the decks you picked
+    // 3.7.12: the address names the deck of the game being played, so a reload brings this game back (resume).
+    try { const u = new URL(location.href); if (a.own) u.searchParams.set('deck', String(a.id)); else u.searchParams.delete('deck'); history.replaceState(history.state, '', u.href); } catch (_) {}
     api.start({ mode: $('m-mode') ? $('m-mode').value : '5turn', level: $('m-level').value, deckA: a, deckB: b }); };
 }
 // Your saved decks are read once, then the menu is drawn again with them (and again once the language file is in).

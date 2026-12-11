@@ -5639,6 +5639,11 @@ const I18N_FT_ROWS = [
   ['Your turn ends', 'Tu turno termina', 'Seu turno termina', 'Votre tour se termine', 'Dein Zug endet', 'Il tuo turno finisce'],
   [/^Your turn (\d+)$/, 'Tu turno $1', 'Seu turno $1', 'Votre tour $1', 'Dein Zug $1', 'Il tuo turno $1'],
   [/^Your opponent's turn (\d+)$/, 'Turno del rival $1', 'Turno do oponente $1', 'Tour de l\'adversaire $1', 'Zug des Gegners $1', 'Turno dell\'avversario $1'],
+  // 3.7.12: setup, as both sides are revealed
+  [/^Your Active Pokémon: (.+)$/, 'Tu Pokémon Activo: $1', 'Seu Pokémon Ativo: $1', 'Votre Pokémon Actif : $1', 'Dein Aktives Pokémon: $1', 'Il tuo Pokémon Attivo: $1'],
+  [/^Your opponent's Active Pokémon: (.+)$/, 'Pokémon Activo del rival: $1', 'Pokémon Ativo do oponente: $1', 'Pokémon Actif adverse : $1', 'Aktives Pokémon des Gegners: $1', 'Pokémon Attivo dell\'avversario: $1'],
+  [/^Your Bench: (.+)$/, 'Tu Banca: $1', 'Seu Banco: $1', 'Votre Banc : $1', 'Deine Bank: $1', 'La tua Panchina: $1'],
+  [/^Your opponent's Bench: (.+)$/, 'Banca del rival: $1', 'Banco do oponente: $1', 'Banc adverse : $1', 'Bank des Gegners: $1', 'Panchina dell\'avversario: $1'],
   ['You drew 1 for mulligans', 'Robaste 1 carta por los mulligans', 'Você comprou 1 carta pelos mulligans', 'Vous avez pioché 1 carte pour les mulligans', 'Du hast 1 Karte für die Mulligans gezogen', 'Hai pescato 1 carta per i mulligan'],
   [/^You drew (\d+) for mulligans$/, 'Robaste $1 cartas por los mulligans', 'Você comprou $1 cartas pelos mulligans', 'Vous avez pioché $1 cartes pour les mulligans', 'Du hast $1 Karten für die Mulligans gezogen', 'Hai pescato $1 carte per i mulligan'],
   ['Your opponent drew 1 for mulligans', 'El rival robó 1 carta por los mulligans', 'O oponente comprou 1 carta pelos mulligans', 'L\'adversaire a pioché 1 carte pour les mulligans', 'Der Gegner hat 1 Karte für die Mulligans gezogen', 'L\'avversario ha pescato 1 carta per i mulligan'],
@@ -5718,6 +5723,9 @@ const I18N_FT_ROWS = [
   [/^Opponent's turn (\d+) of (\d+)$/, 'Turno del rival $1 de $2', 'Turno do oponente $1 de $2', 'Tour de l\'adversaire $1 sur $2', 'Zug des Gegners $1 von $2', 'Turno dell\'avversario $1 di $2'],
   ['You win on Prize cards.', 'Ganaste por cartas de Premio.', 'Você venceu por cartas de Prêmio.', 'Vous avez gagné aux cartes Récompense.', 'Du hast nach Preiskarten gewonnen.', 'Hai vinto per carte Premio.'],
   ['Your opponent wins on Prize cards.', 'Ganó el rival por cartas de Premio.', 'O oponente venceu por cartas de Prêmio.', 'L\'adversaire a gagné aux cartes Récompense.', 'Der Gegner hat nach Preiskarten gewonnen.', 'Ha vinto l\'avversario per carte Premio.'],
+  // 3.7.12: at the turn limit nobody has won the game yet, so the verdict says who is ahead on Prize cards.
+  ['You are ahead on Prize cards.', 'Vas por delante en cartas de Premio.', 'Você está à frente em cartas de Prêmio.', 'Vous menez aux cartes Récompense.', 'Du liegst bei den Preiskarten vorn.', 'Sei in vantaggio sulle carte Premio.'],
+  ['Your opponent is ahead on Prize cards.', 'El rival va por delante en cartas de Premio.', 'O oponente está à frente em cartas de Prêmio.', 'L\'adversaire mène aux cartes Récompense.', 'Der Gegner liegt bei den Preiskarten vorn.', 'L\'avversario è in vantaggio sulle carte Premio.'],
   ["It's a draw.", 'Es un empate.', 'Deu empate.', 'Match nul.', 'Unentschieden.', 'È un pareggio.'],
   [/^After (\d+) turns each, you took (\d+) Prize cards? and your opponent took (\d+)\.$/, { fn: (m, l) => I18N_FT_AFTER[l](+m[1], +m[2], +m[3]) }],
   ['You could not draw a card and lose', 'No pudiste robar una carta y pierdes', 'Você não pôde comprar uma carta e perde', 'Vous n\'avez pas pu piocher de carte et vous perdez', 'Du konntest keine Karte ziehen und verlierst', 'Non hai potuto pescare una carta e perdi'],

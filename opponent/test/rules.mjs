@@ -323,5 +323,39 @@ const handPlay = (s, name) => acts(s).find(a => a.t === 'trainer' && s.players[s
   const a = O.build(deck([['Shuppet', 4], ['Unfair Stamp', 1], ['Secret Box', 1], ['Psychic Energy', 54]]));
   ok(a.block === 'ace' && a.aces.length === 2, 'Two ACE SPEC cards block the deck'); }
 
+// 3.7.12: Rocket Feathers does 60 for each Team Rocket Supporter discarded from the hand; one in the discard pile does not
+// count. The log names the discarded cards, and never says "base 60, minus 60".
+{ const side = hand => ({ active: ["Team Rocket's Honchkrow", ["Team Rocket's Energy"]], hand, discard: ["Team Rocket's Petrel"] });
+  let s = board([side(["Team Rocket's Petrel", "Team Rocket's Ariana", 'Psychic Energy']), { active: ['Mega Lopunny ex'], bench: ['Shuppet'] }]);
+  let L = s.log.length; s = play(s, attackNamed(s, 'Rocket Feathers'), X => X.find(x => x.v === 2));
+  let lines = s.log.slice(L);
+  ok(s.players[1].active.dmg === 120, 'Rocket Feathers discarding 2 Team Rocket Supporters does 120 (' + s.players[1].active.dmg + ')');
+  ok(lines.filter(x => /^Discarded Team Rocket's (Petrel|Ariana) from your hand$/.test(x)).length === 2 && !lines.some(x => /minus/.test(x)), 'Rocket Feathers logs the discards and no "minus" line: ' + lines.join(' | '));
+  s = board([side(['Psychic Energy']), { active: ['Mega Lopunny ex'] }]);
+  L = s.log.length; s = play(s, attackNamed(s, 'Rocket Feathers')); lines = s.log.slice(L);
+  ok(s.players[1].active.dmg === 0 && lines.includes('0 damage to Mega Lopunny ex') && !lines.some(x => /minus/.test(x)), 'Rocket Feathers with no Team Rocket Supporter in hand does 0, said plainly: ' + lines.join(' | ')); }
+// 3.7.12: Mega Lopunny ex's Spiky Hopper is 160 and nothing to the Bench (PFL 84: "This attack's damage isn't affected by
+// any effects on your opponent's Active Pokémon.").
+{ let s = board([{ active: ['Mega Lopunny ex', ['Psychic Energy', 'Psychic Energy']] }, { active: ['Mega Lopunny ex'], bench: ["Team Rocket's Murkrow"] }]);
+  s = play(s, attackNamed(s, 'Spiky Hopper'));
+  ok(s.players[1].active.dmg === 160 && s.players[1].bench[0].dmg === 0, 'Spiky Hopper does 160 to the Active and nothing to the Bench'); }
+// "This attack also does 30 damage to 1 of your opponent's Benched Pokémon" (Marnie's Grimmsnarl ex, Shadow Bullet): with
+// more than 1 Benched Pokémon the attacker chooses, and the log says where the 30 went; with 1 it goes there.
+{ let s = board([{ active: ["Marnie's Grimmsnarl ex", ['Darkness Energy', 'Darkness Energy']] }, { active: ['Mega Lopunny ex'], bench: ['Shuppet', "Team Rocket's Murkrow"] }]);
+  s = G.step(s, attackNamed(s, 'Shadow Bullet'));
+  const X = acts(s);
+  ok(s.pending && s.pending.ask.kind === 'benchHit' && X.length === 2, 'Shadow Bullet asks which Benched Pokemon takes 30');
+  const L = s.log.length, pick = X.find(a => a.v === s.players[1].bench[1].id); s = G.step(s, pick);
+  ok(s.players[1].bench[1].dmg === 30 && s.players[1].bench[0].dmg === 0 && s.log.slice(L).some(x => /^30 damage to Team Rocket's Murkrow/.test(x)), 'the chosen Benched Pokemon takes 30, logged: ' + s.log.slice(L).join(' | ')); }
+{ let s = board([{ active: ["Marnie's Grimmsnarl ex", ['Darkness Energy', 'Darkness Energy']] }, { active: ['Mega Lopunny ex'], bench: ['Shuppet'] }]);
+  s = play(s, attackNamed(s, 'Shadow Bullet'));
+  ok(s.players[1].bench[0].dmg === 30, 'Shadow Bullet with 1 Benched Pokemon hits it'); }
+{ // The opponent (AI) answers the same choice itself.
+  const AI = require('../ai.js');
+  let s = board([{ active: ["Marnie's Grimmsnarl ex", ['Darkness Energy', 'Darkness Energy']] }, { active: ['Mega Lopunny ex'], bench: ['Shuppet', "Team Rocket's Murkrow"] }]);
+  s = G.step(s, attackNamed(s, 'Shadow Bullet'));
+  const a = new AI.Player('aggressive', 5).choose(s, 0); s = G.step(s, a);
+  ok(s.players[1].bench.reduce((t, m) => t + m.dmg, 0) === 30, 'the AI picks a Benched Pokemon for Shadow Bullet'); }
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

@@ -75,6 +75,11 @@ function setUp(s0, k, active, bench) {
   (bench || []).slice(0, 5).forEach(uid => { const x = I.take(P.hand, uid); if (x && isBasic(x)) P.bench.push(Object.assign(I.newMon(s, x, k), { turnIn: 0 })); });
   s.ready = s.ready.slice(); s.ready[k] = true;
   if (s.ready[0] && s.ready[1]) {
+    // 3.7.12: both sides are revealed together, so the log says what each player put in play at setup.
+    s.players.forEach((Q, j) => {
+      I.log(s, (j ? "Your opponent's" : 'Your') + ' Active Pokémon: ' + Q.active.stack[0].card.name, true);
+      if (Q.bench.length) I.log(s, (j ? "Your opponent's" : 'Your') + ' Bench: ' + Q.bench.map(m => m.stack[0].card.name).join(', '), true);
+    });
     s.players.forEach(Q => { Q.prizes = Q.deck.splice(0, 6); });
     s.phase = 'play';
     s.cur = s.firstPlayer;

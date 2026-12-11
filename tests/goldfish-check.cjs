@@ -195,6 +195,26 @@ const CARDS = [
     gf.active = m; gf.turn = 2; gf.turnOver = false; gf.first = true;
     const r = gfAttackWhy(m, m.stack[0].card.attacks[0]); Object.assign(gf, s); return r; })()`);
   ok(why === '', 'Talonflame ex with Neo Upper Energy can use Talon Hunt: ' + JSON.stringify(why));
+  // 13. 3.7.12: Drakloak's Recon Directive (ASC 159) takes 1 of the top 2, so its sheet offers no "Take nothing", and with
+  // every card fitting it does not say that cards that do not fit are dimmed. The log keeps every move of the game, and a
+  // turn ended with the button says so, as an attack does.
+  const DRAK = P('Drakloak', { stage: 'stage1', evolvesFrom: 'Dreepy', types: ['dragon'], hp: 90,
+    atext: [['Recon Directive', 'Once during your turn, you may look at the top 2 cards of your deck and put 1 of them into your hand. Put the other card on the bottom of your deck.']] });
+  w.eval('gfDeal(false)');
+  rig(['Shuppet', 'Basic Psychic Energy', 'Basic Psychic Energy', 'Basic Darkness Energy', 'Basic Fire Energy', 'Tasty Rice Ball', 'Risky Ruins'], ['Basic Psychic Energy', 'Tasty Rice Ball', 'Banette']);
+  w.gfPlayBasic(uid('Shuppet'), 'active');
+  w.gfEndTurn(); // turn 1
+  w.gfAttach(uid('Basic Psychic Energy'), G().active.id);
+  w.gfEndTurn(); // turn 2
+  ok(G().turn === 2 && G().log.filter(l => l.s === 'Your turn ends').length === 1, 'ending turn 1 with the button is logged: ' + G().log.map(l => l.s).join(' | '));
+  w.eval(`(() => { const m = gfNewMon({ uid: 9e8, card: ${JSON.stringify(DRAK)} }); m.turnIn = 0; gf.bench.push(m); renderHand(); })()`);
+  w.gfAbility(mon('Drakloak').id, 0);
+  const X = d.getElementById('x-modal-inner'), sheetT = (X.querySelector('.modal-hint') || {}).textContent || '', btns = [...X.querySelectorAll('.modal-actions button')].map(b => b.textContent.trim());
+  ok(/Pick 1 to put into your hand\./.test(sheetT) && !/dimmed/.test(sheetT), 'Recon Directive sheet copy fits the card: ' + JSON.stringify(sheetT));
+  ok(!btns.includes('Take nothing') && btns.includes('Take'), 'Recon Directive offers no Take nothing: ' + JSON.stringify(btns));
+  w.gfGridTap(w.eval('gfPickS.cards[0].uid')); w.gfGridDone(true);
+  ok(G().log.length > 8 && d.querySelectorAll('#hand-body .gf-log li').length === G().log.length, 'the log shows every move so far (' + G().log.length + ')');
+  ok(/^Set up Shuppet/.test(d.querySelector('#hand-body .gf-log li') ? d.querySelector('#hand-body .gf-log li').textContent.replace(/^Setup/, '') : ''), 'the log still shows setup');
   w.eval('gfShut && gfShut()');
   ok(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' / ') : ''));
   console.log(fails ? fails + ' failed' : 'all passed');

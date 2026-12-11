@@ -11,12 +11,14 @@ const N = +(process.argv[2] || 9);
 let pass = 0, fail = 0;
 const ok = (cond, what) => { if (cond) pass++; else { fail++; console.log('FAIL ' + what); } };
 const disk = {}; // one localStorage for every page load, as in one browser
-function page() {
+// o.search: the address's query; o.nav: how the page was opened ('navigate' or 'reload'); none: unknown, read as a reload.
+function page(o = {}) {
   const els = {}, el = id => els[id] || (els[id] = { id, innerHTML: '', value: '', onclick: null, disabled: false });
   const timers = [];
-  const ctx = { console, Math, JSON, Date, Map, Set, WeakMap, Object, Array, String, Number, Error, RegExp, Boolean, Symbol, Promise,
-    setTimeout: f => timers.push(f), document: { getElementById: el, addEventListener: (e, f) => { ctx._ready = f; } }, location: { search: '?try' },
+  const ctx = { console, Math, JSON, Date, Map, Set, WeakMap, Object, Array, String, Number, Error, RegExp, Boolean, Symbol, Promise, URL, URLSearchParams,
+    setTimeout: f => timers.push(f), document: { getElementById: el, addEventListener: (e, f) => { ctx._ready = f; } }, location: { search: o.search || '?try' },
     localStorage: { getItem: k => disk[k] == null ? null : disk[k], setItem: (k, v) => { disk[k] = String(v); }, removeItem: k => { delete disk[k]; } } };
+  if (o.nav) ctx.performance = { getEntriesByType: () => [{ type: o.nav }] };
   ctx.window = ctx; ctx.globalThis = ctx;
   vm.createContext(ctx);
   for (const f of ['puzzle/text.js', 'puzzle/engine.js', 'opponent/game.js', 'opponent/effects.js', 'opponent/ai.js', 'opponent/decks.js', 'opponent/own.js', 'opponent/play.js'])
@@ -92,14 +94,67 @@ for (let g = +(process.env.G0 || 0); g < N; g++) {
   const m = t.match(/you took (\d+) Prize cards? and your opponent took (\d+)/);
   if (timeUp) {
     ok(!!m, `game ${g}: the Prize cards each side took are named`);
-    const [y, o] = [+m[1], +m[2]], head = t.match(/(You win on Prize cards|Your opponent wins on Prize cards|It's a draw)/)[1];
-    ok(head === (y > o ? 'You win on Prize cards' : o > y ? 'Your opponent wins on Prize cards' : "It's a draw"), `game ${g}: verdict ${head} for ${y} to ${o}`);
+    const [y, o] = [+m[1], +m[2]], head = t.match(/(You are ahead on Prize cards|Your opponent is ahead on Prize cards|It's a draw)/)[1];
+    ok(head === (y > o ? 'You are ahead on Prize cards' : o > y ? 'Your opponent is ahead on Prize cards' : "It's a draw"), `game ${g}: verdict ${head} for ${y} to ${o}`);
+    ok(!/You win|Your opponent wins/.test(t), `game ${g}: at the turn limit the verdict does not call it a win (${y} to ${o})`);
     verdicts[y > o ? 'win' : o > y ? 'lose' : 'draw']++;
   } else { ok(/You win\.|Your opponent wins\./.test(t), `game ${g}: a game that ends early names its winner`); verdicts.early++; }
+  // 3.7.12: a finished game comes back on a reload, but opened afresh Sparring starts at the menu and the game is dropped.
+  if (g === +(process.env.G0 || 0)) {
+    ok(/class="result"/.test(page().html()), `game ${g}: a reload shows the finished game`);
+    const fresh = page({ nav: 'navigate' }).html();
+    ok(!/class="result"/.test(fresh) && /class="menu"/.test(fresh) && !disk.rd_spar_game, `game ${g}: opened afresh, a finished game does not come back`);
+  }
   // The menu remembers both decks and the level.
   pg.P.menu();
   ok(pg.el('m-a').value === 'm' + a && pg.el('m-b').value === 'm' + b && pg.el('m-level').value === level, `game ${g}: the menu keeps both decks and the level`);
   ok(!disk.rd_spar_game, `game ${g}: leaving for the menu ends the saved game`);
+}
+// 3.7.12: opened from a deck's Hand tab (?deck=<id>), only a saved game with that deck comes back (audit: a finished
+// Mega Lopunny ex game opened with Dragapult selected).
+{
+  for (const k in disk) delete disk[k];
+  const SAVED = await import('./saved.mjs');
+  const mine = SAVED.savedDecks().slice(0, 2);
+  disk.ptcg_prize_trainer_v2 = JSON.stringify({ decks: mine, activeDeckId: mine[0].id });
+  const tick = async pg => { for (let i = 0; i < 5; i++) { await new Promise(r => setImmediate(r)); pg.run(); } };
+  let pg = page({ search: '?try&deck=' + mine[0].id, nav: 'navigate' }); await tick(pg);
+  ok(pg.el('m-a').value === 'o0', 'opened from a deck, the menu picks that deck');
+  pg.el('m-b').value = 'm1'; pg.el('m-level').value = 'easy'; pg.el('m-go').onclick(); pg.run();
+  ok(/Game setup/.test(pg.html()) && JSON.parse(disk.rd_spar_game).a.o === mine[0].id, 'a game with your deck is saved');
+  pg = page({ search: '?try&deck=' + mine[1].id, nav: 'navigate' }); await tick(pg);
+  ok(!/Game setup/.test(pg.html()) && /class="menu"/.test(pg.html()) && pg.el('m-a').value === 'o1', 'opened from another deck: the menu for that deck, not the saved game');
+  ok(!!disk.rd_spar_game, 'the saved game with the first deck is kept');
+  pg = page({ search: '?try&deck=' + mine[0].id, nav: 'navigate' }); await tick(pg);
+  ok(/Game setup/.test(pg.html()), 'opened from the same deck: the saved game comes back');
+  pg = page({ search: '?try', nav: 'navigate' }); await tick(pg);
+  ok(/Game setup/.test(pg.html()), 'opened with no deck named: the saved game comes back');
+  // A saved game with a tournament deck as yours does not open for a deck of yours either.
+  for (const k in disk) if (k !== 'ptcg_prize_trainer_v2') delete disk[k];
+  pg = page(); pg.el('m-a').value = 'm0'; pg.el('m-b').value = 'm1'; pg.el('m-level').value = 'easy'; pg.el('m-go').onclick(); pg.run();
+  pg = page({ search: '?try&deck=' + mine[0].id, nav: 'navigate' }); await tick(pg);
+  ok(!/Game setup/.test(pg.html()) && pg.el('m-a').value === 'o0', 'a saved game with a tournament deck does not open for your deck');
+}
+// 3.7.12: "Needs N more Energy" counts Energy by what it provides, as the attack check does: Team Rocket's Honchkrow with
+// Team Rocket's Energy (2 Energy) needs 1 more for Hammer In, not 2.
+{
+  for (const k in disk) delete disk[k];
+  const pg = page(); pg.el('m-a').value = 'm0'; pg.el('m-b').value = 'm1'; pg.el('m-level').value = 'easy'; pg.el('m-go').onclick(); pg.run();
+  for (let i = 0; i < 6 && /RdyPlay\.su\(/.test(pg.html()); i++) press(pg);
+  const s = pg.P._s(), C = pg.ctx.RdyOppDecks.cards, O = s.players[1].active;
+  O.stack = [{ uid: 99001, card: C["Team Rocket's Honchkrow"] }]; O.energy = [{ uid: 99002, card: C["Team Rocket's Energy"] }];
+  pg.P.card('m', O.id); const sh = text(pg.el('sheet').innerHTML);
+  ok(/Hammer In.{0,80}Needs 1 more Energy/.test(sh) && !/Needs 2 more Energy/.test(sh), "Honchkrow with Team Rocket's Energy: Hammer In needs 1 more Energy (" + (sh.match(/Hammer In.{0,60}/) || [''])[0] + ')');
+  // "In play" counts every card on each side's board so the piles add up to 60; a Stadium counts for its owner only.
+  const stad = Object.values(C).find(c => c.cat === 'trainer' && (c.sub || []).includes('stadium'));
+  s.stadium = { ref: { uid: 99003, card: stad }, owner: 0 };
+  pg.P.shut(); pg.P.full(); pg.P.full();
+  const own = k => s.players[k], board0 = k => own(k).active ? [own(k).active].concat(own(k).bench).reduce((t, m) => t + m.stack.length + m.energy.length + (m.tool ? 1 : 0), 0) : 0;
+  const shown = [...text(pg.html()).matchAll(/In play (\d+)/g)].map(m => +m[1]).sort((a, b) => a - b);
+  const want = [board0(0) + 1, board0(1)].sort((a, b) => a - b);
+  ok(JSON.stringify(shown) === JSON.stringify(want), 'In play counts the Stadium once, for its owner (' + shown + ' vs ' + want + ')');
+  const log = logOf(pg.html());
+  ok(log.some(x => /^Your Active Pokémon: /.test(x)) && log.some(x => /^Your opponent's Active Pokémon: /.test(x)), 'the log says what each side put in play at setup');
 }
 ok(reloads + short === N - +(process.env.G0 || 0) && reloads >= (N - +(process.env.G0 || 0)) / 2, `every game that lasted was reloaded once (${reloads} reloaded, ${short} ended first, of ${N})`);
 console.log(`sparring: ${pass} passed, ${fail} failed (verdicts ${JSON.stringify(verdicts)}, new Active chosen under the opponent's turn ${promoteSeen} times)`);

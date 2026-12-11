@@ -101,7 +101,7 @@ const ATK = [
   [/^switch in 1 of your opponent's benched pokemon to the active spot$/, () => ({ t: 'gust' })],
   [/^during your opponent's next turn, they can't play any item cards from their hand$/, () => ({ t: 'itemLock' })],
   [/^you may discard (\d+) (\w+) energy from this pokemon and have this attack do (\d+) more damage$/, (m, R) => { R.calc = (s, a, t, i, d) => d; return { t: 'optBoost', n: +m[1], type: m[2], more: +m[3] }; }],
-  [/^you may discard any amount of basic energy from your pokemon$/, (m, R) => { R._bolt = { t: 'bolt', per: 0 }; R.calc = () => 0; return R._bolt; }],
+  [/^you may discard any amount of basic energy from your pokemon$/, (m, R) => { R._bolt = { t: 'bolt', per: 0 }; R.calc = () => 0; R.later = true; return R._bolt; }],
   [/^this attack does (\d+) damage for each card you discarded in this way$/, (m, R) => { if (!R._bolt) return null; R._bolt.per = +m[1]; return true; }],
   [/^place (\d+) damage counters on your opponent's active pokemon for each card in your hand$/, m => ({ t: 'countersActive', per: +m[1] })],
   [/^you may shuffle (\d+) energy attached to this pokemon into your deck$/, m => ({ t: 'pump', n: +m[1] })],
@@ -120,6 +120,9 @@ function hit(s, att, target, n, noWR) {
   target.dmg += d;
   I.log(s, I.hitLine(d, target, !isA, s));
 }
+// 3.7.12: an attack whose damage comes only from cards discarded for it (Rocket Feathers, 60 for each) does none when
+// nothing is discarded, and the log says so plainly (its main hit, set to 0, is not logged as "base 60, minus 60").
+function noneLine(s, target) { I.log(s, '0 damage to ' + I.logName(s, target)); }
 // Draws from card effects log what was drawn (card names for you, a count for your opponent).
 function drawFor(s, P, n) { if (n <= 0) return; const got = []; for (let i = 0; i < n && P.deck.length; i++) { const x = P.deck.shift(); P.hand.push(x); got.push(x); } I.logDraw(s, s.players.indexOf(P), got); }
 // "Did 60 more damage": an attack's extra damage added after its main hit (discarding Energy for more).
@@ -222,7 +225,7 @@ S.optBoost = { run(s, st, c) { const m = self(s, c); return m && m.energy.filter
 S.bolt = { run(s, st, c, P) { const n = mons(P).reduce((a, z) => a + z.energy.filter(e => T.gfEType(e)).length, 0); return Array.from({ length: n + 1 }, (_, i) => i); },
   answer(s, st, c, v, P, O) { let left = v; const order = P.bench.concat([P.active]).filter(Boolean);
     for (const m of order) m.energy = m.energy.filter(e => { if (left > 0 && T.gfEType(e)) { left--; P.discard.push(e); return false; } return true; });
-    const att = self(s, c); if (att && O.active && v) { const d = E.damageTo(s, att, { base: st.per * v }, O.active, true); O.active.dmg += d; I.log(s, I.hitLine(d, O.active, false, s)); } } };
+    const att = self(s, c); if (att && O.active && v) { const d = E.damageTo(s, att, { base: st.per * v }, O.active, true); O.active.dmg += d; I.log(s, I.hitLine(d, O.active, false, s)); } else if (att && O.active) noneLine(s, O.active); } };
 S.countersActive = { run(s, st, c, P, O) { if (O.active && P.hand.length) { O.active.dmg += 10 * st.per * P.hand.length; I.log(s, 'Put ' + st.per * P.hand.length + ' damage counters on ' + ln(s, O.active)); } } };
 S.pump = { run(s, st, c) { const m = self(s, c); return m && m.energy.length >= st.n && s.players[s.cur].bench && oppOf(s).bench.length ? [true, false] : null; },
   answer(s, st, c, v, P) { if (!v) return; const m = self(s, c); P.deck = P.deck.concat(m.energy.splice(0, st.n)); I.reshuffle(s, P); c.pumped = true; } };
@@ -582,8 +585,8 @@ ATK.unshift(
   [/^if this pokemon has any (\w+) energy attach(?:ed|es), this attack does (\d+) more damage$/, (m, R) => { addCalc(R, (s, att) => hereEnergy(att, m[1]) ? +m[2] : 0); return true; }],
   [/^you may discard up to (\d+) basic energy from your benched pokemon$/, (m, R) => { R._bolt = { t: 'bolt', per: 0, max: +m[1], bench: true }; R.calc = () => 0; return R._bolt; }],
   [/^this attack does (\d+) more damage for each card you discarded in this way$/, (m, R) => { if (!R._bolt) return null; R._bolt.per = +m[1]; R.calc = (s, a, t, i, d) => R.base; return true; }],
-  [/^discard any amount of (\w+) energy from among your pokemon, and this attack does (\d+) damage for each card you discarded in this way$/, (m, R) => { R.calc = () => 0; return { t: 'bolt', per: +m[2], type: m[1] }; }],
-  [/^discard up to (\d+) energy cards? from this pokemon, and this attack does (\d+) damage for each card you discarded in this way$/, (m, R) => { R.calc = () => 0; return { t: 'bolt', per: +m[2], max: +m[1], self: true, any: true }; }],
+  [/^discard any amount of (\w+) energy from among your pokemon, and this attack does (\d+) damage for each card you discarded in this way$/, (m, R) => { R.calc = () => 0; R.later = true; return { t: 'bolt', per: +m[2], type: m[1] }; }],
+  [/^discard up to (\d+) energy cards? from this pokemon, and this attack does (\d+) damage for each card you discarded in this way$/, (m, R) => { R.calc = () => 0; R.later = true; return { t: 'bolt', per: +m[2], max: +m[1], self: true, any: true }; }],
   [/^discard (\d+) energy from this pokemon, and this attack does (\d+) damage to 1 of your opponent's pokemon$/, m => ({ t: 'raid', n: +m[2], discardN: +m[1], any: true })],
   [/^you may discard all energy from this pokemon and have this attack do (\d+) more damage$/, (m, R) => { R.calc = (s, a, t, i, d) => R.base; return { t: 'optBoost', all: true, more: +m[1] }; }],
   [/^this attack does (\d+) damage for each energy attached to all of your opponent's pokemon$/, (m, R) => { addCalc(R, s => +m[1] * mons(oppOf(s)).reduce((a, z) => a + I.unitsOn(s, z, 1 - s.cur), 0)); return true; }],
@@ -599,7 +602,7 @@ ATK.unshift(
   [/^search your deck for a card that evolves from this pokemon and put it onto this pokemon to evolve it$/, () => ({ t: 'ascend' })],
   [/^discard a card from your hand$/, () => ({ t: 'tossOwn' })],
   [/^if you do, your opponent discards a card from their hand$/, () => ({ t: 'oppToss' })],
-  [/^you may discard any number of (\w+) cards that have "(.+?)" in their name from your hand, and this attack does (\d+) damage for each card you discarded in this way$/, (m, R) => { R.calc = () => 0; return { t: 'feathers', kind: m[1], name: m[2], per: +m[3] }; }],
+  [/^you may discard any number of (\w+) cards that have "(.+?)" in their name from your hand, and this attack does (\d+) damage for each card you discarded in this way$/, (m, R) => { R.calc = () => 0; R.later = true; return { t: 'feathers', kind: m[1], name: m[2], per: +m[3] }; }],
   [/^choose 1 of your opponent's active pokemon's attacks$/, () => ({ t: 'torment' })],
   [/^choose 1 of your opponent's pokemon (\d+) times$/, m => ({ t: 'salvo', k: +m[1], n: 0 })],
   [/^for each time you chose a pokemon, do (\d+) damage to it$/, (m, R) => { const z = (R.fx || []).find(x => x.t === 'salvo'); if (!z) return null; z.n = +m[1]; return true; }],
@@ -710,8 +713,8 @@ S.tossOwn = { run(s, st, c, P) { const seen = new Set(), o = []; P.hand.forEach(
 S.oppToss = { run(s, st, c, P, O) { if (!c.tossed || !O.hand.length) return; const seen = new Set(), o = []; O.hand.forEach(y => { if (!seen.has(y.card)) { seen.add(y.card); o.push(y.uid); } }); return { choices: o, who: 1 - s.cur }; },
   answer(s, st, c, v, P, O) { const x = I.take(O.hand, v); O.discard.push(x); I.log(s, s.cur === 0 ? 'Your opponent discarded ' + x.card.name + ' from their hand' : 'You discarded ' + x.card.name + ' from your hand', true); } };
 S.feathers = { run(s, st, c, P) { const o = P.hand.filter(y => y.card.kind === st.kind && nameOf(y).includes(st.name)); return Array.from({ length: o.length + 1 }, (_, i) => i); },
-  answer(s, st, c, v, P, O) { for (let i = 0; i < v; i++) { const y = P.hand.find(z => z.card.kind === st.kind && nameOf(z).includes(st.name)); P.discard.push(I.take(P.hand, y.uid)); }
-    const att = self(s, c); if (att && O.active && v) hit(s, att, O.active, st.per * v); } };
+  answer(s, st, c, v, P, O) { for (let i = 0; i < v; i++) { const y = P.hand.find(z => z.card.kind === st.kind && nameOf(z).includes(st.name)); P.discard.push(I.take(P.hand, y.uid)); I.log(s, 'Discarded ' + y.card.name + ' from your hand'); }
+    const att = self(s, c); if (att && O.active) { if (v) hit(s, att, O.active, st.per * v); else noneLine(s, O.active); } } };
 S.torment = { run(s, st, c, P, O) { return O.active && !shielded(s, O.active) ? topOf(O.active).card.attacks.map(a => a.name) : null; },
   answer(s, st, c, v, P, O) { O.active.torment = { name: v, t: stTurn(s, 1 - s.cur) + 1 }; I.log(s, ln(s, O.active) + " can't use " + v + ' next turn'); } };
 S.salvo = { run(s, st, c, P, O) { if ((c.salvo || 0) >= st.k) return; return ids(mons(O)); },
@@ -747,7 +750,7 @@ S.bolt = { run(s, st, c, P) { const pool = st.self ? [self(s, c)].filter(Boolean
     const n = pool.reduce((a, z) => a + z.energy.filter(e => st.any ? true : st.type ? T.gfEType(e) === st.type : T.gfEType(e)).length, 0); return Array.from({ length: Math.min(n, st.max || 99) + 1 }, (_, i) => i); },
   answer(s, st, c, v, P, O) { let left = v; const pool = st.self ? [self(s, c)].filter(Boolean) : st.bench ? P.bench.slice() : P.bench.concat([P.active]).filter(Boolean);
     for (const m of pool) m.energy = m.energy.filter(e => { if (left > 0 && (st.any || (st.type ? T.gfEType(e) === st.type : T.gfEType(e)))) { left--; P.discard.push(e); return false; } return true; });
-    const att = self(s, c); if (att && O.active && v) { const d = E.damageTo(s, att, { base: st.per * v }, O.active, true); O.active.dmg += d; I.log(s, I.hitLine(d, O.active, false, s)); } } };
+    const att = self(s, c); if (att && O.active && v) { const d = E.damageTo(s, att, { base: st.per * v }, O.active, true); O.active.dmg += d; I.log(s, I.hitLine(d, O.active, false, s)); } else if (att && O.active) noneLine(s, O.active); } };
 
 /* Rules on the board */
 H.passive.push(

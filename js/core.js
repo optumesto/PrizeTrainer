@@ -7565,7 +7565,7 @@ function gfRenderGrid() {
     ${S.cards.length ? `<div class="hp-hand gf-grid">${S.cards.map(cell).join('')}</div>` : '<div class="nt-empty">No cards here.</div>'}
     <div class="modal-actions">
       ${S.cancel ? `<button class="btn btn-ghost" onclick="gfGridDone(false)">${esc(S.cancel)}</button>` : ''}
-      <button class="btn btn-primary" onclick="gfGridDone(true)" ${ok ? '' : 'disabled'}>${esc(picks.length || !S.none ? S.ok : S.none)}</button>
+      <button class="btn btn-primary" onclick="gfGridDone(true)" ${ok ? '' : 'disabled'}>${esc(picks.length || !S.none || S.min > 0 ? S.ok : S.none)}</button>
     </div>`, true);
 }
 function gfGridTap(uid) {
@@ -7613,7 +7613,8 @@ function gfSheetLook(s) {
   const min = Math.min(s.min || 0, cards.filter(y => gfSpecFits(s.spec, y)).length);
   const where = s.dest === 'self' ? 'attach to ' + gfNm(gfTop(gfMon(R.mon) || { stack: [{ card: { name: '' } }] })) : 'put into your hand';
   gfSheetGrid({
-    title: R.name, hint: `The ${s.from} ${n} card${n !== 1 ? 's' : ''} of your deck. Pick ${min && min === max ? min : gfCountLbl(max)} to ${where}. Cards that do not fit are dimmed.`,
+    // 3.7.12: "Take nothing" only when the card lets you take none (gfRenderGrid), and the dimmed note only when a card is dimmed.
+    title: R.name, hint: `The ${s.from} ${n} card${n !== 1 ? 's' : ''} of your deck. Pick ${min && min === max ? min : gfCountLbl(max)} to ${where}.${cards.some(y => !gfSpecFits(s.spec, y)) ? ' Cards that do not fit are dimmed.' : ''}`,
     cards, fit: y => gfSpecFits(s.spec, y), min, max, valid: p => gfSlotsOk(s.spec, p), ok: s.dest === 'self' ? 'Attach' : 'Take', none: 'Take nothing',
     onDone: picks => {
       const rest = cards.filter(y => !picks.includes(y));
@@ -7631,7 +7632,7 @@ function gfSheetLook(s) {
 function gfSheetRecover(s) {
   const R = gf.run;
   gfSheetGrid({
-    title: R.name, hint: `Your discard pile. Pick ${gfCountLbl(gfMaxOf(s.spec))} to ${s.dest === 'deck' ? 'shuffle into your deck' : 'put into your hand'}. Cards that do not fit are dimmed.`,
+    title: R.name, hint: `Your discard pile. Pick ${gfCountLbl(gfMaxOf(s.spec))} to ${s.dest === 'deck' ? 'shuffle into your deck' : 'put into your hand'}.${gf.discard.some(y => !gfSpecFits(s.spec, y)) ? ' Cards that do not fit are dimmed.' : ''}`,
     cards: gf.discard.slice(), fit: y => gfSpecFits(s.spec, y), min: 0, max: gfMaxOf(s.spec), valid: p => gfSlotsOk(s.spec, p), ok: 'Take', none: 'Take nothing',
     onDone: picks => {
       gf.discard = gf.discard.filter(y => !picks.includes(y));
@@ -7766,6 +7767,8 @@ function gfEndTurn() {
     renderHand();
     return;
   }
+  // 3.7.12: a turn ended with the button is logged too, as one ended by an attack is (gfFinish).
+  if (!gf.turnOver) gfLog('Your turn ends');
   const opts = handLineOptions(deck, gf.groups);
   opts.forEach((l, i) => { if (gf.ready[i] == null && gfLineReady(l)) gf.ready[i] = gf.turn; });
   if (gf.turn >= GF_TURNS) {
@@ -7978,9 +7981,10 @@ function renderGoldfish() {
     h += gfSummary(deck);
   }
 
+  // 3.7.12: the whole game so far (it showed only the last 8 moves, so setup and earlier plays looked missing).
   if (gf.log.length) {
     h += `<div class="g-sec"><div class="g-sec-t" style="font-size:var(--fs-md)">${gf.done ? 'Every move' : 'This game so far'}</div><ol class="gf-log">${
-      (gf.done ? gf.log : gf.log.slice(-8)).map(l => `<li><span>${l.t ? 'T' + l.t : 'Setup'}</span>${l.s}</li>`).join('')}</ol></div>`;
+      gf.log.map(l => `<li><span>${l.t ? 'T' + l.t : 'Setup'}</span>${l.s}</li>`).join('')}</ol></div>`;
   }
   h += `<div class="g-wip"><b>Goldfish rules.</b> You draw every turn, one Energy and one Supporter a turn, no Supporter and no attack on turn 1 going first, and no evolving on your first turn or onto a Pokémon that came in this turn. Abilities, attacks, Items, Supporters and Stadiums do what their card text says, with each card's own limits, and an attack ends your turn. Damage stays on your Pokémon, and a Pokémon is Knocked Out when its damage reaches its HP. There is no opponent, so effects on your opponent do nothing here. When the app cannot follow a card yet, it shows the text and you use Draw, Search, Discard and the damage counter buttons.</div>`;
   h += `</div></div>`;
