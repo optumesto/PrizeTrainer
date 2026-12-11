@@ -148,36 +148,32 @@ function mv97Paint() {
     renderCard();
   }, true);
 
-  // Mouse: dragging the middle card works like a swipe, one card per drag (left for the next card, right for
-  // the one before), so the count always names the card in the middle. 3.7.12: a drag used to pick the card up
-  // and carry it several places, which read as the count and the card coming apart.
-  // While a card is picked up (Move or M), the drag carries it instead, one place for each card width.
+  // Mouse: drag the middle card left or right to move it (3.7.10 design, kept; see the 3.7.12 product calls).
   stage.addEventListener('dragstart', e => { if (e.target.closest('.card-display')) e.preventDefault(); });
   stage.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     if (!e.target.closest('.card-display.is-center') || !mv97Sync() || game.visible.length < 2) return;
     const { centerW } = typeof getCarouselMetrics === 'function' ? getCarouselMetrics() : { centerW: 190 };
-    drag = { x: e.clientX, dx: 0, start: game.currentIdx, step: Math.max(24, Math.round(centerW * 0.72 * 0.75)), on: false, carry: !!game._mvCard };
+    drag = { x: e.clientX, start: game.currentIdx, step: Math.max(24, Math.round(centerW * 0.72 * 0.75)), on: false };
   });
   document.addEventListener('pointermove', e => {
     if (!drag) return;
-    const dx = drag.dx = e.clientX - drag.x;
+    const dx = e.clientX - drag.x;
     if (!drag.on) {
       if (Math.abs(dx) < 6) return;
       drag.on = true;
+      if (!game._mvCard) game._mvCard = game.visible[game.currentIdx] || null;
     }
-    if (!drag.carry || !game._mvCard) return;
     const to = Math.max(0, Math.min(game.visible.length - 1, drag.start + Math.round(dx / drag.step)));
-    if (to !== game.currentIdx) { game.currentIdx = to; renderCard(); }
+    if (to !== game.currentIdx || !document.querySelector('#carousel-track .mv97-lift')) { game.currentIdx = to; renderCard(); }
   });
   const end = () => {
     if (!drag) return;
-    const d = drag;
+    const was = drag.on;
     drag = null;
-    if (!d.on) return;
+    if (!was) return;
     eatClick = true;
     setTimeout(() => { eatClick = false; }, 400);
-    if (!d.carry) { if (Math.abs(d.dx) > 50) navigate(d.dx < 0 ? 1 : -1); return; }
     game._mvCard = null;
     renderCard();
   };
