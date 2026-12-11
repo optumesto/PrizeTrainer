@@ -756,7 +756,8 @@ const I18N_ES = {
   "Draw Supporters, search cards and Energy are played out, as in the setup speed part of your grade.": "Los Partidarios de robo, las cartas de búsqueda y la Energía se juegan, como en la parte de velocidad de preparación de tu calificación.",
   "Copy Counts": "Número de copias",
   "Try more or fewer copies of a card": "Prueba más o menos copias de una carta",
-  "Pick a card to see how more or fewer copies move your odds.": "Elige una carta para ver cómo cambian tus probabilidades con más o menos copias.",
+  "Pick a setup card to see how more or fewer copies move your odds.": "Elige una carta de preparación para ver cómo cambian tus probabilidades con más o menos copias.",
+  "Only the cards these odds read are listed: Basics, your main attacker's line, draw and search cards, and Rare Candy.": "Solo aparecen las cartas que leen estas probabilidades: Pokémon Básicos, la línea de tu atacante principal, cartas de robo y de búsqueda, y Rare Candy.",
   "Each copy you add or cut swaps with a card that does not help setup, so the list stays the same size.": "Cada copia que añades o quitas se cambia por una carta que no ayuda a prepararte, así que la lista mantiene su tamaño.",
   "Games out of 100.": "Partidas de cada 100.",
   "Draw card T1": "Carta de robo T1",
@@ -2011,7 +2012,8 @@ const I18N_PT = {
   "Draw Supporters, search cards and Energy are played out, as in the setup speed part of your grade.": "Apoiadores de compra, cartas de busca e Energia são jogados, como na parte de velocidade de montagem da sua nota.",
   "Copy Counts": "Número de cópias",
   "Try more or fewer copies of a card": "Teste mais ou menos cópias de uma carta",
-  "Pick a card to see how more or fewer copies move your odds.": "Escolha uma carta para ver como mais ou menos cópias mudam suas chances.",
+  "Pick a setup card to see how more or fewer copies move your odds.": "Escolha uma carta de montagem para ver como mais ou menos cópias mudam suas chances.",
+  "Only the cards these odds read are listed: Basics, your main attacker's line, draw and search cards, and Rare Candy.": "Só aparecem as cartas que estas chances leem: Pokémon Básicos, a linha do seu atacante principal, cartas de compra e de busca, e Rare Candy.",
   "Each copy you add or cut swaps with a card that does not help setup, so the list stays the same size.": "Cada cópia que você adiciona ou tira troca de lugar com uma carta que não ajuda na montagem, então a lista fica do mesmo tamanho.",
   "Games out of 100.": "Partidas em cada 100.",
   "Draw card T1": "Carta de compra T1",
@@ -7411,6 +7413,19 @@ Object.assign(I18N_PT, {
   "Key cards, and the games in 100 a prized copy costs:": "Cartas-chave, e as partidas em 100 que uma cópia nos Prêmios custa:",
   "No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:": "Nenhuma carta custa 3 partidas em 100 quando está nos Prêmios, então as cartas-chave são as linhas de atacantes:",
 });
+// 3.7.12 (odds-meta): Every Attacker by Scenario says which attackers are never on time, and the turn Main Attacker
+// Knocked Out is read on; the Bracket Predictor says a mirror match is even.
+Object.assign(I18N_ES, {
+  "Never ready on time in these games, even with no key card prized:": "Nunca listos a tiempo en estas partidas, ni siquiera sin cartas clave en Premios:",
+  "Main Attacker Knocked Out, below, gives a backup 2 more turns, so they can count there.": "Atacante principal Fuera de Combate, más abajo, le da a un reemplazo 2 turnos más, así que ahí sí pueden contar.",
+  "Same deck on both sides, so this is an even match.": "La misma baraja en los dos lados, así que esto queda al 50%.",
+});
+Object.assign(I18N_PT, {
+  "Never ready on time in these games, even with no key card prized:": "Nunca prontos a tempo nestas partidas, mesmo sem cartas-chave nos Prêmios:",
+  "Main Attacker Knocked Out, below, gives a backup 2 more turns, so they can count there.": "Atacante principal Nocauteado, mais abaixo, dá a um reserva 2 turnos a mais, então lá eles podem contar.",
+  "Same deck on both sides, so this is an even match.": "O mesmo deck dos dois lados, então isto fica em 50%.",
+});
+I18N_PAT.unshift([/^By turn (\d+)$/, 'Para el turno $1', 'Até o turno $1']);
 I18N_PAT.unshift(
   [/^(<1|>99|\d+) of 100 games$/, '$1 de 100 partidas', '$1 em 100 partidas'],
   [/^, by turn (\d)$/, ', para el turno $1', ', até o turno $1'],

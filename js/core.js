@@ -4959,14 +4959,19 @@ function renderOdds() {
     const nOf = c => c < 3 ? all.n[c] : c === 3 ? all.ns : null;
     const rows = all.rows.slice().sort((a, b) => b.w - a.w || (b.all.f + b.all.s) - (a.all.f + a.all.s));
     const anyNeed = rows.some(o => o.need);
+    // 3.7.12 (audit: Tapu Bulu, Meowth ex and Fezandipiti ex read 0/0 in every prize scenario but 15 to 20 in Main Attacker
+    // Knocked Out): a three or four Energy attack with nothing to speed it up cannot be ready by your second turn, so 0/0 is
+    // right; Main Attacker Knocked Out plays a backup 2 turns later. The table now says both, so the two tables agree.
+    const never = rows.filter(o => [0, 1, 2].every(c => o.sc[c] && !(o.sc[c].f + o.sc[c].s)));
     // 3.6.28: two tables of three, so each fits a phone: the prize scenarios, then the bad start and the two your opponent causes.
-    const tbl = cs => `<div class="o-table-wrap"><table class="o-table o-sc"><thead><tr><th>Attacker</th>${cs.map(c => `<th>${esc(G80_SC[c])}<span class="o-sub">${esc(subTxt[c])}</span>${nOf(c) != null ? `<span class="o-sub">${esc(oOf(nOf(c)))} of 100 games</span>` : ''}</th>`).join('')}</tr></thead><tbody>
+    const tbl = cs => `<div class="o-table-wrap"><table class="o-table o-sc"><thead><tr><th>Attacker</th>${cs.map(c => `<th>${esc(G80_SC[c])}<span class="o-sub">${esc(subTxt[c])}</span>${nOf(c) != null ? `<span class="o-sub">${esc(oOf(nOf(c)))} of 100 games</span>` : ''}${c === 5 && all.koT ? `<span class="o-sub">By turn ${all.koT + 2}</span>` : ''}</th>`).join('')}</tr></thead><tbody>
       <tr class="o-all"><td>Whole Deck</td>${cs.map(c => `<td>${fs(all.deck.sc[c])}</td>`).join('')}</tr>
       ${rows.map(o => `<tr><td><span data-no-tr>${esc(gCap(o.name))}${o.need ? ' *' : ''}</span>${o.main ? '<span class="o-sub">Main attacker</span>' : ''}<span class="o-sub"><span data-no-tr>${esc(o.atk)}</span>, by turn ${o.turn}</span></td>${cs.map(c => `<td>${fs(o.sc[c])}</td>`).join('')}</tr>`).join('')}
       </tbody></table></div>`;
     h += `<div class="g-sec xp94"><div class="g-sec-t">Every Attacker by Scenario</div>
       <div class="g-sec-i">How often each attacker is in play with the Energy for its attack on time, going first / going second, out of 100 games.</div>
       ${tbl([0, 1, 2])}
+      ${never.length ? `<p class="o-cc-note"><span>Never ready on time in these games, even with no key card prized:</span> <span data-no-tr>${never.map(o => esc(gCap(o.name))).join(', ')}.</span> <span>Main Attacker Knocked Out, below, gives a backup 2 more turns, so they can count there.</span></p>` : ''}
       <p class="o-cc-note">On time is your second turn, or your third for a Stage 2. Whole Deck counts each game by the hardest hitter ready on time, so a weaker attacker counts for part of a game.${anyNeed ? ' <span>* Also needs more than Energy for full damage, which this does not count.</span>' : ''}</p>
       <p class="o-cc-note"><span>${all.byData ? 'Key cards, and the games in 100 a prized copy costs:' : 'No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:'}</span> <span data-no-tr>${all.key.map(k => esc(k.name) + (k.d != null ? ' ' + Math.round(100 * k.d) : '')).join(', ')}</span></p>
       <div class="g-sec-i">Bad starts and what your opponent does to you.</div>
@@ -5004,7 +5009,7 @@ function renderOdds() {
   if (ccIdx.length) {
     const cur = ocChoice(deck, S, ccIdx);
     h += `<div class="g-sec xp94" id="o-cc"><div class="g-sec-t">Copy Counts<span class="fs325-line">Try more or fewer copies of a card</span></div>
-      <div class="g-sec-i">Pick a card to see how more or fewer copies move your odds. Each copy you add or cut swaps with a card that does not help setup, so the list stays the same size.</div>
+      <div class="g-sec-i">Pick a setup card to see how more or fewer copies move your odds. Only the cards these odds read are listed: Basics, your main attacker's line, draw and search cards, and Rare Candy. Each copy you add or cut swaps with a card that does not help setup, so the list stays the same size.</div>
       <select class="x-select o-cc-pick" data-no-tr aria-label="Card" onchange="ocPick(this.value)">${ccIdx.map(i => `<option value="${esc(S.groups[i].key)}"${S.groups[i].key === cur ? ' selected' : ''}>${esc(S.groups[i].name)}</option>`).join('')}</select>
       <div id="o-cc-body"></div></div>`;
   }

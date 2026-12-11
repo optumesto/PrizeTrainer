@@ -818,7 +818,8 @@ I18N_MORE.fr = {
     "Draw Supporters, search cards and Energy are played out, as in the setup speed part of your grade.": "Les Supporters de pioche, les cartes de recherche et l'Énergie sont joués, comme dans la partie vitesse de mise en place de votre note.",
     "Copy Counts": "Nombre d'exemplaires",
     "Try more or fewer copies of a card": "Essayez plus ou moins d'exemplaires d'une carte",
-    "Pick a card to see how more or fewer copies move your odds.": "Choisissez une carte pour voir comment plus ou moins d'exemplaires changent vos chances.",
+    "Pick a setup card to see how more or fewer copies move your odds.": "Choisissez une carte de mise en place pour voir comment plus ou moins d'exemplaires changent vos chances.",
+    "Only the cards these odds read are listed: Basics, your main attacker's line, draw and search cards, and Rare Candy.": "Seules les cartes que lisent ces chances sont proposées : Pokémon de base, la lignée de votre attaquant principal, cartes de pioche et de recherche, et Rare Candy.",
     "Each copy you add or cut swaps with a card that does not help setup, so the list stays the same size.": "Chaque exemplaire ajouté ou retiré prend la place d'une carte qui n'aide pas la mise en place, donc la liste garde sa taille.",
     "Games out of 100.": "Parties sur 100.",
     "Draw card T1": "Carte de pioche T1",
@@ -2916,6 +2917,14 @@ Object.assign(I18N_MORE.fr.dict, {
   "Key cards, and the games in 100 a prized copy costs:": "Cartes clés, et les parties sur 100 que coûte un exemplaire en Récompenses :",
   "No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:": "Aucune carte ne coûte 3 parties sur 100 en Récompenses, donc les cartes clés sont les lignes d'attaquants :",
 });
+// 3.7.12 (odds-meta): Every Attacker by Scenario says which attackers are never on time, and the turn Main Attacker
+// Knocked Out is read on; the Bracket Predictor says a mirror match is even.
+Object.assign(I18N_MORE.fr.dict, {
+  "Never ready on time in these games, even with no key card prized:": "Jamais prêts à temps dans ces parties, même sans carte clé en Récompenses :",
+  "Main Attacker Knocked Out, below, gives a backup 2 more turns, so they can count there.": "Attaquant principal K.O., plus bas, donne 2 tours de plus à un remplaçant, ils peuvent donc y être comptés.",
+  "Same deck on both sides, so this is an even match.": "Le même deck des deux côtés, donc cela fait 50%.",
+});
+I18N_MORE.fr.pat.unshift([/^By turn (\d+)$/, (m, n) => 'Au tour ' + n]);
 I18N_MORE.fr.pat.unshift(
   [/^(<1|>99|\d+) of 100 games$/, (m, n) => n + ' sur 100 parties'],
   [/^, by turn (\d)$/, (m, n) => ', au tour ' + n],

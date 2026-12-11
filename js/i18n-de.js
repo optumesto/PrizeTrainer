@@ -814,7 +814,8 @@ I18N_MORE.de = {
     'Draw Supporters, search cards and Energy are played out, as in the setup speed part of your grade.': 'Zieh-Unterstützer, Suchkarten und Energie werden ausgespielt, wie beim Aufbautempo in deiner Note.',
     'Copy Counts': 'Anzahl der Kopien',
     'Try more or fewer copies of a card': 'Probiere mehr oder weniger Kopien einer Karte',
-    'Pick a card to see how more or fewer copies move your odds.': 'Wähle eine Karte, um zu sehen, wie mehr oder weniger Kopien deine Chancen verändern.',
+    'Pick a setup card to see how more or fewer copies move your odds.': 'Wähle eine Aufbaukarte, um zu sehen, wie mehr oder weniger Kopien deine Chancen verändern.',
+    'Only the cards these odds read are listed: Basics, your main attacker\'s line, draw and search cards, and Rare Candy.': 'Aufgeführt sind nur die Karten, die diese Chancen auswerten: Basis-Pokémon, die Linie deines Hauptangreifers, Zieh- und Suchkarten sowie Rare Candy.',
     'Each copy you add or cut swaps with a card that does not help setup, so the list stays the same size.': 'Jede Kopie, die du hinzufügst oder streichst, tauscht mit einer Karte, die beim Aufbau nicht hilft, damit die Liste gleich groß bleibt.',
     'Games out of 100.': 'Spiele von 100.',
     'Draw card T1': 'Ziehkarte Z1',
@@ -2957,6 +2958,14 @@ Object.assign(I18N_MORE.de.dict, {
   "Key cards, and the games in 100 a prized copy costs:": "Schlüsselkarten und wie viele von 100 Spielen eine Kopie in den Preiskarten kostet:",
   "No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:": "Keine einzelne Karte kostet in den Preiskarten 3 von 100 Spielen, die Schlüsselkarten sind also die Angreiferlinien:",
 });
+// 3.7.12 (odds-meta): Every Attacker by Scenario says which attackers are never on time, and the turn Main Attacker
+// Knocked Out is read on; the Bracket Predictor says a mirror match is even.
+Object.assign(I18N_MORE.de.dict, {
+  "Never ready on time in these games, even with no key card prized:": "In diesen Spielen nie rechtzeitig bereit, selbst ohne Schlüsselkarte in den Preiskarten:",
+  "Main Attacker Knocked Out, below, gives a backup 2 more turns, so they can count there.": "Hauptangreifer besiegt, weiter unten, gibt einem Ersatz 2 Züge mehr, dort können sie also zählen.",
+  "Same deck on both sides, so this is an even match.": "Dasselbe Deck auf beiden Seiten, daher genau 50%.",
+});
+I18N_MORE.de.pat.unshift([/^By turn (\d+)$/, (m, n) => 'Bis Zug ' + n]);
 I18N_MORE.de.pat.unshift(
   [/^(<1|>99|\d+) of 100 games$/, (m, n) => n + ' von 100 Spielen'],
   [/^, by turn (\d)$/, (m, n) => ', bis Zug ' + n],

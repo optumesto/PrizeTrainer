@@ -116,10 +116,13 @@ function td90Lists2(data) {
 
 const td90Pct = v => Math.round(v * 100) + '%';
 const td90Sh = v => (Math.round(v * 1000) / 10).toFixed(1) + '%';
+// 3.7.12 (audit: "0.1% of lists, up from 0.1%"): a rise shows enough decimals (up to 4) that the two shares differ.
+const td90ShD = (v, d) => (Math.round(v * 100 * 10 ** d) / 10 ** d).toFixed(d) + '%';
+function td90Up(c, p) { let d = 1; while (d < 4 && td90ShD(c, d) === td90ShD(p, d)) d++; return [td90ShD(c, d), td90ShD(p, d)]; }
 const td90Num = n => Math.round(n).toLocaleString('en-US');
 function td90Row(x, i, kind) {
   const sub = kind === 'up'
-    ? (x.shareP ? `${td90Pct(x.wr)} wins, ${td90Sh(x.shareC)} of lists, up from ${td90Sh(x.shareP)}` : `${td90Pct(x.wr)} wins, ${td90Sh(x.shareC)} of lists, new since the newest set`)
+    ? (x.shareP ? `${td90Pct(x.wr)} wins, ${td90Up(x.shareC, x.shareP)[0]} of lists, up from ${td90Up(x.shareC, x.shareP)[1]}` : `${td90Pct(x.wr)} wins, ${td90Sh(x.shareC)} of lists, new since the newest set`)
     : `${td90Pct(x.wr)} wins over ${td90Num(x.games)} games`;
   const score = typeof gR1 === 'function' ? gR1(x.score) : Math.round(x.score * 10) / 10;
   const id = esc(x.id);
