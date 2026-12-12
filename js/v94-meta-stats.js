@@ -66,7 +66,7 @@ function md94Card(what) {
       : 'Every stat is showing. Casual Mode keeps the grade, the breakdowns and tips.'} <span>The grade is the same in both.</span></p></div>`;
 }
 // 3.7.4, Mason Dec 6, 2026 ("Do all 3"): How to Practice, shown in Casual Mode only (.cs95), at the
-// foot of the Grade tab. Habits from deck guides their authors gave him, in our own words, with buttons to
+// foot of the Grade tab. Common deck habits, in our own words, with buttons to
 // the tabs that practice each one. Display only.
 function hp95Sec() {
   const deck = typeof state !== 'undefined' && state.activeDeckId != null ? '?deck=' + encodeURIComponent(String(state.activeDeckId)) : '';
