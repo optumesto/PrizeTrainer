@@ -4032,3 +4032,19 @@ I18N_MORE.de.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.1: Top 8 Rate on Top Decks (js/v90-top-decks.js) and What's New for the release.
+(function () {
+  const d = I18N_MORE.de.dict;
+  const o = {
+  "Top 8 Rate, Last Two Sets": "Top-8-Quote, letzte zwei Erweiterungen",
+  "Top 8 Rate: too few online lists yet": "Top-8-Quote: noch zu wenige Online-Listen",
+  "Top 8 Rate is how often its lists made Top 8 at online events since the newest set, as in Meta Stats.": "Die Top-8-Quote gibt an, wie oft seine Listen bei Online-Events seit der neuesten Erweiterung die Top 8 erreicht haben, wie in den Meta-Statistiken.",
+  "Top 8 Rate is how often its lists made Top 8 at online events over the last two sets, as in Meta Stats.": "Die Top-8-Quote gibt an, wie oft seine Listen bei Online-Events in den letzten zwei Erweiterungen die Top 8 erreicht haben, wie in den Meta-Statistiken.",
+  "Added: Top 8 Rate on Top Decks": "Neu: Top-8-Quote bei den Top-Decks",
+  "Top Rated and Up and Coming on the home page now show how often each deck makes Top 8, the same number as in Meta Stats.": "Am stärksten und Im Kommen auf der Startseite zeigen jetzt, wie oft jedes Deck die Top 8 erreicht, dieselbe Zahl wie in den Meta-Statistiken.",
+  "Fixed: Up Arrows Are Green": "Behoben: Pfeile nach oben sind grün",
+  "Up and Coming showed a red up arrow. Up is green and down is red everywhere now.": "Im Kommen zeigte einen roten Pfeil nach oben. Jetzt ist aufwärts überall grün und abwärts rot."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();

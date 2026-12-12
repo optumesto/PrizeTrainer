@@ -3963,3 +3963,19 @@ I18N_MORE.it.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.1: Top 8 Rate on Top Decks (js/v90-top-decks.js) and What's New for the release.
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Top 8 Rate, Last Two Sets": "Tasso di Top 8, ultime due espansioni",
+  "Top 8 Rate: too few online lists yet": "Tasso di Top 8: ancora poche liste online",
+  "Top 8 Rate is how often its lists made Top 8 at online events since the newest set, as in Meta Stats.": "Il tasso di Top 8 indica quanto spesso le sue liste sono arrivate in Top 8 negli eventi online dall'espansione più recente, come nelle Statistiche del meta.",
+  "Top 8 Rate is how often its lists made Top 8 at online events over the last two sets, as in Meta Stats.": "Il tasso di Top 8 indica quanto spesso le sue liste sono arrivate in Top 8 negli eventi online nelle ultime due espansioni, come nelle Statistiche del meta.",
+  "Added: Top 8 Rate on Top Decks": "Novità: Tasso di Top 8 in Mazzi migliori",
+  "Top Rated and Up and Coming on the home page now show how often each deck makes Top 8, the same number as in Meta Stats.": "Più forti e In ascesa, nella pagina iniziale, ora mostrano quanto spesso ogni mazzo arriva in Top 8, lo stesso numero delle Statistiche del meta.",
+  "Fixed: Up Arrows Are Green": "Corretto: le frecce verso l'alto sono verdi",
+  "Up and Coming showed a red up arrow. Up is green and down is red everywhere now.": "In ascesa mostrava una freccia rossa verso l'alto. Ora la salita è verde e la discesa è rossa ovunque."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();

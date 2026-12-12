@@ -2,6 +2,11 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.8.1 (build 234): Top 8 Rate on Top Decks and green up arrows (12 Dec 2026)
+
+- Added: Top 8 Rate on Top Decks. I put each deck's Top 8 Rate on Top Rated and Up and Coming on the home page, the same number Meta Stats shows.
+- Fixed: Up Arrows Are Green. I made the Up and Coming arrow green, so up is green and down is red everywhere.
+
 ## RdyDeck 3.8.0 (build 233): Top Cut Prep, Tournament Rules, Top 8 Rate, Opening Hand tips and Card Strength for draw Abilities (12 Dec 2026)
 
 - Added: Top Cut Prep. Pick your deck and the deck you face next to see the matchup and a plan to win, from our deck guides. For between rounds.

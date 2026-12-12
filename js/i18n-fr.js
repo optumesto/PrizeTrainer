@@ -3990,3 +3990,19 @@ I18N_MORE.fr.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.1: Top 8 Rate on Top Decks (js/v90-top-decks.js) and What's New for the release.
+(function () {
+  const d = I18N_MORE.fr.dict;
+  const o = {
+  "Top 8 Rate, Last Two Sets": "Taux de Top 8, deux dernières extensions",
+  "Top 8 Rate: too few online lists yet": "Taux de Top 8 : pas encore assez de listes en ligne",
+  "Top 8 Rate is how often its lists made Top 8 at online events since the newest set, as in Meta Stats.": "Le taux de Top 8 est la fréquence à laquelle ses listes ont atteint le Top 8 en tournoi en ligne depuis l'extension la plus récente, comme dans Stats de la méta.",
+  "Top 8 Rate is how often its lists made Top 8 at online events over the last two sets, as in Meta Stats.": "Le taux de Top 8 est la fréquence à laquelle ses listes ont atteint le Top 8 en tournoi en ligne sur les deux dernières extensions, comme dans Stats de la méta.",
+  "Added: Top 8 Rate on Top Decks": "Nouveau : Taux de Top 8 dans Meilleurs decks",
+  "Top Rated and Up and Coming on the home page now show how often each deck makes Top 8, the same number as in Meta Stats.": "Les plus forts et En hausse, sur la page d'accueil, montrent désormais à quelle fréquence chaque deck atteint le Top 8, le même chiffre que dans Stats de la méta.",
+  "Fixed: Up Arrows Are Green": "Corrigé : les flèches vers le haut sont vertes",
+  "Up and Coming showed a red up arrow. Up is green and down is red everywhere now.": "En hausse affichait une flèche rouge vers le haut. Désormais, la hausse est en vert et la baisse en rouge partout."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();

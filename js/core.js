@@ -9602,20 +9602,24 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.8.0',
+  version: 'v3.8.1',
   date: 'Dec 12, 2026',
-  kind: 'generation',
+  kind: 'small',
   items: [
-    { t: 'Added: Top Cut Prep', d: 'Pick your deck and the deck you face next to see the matchup and a plan to win, from our deck guides. For between rounds.', go: 'topcut' },
-    { t: 'Added: Tournament Rules in Rulings', d: 'What the rules say about phones, notes, scouting and top cut deck lists, each with the rule it comes from.' },
-    { t: 'Added: Top 8 Rate in Meta Stats', d: 'In Expert Mode: how much each meta deck is played and how often its lists make Top 8.' },
-    { t: 'Added: How to Play Your Opening Hand', d: 'On the Hand tab: which line to build, what to bench and which search card finds each piece.' },
-    { t: 'Fixed: Card Strength for Draw Abilities and Locks', d: "Pokémon that draw every turn, like N's Zoroark ex, and Night Joker locks now count in full, so N's Zoroark grades higher." }
+    { t: 'Added: Top 8 Rate on Top Decks', d: 'Top Rated and Up and Coming on the home page now show how often each deck makes Top 8, the same number as in Meta Stats.' },
+    { t: 'Fixed: Up Arrows Are Green', d: 'Up and Coming showed a red up arrow. Up is green and down is red everywhere now.' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.8.0', date: 'Dec 12, 2026', kind: 'generation', items: [
+    { t: 'Added: Top Cut Prep', go: 'topcut' },
+    { t: 'Added: Tournament Rules in Rulings' },
+    { t: 'Added: Top 8 Rate in Meta Stats' },
+    { t: 'Added: How to Play Your Opening Hand' },
+    { t: 'Fixed: Card Strength for Draw Abilities and Locks' }
+  ] },
   { version: 'v3.7.11', date: 'Dec 11, 2026', kind: 'small', items: [
     { t: 'Language Pages Now Open Already Translated' },
     { t: 'About RdyDeck Now Says Who Runs It' }
@@ -12894,8 +12898,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.8.0';
-const PT_BUILD = 233;
+const PT_VERSION = 'v3.8.1';
+const PT_BUILD = 234;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

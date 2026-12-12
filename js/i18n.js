@@ -8815,6 +8815,30 @@ I18N_PAT.unshift(
   "Pokémon that draw every turn, like N's Zoroark ex, and Night Joker locks now count in full, so N's Zoroark grades higher.": "Pokémon que compram todo turno, como N's Zoroark ex, e os bloqueios de Night Joker agora contam por inteiro, então N's Zoroark recebe nota maior."
   });
 })();
+// 3.8.1: Top 8 Rate on Top Decks (js/v90-top-decks.js) and What's New for the release.
+(function () {
+  const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };
+  add(I18N_ES, {
+  "Top 8 Rate, Last Two Sets": "Tasa de Top 8, últimas dos expansiones",
+  "Top 8 Rate: too few online lists yet": "Tasa de Top 8: aún hay pocas listas en línea",
+  "Top 8 Rate is how often its lists made Top 8 at online events since the newest set, as in Meta Stats.": "La tasa de Top 8 es con qué frecuencia sus listas llegaron al Top 8 en eventos en línea desde la expansión más reciente, como en Estadísticas del meta.",
+  "Top 8 Rate is how often its lists made Top 8 at online events over the last two sets, as in Meta Stats.": "La tasa de Top 8 es con qué frecuencia sus listas llegaron al Top 8 en eventos en línea en las últimas dos expansiones, como en Estadísticas del meta.",
+  "Added: Top 8 Rate on Top Decks": "Nuevo: Tasa de Top 8 en Mejores barajas",
+  "Top Rated and Up and Coming on the home page now show how often each deck makes Top 8, the same number as in Meta Stats.": "Más fuertes y En ascenso, en la página de inicio, ahora muestran con qué frecuencia cada baraja llega al Top 8, el mismo número que en Estadísticas del meta.",
+  "Fixed: Up Arrows Are Green": "Corregido: las flechas hacia arriba son verdes",
+  "Up and Coming showed a red up arrow. Up is green and down is red everywhere now.": "En ascenso mostraba una flecha roja hacia arriba. Ahora subir es verde y bajar es rojo en todas partes."
+  });
+  add(I18N_PT, {
+  "Top 8 Rate, Last Two Sets": "Taxa de Top 8, últimas duas coleções",
+  "Top 8 Rate: too few online lists yet": "Taxa de Top 8: ainda há poucas listas online",
+  "Top 8 Rate is how often its lists made Top 8 at online events since the newest set, as in Meta Stats.": "A taxa de Top 8 é com que frequência as listas dele chegaram ao Top 8 em eventos online desde a coleção mais recente, como nas Estatísticas do meta.",
+  "Top 8 Rate is how often its lists made Top 8 at online events over the last two sets, as in Meta Stats.": "A taxa de Top 8 é com que frequência as listas dele chegaram ao Top 8 em eventos online nas últimas duas coleções, como nas Estatísticas do meta.",
+  "Added: Top 8 Rate on Top Decks": "Novo: Taxa de Top 8 em Melhores decks",
+  "Top Rated and Up and Coming on the home page now show how often each deck makes Top 8, the same number as in Meta Stats.": "Mais fortes e Em ascensão, na página inicial, agora mostram com que frequência cada deck chega ao Top 8, o mesmo número das Estatísticas do meta.",
+  "Fixed: Up Arrows Are Green": "Corrigido: as setas para cima são verdes",
+  "Up and Coming showed a red up arrow. Up is green and down is red everywhere now.": "Em ascensão mostrava uma seta vermelha para cima. Agora subir é verde e descer é vermelho em todo lugar."
+  });
+})();
 // 3.8.0: Top Cut Prep (js/v98-top-cut.js).
 // Added only where a key is missing, so no earlier translation changes.
 (function () {

@@ -114,19 +114,46 @@ function td90Lists2(data) {
   return out;
 }
 
+// 3.8.1, 12 Dec 2026: "we should have the top 8 rate here too". I show each row's Top 8 Rate from the
+// same numbers as the Top 8 Rate tab in Meta Stats (js/v98-top8.js, t898Rows), with its tones and its list
+// minimum, in the window that tab is set to (Newest Set unless changed there). A deck with too few lists
+// in the newest set shows its Last Two Sets rate, marked so, which is what that tab shows for it there.
+let _td90T8 = null;
+function td90Top8(data) {
+  if (typeof t898Rows !== 'function' || typeof T898_MIN === 'undefined') return null;
+  const want = typeof t898 !== 'undefined' && t898.win === 'all' ? 'all' : 'cur';
+  if (_td90T8 && _td90T8.data === data && _td90T8.want === want) return _td90T8.out;
+  const pc = v => (Math.round(v * 1000) / 10).toFixed(1) + '%';
+  const tone = (r, base) => typeof t898Tone === 'function' ? t898Tone(r, base) : '';
+  const fill = (by, R, all) => {
+    if (!R) return;
+    const base = R.field.lists ? R.field.top8 / R.field.lists : 0;
+    R.rows.forEach(r => { if (!by[r.id] && r.lists >= T898_MIN) by[r.id] = { pc: pc(r.rate), tone: tone(r.rate, base), all }; });
+  };
+  const by = {};
+  if (want === 'cur') fill(by, t898Rows(data, 'cur'), false);
+  fill(by, t898Rows(data, 'all'), want === 'cur');
+  const out = Object.keys(by).length ? { want, by } : null;
+  _td90T8 = { data, want, out };
+  return out;
+}
 const td90Pct = v => Math.round(v * 100) + '%';
 const td90Sh = v => (Math.round(v * 1000) / 10).toFixed(1) + '%';
 const td90Num = n => Math.round(n).toLocaleString('en-US');
-function td90Row(x, i, kind) {
+function td90Row(x, i, kind, t8m) {
   const sub = kind === 'up'
     ? (x.shareP ? `${td90Pct(x.wr)} wins, ${td90Sh(x.shareC)} of lists, up from ${td90Sh(x.shareP)}` : `${td90Pct(x.wr)} wins, ${td90Sh(x.shareC)} of lists, new since the newest set`)
     : `${td90Pct(x.wr)} wins over ${td90Num(x.games)} games`;
+  const t8 = t8m && t8m.by[x.id];
+  const t8Line = !t8m ? '' : t8
+    ? `<span class="td90-t8"><span>${t8.all ? 'Top 8 Rate, Last Two Sets' : 'Top 8 Rate'}</span> <b class="${t8.tone}">${t8.pc}</b></span>`
+    : `<span class="td90-t8"><span>Top 8 Rate: too few online lists yet</span></span>`;
   const score = typeof gR1 === 'function' ? gR1(x.score) : Math.round(x.score * 10) / 10;
   const id = esc(x.id);
   // 3.6.0: every row opens the deck's top tournament list (js/v91-quick-add.js); + adds it to Your decks.
   return `<div class="td90-row td91-row${i >= TD90_PHONE ? ' td90-x' : ''}">
-    <button type="button" class="td91-open" onclick="td91Open('${id}')"><span class="td90-rk">${i + 1}</span><span class="td90-tx"><span class="td90-nm" data-no-tr>${esc(x.name)}</span><span class="td90-sub">${sub}</span></span>
-    <span class="td90-sc">${kind === 'up' ? '<svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg>' : ''}<b>${score.toFixed(1)}</b></span></button>
+    <button type="button" class="td91-open" onclick="td91Open('${id}')"><span class="td90-rk">${i + 1}</span><span class="td90-tx"><span class="td90-nm" data-no-tr>${esc(x.name)}</span><span class="td90-sub">${sub}</span>${t8Line}</span>
+    <span class="td90-sc${kind === 'up' ? ' up' : ''}">${kind === 'up' ? '<svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg>' : ''}<b>${score.toFixed(1)}</b></span></button>
     <button type="button" class="td91-add" onclick="td91Add('${id}')" aria-label="Add the top list to your decks" title="Add the top list to your decks"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>`;
 }
 
@@ -144,16 +171,21 @@ function renderTopDecks() {
   box.hidden = false;
   box.querySelectorAll('.td90-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === td90Tab)));
   const rows = td90Tab === 'up' ? L.up : L.top;
+  let t8m = null;
+  try { t8m = td90Top8(data); } catch (e) { console.warn('[top decks]', e); }
   const src = typeof mu60SrcWords === 'function' ? mu60SrcWords(data, true) : 'online';
   const list = rows.length
-    ? `<div class="td90-list${td90More ? ' td90-open' : ''}">${rows.map((x, i) => td90Row(x, i, td90Tab)).join('')}</div>`
+    ? `<div class="td90-list${td90More ? ' td90-open' : ''}">${rows.map((x, i) => td90Row(x, i, td90Tab, t8m)).join('')}</div>`
     : `<p class="td90-note">No deck is climbing right now. Check back after the next weekly update.</p>`;
   const more = rows.length > TD90_PHONE
     ? `<button type="button" class="td90-more" aria-expanded="${td90More}" onclick="td90More=!td90More;renderTopDecks()">${td90More ? 'Show less' : 'Show more'}</button>` : '';
   const how = td90Tab === 'up'
     ? `<span>Since the newest set: at least ${TD90_UP_MIN} games, 50% wins or more, and both its results and its share of lists went up.</span>`
     : `<span>Scores are Tournament Strength out of 10, from ${src} events, updated weekly.</span>`;
-  box.querySelector('.td90-body').innerHTML = list + more + `<p class="td90-note">${how} <span>Tap a deck for its top tournament list. Tap + to add it to your decks.</span></p>`;
+  const t8How = !t8m || !rows.length ? '' : t8m.want === 'all'
+    ? ' <span>Top 8 Rate is how often its lists made Top 8 at online events over the last two sets, as in Meta Stats.</span>'
+    : ' <span>Top 8 Rate is how often its lists made Top 8 at online events since the newest set, as in Meta Stats.</span>';
+  box.querySelector('.td90-body').innerHTML = list + more + `<p class="td90-note">${how}${t8How} <span>Tap a deck for its top tournament list. Tap + to add it to your decks.</span></p>`;
 }
 function td90SetTab(t) {
   td90Tab = t === 'up' ? 'up' : 'top';
