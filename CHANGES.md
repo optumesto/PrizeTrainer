@@ -1,4 +1,13 @@
-# Held for RdyDeck 3.8.0: draw Ability and Night Joker lock in Card Strength (11 Dec 2026, not live)
+# RdyDeck 3.8.0 (build 233): Top Cut Prep, Tournament Rules, Top 8 Rate, Opening Hand tips and Card Strength for draw Abilities (12 Dec 2026)
+
+- Mason, 12 Dec 2026: "Push it", after choosing to leave the guides work for 3.8.1 ("Lets do #4").
+- Top Cut Prep (js/v98-top-cut.js, top-cut.json from top-cut-data.mjs): your deck and your next opponent, the matchup and a plan to win from the deck guides, for use between rounds. Home tile, Practice button, Deck Compare, #topcut.
+- Tournament Rules in Rulings: 10 entries (tr-*) from the Tournament Rules Handbook and Penalty Guidelines (21 May 2026 versions), each citing its section, in our own words.
+- Top 8 Rate (js/v98-top8.js) in Meta Stats, Expert Mode, online events only. How to Play This Hand (js/v98-hand-tips.js) on the Hand tab after Lock In.
+- Card Strength: the change held below, now live.
+- Also: What's New (generation list, Top Cut Prep opens from it) in all 6 languages, PT_VERSION v3.8.0, PT_BUILD 233, softwareVersion 3.8.0, sw.js cache v233, stamps. N's Zoroark guide and meta page rebuilt for the new grade. Guides work moved to 3.8.1.
+
+# Part of RdyDeck 3.8.0: draw Ability and Night Joker lock in Card Strength (11 Dec 2026)
 
 - Mason, 11 Dec 2026 (voice): decks that "channel attacks through Pokemon" (Night Joker, Seek Inspiration) and N's Zoroark ex, "one of the relatively stronger ... draw engines in the entire format", read low. Narrowed: Card Strength only, Tournament Strength stays as it is, nothing tuned to results. His release plan (11 Dec): this goes in the larger 3.8.0 update, after a small 3.7.x for AdSense, socials, privacy policy and pre rendering. Held branch held/card-strength-3.8; no push until he says yes.
 - Audit: every score for N's Zoroark, Slowking and the other copy decks read from card text. Copied attacks count at the best attack they can copy (Night Joker: N's Zekrom's Rampaging Thunder, 250; Seek Inspiration: Kyurem's Trifrost with Ciphermaniac's Codebreaking and Academy at Night to set the top card). N's Zoroark Card Strength was 8.0 to 9.0 (16th of 40 decks), Rocket's Honchkrow 9.1; the gap was the draw count and the lock, not the attack.

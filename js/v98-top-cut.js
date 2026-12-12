@@ -1,7 +1,6 @@
 // ═══════════ 3.8.0: Top Cut Prep ═══════════
 // 11 Dec 2026. Mason's ask: "this is who I'm up against next. This is my deck and this is theirs. What are
-// my strategies and path forward to win?", using the deck guides (our own words, with ideas from Metafy
-// guides their authors gave him).
+// my strategies and path forward to win?", using the deck guides.
 //
 // Between rounds only. Play! Pokémon's rules (checked 11 Dec 2026, revisions of 21 May 2026):
 //   Tournament Rules Handbook 3.2.1: no phone, headphones, outside information or notes written before the

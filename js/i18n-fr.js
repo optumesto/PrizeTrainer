@@ -3973,3 +3973,20 @@ I18N_MORE.fr.pat.unshift(
 I18N_MORE.fr.pat.unshift(
   [/^Decks with fewer than (\d+) lists are left out\.$/, "Les decks de moins de $1 listes sont exclus."]
 );
+// 3.8.0: What's New for the release.
+(function () {
+  const d = I18N_MORE.fr.dict;
+  const o = {
+  "Added: Top Cut Prep": "Nouveau : Préparation du top cut",
+  "Pick your deck and the deck you face next to see the matchup and a plan to win, from our deck guides. For between rounds.": "Choisissez votre deck et celui que vous affrontez ensuite pour voir le match-up et un plan pour gagner, d'après nos guides. À utiliser entre les rondes.",
+  "Added: Tournament Rules in Rulings": "Nouveau : Règles des tournois dans les décisions",
+  "What the rules say about phones, notes, scouting and top cut deck lists, each with the rule it comes from.": "Ce que disent les règles sur les téléphones, les notes, l'observation des parties et les listes de deck en top cut, chaque point avec sa règle.",
+  "Added: Top 8 Rate in Meta Stats": "Nouveau : Taux de Top 8 dans Stats de la méta",
+  "In Expert Mode: how much each meta deck is played and how often its lists make Top 8.": "En Mode expert : à quel point chaque deck de la méta est joué et à quelle fréquence ses listes atteignent le Top 8.",
+  "Added: How to Play Your Opening Hand": "Nouveau : Comment jouer votre main de départ",
+  "On the Hand tab: which line to build, what to bench and which search card finds each piece.": "Dans l'onglet Main : quelle ligne monter, quoi mettre sur le Banc et quelle carte de recherche trouve chaque pièce.",
+  "Fixed: Card Strength for Draw Abilities and Locks": "Corrigé : Force des cartes avec les talents de pioche et les verrous",
+  "Pokémon that draw every turn, like N's Zoroark ex, and Night Joker locks now count in full, so N's Zoroark grades higher.": "Les Pokémon qui piochent à chaque tour, comme N's Zoroark ex, et les verrous de Night Joker comptent désormais en entier, donc N's Zoroark a une meilleure note."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();

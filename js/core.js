@@ -9602,17 +9602,24 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.7.11',
-  date: 'Dec 11, 2026',
-  kind: 'small',
+  version: 'v3.8.0',
+  date: 'Dec 12, 2026',
+  kind: 'generation',
   items: [
-    { t: 'Language Pages Now Open Already Translated' },
-    { t: 'About RdyDeck Now Says Who Runs It' }
+    { t: 'Added: Top Cut Prep', d: 'Pick your deck and the deck you face next to see the matchup and a plan to win, from our deck guides. For between rounds.', go: 'topcut' },
+    { t: 'Added: Tournament Rules in Rulings', d: 'What the rules say about phones, notes, scouting and top cut deck lists, each with the rule it comes from.' },
+    { t: 'Added: Top 8 Rate in Meta Stats', d: 'In Expert Mode: how much each meta deck is played and how often its lists make Top 8.' },
+    { t: 'Added: How to Play Your Opening Hand', d: 'On the Hand tab: which line to build, what to bench and which search card finds each piece.' },
+    { t: 'Fixed: Card Strength for Draw Abilities and Locks', d: "Pokémon that draw every turn, like N's Zoroark ex, and Night Joker locks now count in full, so N's Zoroark grades higher." }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.7.11', date: 'Dec 11, 2026', kind: 'small', items: [
+    { t: 'Language Pages Now Open Already Translated' },
+    { t: 'About RdyDeck Now Says Who Runs It' }
+  ] },
   { version: 'v3.7.10', date: 'Dec 9, 2026', kind: 'small', items: [
     { t: 'Move and Sort Cards When Checking Prizes and in Quickest Win' }
   ] },
@@ -9824,7 +9831,7 @@ function wnList(w) {
     `<li><b>${wnGoBtn(i)}</b>${full && i.d ? `<span>${esc(i.d)}</span>` : ''}</li>`).join('') + '</ul>';
 }
 // 3.7.1 (Mason: "Add all three"): an item with go opens that screen with one tap, from the home card and What's new.
-const WN_GO = { tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); }, kit: () => { if (typeof openEventKit === 'function') openEventKit(); }, prizemap: () => { if (typeof openPrizeMap === 'function') openPrizeMap(); }, brew: () => { if (typeof openBrewFinder === 'function') openBrewFinder(); }, calendar: () => { if (typeof openEventCalendar === 'function') openEventCalendar(); }, table: () => { if (typeof openTableTools === 'function') openTableTools(); }, basics: () => { if (typeof openTournamentBasics === 'function') openTournamentBasics(); } };
+const WN_GO = { topcut: () => { if (typeof openTopCut === 'function') openTopCut(); }, tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); }, kit: () => { if (typeof openEventKit === 'function') openEventKit(); }, prizemap: () => { if (typeof openPrizeMap === 'function') openPrizeMap(); }, brew: () => { if (typeof openBrewFinder === 'function') openBrewFinder(); }, calendar: () => { if (typeof openEventCalendar === 'function') openEventCalendar(); }, table: () => { if (typeof openTableTools === 'function') openTableTools(); }, basics: () => { if (typeof openTournamentBasics === 'function') openTournamentBasics(); } };
 function wnGoBtn(i) { return i.go && WN_GO[i.go] ? `<button type="button" class="wn-go" onclick="wnGo('${i.go}')">${esc(i.t)}</button>` : esc(i.t); }
 function wnGo(k) { try { closeSheet(); } catch (_) {} if (WN_GO[k]) WN_GO[k](); }
 /** One version's heading (name and date) and its list. */
@@ -12887,8 +12894,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.7.11';
-const PT_BUILD = 232;
+const PT_VERSION = 'v3.8.0';
+const PT_BUILD = 233;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

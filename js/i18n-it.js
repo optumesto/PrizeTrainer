@@ -3946,3 +3946,20 @@ I18N_MORE.it.pat.unshift(
 I18N_MORE.it.pat.unshift(
   [/^Decks with fewer than (\d+) lists are left out\.$/, "I mazzi con meno di $1 liste sono esclusi."]
 );
+// 3.8.0: What's New for the release.
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Added: Top Cut Prep": "Nuovo: Preparazione al top cut",
+  "Pick your deck and the deck you face next to see the matchup and a plan to win, from our deck guides. For between rounds.": "Scegli il tuo mazzo e quello che affronti dopo per vedere il matchup e un piano per vincere, dalle nostre guide. Da usare tra un turno e l'altro.",
+  "Added: Tournament Rules in Rulings": "Nuovo: Regole dei tornei nelle decisioni",
+  "What the rules say about phones, notes, scouting and top cut deck lists, each with the rule it comes from.": "Cosa dicono le regole su telefoni, appunti, osservare le partite e liste dei mazzi nel top cut, ognuna con la regola da cui viene.",
+  "Added: Top 8 Rate in Meta Stats": "Nuovo: Tasso di Top 8 nelle Statistiche del meta",
+  "In Expert Mode: how much each meta deck is played and how often its lists make Top 8.": "In Modalità esperto: quanto è giocato ogni mazzo del meta e quanto spesso le sue liste arrivano in Top 8.",
+  "Added: How to Play Your Opening Hand": "Nuovo: Come giocare la tua mano iniziale",
+  "On the Hand tab: which line to build, what to bench and which search card finds each piece.": "Nella scheda Mano: quale linea costruire, cosa mettere in Panchina e quale carta di ricerca trova ogni pezzo.",
+  "Fixed: Card Strength for Draw Abilities and Locks": "Corretto: Forza delle carte con le Abilità di pesca e i blocchi",
+  "Pokémon that draw every turn, like N's Zoroark ex, and Night Joker locks now count in full, so N's Zoroark grades higher.": "I Pokémon che pescano ogni turno, come N's Zoroark ex, e i blocchi di Night Joker ora contano per intero, quindi N's Zoroark ha un voto più alto."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();

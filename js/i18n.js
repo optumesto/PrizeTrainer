@@ -8787,6 +8787,34 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
 I18N_PAT.unshift(
   [/^Moving Card (\d+) of (\d+)$/, 'Moviendo la carta $1 de $2', 'Movendo a carta $1 de $2']
 );
+// 3.8.0: What's New for the release.
+(function () {
+  const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };
+  add(I18N_ES, {
+  "Added: Top Cut Prep": "Nuevo: Preparación para el top cut",
+  "Pick your deck and the deck you face next to see the matchup and a plan to win, from our deck guides. For between rounds.": "Elige tu baraja y la baraja que enfrentas después para ver el emparejamiento y un plan para ganar, según nuestras guías. Para usar entre rondas.",
+  "Added: Tournament Rules in Rulings": "Nuevo: Reglas de torneo en las resoluciones",
+  "What the rules say about phones, notes, scouting and top cut deck lists, each with the rule it comes from.": "Lo que dicen las reglas sobre teléfonos, notas, observar partidas y listas de barajas en el top cut, cada una con la regla de la que viene.",
+  "Added: Top 8 Rate in Meta Stats": "Nuevo: Tasa de Top 8 en Estadísticas del meta",
+  "In Expert Mode: how much each meta deck is played and how often its lists make Top 8.": "En el Modo experto: cuánto se juega cada baraja del meta y con qué frecuencia sus listas llegan al Top 8.",
+  "Added: How to Play Your Opening Hand": "Nuevo: Cómo jugar tu mano inicial",
+  "On the Hand tab: which line to build, what to bench and which search card finds each piece.": "En la pestaña Mano: qué línea montar, qué poner en la Banca y qué carta de búsqueda encuentra cada pieza.",
+  "Fixed: Card Strength for Draw Abilities and Locks": "Corregido: Fuerza de las cartas con Habilidades de robo y bloqueos",
+  "Pokémon that draw every turn, like N's Zoroark ex, and Night Joker locks now count in full, so N's Zoroark grades higher.": "Los Pokémon que roban cada turno, como N's Zoroark ex, y los bloqueos de Night Joker ahora cuentan por completo, así que N's Zoroark sube de nota."
+  });
+  add(I18N_PT, {
+  "Added: Top Cut Prep": "Novo: Preparação para o top cut",
+  "Pick your deck and the deck you face next to see the matchup and a plan to win, from our deck guides. For between rounds.": "Escolha seu deck e o deck que você enfrenta em seguida para ver o confronto e um plano para vencer, com base nos nossos guias. Para usar entre rodadas.",
+  "Added: Tournament Rules in Rulings": "Novo: Regras de torneio nas decisões",
+  "What the rules say about phones, notes, scouting and top cut deck lists, each with the rule it comes from.": "O que as regras dizem sobre celulares, anotações, observar partidas e listas de deck no top cut, cada uma com a regra de onde vem.",
+  "Added: Top 8 Rate in Meta Stats": "Novo: Taxa de Top 8 nas Estatísticas do meta",
+  "In Expert Mode: how much each meta deck is played and how often its lists make Top 8.": "No Modo especialista: quanto cada deck do meta é jogado e com que frequência suas listas chegam ao Top 8.",
+  "Added: How to Play Your Opening Hand": "Novo: Como jogar sua mão inicial",
+  "On the Hand tab: which line to build, what to bench and which search card finds each piece.": "Na aba Mão: qual linha montar, o que colocar no Banco e qual carta de busca encontra cada peça.",
+  "Fixed: Card Strength for Draw Abilities and Locks": "Corrigido: Força das cartas com Habilidades de compra e bloqueios",
+  "Pokémon that draw every turn, like N's Zoroark ex, and Night Joker locks now count in full, so N's Zoroark grades higher.": "Pokémon que compram todo turno, como N's Zoroark ex, e os bloqueios de Night Joker agora contam por inteiro, então N's Zoroark recebe nota maior."
+  });
+})();
 // 3.8.0: Top Cut Prep (js/v98-top-cut.js).
 // Added only where a key is missing, so no earlier translation changes.
 (function () {

@@ -4015,3 +4015,20 @@ I18N_MORE.de.pat.unshift(
 I18N_MORE.de.pat.unshift(
   [/^Decks with fewer than (\d+) lists are left out\.$/, "Decks mit weniger als $1 Listen fehlen hier."]
 );
+// 3.8.0: What's New for the release.
+(function () {
+  const d = I18N_MORE.de.dict;
+  const o = {
+  "Added: Top Cut Prep": "Neu: Top-Cut-Vorbereitung",
+  "Pick your deck and the deck you face next to see the matchup and a plan to win, from our deck guides. For between rounds.": "Wähl dein Deck und das Deck, gegen das du als Nächstes spielst, und sieh das Matchup und einen Plan zum Sieg, aus unseren Deck-Guides. Für die Zeit zwischen den Runden.",
+  "Added: Tournament Rules in Rulings": "Neu: Turnierregeln bei den Regelentscheidungen",
+  "What the rules say about phones, notes, scouting and top cut deck lists, each with the rule it comes from.": "Was die Regeln zu Handys, Notizen, Zuschauen und Decklisten im Top Cut sagen, jeweils mit der Regel, aus der es stammt.",
+  "Added: Top 8 Rate in Meta Stats": "Neu: Top-8-Quote in den Meta-Statistiken",
+  "In Expert Mode: how much each meta deck is played and how often its lists make Top 8.": "Im Expertenmodus: wie oft jedes Meta-Deck gespielt wird und wie oft seine Listen die Top 8 erreichen.",
+  "Added: How to Play Your Opening Hand": "Neu: So spielst du deine Starthand",
+  "On the Hand tab: which line to build, what to bench and which search card finds each piece.": "Im Tab Hand: welche Linie du aufbaust, was auf die Bank kommt und welche Suchkarte welches Teil findet.",
+  "Fixed: Card Strength for Draw Abilities and Locks": "Behoben: Kartenstärke mit Zieh-Fähigkeiten und Sperren",
+  "Pokémon that draw every turn, like N's Zoroark ex, and Night Joker locks now count in full, so N's Zoroark grades higher.": "Pokémon, die jeden Zug ziehen, wie N's Zoroark ex, und Sperren mit Night Joker zählen jetzt voll, daher bekommt N's Zoroark eine bessere Note."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
