@@ -2,6 +2,10 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.8.3 (build 236): Casual and Expert switch at the top (16 Dec 2026)
+
+- Changed: Casual and Expert Switch at the Top. I moved the switch from a box at the foot of the Grade and Odds tabs to a slim row at the top of both, right under the deck tabs. The grade is the same in both modes.
+
 ## RdyDeck 3.8.2 (build 235): Best and Worst Matchups in Notes (16 Dec 2026)
 
 - Added: Best and Worst Matchups in Notes. I put each deck's 3 best and 3 worst matchups on its Notes tab, from tournament win rates, with the number of matches beside each. Matchups under 20 matches are left out, and where a deck guide has a Matchup Note on that deck, it shows under the matchup.

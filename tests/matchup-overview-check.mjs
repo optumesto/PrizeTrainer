@@ -54,8 +54,10 @@ const TIES = ' Ties count as not won, and mirror matches are left out.';
 for (const s of [...strs]) if (/^From the /.test(s) && !s.endsWith(TIES)) { strs.delete(s); strs.add(s + TIES); }
 strs.delete(TIES.trim());
 const core = read('js/core.js');
-const wn = /version: 'v3\.8\.2'[\s\S]*?d: "([^"]+)"/.exec(core);
-if (!wn) fail("What's New for 3.8.2 was not found in js/core.js."); else strs.add(wn[1]);
+// 3.8.3 moved 3.8.2 to WHATS_PREV, which shows titles only, so its description is checked only while it is still in js/core.js.
+const WN382 = "Each deck's Notes tab now shows its 3 best and 3 worst matchups from tournament results, with the number of matches, and a deck guide's plan where there is one.";
+if (!/version: 'v3\.8\.2'/.test(core)) fail("What's New for 3.8.2 was not found in js/core.js.");
+if (core.includes(WN382)) strs.add(WN382);
 const dctx = {};
 vm.createContext(dctx);
 const run = f => { try { vm.runInContext(read(f).replace(/^const /gm, 'var ').replace(/^let /gm, 'var '), dctx); } catch (e) { /* page code, after the dictionaries */ } };

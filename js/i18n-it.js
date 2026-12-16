@@ -3999,3 +3999,13 @@ I18N_MORE.it.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.3: the Casual and Expert switch at the top of the Grade and Odds tabs (js/v94-meta-stats.js) and What's New for the release.
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Changed: Casual and Expert Switch at the Top": "Modificato: selettore Base ed Esperto in alto",
+  "The Casual and Expert switch now sits at the top of each deck's Grade and Odds tabs, so it's quick to flip. The grade is the same in both.": "Il selettore Base ed Esperto ora è in alto nelle schede Voto e Probabilità di ogni mazzo, per cambiare in fretta. Il voto è lo stesso in entrambe."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();

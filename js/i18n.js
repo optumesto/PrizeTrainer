@@ -8815,6 +8815,18 @@ I18N_PAT.unshift(
   "Pokémon that draw every turn, like N's Zoroark ex, and Night Joker locks now count in full, so N's Zoroark grades higher.": "Pokémon que compram todo turno, como N's Zoroark ex, e os bloqueios de Night Joker agora contam por inteiro, então N's Zoroark recebe nota maior."
   });
 })();
+// 3.8.3: the Casual and Expert switch at the top of the Grade and Odds tabs (js/v94-meta-stats.js) and What's New for the release.
+(function () {
+  const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };
+  add(I18N_ES, {
+  "Changed: Casual and Expert Switch at the Top": "Cambio: el selector Casual y Experto, arriba",
+  "The Casual and Expert switch now sits at the top of each deck's Grade and Odds tabs, so it's quick to flip. The grade is the same in both.": "El selector Casual y Experto ahora está arriba en las pestañas Calificación y Probabilidades de cada baraja, para cambiarlo rápido. La calificación es la misma en los dos."
+  });
+  add(I18N_PT, {
+  "Changed: Casual and Expert Switch at the Top": "Mudança: seletor Casual e Especialista no topo",
+  "The Casual and Expert switch now sits at the top of each deck's Grade and Odds tabs, so it's quick to flip. The grade is the same in both.": "O seletor Casual e Especialista agora fica no topo das abas Nota e Chances de cada deck, para trocar rápido. A nota é a mesma nos dois."
+  });
+})();
 // 3.8.2: Best and Worst Matchups on the Notes tab (js/v99-matchup-overview.js) and What's New for the release.
 (function () {
   const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };

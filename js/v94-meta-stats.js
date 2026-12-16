@@ -12,7 +12,7 @@
 //       the same records the Grade tab's Copy Count reads for your own cards).
 //     Bracket: a Top 8 or Top 16 played out BR94_RUNS times from the grid's records, each match decided
 //       by how the two decks did against each other. Few games lean a matchup toward even.
-//   Casual or Expert (Settings and the Grade tab, kept on this device): Casual (new players) shows the
+//   Casual or Expert (Settings and the top of the Grade and Odds tabs, kept on this device): Casual (new players) shows the
 //     grade, the breakdowns and tips; Expert (players from before 3.7.0) adds every tournament stat (Against the Meta, Grade vs Win
 //     Rate, Core and Flex, Copy Count, Your Results, the full odds and Meta Stats). Both show the same grade.
 // Everything here is display only: no grade, score or weight reads it. No ads in any of it.
@@ -57,14 +57,11 @@ function md94Set(m) {
 const md94Seg = () => `<div class="st38-seg md94-seg" role="group" aria-label="Stats Mode">
   <button type="button" data-m="casual" aria-pressed="${!md94Expert()}" onclick="md94Set('casual')">Casual</button>
   <button type="button" data-m="expert" aria-pressed="${md94Expert()}" onclick="md94Set('expert')">Expert</button></div>`;
-/** The mode card at the foot of the Grade and Odds tabs. */
-function md94Card(what) {
-  const casual = !md94Expert();
-  return `<div class="md94-card" id="md94-${what}"><div class="md94-top"><span class="md94-h">${casual ? 'Casual Mode' : 'Expert Mode'}</span>${md94Seg()}</div>
-    <p class="md94-p">${casual
-      ? (what === 'grade' ? 'Expert Mode holds more data: Against the Meta, Grade vs Win Rate, Core and Flex, Copy Count and Your Results.' : 'Expert Mode holds more data: Going First or Second, Every Attacker by Scenario and Copy Counts.')
-      : 'Every stat is showing. Casual Mode keeps the grade, the breakdowns and tips.'} <span>The grade is the same in both.</span></p></div>`;
-}
+// 3.8.3, Mason Dec 16, 2026: "Change expert/casual mode to be a toggle able at the top". The switch now
+// sits in a slim row at the top of the Grade and Odds tabs, right under the deck tabs, in place of the
+// mode card that used to sit at the foot of both. Those are the two deck tabs the mode changes, so the
+// switch shows only there. Settings keeps its own switch and the line on what each mode shows.
+const md94Bar = what => `<div class="md94-bar" id="md94-${what}"><span class="md94-bl">Stats Mode</span>${md94Seg()}</div>`;
 // 3.7.4, Mason Dec 6, 2026 ("Do all 3"): How to Practice, shown in Casual Mode only (.cs95), at the
 // foot of the Grade tab. Common deck habits, in our own words, with buttons to
 // the tabs that practice each one. Display only.
@@ -94,7 +91,8 @@ if (!document.body) document.addEventListener('DOMContentLoaded', md94Apply);
         const el = document.getElementById('grade-body');
         if (el && el.querySelector('.g-sec') && !el.querySelector('#md94-grade')) {
           MD94_GRADE.forEach(s => { const n = el.querySelector(s); if (n) n.classList.add('xp94'); });
-          el.insertAdjacentHTML('beforeend', hp95Sec() + md94Card('grade'));
+          el.insertAdjacentHTML('beforeend', hp95Sec());
+          el.insertAdjacentHTML('afterbegin', md94Bar('grade'));
         }
       } catch (e) { console.warn('[mode]', e); }
       return r;
@@ -106,7 +104,7 @@ if (!document.body) document.addEventListener('DOMContentLoaded', md94Apply);
       const r = _ro.apply(this, arguments);
       try {
         const el = document.getElementById('odds-body');
-        if (el && el.querySelector('.xp94') && !el.querySelector('#md94-odds')) el.insertAdjacentHTML('beforeend', md94Card('odds'));
+        if (el && el.querySelector('.xp94') && !el.querySelector('#md94-odds')) el.insertAdjacentHTML('afterbegin', md94Bar('odds'));
       } catch (e) { console.warn('[mode]', e); }
       return r;
     };
