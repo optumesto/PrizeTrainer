@@ -8815,6 +8815,38 @@ I18N_PAT.unshift(
   "Pokémon that draw every turn, like N's Zoroark ex, and Night Joker locks now count in full, so N's Zoroark grades higher.": "Pokémon que compram todo turno, como N's Zoroark ex, e os bloqueios de Night Joker agora contam por inteiro, então N's Zoroark recebe nota maior."
   });
 })();
+// 3.8.2: Best and Worst Matchups on the Notes tab (js/v99-matchup-overview.js) and What's New for the release.
+(function () {
+  const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };
+  add(I18N_ES, {
+  "Best and Worst Matchups": "Mejores y peores enfrentamientos",
+  "Best Matchups": "Mejores enfrentamientos",
+  "Worst Matchups": "Peores enfrentamientos",
+  "Your deck type's tournament win rates against the decks played most. Matchups with fewer than 20 matches are left out.": "Los porcentajes de victorias en torneos de tu tipo de baraja contra las barajas más jugadas. Se dejan fuera los enfrentamientos con menos de 20 partidas.",
+  "Deck type:": "Tipo de baraja:",
+  "This list does not match a deck type in recent tournament results, so there are no matchups to show.": "Esta lista no coincide con ningún tipo de baraja de los resultados recientes de torneos, así que no hay enfrentamientos que mostrar.",
+  "Not enough tournament matches for this deck type yet.": "Aún no hay suficientes partidas de torneo para este tipo de baraja.",
+  "Tournament results did not load. Check your connection.": "Los resultados de torneos no se cargaron. Revisa tu conexión.",
+  "From the Matchup Grid in Meta Stats: the 16 decks played most since the newest set came out. Ties count as not won, and mirror matches are left out.": "De la Tabla de enfrentamientos en Estadísticas del meta: las 16 barajas más jugadas desde que salió la expansión más reciente. Los empates no cuentan como victorias y se dejan fuera los espejos.",
+  "From the results in Against the Meta. Ties count as not won, and mirror matches are left out.": "De los resultados en Contra el meta. Los empates no cuentan como victorias y se dejan fuera los espejos.",
+  "Added: Best and Worst Matchups in Notes": "Nuevo: Mejores y peores enfrentamientos en Notas",
+  "Each deck's Notes tab now shows its 3 best and 3 worst matchups from tournament results, with the number of matches, and a deck guide's plan where there is one.": "La pestaña Notas de cada baraja ahora muestra sus 3 mejores y 3 peores enfrentamientos según los resultados de torneos, con el número de partidas, y el plan de una guía de baraja cuando lo hay."
+  });
+  add(I18N_PT, {
+  "Best and Worst Matchups": "Melhores e piores confrontos",
+  "Best Matchups": "Melhores confrontos",
+  "Worst Matchups": "Piores confrontos",
+  "Your deck type's tournament win rates against the decks played most. Matchups with fewer than 20 matches are left out.": "As taxas de vitória em torneios do seu tipo de deck contra os decks mais jogados. Confrontos com menos de 20 partidas ficam de fora.",
+  "Deck type:": "Tipo de deck:",
+  "This list does not match a deck type in recent tournament results, so there are no matchups to show.": "Esta lista não corresponde a nenhum tipo de deck dos resultados recentes de torneios, então não há confrontos para mostrar.",
+  "Not enough tournament matches for this deck type yet.": "Ainda não há partidas de torneio suficientes para este tipo de deck.",
+  "Tournament results did not load. Check your connection.": "Os resultados de torneios não carregaram. Verifique sua conexão.",
+  "From the Matchup Grid in Meta Stats: the 16 decks played most since the newest set came out. Ties count as not won, and mirror matches are left out.": "Da Tabela de confrontos nas Estatísticas do meta: os 16 decks mais jogados desde que saiu a coleção mais recente. Empates não contam como vitórias, e espelhos ficam de fora.",
+  "From the results in Against the Meta. Ties count as not won, and mirror matches are left out.": "Dos resultados em Contra o meta. Empates não contam como vitórias, e espelhos ficam de fora.",
+  "Added: Best and Worst Matchups in Notes": "Novo: Melhores e piores confrontos em Notas",
+  "Each deck's Notes tab now shows its 3 best and 3 worst matchups from tournament results, with the number of matches, and a deck guide's plan where there is one.": "A aba Notas de cada deck agora mostra seus 3 melhores e 3 piores confrontos pelos resultados de torneios, com o número de partidas, e o plano de um guia de deck quando houver."
+  });
+})();
 // 3.8.1: Top 8 Rate on Top Decks (js/v90-top-decks.js) and What's New for the release.
 (function () {
   const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };

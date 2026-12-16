@@ -2,6 +2,10 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.8.2 (build 235): Best and Worst Matchups in Notes (16 Dec 2026)
+
+- Added: Best and Worst Matchups in Notes. I put each deck's 3 best and 3 worst matchups on its Notes tab, from tournament win rates, with the number of matches beside each. Matchups under 20 matches are left out, and where a deck guide has a Matchup Note on that deck, it shows under the matchup.
+
 ## RdyDeck 3.8.1 (build 234): Top 8 Rate on Top Decks and green up arrows (12 Dec 2026)
 
 - Added: Top 8 Rate on Top Decks. I put each deck's Top 8 Rate on Top Rated and Up and Coming on the home page, the same number Meta Stats shows.

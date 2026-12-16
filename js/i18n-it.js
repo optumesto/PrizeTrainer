@@ -3979,3 +3979,23 @@ I18N_MORE.it.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.2: Best and Worst Matchups on the Notes tab (js/v99-matchup-overview.js) and What's New for the release.
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Best and Worst Matchups": "Matchup migliori e peggiori",
+  "Best Matchups": "Matchup migliori",
+  "Worst Matchups": "Matchup peggiori",
+  "Your deck type's tournament win rates against the decks played most. Matchups with fewer than 20 matches are left out.": "Le percentuali di vittoria nei tornei del tuo tipo di mazzo contro i mazzi più giocati. I matchup con meno di 20 partite sono esclusi.",
+  "Deck type:": "Tipo di mazzo:",
+  "This list does not match a deck type in recent tournament results, so there are no matchups to show.": "Questa lista non corrisponde a nessun tipo di mazzo dei risultati recenti dei tornei, quindi non ci sono matchup da mostrare.",
+  "Not enough tournament matches for this deck type yet.": "Non ci sono ancora abbastanza partite di torneo per questo tipo di mazzo.",
+  "Tournament results did not load. Check your connection.": "I risultati dei tornei non sono stati caricati. Controlla la connessione.",
+  "From the Matchup Grid in Meta Stats: the 16 decks played most since the newest set came out. Ties count as not won, and mirror matches are left out.": "Dalla Griglia dei matchup in Statistiche del meta: i 16 mazzi più giocati dall'uscita dell'espansione più recente. I pareggi non contano come vittorie e i mirror sono esclusi.",
+  "From the results in Against the Meta. Ties count as not won, and mirror matches are left out.": "Dai risultati in Contro il meta. I pareggi non contano come vittorie e i mirror sono esclusi.",
+  "Added: Best and Worst Matchups in Notes": "Novità: Matchup migliori e peggiori in Note",
+  "Each deck's Notes tab now shows its 3 best and 3 worst matchups from tournament results, with the number of matches, and a deck guide's plan where there is one.": "La scheda Note di ogni mazzo ora mostra i suoi 3 matchup migliori e 3 peggiori dai risultati dei tornei, con il numero di partite, e il piano di una guida al mazzo quando c'è."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();

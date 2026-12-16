@@ -4048,3 +4048,23 @@ I18N_MORE.de.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.2: Best and Worst Matchups on the Notes tab (js/v99-matchup-overview.js) and What's New for the release.
+(function () {
+  const d = I18N_MORE.de.dict;
+  const o = {
+  "Best and Worst Matchups": "Beste und schlechteste Matchups",
+  "Best Matchups": "Beste Matchups",
+  "Worst Matchups": "Schlechteste Matchups",
+  "Your deck type's tournament win rates against the decks played most. Matchups with fewer than 20 matches are left out.": "Die Siegquoten deines Decktyps in Turnieren gegen die meistgespielten Decks. Matchups mit weniger als 20 Matches bleiben außen vor.",
+  "Deck type:": "Decktyp:",
+  "This list does not match a deck type in recent tournament results, so there are no matchups to show.": "Diese Liste passt zu keinem Decktyp aus den letzten Turnierergebnissen, daher gibt es keine Matchups zu zeigen.",
+  "Not enough tournament matches for this deck type yet.": "Für diesen Decktyp gibt es noch nicht genug Turnier-Matches.",
+  "Tournament results did not load. Check your connection.": "Die Turnierergebnisse wurden nicht geladen. Prüfe deine Verbindung.",
+  "From the Matchup Grid in Meta Stats: the 16 decks played most since the newest set came out. Ties count as not won, and mirror matches are left out.": "Aus der Matchup-Tabelle in den Meta-Statistiken: die 16 meistgespielten Decks seit Erscheinen der neuesten Erweiterung. Unentschieden zählen nicht als Sieg, und Spiegelmatches bleiben außen vor.",
+  "From the results in Against the Meta. Ties count as not won, and mirror matches are left out.": "Aus den Ergebnissen unter Gegen das Meta. Unentschieden zählen nicht als Sieg, und Spiegelmatches bleiben außen vor.",
+  "Added: Best and Worst Matchups in Notes": "Neu: Beste und schlechteste Matchups unter Notizen",
+  "Each deck's Notes tab now shows its 3 best and 3 worst matchups from tournament results, with the number of matches, and a deck guide's plan where there is one.": "Der Tab Notizen jedes Decks zeigt jetzt seine 3 besten und 3 schlechtesten Matchups aus Turnierergebnissen, mit der Zahl der Matches, und den Plan eines Deck-Guides, wo es einen gibt."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();

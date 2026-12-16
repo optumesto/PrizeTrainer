@@ -4006,3 +4006,23 @@ I18N_MORE.fr.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.2: Best and Worst Matchups on the Notes tab (js/v99-matchup-overview.js) and What's New for the release.
+(function () {
+  const d = I18N_MORE.fr.dict;
+  const o = {
+  "Best and Worst Matchups": "Meilleurs et pires match-ups",
+  "Best Matchups": "Meilleurs match-ups",
+  "Worst Matchups": "Pires match-ups",
+  "Your deck type's tournament win rates against the decks played most. Matchups with fewer than 20 matches are left out.": "Les taux de victoire en tournoi de ton type de deck contre les decks les plus joués. Les match-ups de moins de 20 matchs sont écartés.",
+  "Deck type:": "Type de deck :",
+  "This list does not match a deck type in recent tournament results, so there are no matchups to show.": "Cette liste ne correspond à aucun type de deck des résultats de tournoi récents, il n'y a donc aucun match-up à afficher.",
+  "Not enough tournament matches for this deck type yet.": "Pas encore assez de matchs en tournoi pour ce type de deck.",
+  "Tournament results did not load. Check your connection.": "Les résultats de tournoi n'ont pas pu se charger. Vérifie ta connexion.",
+  "From the Matchup Grid in Meta Stats: the 16 decks played most since the newest set came out. Ties count as not won, and mirror matches are left out.": "D'après la Grille des match-ups dans Stats de la méta : les 16 decks les plus joués depuis la sortie de l'extension la plus récente. Les égalités ne comptent pas comme des victoires, et les miroirs sont écartés.",
+  "From the results in Against the Meta. Ties count as not won, and mirror matches are left out.": "D'après les résultats de Face à la méta. Les égalités ne comptent pas comme des victoires, et les miroirs sont écartés.",
+  "Added: Best and Worst Matchups in Notes": "Nouveau : Meilleurs et pires match-ups dans Notes",
+  "Each deck's Notes tab now shows its 3 best and 3 worst matchups from tournament results, with the number of matches, and a deck guide's plan where there is one.": "L'onglet Notes de chaque deck montre désormais ses 3 meilleurs et 3 pires match-ups d'après les résultats de tournoi, avec le nombre de matchs, et le plan d'un guide de deck quand il y en a un."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
