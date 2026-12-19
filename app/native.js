@@ -134,22 +134,31 @@
         bundledText = t; try { bundled = t ? JSON.parse(t) : null; } catch (_) {}
       }, function () {});
       var cachePath = 'rdydeck/live/' + name;
-      return bundledP.then(function () {
-        if (navigator.onLine === false) throw new Error('offline');
-        return HTTP.get({ url: 'https://rdydeck.com/' + name, responseType: 'text', connectTimeout: 5000, readTimeout: 8000, headers: { Accept: 'application/json' } });
-      }).then(function (r) {
-        var text = typeof r.data === 'string' ? r.data : JSON.stringify(r.data);
-        if (r.status !== 200) throw new Error('status');
-        okJson(text, bundled);
-        FS.writeFile({ path: cachePath, data: text, directory: 'LIBRARY', encoding: 'utf8', recursive: true }).catch(function () {});
-        return jsonResponse(text);
-      }).catch(function () {
+      function local() {
+        // The last copy from rdydeck.com if it still fits this app version, else the bundled copy.
         return FS.readFile({ path: cachePath, directory: 'LIBRARY', encoding: 'utf8' }).then(function (c) {
           okJson(c.data, bundled);
           return jsonResponse(c.data);
+        }).catch(function () {
+          return bundledText !== null ? jsonResponse(bundledText) : fetchWas.apply(self, args);
         });
-      }).catch(function () {
-        return bundledText !== null ? jsonResponse(bundledText) : fetchWas.apply(self, args);
+      }
+      return bundledP.then(function () {
+        if (navigator.onLine === false) return local();
+        // Ask rdydeck.com, but never keep the screen waiting more than 2.5 seconds: a slower answer
+        // is still saved for next time, and this time the local copy is used.
+        var net = HTTP.get({ url: 'https://rdydeck.com/' + name, responseType: 'text', connectTimeout: 5000, readTimeout: 8000, headers: { Accept: 'application/json' } })
+          .then(function (r) {
+            var text = typeof r.data === 'string' ? r.data : JSON.stringify(r.data);
+            if (r.status !== 200) throw new Error('status');
+            okJson(text, bundled);
+            FS.writeFile({ path: cachePath, data: text, directory: 'LIBRARY', encoding: 'utf8', recursive: true }).catch(function () {});
+            return text;
+          });
+        var late = new Promise(function (ok) { setTimeout(function () { ok(null); }, 2500); });
+        return Promise.race([net.catch(function () { return null; }), late]).then(function (text) {
+          return text !== null ? jsonResponse(text) : local();
+        });
       });
     };
   }
