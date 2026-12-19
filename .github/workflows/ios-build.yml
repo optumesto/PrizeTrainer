@@ -1,6 +1,7 @@
 # iOS build: builds the RdyDeck iOS app (app/, a Capacitor shell around this repo's web app) for
 # the iOS Simulator on a GitHub macOS runner, then runs it on the largest iPhone Simulator and
-# keeps a screenshot of each screen. Download them from Actions > this run > Artifacts.
+# keeps a screenshot of each screen: in Actions > this run > Artifacts, and on the ios-shots branch
+# (one commit, replaced each run), so they can be looked at without downloading anything.
 # No Apple account, signing or upload here: this build only runs in the Simulator.
 # Signing and TestFlight uploads get their own job once the Apple Developer account exists
 # (see app/README.md for the secrets that job will read).
@@ -15,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # only to save the screenshots on the ios-shots branch (below)
 
 concurrency:
   group: ios-build-${{ github.ref }}
@@ -73,3 +74,16 @@ jobs:
           path: app/ci/out/
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Save the screenshots on the ios-shots branch
+        if: always()
+        run: |
+          [ -d app/ci/out ] || exit 0
+          cd app/ci/out
+          git init -q -b ios-shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '# iOS Simulator screenshots\n\nFrom the iOS build run for %s (branch %s). Replaced each run.\n' "${GITHUB_SHA::7}" "$GITHUB_REF_NAME" > README.md
+          git add -A
+          git commit -q -m "iOS Simulator screenshots for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ios-shots
