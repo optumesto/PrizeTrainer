@@ -18,11 +18,11 @@
   var steps = [
     ['home', function () {}],
     ['import', function () { openImportModal(); document.getElementById('import-name').value = LIST.name; var ta = document.getElementById('import-list'); ta.value = LIST.list; ta.dispatchEvent(new Event('input')); }],
-    ['grade', function () { _v45GradeAfterImport = true; importDeck(); }],
+    ['grade', function () { _v45GradeAfterImport = true; importDeck(); }, 25000],
     ['odds', function () { showReviewTab('odds'); }],
     ['cards', function () { showReviewTab('cards'); }],
     ['prize-trainer', function () { startGameFromReview(); }],
-    ['quickest-win', function () { showScreen('home'); showScreen('puzzle'); }],
+    ['quickest-win', function () { showScreen('home'); openPuzzle(); }, 12000],
     ['meta-stats', function () { showScreen('home'); openMetaStats(); }],
     ['settings', function () { showScreen('home'); openSettings(); }],
     ['rules-page', function () { location.assign('/rulings.html?src=play'); }]
@@ -43,7 +43,7 @@
     try { s[1](); log('step ' + i + ' ' + s[0]); } catch (e) { log('step ' + i + ' ' + s[0] + ' failed: ' + e); }
     setTimeout(function () {
       write('ready-' + i + '-' + s[0]).then(function () { return waitDone(i, 120); }).then(function () { run(i + 1); }, function (e) { log('write failed ' + e); });
-    }, 5000);
+    }, s[2] || 5000);
   }
   window.addEventListener('load', function () { setTimeout(function () { run(0); }, 6000); });
 })();

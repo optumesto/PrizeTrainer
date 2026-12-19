@@ -4,7 +4,8 @@
 //
 // What it does there:
 //  1. Marks the page as an app page (PT_IOS, and the same "app" mark the Play app uses), so there
-//     are no ads, no Install button, no store buy links and no links to other app stores.
+//     are no ads, no Install button, no store buy links and no links to other app stores. Error
+//     report and grade flag controls are hidden too, since those only send from rdydeck.com.
 //  2. Keeps every link inside the app: pages that open in a new tab on the website open in the
 //     same view here (swipe from the left edge to go back). Other sites open in Safari.
 //  3. Backs up saved decks and settings (localStorage) to a file in the app's Library folder,
@@ -34,7 +35,10 @@
   // ── 1. App mark: the Play app's rules (index.html PT_PLAY reads pt_channel) ──
   try { sessionStorage.setItem('pt_channel', 'play'); } catch (_) {}
   var css = document.createElement('style');
-  css.textContent = '.pt-ios a[href*="play.google.com"], .pt-ios .an61, .pt-ios .rdpb, .pt-ios #pwa-install-btn { display:none !important; }';
+  // Error reports and This Grade Looks Off only send from rdydeck.com, so the app hides their
+  // controls instead of offering something that never sends (the app collects nothing).
+  css.textContent = '.pt-ios a[href*="play.google.com"], .pt-ios .an61, .pt-ios .rdpb, .pt-ios #pwa-install-btn,' +
+    ' .pt-ios .gf80-btn, .pt-ios #st80-rep { display:none !important; }';
   (document.head || html).appendChild(css);
 
   // ── 2. Links ──
@@ -229,6 +233,20 @@
       }
     } catch (_) {}
   }
+
+  // ── Pages outside the app screen (guides, rules, privacy): keep them clear of the status bar ──
+  // The app screen (index.html) already pads for it; the other pages were made for a browser.
+  document.addEventListener('DOMContentLoaded', function () {
+    if (document.getElementById('screen-home')) return;
+    var vp = document.querySelector('meta[name="viewport"]');
+    if (vp && !/viewport-fit/.test(vp.content)) vp.content += ', viewport-fit=cover';
+    html.classList.add('pt-ios-page');
+    var st = document.createElement('style');
+    st.textContent = 'html.pt-ios-page body { padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem) !important; }' +
+      'html.pt-ios-page::after { content:""; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top, 0px); background:var(--rd-ios-top, #131210); z-index:2147483647; pointer-events:none; }';
+    document.head.appendChild(st);
+    try { html.style.setProperty('--rd-ios-top', getComputedStyle(document.body).backgroundColor); } catch (_) {}
+  });
 
   // ── Last: status bar text, update log wording ──
   window.addEventListener('load', function () {
