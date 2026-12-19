@@ -4078,3 +4078,78 @@ I18N_MORE.de.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.4: Paste a Battle Log in Log a Match and the Battle Log sheet (js/v99-battle-log.js), and What's New for the release.
+(function () {
+  const d = I18N_MORE.de.dict;
+  const o = {
+  "Battle Log": "Kampfprotokoll",
+  "Battle log": "Kampfprotokoll",
+  "Battle log attached": "Kampfprotokoll angehängt",
+  "Battle logs attached": "Kampfprotokolle angehängt",
+  "Which player were you?": "Welcher Spieler warst du?",
+  "Paste the battle log here": "Füge das Kampfprotokoll hier ein",
+  "In TCG Live, open Battle Log after a game and tap the export button at the top right to copy it.": "Öffne in TCG Live nach einem Spiel das Kampfprotokoll und tippe oben rechts auf den Export-Button, um es zu kopieren.",
+  "Read Log": "Protokoll lesen",
+  "Paste the Next Game": "Nächstes Spiel einfügen",
+  "Paste a Battle Log": "Kampfprotokoll einfügen",
+  "Battle log removed. Save to keep the change.": "Kampfprotokoll entfernt. Speichere, um die Änderung zu behalten.",
+  "Paste a battle log first.": "Füge zuerst ein Kampfprotokoll ein.",
+  "For now RdyDeck reads battle logs in English only.": "Im Moment liest RdyDeck nur Kampfprotokolle auf Englisch.",
+  "That doesn't look like a TCG Live battle log.": "Das sieht nicht wie ein Kampfprotokoll aus TCG Live aus.",
+  "I couldn't find the two players in that log.": "Ich habe die beiden Spieler in diesem Protokoll nicht gefunden.",
+  "All three games already have a log.": "Alle drei Spiele haben schon ein Protokoll.",
+  "Battle log removed: paste it again for this kind of match.": "Kampfprotokoll entfernt: Füge es für diese Art Match erneut ein.",
+  "Filled in from the log, but it doesn't say who won. Pick the result before you save.": "Aus dem Protokoll ausgefüllt, aber es sagt nicht, wer gewonnen hat. Wähle das Ergebnis vor dem Speichern.",
+  "Filled in from the log, with a guess at the opponent's deck. Check it before you save.": "Aus dem Protokoll ausgefüllt, mit einer Vermutung zum Deck des Gegners. Prüfe es vor dem Speichern.",
+  "Filled in from the log. Check it before you save.": "Aus dem Protokoll ausgefüllt. Prüfe es vor dem Speichern.",
+  "Win": "Sieg",
+  "Loss": "Niederlage",
+  "Tie": "Unentschieden",
+  "Not Shown": "Nicht angezeigt",
+  "First": "Zuerst",
+  "Second": "Als Zweiter",
+  "Result": "Ergebnis",
+  "You Went": "Du warst",
+  "How It Ended": "Wie es endete",
+  "All Prize Cards Taken": "Alle Preiskarten genommen",
+  "A Player Conceded": "Ein Spieler hat aufgegeben",
+  "They Conceded": "Der Gegner hat aufgegeben",
+  "You Conceded": "Du hast aufgegeben",
+  "No Pokémon Left in Play": "Keine Pokémon mehr im Spiel",
+  "Deck Out": "Deck leer",
+  "Prize Race": "Preiskarten-Rennen",
+  "Turn": "Zug",
+  "Knocked Out": "Kampfunfähig",
+  "Prizes Left": "Preiskarten übrig",
+  "You": "Du",
+  "Them": "Gegner",
+  "Yours": "Deins",
+  "Theirs": "Gegner",
+  "None": "Keine",
+  "Prizes left: yours / theirs, after each turn.": "Preiskarten übrig: deine / die des Gegners, nach jedem Zug.",
+  "Prize Cards You Took": "Preiskarten, die du genommen hast",
+  "Not Seen in the Log": "Nicht im Protokoll gesehen",
+  "Cards in your list that the log never shows you drawing, playing or searching. Some of them were likely Prize cards.": "Karten deiner Liste, die du laut Protokoll nie gezogen, gespielt oder gesucht hast. Einige davon waren wohl Preiskarten.",
+  "Every card in your list shows up in the log.": "Jede Karte deiner Liste taucht im Protokoll auf.",
+  "Your Opening Hand": "Deine Starthand",
+  "Their Pokémon": "Pokémon des Gegners",
+  "Read from the TCG Live battle log on this device. The log itself and player names are not kept.": "Aus dem Kampfprotokoll von TCG Live auf diesem Gerät gelesen. Das Protokoll und die Spielernamen werden nicht gespeichert.",
+  "Remove": "Entfernen",
+  "Cancel": "Abbrechen",
+  "Done": "Fertig",
+  "Added: Paste a Battle Log": "Neu: Kampfprotokoll einfügen",
+  "Paste a TCG Live battle log into Log a Match and it fills in the result, the Prize cards and who went first. Each match then has a Battle Log with the Prize race and the Prize cards you took.": "Füge ein Kampfprotokoll aus TCG Live unter Match eintragen ein, und es trägt das Ergebnis, die Preiskarten und wer zuerst dran war ein. Jedes Match hat dann ein Kampfprotokoll mit dem Preiskarten-Rennen und den Preiskarten, die du genommen hast.",
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.de.pat.unshift(
+  [/^Prizes (\d+) to (\d+)$/, "Preiskarten $1 zu $2"],
+  [/^(\d+) turns$/, "$1 Züge"],
+  [/^Mulligans: you (\d+), them (\d+)$/, "Mulligans: du $1, Gegner $2"],
+  [/^Game (\d+)$/, "Spiel $1"],
+  // A Tournament Log with one match, and a match saved with no opponent, showed English.
+  [/^1 match$/, "1 Match"],
+  [/^(\d+) matches$/, "$1 Matches"],
+  [/^vs Unknown deck$/, "vs Unbekanntes Deck"]
+);

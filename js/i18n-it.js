@@ -4009,3 +4009,78 @@ I18N_MORE.it.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.4: Paste a Battle Log in Log a Match and the Battle Log sheet (js/v99-battle-log.js), and What's New for the release.
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Battle Log": "Registro di battaglia",
+  "Battle log": "Registro di battaglia",
+  "Battle log attached": "Registro di battaglia allegato",
+  "Battle logs attached": "Registri di battaglia allegati",
+  "Which player were you?": "Quale giocatore eri?",
+  "Paste the battle log here": "Incolla qui il registro di battaglia",
+  "In TCG Live, open Battle Log after a game and tap the export button at the top right to copy it.": "In TCG Live, apri il registro di battaglia dopo una partita e tocca il pulsante di esportazione in alto a destra per copiarlo.",
+  "Read Log": "Leggi registro",
+  "Paste the Next Game": "Incolla la partita successiva",
+  "Paste a Battle Log": "Incolla un registro di battaglia",
+  "Battle log removed. Save to keep the change.": "Registro di battaglia rimosso. Salva per mantenere la modifica.",
+  "Paste a battle log first.": "Prima incolla un registro di battaglia.",
+  "For now RdyDeck reads battle logs in English only.": "Per ora RdyDeck legge solo registri di battaglia in inglese.",
+  "That doesn't look like a TCG Live battle log.": "Non sembra un registro di battaglia di TCG Live.",
+  "I couldn't find the two players in that log.": "Non ho trovato i due giocatori in quel registro.",
+  "All three games already have a log.": "Tutte e tre le partite hanno già un registro.",
+  "Battle log removed: paste it again for this kind of match.": "Registro di battaglia rimosso: incollalo di nuovo per questo tipo di incontro.",
+  "Filled in from the log, but it doesn't say who won. Pick the result before you save.": "Compilato dal registro, ma non dice chi ha vinto. Scegli il risultato prima di salvare.",
+  "Filled in from the log, with a guess at the opponent's deck. Check it before you save.": "Compilato dal registro, con un'ipotesi sul mazzo avversario. Controlla prima di salvare.",
+  "Filled in from the log. Check it before you save.": "Compilato dal registro. Controlla prima di salvare.",
+  "Win": "Vittoria",
+  "Loss": "Sconfitta",
+  "Tie": "Pareggio",
+  "Not Shown": "Non indicato",
+  "First": "Per primo",
+  "Second": "Per secondo",
+  "Result": "Risultato",
+  "You Went": "Hai giocato",
+  "How It Ended": "Come è finita",
+  "All Prize Cards Taken": "Tutte le carte Premio prese",
+  "A Player Conceded": "Un giocatore si è arreso",
+  "They Conceded": "L'avversario si è arreso",
+  "You Conceded": "Ti sei arreso",
+  "No Pokémon Left in Play": "Nessun Pokémon in gioco",
+  "Deck Out": "Mazzo finito",
+  "Prize Race": "Corsa ai Premi",
+  "Turn": "Turno",
+  "Knocked Out": "KO",
+  "Prizes Left": "Premi rimasti",
+  "You": "Tu",
+  "Them": "Avversario",
+  "Yours": "Tuo",
+  "Theirs": "Avversario",
+  "None": "Nessuno",
+  "Prizes left: yours / theirs, after each turn.": "Premi rimasti: tuoi / dell'avversario, dopo ogni turno.",
+  "Prize Cards You Took": "Carte Premio che hai preso",
+  "Not Seen in the Log": "Non viste nel registro",
+  "Cards in your list that the log never shows you drawing, playing or searching. Some of them were likely Prize cards.": "Carte della tua lista che il registro non ti mostra mai pescare, giocare o cercare. Alcune erano probabilmente carte Premio.",
+  "Every card in your list shows up in the log.": "Tutte le carte della tua lista compaiono nel registro.",
+  "Your Opening Hand": "La tua mano iniziale",
+  "Their Pokémon": "Pokémon dell'avversario",
+  "Read from the TCG Live battle log on this device. The log itself and player names are not kept.": "Letto dal registro di battaglia di TCG Live su questo dispositivo. Il registro e i nomi dei giocatori non vengono conservati.",
+  "Remove": "Rimuovi",
+  "Cancel": "Annulla",
+  "Done": "Fatto",
+  "Added: Paste a Battle Log": "Aggiunto: incolla un registro di battaglia",
+  "Paste a TCG Live battle log into Log a Match and it fills in the result, the Prize cards and who went first. Each match then has a Battle Log with the Prize race and the Prize cards you took.": "Incolla un registro di battaglia di TCG Live in Registra un incontro e compila il risultato, le carte Premio e chi ha giocato per primo. Ogni incontro ha poi un registro di battaglia con la corsa ai Premi e le carte Premio che hai preso.",
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.it.pat.unshift(
+  [/^Prizes (\d+) to (\d+)$/, "Premi $1 a $2"],
+  [/^(\d+) turns$/, "$1 turni"],
+  [/^Mulligans: you (\d+), them (\d+)$/, "Mulligan: tu $1, avversario $2"],
+  [/^Game (\d+)$/, "Partita $1"],
+  // A Tournament Log with one match, and a match saved with no opponent, showed English.
+  [/^1 match$/, "1 incontro"],
+  [/^(\d+) matches$/, "$1 incontri"],
+  [/^vs Unknown deck$/, "vs Mazzo sconosciuto"]
+);

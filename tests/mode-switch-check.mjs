@@ -20,9 +20,11 @@ const html = read('index.html');
 for (const sel of ['.md94-bar {', '.md94-bl {', '.md94-bar .st38-seg button {']) if (!html.includes(sel)) fail('CSS missing: ' + sel);
 
 const core = read('js/core.js');
-const wn = /version: 'v3\.8\.3'[\s\S]*?t: '([^']+)', d: "([^"]+)"/.exec(core);
-if (!wn) fail("What's New for 3.8.3 was not found in js/core.js.");
-const strs = ['Stats Mode', 'Casual', 'Expert'].concat(wn ? [wn[1], wn[2]] : []);
+// 3.8.4 moved 3.8.3 to WHATS_PREV, which shows titles only, so its description is checked only while it is still in js/core.js.
+const WN383_T = 'Changed: Casual and Expert Switch at the Top';
+const WN383_D = "The Casual and Expert switch now sits at the top of each deck's Grade and Odds tabs, so it's quick to flip. The grade is the same in both.";
+if (!/version: 'v3\.8\.3'/.test(core) || !core.includes(WN383_T)) fail("What's New for 3.8.3 was not found in js/core.js.");
+const strs = ['Stats Mode', 'Casual', 'Expert', WN383_T].concat(core.includes(WN383_D) ? [WN383_D] : []);
 
 const ctx = {};
 vm.createContext(ctx);

@@ -343,6 +343,23 @@ const SCREENS = [
   ['progress', async w => { shut(w); w.openWeakSpots(id0(w)); await tick(200); }],
   ['tournament log', async w => { shut(w); w.showScreen('home'); w.openTlog(); await tick(300); }],
   ['log a match', async w => { w.openTlogForm(); await tick(100); }],
+  // 3.8.4: Paste a Battle Log: the open box, a short log read into the form, and the match's Battle Log sheet.
+  ['log a match: paste a battle log', async w => { w.bl99Toggle(true); await tick(50); }],
+  ['log a match: battle log read', async w => {
+    w.eval(`(() => { const c = [...new Set(state.decks[0].cards.map(x => x.name))]; const A = 'QqPlayerOne', B = 'ZzRivalTwo';
+      document.getElementById('bl99-text').value = [A + ' decided to go first.', A + ' drew 7 cards for the opening hand.', '- 7 drawn cards.', '- ' + c.slice(0, 7).join(', '),
+        B + ' drew 7 cards for the opening hand.', '- 7 drawn cards.', B + ' took a mulligan.', A + ' played ' + c[0] + ' to the Active Spot.', B + ' played Dreepy to the Active Spot.',
+        A + "'s Turn", A + ' drew ' + c[1] + '.', A + ' ended their turn.', B + "'s Turn", B + ' drew a card.', A + "'s " + c[0] + ' was Knocked Out!', B + ' took a Prize card.', 'A card was added to ' + B + "'s hand.",
+        A + "'s Turn", A + ' drew ' + c[2] + '.', B + "'s Dreepy was Knocked Out!", A + ' took a Prize card.', c[3] + ' was added to ' + A + "'s hand.", 'Opponent conceded. ' + A + ' wins.'].join('\\n');
+      bl99Go(); })()`);
+    await tick(100);
+  }],
+  ['battle log sheet', async w => { w.eval(`document.getElementById('tl-deck').value = String(state.decks[0].id)`); await w.saveTlog(''); await tick(100); w.eval('bl99Open(state.tlog[state.tlog.length - 1].id)'); await tick(100); }],
+  ['log a match: which player', async w => {
+    shut(w); w.openTlogForm(); await tick(50); w.bl99Toggle(true);
+    w.eval(`document.getElementById('bl99-text').value = ['QqPlayerOne decided to go first.', 'QqPlayerOne drew 7 cards for the opening hand.', 'ZzRivalTwo drew 7 cards for the opening hand.', "QqPlayerOne's Turn", 'QqPlayerOne drew a card.', 'QqPlayerOne ended their turn.', "ZzRivalTwo's Turn", 'ZzRivalTwo drew a card.', 'ZzRivalTwo wins.'].join('\\n'); bl99Go();`);
+    await tick(50);
+  }],
   // 3.7: Your Results on the Grade tab (matches logged against tournament decks, one typed without
   // "ex", one rogue deck), then the Tier List Maker: empty, with decks placed and one picked, every deck,
   // a shared link, and the words its toasts, questions and picture use.

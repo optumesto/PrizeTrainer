@@ -4036,3 +4036,78 @@ I18N_MORE.fr.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.4: Paste a Battle Log in Log a Match and the Battle Log sheet (js/v99-battle-log.js), and What's New for the release.
+(function () {
+  const d = I18N_MORE.fr.dict;
+  const o = {
+  "Battle Log": "Journal de combat",
+  "Battle log": "Journal de combat",
+  "Battle log attached": "Journal de combat joint",
+  "Battle logs attached": "Journaux de combat joints",
+  "Which player were you?": "Quel joueur étiez-vous ?",
+  "Paste the battle log here": "Collez le journal de combat ici",
+  "In TCG Live, open Battle Log after a game and tap the export button at the top right to copy it.": "Dans TCG Live, ouvrez le journal de combat après une partie et touchez le bouton d'export en haut à droite pour le copier.",
+  "Read Log": "Lire le journal",
+  "Paste the Next Game": "Coller la partie suivante",
+  "Paste a Battle Log": "Coller un journal de combat",
+  "Battle log removed. Save to keep the change.": "Journal de combat retiré. Enregistrez pour garder le changement.",
+  "Paste a battle log first.": "Collez d'abord un journal de combat.",
+  "For now RdyDeck reads battle logs in English only.": "Pour l'instant, RdyDeck ne lit que les journaux de combat en anglais.",
+  "That doesn't look like a TCG Live battle log.": "Cela ne ressemble pas à un journal de combat de TCG Live.",
+  "I couldn't find the two players in that log.": "Je n'ai pas trouvé les deux joueurs dans ce journal.",
+  "All three games already have a log.": "Les trois parties ont déjà un journal.",
+  "Battle log removed: paste it again for this kind of match.": "Journal de combat retiré : collez-le à nouveau pour ce type de match.",
+  "Filled in from the log, but it doesn't say who won. Pick the result before you save.": "Rempli à partir du journal, mais il ne dit pas qui a gagné. Choisissez le résultat avant d'enregistrer.",
+  "Filled in from the log, with a guess at the opponent's deck. Check it before you save.": "Rempli à partir du journal, avec une supposition du deck adverse. Vérifiez avant d'enregistrer.",
+  "Filled in from the log. Check it before you save.": "Rempli à partir du journal. Vérifiez avant d'enregistrer.",
+  "Win": "Victoire",
+  "Loss": "Défaite",
+  "Tie": "Égalité",
+  "Not Shown": "Non indiqué",
+  "First": "En premier",
+  "Second": "En second",
+  "Result": "Résultat",
+  "You Went": "Vous avez joué",
+  "How It Ended": "Comment ça s'est fini",
+  "All Prize Cards Taken": "Toutes les cartes Récompense prises",
+  "A Player Conceded": "Un joueur a abandonné",
+  "They Conceded": "L'adversaire a abandonné",
+  "You Conceded": "Vous avez abandonné",
+  "No Pokémon Left in Play": "Plus de Pokémon en jeu",
+  "Deck Out": "Plus de cartes dans le deck",
+  "Prize Race": "Course aux Récompenses",
+  "Turn": "Tour",
+  "Knocked Out": "K.O.",
+  "Prizes Left": "Récompenses restantes",
+  "You": "Vous",
+  "Them": "Adversaire",
+  "Yours": "À vous",
+  "Theirs": "Adverse",
+  "None": "Aucun",
+  "Prizes left: yours / theirs, after each turn.": "Récompenses restantes : les vôtres / les adverses, après chaque tour.",
+  "Prize Cards You Took": "Cartes Récompense prises",
+  "Not Seen in the Log": "Absentes du journal",
+  "Cards in your list that the log never shows you drawing, playing or searching. Some of them were likely Prize cards.": "Cartes de votre liste que le journal ne vous montre jamais piocher, jouer ou chercher. Certaines étaient sans doute des cartes Récompense.",
+  "Every card in your list shows up in the log.": "Toutes les cartes de votre liste apparaissent dans le journal.",
+  "Your Opening Hand": "Votre main de départ",
+  "Their Pokémon": "Pokémon adverses",
+  "Read from the TCG Live battle log on this device. The log itself and player names are not kept.": "Lu depuis le journal de combat de TCG Live sur cet appareil. Le journal et les noms des joueurs ne sont pas gardés.",
+  "Remove": "Retirer",
+  "Cancel": "Annuler",
+  "Done": "OK",
+  "Added: Paste a Battle Log": "Ajouté : coller un journal de combat",
+  "Paste a TCG Live battle log into Log a Match and it fills in the result, the Prize cards and who went first. Each match then has a Battle Log with the Prize race and the Prize cards you took.": "Collez un journal de combat de TCG Live dans Noter un match pour remplir le résultat, les cartes Récompense et qui a joué en premier. Chaque match a ensuite un journal de combat avec la course aux Récompenses et les cartes Récompense que vous avez prises.",
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.fr.pat.unshift(
+  [/^Prizes (\d+) to (\d+)$/, "Récompenses $1 à $2"],
+  [/^(\d+) turns$/, "$1 tours"],
+  [/^Mulligans: you (\d+), them (\d+)$/, "Mulligans : vous $1, adversaire $2"],
+  [/^Game (\d+)$/, "Partie $1"],
+  // A Tournament Log with one match, and a match saved with no opponent, showed English.
+  [/^1 match$/, "1 match"],
+  [/^(\d+) matches$/, "$1 matchs"],
+  [/^vs Unknown deck$/, "vs Deck inconnu"]
+);

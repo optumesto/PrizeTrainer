@@ -9602,16 +9602,19 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.8.3',
-  date: 'Dec 16, 2026',
+  version: 'v3.8.4',
+  date: 'Dec 19, 2026',
   kind: 'small',
   items: [
-    { t: 'Changed: Casual and Expert Switch at the Top', d: "The Casual and Expert switch now sits at the top of each deck's Grade and Odds tabs, so it's quick to flip. The grade is the same in both." }
+    { t: 'Added: Paste a Battle Log', d: "Paste a TCG Live battle log into Log a Match and it fills in the result, the Prize cards and who went first. Each match then has a Battle Log with the Prize race and the Prize cards you took." }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.8.3', date: 'Dec 16, 2026', kind: 'small', items: [
+    { t: 'Changed: Casual and Expert Switch at the Top' }
+  ] },
   { version: 'v3.8.2', date: 'Dec 16, 2026', kind: 'small', items: [
     { t: 'Added: Best and Worst Matchups in Notes' }
   ] },
@@ -12904,8 +12907,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.8.3';
-const PT_BUILD = 236;
+const PT_VERSION = 'v3.8.4';
+const PT_BUILD = 237;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.
