@@ -1,0 +1,4 @@
+node_modules/
+www/
+ci/out/
+ios/App/CapApp-SPM/symlinks/

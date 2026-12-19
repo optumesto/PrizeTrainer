@@ -12841,7 +12841,8 @@ function closeShareModal() {
 let deferredInstallPrompt = null;
 
 // 2.7.4: register once the page has loaded, so the offline copy downloads after the first screen.
-if ('serviceWorker' in navigator) {
+// iOS app: its files are already on the phone, and iOS has no service workers for app pages.
+if ('serviceWorker' in navigator && !(typeof PT_IOS !== 'undefined' && PT_IOS)) {
   // 3.6.8: a language home page (/es/ and so on) uses the site's one service worker, not one of its own.
   const swGo = () => navigator.serviceWorker.register(/^\/(es|pt|fr|de|it)\/(index\.html)?$/.test(location.pathname) ? '../sw.js' : './sw.js')
     .then(reg => console.log('SW registered:', reg.scope))
@@ -12906,6 +12907,9 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
 const PT_VERSION = 'v3.8.3';
 const PT_BUILD = 236;
+// The store a copy of the app came from, for version lines: ' (App Store)' in the iOS app
+// (PT_IOS, from js/native.js, which only the iOS build loads), ' (Google Play)' in the Play app.
+function ptStoreTag() { return typeof PT_IOS !== 'undefined' && PT_IOS ? ' (App Store)' : PT_PLAY ? ' (Google Play)' : ''; }
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.
@@ -13126,7 +13130,7 @@ function openHelpSheet() {
       ${FEEDBACK_EMAIL ? row("closeSheet();openFeedback()", 'alert', 'Send Feedback', 'Report a bug or a missing card') : ''}
       ${row("closeSheet();openShortcuts()", 'keyboard', 'Keyboard Shortcuts', 'For playing on a computer')}
     </div>
-    <div class="modal-hint" style="margin-top:0.9rem">RdyDeck ${PT_VERSION}${PT_PLAY ? ' (Google Play)' : ''}</div>
+    <div class="modal-hint" style="margin-top:0.9rem">RdyDeck ${PT_VERSION}${ptStoreTag()}</div>
     <div class="modal-actions"><button class="btn" onclick="closeSheet()">Close</button></div>`);
 }
 
@@ -13166,7 +13170,7 @@ function feedbackUrl(kind, text, deck) {
     '',
     kind === 'Bug' ? 'What did you expect?\n\n' : '',
     '----',
-    `App version: ${PT_VERSION} (build ${PT_BUILD})${PT_PLAY ? ' (Google Play)' : ''}`,
+    `App version: ${PT_VERSION} (build ${PT_BUILD})${ptStoreTag()}`,
     `Screen: ${scr.replace('screen-', '')}`,
     `Device: ${device}, ${innerWidth} px wide`,
   ];

@@ -1,0 +1,75 @@
+# iOS build: builds the RdyDeck iOS app (app/, a Capacitor shell around this repo's web app) for
+# the iOS Simulator on a GitHub macOS runner, then runs it on the largest iPhone Simulator and
+# keeps a screenshot of each screen. Download them from Actions > this run > Artifacts.
+# No Apple account, signing or upload here: this build only runs in the Simulator.
+# Signing and TestFlight uploads get their own job once the Apple Developer account exists
+# (see app/README.md for the secrets that job will read).
+name: iOS build
+
+on:
+  push:
+    branches: [ios-app]
+    paths:
+      - 'app/**'
+      - '.github/workflows/ios-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Use Xcode 26 (App Store uploads need the iOS 26 SDK)
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X/Contents/Developer"; fi
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Install Capacitor
+        working-directory: app
+        run: npm ci
+
+      - name: Copy the web app in and sync the iOS project
+        working-directory: app
+        env:
+          CI_SHOTS: '1'
+        run: |
+          node copy-web.mjs
+          npx cap sync ios
+
+      - name: Build for the Simulator
+        working-directory: app/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -40
+
+      - name: Run it on the Simulator and take screenshots
+        run: bash app/ci/screens.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app"
+
+      - name: Keep the screenshots and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-screens
+          path: app/ci/out/
+          if-no-files-found: warn
+          retention-days: 30

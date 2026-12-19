@@ -53,7 +53,7 @@ function openSettings() {
     <div class="st38-sec st38-rows">
       ${row('closeSheet();clearAllData()', 'Clear All Data', 'Deletes every deck and score saved in this browser', 'st38-danger')}
     </div>
-    <div class="st38-ver" data-no-tr>RdyDeck ${String(PT_VERSION).replace(/^v/, '')} (${PT_PLAY ? 'Google Play' : 'Web'})</div>
+    <div class="st38-ver" data-no-tr>RdyDeck ${String(PT_VERSION).replace(/^v/, '')} (${typeof PT_IOS !== 'undefined' && PT_IOS ? 'App Store' : PT_PLAY ? 'Google Play' : 'Web'})</div>
     <div class="modal-actions"><button class="btn" onclick="closeSheet()">Close</button></div>`);
   st38Paint();
 }

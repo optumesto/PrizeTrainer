@@ -205,7 +205,7 @@ const _v29Help = openHelpSheet;
 openHelpSheet = function () {
   _v29Help.apply(this, arguments);
   const hint = [...document.querySelectorAll('.modal-hint')].find(h => /^(RdyDeck|Prize Trainer) v/.test(h.textContent));
-  if (hint) hint.textContent = `RdyDeck ${PT_VERSION}${PT_PLAY ? ' (Google Play)' : ''}. ${d30AsOfLine()}`;
+  if (hint) hint.textContent = `RdyDeck ${PT_VERSION}${ptStoreTag()}. ${d30AsOfLine()}`;
 };
 
 // Opponent boxes suggest the current meta decks after your own.

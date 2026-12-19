@@ -372,7 +372,7 @@ function openCredits() {
       ${row('Fonts', `${a('https://fonts.google.com/specimen/Saira', 'Saira')} and Saira Condensed by Omnibus-Type (SIL Open Font License 1.1)`)}
     </ul>
     <details class="o-more cr31-mit"><summary>TCGdex license</summary><pre>${esc(PT31_MIT)}</pre></details>
-    <div class="modal-hint" style="margin-top:0.9rem">RdyDeck ${PT_VERSION}${PT_PLAY ? ' (Google Play)' : ''}</div>
+    <div class="modal-hint" style="margin-top:0.9rem">RdyDeck ${PT_VERSION}${ptStoreTag()}</div>
     <div class="modal-actions"><button class="btn btn-ghost" onclick="closeSheet();openHelpSheet()">Back</button><button class="btn" onclick="closeSheet()">Close</button></div>`);
 }
 

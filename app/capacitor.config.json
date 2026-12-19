@@ -1,0 +1,22 @@
+{
+  "appId": "com.rdydeck.app",
+  "appName": "RdyDeck",
+  "webDir": "www",
+  "backgroundColor": "#131210",
+  "ios": {
+    "scheme": "RdyDeck",
+    "contentInset": "never",
+    "backgroundColor": "#131210",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "CapacitorHttp": { "enabled": false },
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "launchAutoHide": true,
+      "backgroundColor": "#131210",
+      "showSpinner": false
+    },
+    "StatusBar": { "overlaysWebView": true, "style": "DARK" }
+  }
+}
