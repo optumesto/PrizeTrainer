@@ -1,0 +1,24 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "process == "App" AND (composedMessage CONTAINS "⚡️" OR composedMessage CONTAINS "[shots]" OR logType == 16)"
+Timestamp               Ty Process[PID:TID]
+2026-12-19 08:48:46.060 E  App[5906:6524] [com.apple.TextInputUI:CandidateGeneration] Result accumulator timeout: 0.250000, exceeded.
+2026-12-19 08:48:46.337 E  App[5906:650f] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access quirks from WebPrivacy.
+2026-12-19 08:48:46.337 E  App[5906:650f] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access user agent string quirks from WebPrivacy.
+2026-12-19 08:48:46.337 E  App[5906:650f] [com.apple.WebKit:ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1001 "List data not found" UserInfo={NSLocalizedDescription=List data not found}
+2026-12-19 08:48:46.337 E  App[5906:650f] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-19 08:48:47.279 E  App[5906:6572] [com.apple.WebKit:ResourceLoadStatistics] WebContent[5914] Unable to filter tracking query parameters (missing data)
+2026-12-19 08:48:49.247 E  App[5906:6529] [com.apple.TextInputUI:CandidateGeneration] Attempted to update accumulator from source type: 0, after completion has already been called for token:[86BC7B71]. This is an error and will be ignored.
+2026-12-19 08:48:54.170 E  App[5906:6572] [com.apple.WebKit:ResourceLoadStatistics] WebContent[5914] Unable to hide query parameters from script (missing data)
+2026-12-19 08:48:54.299 E  App[5906:650f] [com.apple.RemoteTextInput:RTILog] -[RTIInputSystemClient remoteTextInputSessionWithID:textSuggestionsChanged:]  Can only set suggestions for an active session. sessionID = 0DF97A91-C37C-4EE6-9290-E213F50E5AD5
+2026-12-19 08:48:54.315 E  App[5906:650f] [com.apple.WebKit:ResourceLoadStatistics] Failed to request allowed query parameters from WebPrivacy.
+2026-12-19 08:48:55.400 E  App[5906:650f] [com.apple.WebKit:ResourceLoadStatistics] Failed to request restricted opener domains from WebPrivacy
+2026-12-19 08:51:08.111 E  App[5906:6572] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[5914] makeImagePlus:3799: *** ERROR: 'AVIF'-_reader->initImage[0] failed err=-39
+2026-12-19 08:51:08.122 E  App[5906:6572] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[5914] makeImagePlus:3799: *** ERROR: 'AVIF'-_reader->initImage[0] failed err=-39
+2026-12-19 08:51:08.122 E  App[5906:6572] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[5914] makeImagePlus:3799: *** ERROR: 'AVIF'-_reader->initImage[0] failed err=-39
+2026-12-19 08:51:53.945 E  App[5906:6572] [com.apple.WebKit:ResourceLoadStatistics] WebContent[5914] Unable to hide query parameters from script (missing data)
+2026-12-19 08:52:02.819 E  App[5906:650f] [com.apple.RemoteTextInput:RTILog] -[RTIInputSystemClient remoteTextInputSessionWithID:textSuggestionsChanged:]  Can only set suggestions for an active session. sessionID = 0DF97A91-C37C-4EE6-9290-E213F50E5AD5
+2026-12-19 08:52:03.187 E  App[5906:a4fd] [com.apple.TextInputUI:CandidateGeneration] Result accumulator timeout: 0.250000, exceeded.
+2026-12-19 08:52:03.201 E  App[5906:abcc] [com.apple.TextInputUI:CandidateGeneration] containerToPush is nil, will not push anything to candidate receiver for request token: 1975EB34
+2026-12-19 08:52:03.206 E  App[5906:abcc] [com.apple.TextInputUI:CandidateGeneration] Attempted to update accumulator from source type: 0, after completion has already been called for token:[1975EB34]. This is an error and will be ignored.
+2026-12-19 08:52:03.236 E  App[5906:abcc] [com.apple.TextInputUI:CandidateGeneration] Attempted to update accumulator from source type: 0, after completion has already been called for token:[1975EB34]. This is an error and will be ignored.
+Child process terminated with signal 15: Terminated
