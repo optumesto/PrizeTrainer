@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "asOf": "2026-12-15",
+ "asOf": "2026-12-21",
  "since": "2026-09-16",
  "newest": "2026-11-06",
  "note": "The best tournament list per deck, for RdyDeck quick add. Built weekly by top-lists.mjs from Limitless online and local in-person tournaments: lists since the newest set first, then the best finish, then the bigger event, then the newer one. Every list is 60 cards and Standard legal.",
@@ -27,6 +27,17 @@
    "src": "online",
    "tid": "6ae978a40c463890f304a3aa"
   },
+  "n-zoroark": {
+   "name": "N's Zoroark",
+   "list": "Pokémon: 20\n4 N's Zorua JTG 97\n4 N's Zoroark ex JTG 98\n3 Mega Kangaskhan ex MEG 104\n2 Pecharunt ex SFA 39\n2 N's Zekrom ASC 155\n1 N's Darumaka JTG 26\n1 N's Darmanitan JTG 27\n1 Munkidori TWM 95\n1 Fezandipiti ex ASC 142\n1 Yveltal MEG 88\n\nTrainer: 32\n4 Lillie's Determination MEG 119\n3 Boss's Orders MEG 114\n2 Cyrano SSP 170\n1 Black Belt's Training JTG 143\n4 Transformation Tome CRI 83\n4 Buddy-Buddy Poffin TEF 144\n3 N's PP Up JTG 153\n2 Ultra Ball MEG 131\n2 Poké Pad POR 81\n1 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n1 Secret Box TWM 163\n2 Binding Mochi PRE 95\n2 N's Castle JTG 152\n\nEnergy: 8\n8 Darkness Energy MEE 15",
+   "by": "pepitojr2",
+   "place": 1,
+   "players": 205,
+   "event": "Sunny's Weekly #286 Houndoomsday!",
+   "date": "2026-12-14",
+   "src": "online",
+   "tid": "6b171bcf10f9412be58b811e"
+  },
   "slowking-scr": {
    "name": "Slowking",
    "list": "Pokémon: 22\n4 Slowpoke SCR 57\n3 Slowking SCR 58\n2 Mega Kangaskhan ex MEG 104\n2 Latias ex SSP 76\n2 Kyurem SFA 47\n2 Metagross CRI 61\n1 Annihilape SSP 100\n1 Annihilape PBL 41\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n1 Mew ex 30C 66\n1 Lillie's Clefairy ex JTG 56\n1 Pawmot PFL 34\n\nTrainer: 28\n4 Ciphermaniac's Codebreaking TEF 145\n4 Lillie's Determination MEG 119\n1 Lana's Aid TWM 155\n1 Surfer SSP 187\n4 Ultra Ball MEG 131\n3 Poké Pad POR 81\n3 Night Stretcher ASC 196\n3 Wondrous Patch PFL 94\n1 Prime Catcher TEF 157\n4 Academy at Night SFA 54\n\nEnergy: 10\n4 Psychic Energy MEE 13\n4 Telepathic Psychic Energy POR 88\n2 Boomerang Energy TWM 166",
@@ -38,16 +49,16 @@
    "src": "online",
    "tid": "6af22baee99f3235a75e51d9"
   },
-  "n-zoroark": {
-   "name": "N's Zoroark",
-   "list": "Pokémon: 17\n4 N's Zorua JTG 97\n4 N's Zoroark ex JTG 98\n2 N's Zekrom ASC 155\n2 Munkidori TWM 95\n1 N's Purrloin JTG 96\n1 N's Reshiram JTG 116\n1 Pecharunt ex SFA 39\n1 Fezandipiti ex ASC 142\n1 Yveltal MEG 88\n\nTrainer: 35\n4 Lillie's Determination MEG 119\n3 Cyrano SSP 170\n3 Boss's Orders MEG 114\n2 Black Belt's Training JTG 143\n2 Judge POR 76\n4 N's PP Up JTG 153\n4 Buddy-Buddy Poffin TEF 144\n2 Ultra Ball MEG 131\n2 Poké Pad POR 81\n2 Night Stretcher ASC 196\n1 Unfair Stamp TWM 165\n2 Binding Mochi PRE 95\n3 Team Rocket's Watchtower DRI 180\n1 N's Castle JTG 152\n\nEnergy: 8\n8 Darkness Energy MEE 15",
-   "by": "Alagawina",
+  "mega-excadrill-ex": {
+   "name": "Mega Excadrill",
+   "list": "Pokémon: 19\n4 Beldum TEF 113\n4 Metang TEF 114\n2 Metagross CRI 61\n4 Drilbur PBL 46\n2 Mega Excadrill ex PBL 65\n2 Genesect ex BLK 67\n1 Mega Skarmory ex POR 55\n\nTrainer: 26\n4 Lillie's Determination MEG 119\n4 Team Rocket's Petrel DRI 176\n3 Brock's Scouting JTG 146\n4 Buddy-Buddy Poffin TEF 144\n4 Jumbo Ice Cream PFL 91\n2 Pokégear 3.0 SVI 186\n1 Energy Recycler DRI 164\n1 Switch MEG 130\n2 Air Balloon ASC 181\n1 Hero's Cape TEF 152\n\nEnergy: 15\n15 Metal Energy MEE 16",
+   "by": "Yunrong Cai",
    "place": 1,
-   "players": 161,
-   "event": "🪎Vault Of Games #10🪙|REGIONAL FORMAT🏆|WEEKLY📅",
-   "date": "2026-11-08",
+   "players": 192,
+   "event": "AOB's Team Challenge",
+   "date": "2026-11-15",
    "src": "online",
-   "tid": "6aea6ad30c463890f304ab8c"
+   "tid": "6af0cebee99f3235a75e4445"
   },
   "alakazam-dudunsparce": {
    "name": "Alakazam Dudunsparce",
@@ -62,25 +73,14 @@
   },
   "dhelmise-pbl": {
    "name": "Dhelmise",
-   "list": "Pokémon: 27\n4 Shuppet PBL 33\n4 Banette PBL 34\n4 Poltchageist PBL 5\n4 Sinistcha PBL 6\n4 Dhelmise PBL 39\n2 Lillie's Clefairy ex JTG 56\n1 Dunsparce JTG 120\n1 Dudunsparce ex JTG 121\n1 Dudunsparce TEF 129\n1 Spiritomb PBL 35\n1 Latias ex SSP 76\n\nTrainer: 26\n4 Gwynn PBL 78\n4 Lillie's Determination MEG 119\n3 Explorer's Guidance TEF 147\n1 Boss's Orders MEG 114\n4 Ultra Ball MEG 131\n3 Poké Pad POR 81\n3 Night Stretcher ASC 196\n1 Pokégear 3.0 SVI 186\n3 Prism Tower CRI 80\n\nEnergy: 7\n4 Telepathic Psychic Energy POR 88\n2 Psychic Energy MEE 13\n1 Legacy Energy TWM 167",
-   "by": "kyasha oturu",
+   "list": "Pokémon: 25\n4 Poltchageist PBL 5\n3 Sinistcha PBL 6\n4 Shuppet PBL 33\n3 Banette PBL 34\n4 Dhelmise PBL 39\n2 Dunsparce TEF 128\n2 Dudunsparce TEF 129\n1 Latias ex SSP 76\n1 Bloodmoon Ursaluna ex TWM 141\n1 Lillie's Clefairy ex JTG 56\n\nTrainer: 27\n4 Explorer's Guidance TEF 147\n3 Boss's Orders MEG 114\n3 Gwynn PBL 78\n2 Lillie's Determination MEG 119\n4 Poké Pad POR 81\n4 Ultra Ball MEG 131\n3 Night Stretcher ASC 196\n1 Pokégear 3.0 SVI 186\n3 Prism Tower CRI 80\n\nEnergy: 8\n4 Telepathic Psychic Energy POR 88\n3 Psychic Energy MEE 13\n1 Legacy Energy TWM 167",
+   "by": "Blazerkan",
    "place": 1,
-   "players": 115,
-   "event": "SEASAC League Challenge #54 (SEASON 6) [50 CODES]",
-   "date": "2026-12-09",
+   "players": 116,
+   "event": "SEASAC League Challenge #4 (SEASON 7) [50 CODES]",
+   "date": "2026-12-16",
    "src": "online",
-   "tid": "6b14da9b75e96b8a5f620643"
-  },
-  "mega-excadrill-ex": {
-   "name": "Mega Excadrill",
-   "list": "Pokémon: 19\n4 Beldum TEF 113\n4 Metang TEF 114\n2 Metagross CRI 61\n4 Drilbur PBL 46\n2 Mega Excadrill ex PBL 65\n2 Genesect ex BLK 67\n1 Mega Skarmory ex POR 55\n\nTrainer: 26\n4 Lillie's Determination MEG 119\n4 Team Rocket's Petrel DRI 176\n3 Brock's Scouting JTG 146\n4 Buddy-Buddy Poffin TEF 144\n4 Jumbo Ice Cream PFL 91\n2 Pokégear 3.0 SVI 186\n1 Energy Recycler DRI 164\n1 Switch MEG 130\n2 Air Balloon ASC 181\n1 Hero's Cape TEF 152\n\nEnergy: 15\n15 Metal Energy MEE 16",
-   "by": "Yunrong Cai",
-   "place": 1,
-   "players": 192,
-   "event": "AOB's Team Challenge",
-   "date": "2026-11-15",
-   "src": "online",
-   "tid": "6af0cebee99f3235a75e4445"
+   "tid": "6b1d50a50b0fde77631dc399"
   },
   "ogerpon-meganium-hydrapple": {
    "name": "Ogerpon Meganium Hydrapple",
@@ -128,14 +128,14 @@
   },
   "lucario-hariyama": {
    "name": "Lucario Hariyama",
-   "list": "Pokémon: 16\n3 Riolu MEG 76\n3 Mega Lucario ex MEG 77\n2 Makuhita MEG 72\n2 Hariyama MEG 73\n2 Lunatone MEG 74\n2 Solrock MEG 75\n1 Meowth ex POR 62\n1 Shaymin DRI 10\n\nTrainer: 34\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Judge POR 76\n1 Ciphermaniac's Codebreaking TEF 145\n1 Black Belt's Training JTG 143\n1 Wally's Compassion MEG 132\n4 Ultra Ball MEG 131\n4 Fighting Gong MEG 116\n4 Premium Power Pro MEG 124\n3 Poké Pad POR 81\n2 Switch MEG 130\n1 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n1 Unfair Stamp TWM 165\n1 Air Balloon ASC 181\n2 Gravity Mountain SSP 177\n\nEnergy: 10\n10 Fighting Energy MEE 14",
-   "by": "Andreaaaaa",
+   "list": "Pokémon: 16\n3 Riolu MEG 76\n3 Mega Lucario ex MEG 77\n3 Solrock MEG 75\n2 Makuhita MEG 72\n2 Hariyama MEG 73\n2 Lunatone MEG 74\n1 Meowth ex POR 62\n\nTrainer: 33\n4 Lillie's Determination MEG 119\n2 Judge POR 76\n2 Boss's Orders MEG 114\n1 Team Rocket's Petrel DRI 176\n1 Wally's Compassion MEG 132\n4 Fighting Gong MEG 116\n4 Poké Pad POR 81\n4 Premium Power Pro MEG 124\n4 Ultra Ball MEG 131\n1 Unfair Stamp TWM 165\n1 Switch MEG 130\n2 Air Balloon ASC 181\n3 Gravity Mountain SSP 177\n\nEnergy: 11\n11 Fighting Energy MEE 14",
+   "by": "JonesDiaz",
    "place": 1,
-   "players": 113,
-   "event": "Pumpkaweekly",
-   "date": "2026-12-07",
+   "players": 193,
+   "event": "🪎Vault Of Games #15🪙|REGIONAL FORMAT🏆|WEEKLY",
+   "date": "2026-12-20",
    "src": "online",
-   "tid": "6b15fabc13afd1a674545c32"
+   "tid": "6b26075ad5f70d6bd1a1bf5e"
   },
   "sharpedo-toxtricity": {
    "name": "Sharpedo Toxtricity",
@@ -148,6 +148,28 @@
    "src": "online",
    "tid": "6ae97a1ce94eae0f94746407"
   },
+  "festival-lead": {
+   "name": "Festival Lead",
+   "list": "Pokémon: 20\n4 Grookey TWM 14\n3 Thwackey TWM 15\n3 Goldeen TWM 44\n2 Seaking PRE 21\n2 Applin TWM 126\n2 Dipplin TWM 18\n1 Rellor TEF 23\n1 Rabsca TEF 24\n1 Psyduck ASC 39\n1 Shaymin DRI 10\n\nTrainer: 34\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Gladion's Final Battle PBL 77\n1 Kieran TWM 154\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n4 Ultra Ball MEG 131\n1 Secret Box TWM 163\n1 Night Stretcher ASC 196\n1 Switch MEG 130\n1 Tool Scrapper ASC 212\n1 Sacred Ash DRI 168\n2 Brave Bangle WHT 80\n2 Air Balloon ASC 181\n4 Festival Grounds TWM 149\n\nEnergy: 6\n3 Mist Energy TEF 161\n2 Growing Grass Energy POR 86\n1 Grass Energy MEE 9",
+   "by": "Esu93",
+   "place": 1,
+   "players": 147,
+   "event": "ASRcristiano # 231 -60 codes- Road to Birmingham!",
+   "date": "2026-12-18",
+   "src": "online",
+   "tid": "6b23c15c0b0fde77631dfd83"
+  },
+  "crustle-dri": {
+   "name": "Crustle",
+   "list": "Pokémon: 11\n4 Mega Kangaskhan ex MEG 104\n3 Dwebble DRI 11\n3 Crustle DRI 12\n1 Azurill DLR 80\n\nTrainer: 37\n4 Boss's Orders MEG 114\n4 Lillie's Determination MEG 119\n4 Team Rocket's Petrel DRI 176\n2 Eri TEF 146\n2 Hilda WHT 84\n1 Xerosic's Machinations SFA 64\n4 Tasty Rice Ball DLR 101\n4 Jumbo Ice Cream PFL 91\n3 Pokégear 3.0 SVI 186\n2 Buddy-Buddy Poffin TEF 144\n1 Switch MEG 130\n1 Ultra Ball MEG 131\n1 Air Balloon ASC 181\n1 Hero's Cape TEF 152\n1 Lumiose City POR 77\n1 Team Rocket's Factory DRI 173\n1 Festival Grounds TWM 149\n\nEnergy: 12\n4 Mist Energy TEF 161\n4 Growing Grass Energy POR 86\n4 Spiky Energy JTG 159",
+   "by": "Jesús C",
+   "place": 1,
+   "players": 211,
+   "event": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
+   "date": "2026-12-14",
+   "src": "online",
+   "tid": "6b18065d13afd1a674546b6c"
+  },
   "lopunny-dudunsparce": {
    "name": "Lopunny Dudunsparce",
    "list": "Pokémon: 19\n3 Dunsparce TEF 128\n3 Dudunsparce TEF 129\n1 Dudunsparce ex JTG 121\n2 Buneary PFL 83\n2 Mega Lopunny ex PFL 84\n2 Cacnea DLR 4\n2 Cacturne DLR 5\n1 Lillie's Clefairy ex JTG 56\n1 Mew ex 30C 66\n1 Fan Rotom SCR 118\n1 Psyduck ASC 39\n\nTrainer: 33\n4 Lillie's Determination MEG 119\n4 Hilda WHT 84\n3 Boss's Orders MEG 114\n2 Wally's Compassion MEG 132\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n3 Ultra Ball MEG 131\n2 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n3 Air Balloon ASC 181\n2 Battle Cage PFL 85\n1 Forest of Vitality MEG 117\n\nEnergy: 8\n4 Mist Energy TEF 161\n2 Grass Energy MEE 9\n1 Telepathic Psychic Energy POR 88\n1 Enriching Energy SSP 191",
@@ -158,28 +180,6 @@
    "date": "2026-11-20",
    "src": "online",
    "tid": "6afcec70b2fccaf0272d52ca"
-  },
-  "festival-lead": {
-   "name": "Festival Lead",
-   "list": "Pokémon: 21\n4 Applin TWM 126\n3 Dipplin TWM 18\n4 Grookey TWM 14\n4 Thwackey TWM 15\n2 Goldeen TWM 44\n1 Seaking PRE 21\n1 Rellor TEF 23\n1 Rabsca TEF 24\n1 Shaymin DRI 10\n\nTrainer: 34\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Gladion's Final Battle PBL 77\n1 Kieran TWM 154\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n3 Night Stretcher ASC 196\n2 Ultra Ball MEG 131\n1 Switch MEG 130\n1 Tool Scrapper ASC 212\n1 Secret Box TWM 163\n1 Sacred Ash DRI 168\n2 Brave Bangle WHT 80\n2 Air Balloon ASC 181\n4 Festival Grounds TWM 149\n\nEnergy: 5\n5 Grass Energy MEE 9",
-   "by": "MasterLeBui",
-   "place": 1,
-   "players": 135,
-   "event": "Pumpkaweekly",
-   "date": "2026-11-09",
-   "src": "online",
-   "tid": "6af06b63c931f53978d9656c"
-  },
-  "crustle-dri": {
-   "name": "Crustle",
-   "list": "Pokémon: 11\n3 Dwebble DRI 11\n3 Crustle DRI 12\n3 Mega Kangaskhan ex MEG 104\n1 Azurill DLR 80\n1 Cornerstone Mask Ogerpon ex TWM 112\n\nTrainer: 37\n4 Team Rocket's Petrel DRI 176\n4 Lillie's Determination MEG 119\n4 Boss's Orders MEG 114\n2 Hilda WHT 84\n2 Eri TEF 146\n1 Xerosic's Machinations SFA 64\n4 Tasty Rice Ball DLR 101\n4 Jumbo Ice Cream PFL 91\n2 Pokégear 3.0 SVI 186\n1 Tool Scrapper ASC 212\n1 Buddy-Buddy Poffin TEF 144\n1 Ultra Ball MEG 131\n1 Switch MEG 130\n1 Hero's Cape TEF 152\n1 Air Balloon ASC 181\n1 Gravity Gemstone SCR 137\n1 Festival Grounds TWM 149\n1 Prism Tower CRI 80\n1 Lumiose City POR 77\n\nEnergy: 12\n4 Growing Grass Energy POR 86\n4 Spiky Energy JTG 159\n3 Mist Energy TEF 161\n1 Rocky Fighting Energy POR 87",
-   "by": "bHutch123",
-   "place": 1,
-   "players": 192,
-   "event": "Sunny's Weekly #283 Alien Durant Farm",
-   "date": "2026-11-23",
-   "src": "online",
-   "tid": "6afb6232b2fccaf0272d4289"
   },
   "alakazam-dusknoir": {
    "name": "Alakazam Dusknoir",
@@ -205,14 +205,14 @@
   },
   "rockets-honchkrow": {
    "name": "Rocket's Honchkrow",
-   "list": "Pokémon: 12\n4 Team Rocket's Murkrow DRI 127\n3 Team Rocket's Honchkrow ASC 127\n2 Team Rocket's Porygon DRI 153\n1 Team Rocket's Porygon2 DRI 154\n1 Team Rocket's Articuno DRI 51\n1 Team Rocket's Mimikyu DRI 87\n\nTrainer: 40\n4 Team Rocket's Ariana DRI 171\n4 Team Rocket's Giovanni DRI 174\n4 Team Rocket's Archer DRI 170\n4 Team Rocket's Petrel DRI 176\n4 Team Rocket's Proton DRI 177\n4 Roto-Stick PRE 127\n4 Team Rocket's Transceiver DRI 178\n3 Night Stretcher ASC 196\n3 Poké Pad POR 81\n1 Pokégear 3.0 SVI 186\n1 Miracle Headset SSP 183\n1 Brave Bangle WHT 80\n3 Team Rocket's Factory DRI 173\n\nEnergy: 8\n4 Team Rocket's Energy DRI 182\n4 Ignition Energy WHT 86",
-   "by": "kaia",
+   "list": "Pokémon: 12\n4 Team Rocket's Murkrow DRI 127\n3 Team Rocket's Honchkrow ASC 127\n2 Team Rocket's Porygon DRI 153\n1 Team Rocket's Porygon2 DRI 154\n2 Team Rocket's Articuno DRI 51\n\nTrainer: 40\n4 Team Rocket's Proton DRI 177\n4 Team Rocket's Ariana DRI 171\n4 Team Rocket's Giovanni DRI 174\n4 Team Rocket's Petrel DRI 176\n4 Team Rocket's Archer DRI 170\n4 Poké Pad POR 81\n4 Team Rocket's Transceiver DRI 178\n4 Roto-Stick PRE 127\n3 Night Stretcher ASC 196\n1 Miracle Headset SSP 183\n1 Lucky Helmet TWM 158\n3 Team Rocket's Factory DRI 173\n\nEnergy: 8\n4 Ignition Energy WHT 86\n4 Team Rocket's Energy DRI 182",
+   "by": "Ekkonomico",
    "place": 1,
-   "players": 153,
-   "event": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
-   "date": "2026-12-10",
+   "players": 159,
+   "event": "LastPrize Series Last Chance (100 Codes)",
+   "date": "2026-12-16",
    "src": "online",
-   "tid": "6b130055ada8eea1c94d904d"
+   "tid": "6b2167220b0fde77631deb1e"
   },
   "cynthia-garchomp-ex": {
    "name": "Cynthia's Garchomp",
@@ -258,17 +258,6 @@
    "src": "online",
    "tid": "6aee7c9fe99f3235a75e29c5"
   },
-  "lopunny-dusknoir": {
-   "name": "Lopunny Dusknoir",
-   "list": "Pokémon: 25\n4 Mega Kangaskhan ex MEG 104\n3 Duskull PRE 35\n2 Dusclops PRE 36\n3 Dusknoir PRE 37\n2 Buneary PFL 83\n1 Mega Lopunny ex PFL 84\n2 Bronzor TEF 68\n2 Bronzong TEF 69\n2 Mew ex 30C 66\n2 Latias ex SSP 76\n1 Frillish WHT 44\n1 Meowth ex POR 62\n\nTrainer: 29\n4 Lillie's Determination MEG 119\n4 Hilda WHT 84\n2 Boss's Orders MEG 114\n1 Ciphermaniac's Codebreaking TEF 145\n4 Poké Pad POR 81\n4 Ultra Ball MEG 131\n3 Switch MEG 130\n3 Rare Candy MEG 125\n1 Special Red Card CRI 82\n1 Night Stretcher ASC 196\n2 Jamming Tower TWM 153\n\nEnergy: 6\n4 Telepathic Psychic Energy POR 88\n1 Enriching Energy SSP 191\n1 Psychic Energy MEE 13",
-   "by": "Tomhassing",
-   "place": 1,
-   "players": 68,
-   "event": "⚡ Surge's TCG Vault Winner Takes All Live BO3 #30",
-   "date": "2026-12-04",
-   "src": "online",
-   "tid": "6b12ae1bada8eea1c94d8d34"
-  },
   "mega-greninja-ex": {
    "name": "Mega Greninja",
    "list": "Pokémon: 22\n3 Froakie CRI 20\n1 Froakie TWM 56\n2 Frogadier CRI 21\n1 Frogadier TWM 57\n3 Mega Greninja ex CRI 22\n1 Greninja ex TWM 106\n3 N's Zorua JTG 97\n3 N's Zoroark ex JTG 98\n1 Totodile TEF 39\n1 Patrat CRI 70\n1 Budew ASC 16\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n\nTrainer: 31\n4 Lillie's Determination MEG 119\n2 Dawn PFL 87\n2 Boss's Orders MEG 114\n1 AZ's Tranquility CRI 76\n1 Hilda WHT 84\n1 Wally's Compassion MEG 132\n4 Buddy-Buddy Poffin TEF 144\n4 Ultra Ball MEG 131\n2 Special Red Card CRI 82\n2 Poké Pad POR 81\n2 Rare Candy MEG 125\n1 Great Haul Net CRI 78\n1 Night Stretcher ASC 196\n2 Air Balloon ASC 181\n2 Surfing Beach MEG 129\n\nEnergy: 7\n6 Water Energy MEE 11\n1 Neo Upper Energy TEF 162",
@@ -279,6 +268,17 @@
    "date": "2026-12-11",
    "src": "inperson",
    "tid": "6ab0e8b9e905c1db68746c07"
+  },
+  "lopunny-dusknoir": {
+   "name": "Lopunny Dusknoir",
+   "list": "Pokémon: 25\n4 Mega Kangaskhan ex MEG 104\n3 Duskull PRE 35\n2 Dusclops PRE 36\n3 Dusknoir PRE 37\n2 Buneary PFL 83\n1 Mega Lopunny ex PFL 84\n2 Bronzor TEF 68\n2 Bronzong TEF 69\n2 Mew ex 30C 66\n2 Latias ex SSP 76\n1 Frillish WHT 44\n1 Meowth ex POR 62\n\nTrainer: 29\n4 Lillie's Determination MEG 119\n4 Hilda WHT 84\n2 Boss's Orders MEG 114\n1 Ciphermaniac's Codebreaking TEF 145\n4 Poké Pad POR 81\n4 Ultra Ball MEG 131\n3 Switch MEG 130\n3 Rare Candy MEG 125\n1 Special Red Card CRI 82\n1 Night Stretcher ASC 196\n2 Jamming Tower TWM 153\n\nEnergy: 6\n4 Telepathic Psychic Energy POR 88\n1 Enriching Energy SSP 191\n1 Psychic Energy MEE 13",
+   "by": "Tomhassing",
+   "place": 1,
+   "players": 68,
+   "event": "⚡ Surge's TCG Vault Winner Takes All Live BO3 #30",
+   "date": "2026-12-04",
+   "src": "online",
+   "tid": "6b12ae1bada8eea1c94d8d34"
   },
   "grimmsnarl-froslass": {
    "name": "Grimmsnarl Froslass",
@@ -302,6 +302,17 @@
    "src": "online",
    "tid": "6b197d2213afd1a674547539"
   },
+  "mega-venusaur-ex": {
+   "name": "Mega Venusaur",
+   "list": "Pokémon: 15\n4 Teal Mask Ogerpon ex TWM 25\n2 Bulbasaur MEG 1\n2 Ivysaur MEG 2\n2 Mega Venusaur ex MEG 3\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n1 Genesect PFL 8\n1 Regigigas PRE 86\n1 Celebi MEG 12\n\nTrainer: 29\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n1 Briar SCR 132\n1 Judge POR 76\n1 Dawn PFL 87\n4 Ultra Ball MEG 131\n4 Bug Catching Set TWM 143\n3 Tera Orb SSP 189\n2 Night Stretcher ASC 196\n2 Energy Retrieval SVI 171\n1 Scoop Up Cyclone TWM 162\n1 Air Balloon ASC 181\n3 Forest of Vitality MEG 117\n\nEnergy: 16\n16 Grass Energy MEE 9",
+   "by": "Ninja Drake",
+   "place": 1,
+   "players": 145,
+   "event": "🪎Vault Of Games #14 🪙|REGIONAL FORMAT🏆|WEEKLY",
+   "date": "2026-12-06",
+   "src": "online",
+   "tid": "6b12691ee0b5cca158bc35d1"
+  },
   "toucannon-pbl": {
    "name": "Toucannon",
    "list": "Pokémon: 25\n4 Pikipek PBL 66\n3 Trumbeak PBL 67\n3 Toucannon PBL 68\n2 Dunsparce JTG 120\n2 Dudunsparce TEF 129\n2 Fan Rotom SCR 118\n1 Mew ex 30C 66\n1 Cornerstone Mask Ogerpon ex TWM 112\n1 Lillie's Clefairy ex JTG 56\n1 Latias ex SSP 76\n1 Fezandipiti ex ASC 142\n1 Wellspring Mask Ogerpon ex TWM 64\n1 Shaymin DRI 10\n1 Psyduck ASC 39\n1 Chien-Pao SSP 56\n\nTrainer: 28\n3 Lillie's Determination MEG 119\n2 Dawn PFL 87\n2 Boss's Orders MEG 114\n1 Black Belt's Training JTG 143\n1 Kieran TWM 154\n4 Poké Pad POR 81\n3 Rare Candy MEG 125\n3 Buddy-Buddy Poffin TEF 144\n2 Ultra Ball MEG 131\n2 Night Stretcher ASC 196\n1 Secret Box TWM 163\n1 Brave Bangle WHT 80\n3 Area Zero Underdepths SCR 131\n\nEnergy: 7\n4 Mist Energy TEF 161\n3 Prism Energy ASC 216",
@@ -324,17 +335,6 @@
    "src": "online",
    "tid": "6b08e46eada8eea1c94d3900"
   },
-  "mega-venusaur-ex": {
-   "name": "Mega Venusaur",
-   "list": "Pokémon: 15\n4 Teal Mask Ogerpon ex TWM 25\n2 Bulbasaur MEG 1\n2 Ivysaur MEG 2\n2 Mega Venusaur ex MEG 3\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n1 Genesect PFL 8\n1 Regigigas PRE 86\n1 Celebi MEG 12\n\nTrainer: 29\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n1 Briar SCR 132\n1 Judge POR 76\n1 Dawn PFL 87\n4 Ultra Ball MEG 131\n4 Bug Catching Set TWM 143\n3 Tera Orb SSP 189\n2 Night Stretcher ASC 196\n2 Energy Retrieval SVI 171\n1 Scoop Up Cyclone TWM 162\n1 Air Balloon ASC 181\n3 Forest of Vitality MEG 117\n\nEnergy: 16\n16 Grass Energy MEE 9",
-   "by": "Ninja Drake",
-   "place": 1,
-   "players": 145,
-   "event": "🪎Vault Of Games #14 🪙|REGIONAL FORMAT🏆|WEEKLY",
-   "date": "2026-12-06",
-   "src": "online",
-   "tid": "6b12691ee0b5cca158bc35d1"
-  },
   "beedrill-ex-cri": {
    "name": "Beedrill",
    "list": "Pokémon: 23\n4 Weedle CRI 1\n4 Kakuna CRI 2\n4 Beedrill ex CRI 3\n2 Dunsparce TEF 128\n1 Dunsparce JTG 120\n3 Dudunsparce TEF 129\n1 Dudunsparce ex JTG 121\n1 Fan Rotom SCR 118\n1 Meowth ex POR 62\n1 Shaymin DRI 10\n1 Fezandipiti ex ASC 142\n\nTrainer: 32\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Dawn PFL 87\n1 Judge POR 76\n4 Bug Catching Set TWM 143\n4 Poké Pad POR 81\n3 Ultra Ball MEG 131\n3 Buddy-Buddy Poffin TEF 144\n2 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n1 Unfair Stamp TWM 165\n1 Sacred Ash DRI 168\n4 Forest of Vitality MEG 117\n\nEnergy: 5\n5 Grass Energy MEE 9",
@@ -348,14 +348,14 @@
   },
   "mega-starmie-ex": {
    "name": "Mega Starmie",
-   "list": "Pokémon: 20\n3 Snorunt ASC 46\n2 Mega Froslass ex ASC 47\n1 Glalie TWM 52\n3 Frillish DLR 27\n3 Jellicent DLR 28\n3 Staryu POR 20\n2 Mega Starmie ex POR 21\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n1 Psyduck ASC 39\n\nTrainer: 31\n4 Lillie's Determination MEG 119\n4 Hilda WHT 84\n3 Wally's Compassion MEG 132\n2 Judge POR 76\n2 Boss's Orders MEG 114\n4 Poké Pad POR 81\n3 Ultra Ball MEG 131\n3 Buddy-Buddy Poffin TEF 144\n1 Night Stretcher ASC 196\n1 Secret Box TWM 163\n1 Special Red Card CRI 82\n1 Air Balloon ASC 181\n2 Surfing Beach MEG 129\n\nEnergy: 9\n5 Water Energy MEE 11\n2 Bubbly Water Energy CRI 84\n2 Ignition Energy WHT 86",
-   "by": "BlackRaizer",
-   "place": 2,
-   "players": 128,
-   "event": "CHALLENGE OF DOOM! LET'S GO TO VEGAS!",
-   "date": "2026-12-01",
+   "list": "Pokémon: 16\n3 Staryu POR 20\n2 Mega Starmie ex POR 21\n3 Snorunt ASC 46\n2 Mega Froslass ex ASC 47\n3 Mew ex 30C 66\n2 Meowth ex POR 62\n1 Budew ASC 16\n\nTrainer: 33\n3 Salvatore TEF 160\n3 Boss's Orders MEG 114\n3 Lillie's Determination MEG 119\n2 Wally's Compassion MEG 132\n2 Hilda WHT 84\n1 Judge POR 76\n4 Ultra Ball MEG 131\n3 Pokégear 3.0 SVI 186\n3 Poké Pad POR 81\n2 Night Stretcher ASC 196\n1 Energy Search POR 72\n1 Special Red Card CRI 82\n1 Secret Box TWM 163\n2 Air Balloon ASC 181\n1 Battle Cage PFL 85\n1 Surfing Beach MEG 129\n\nEnergy: 11\n6 Water Energy MEE 11\n3 Ignition Energy WHT 86\n2 Bubbly Water Energy CRI 84",
+   "by": "GilSilber02",
+   "place": 1,
+   "players": 77,
+   "event": "Rare Candy Club Blitz #14",
+   "date": "2026-12-18",
    "src": "online",
-   "tid": "6affe72ae0b5cca158bb96c2"
+   "tid": "6b1ded73d3a8bbad63668810"
   },
   "rocket-mewtwo-ex": {
    "name": "Rocket's Mewtwo",
@@ -412,27 +412,27 @@
    "src": "online",
    "tid": "6afba01eee43ef7891476c1c"
   },
+  "raging-bolt-ogerpon": {
+   "name": "Raging Bolt Ogerpon",
+   "list": "Pokémon: 13\n4 Raging Bolt ex TEF 123\n4 Teal Mask Ogerpon ex TWM 25\n1 Iron Leaves ex TEF 25\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n1 Koraidon SSP 116\n1 Latias ex SSP 76\n\nTrainer: 28\n4 Crispin SCR 133\n3 Lillie's Determination MEG 119\n1 Briar SCR 132\n1 Boss's Orders MEG 114\n3 Bug Catching Set TWM 143\n3 Pokégear 3.0 SVI 186\n3 Ultra Ball MEG 131\n2 Energy Retrieval SVI 171\n2 Tera Orb SSP 189\n2 Pokémon Catcher POR 82\n1 Unfair Stamp TWM 165\n1 Switch MEG 130\n1 Area Zero Underdepths SCR 131\n1 Levincia JTG 150\n\nEnergy: 19\n11 Grass Energy MEE 9\n4 Fighting Energy MEE 14\n4 Lightning Energy MEE 12",
+   "by": "Anabela M",
+   "place": 1,
+   "players": 12,
+   "event": "TCG Park Pokemon Championship S4 #5 CUP STANDARD",
+   "date": "2026-11-07",
+   "src": "inperson",
+   "tid": "6ae86097ae67092a407411de"
+  },
   "seaking-pre": {
    "name": "Seaking Festival Lead",
-   "list": "Pokémon: 18\n4 Grookey TWM 14\n4 Thwackey TWM 15\n3 Goldeen TWM 44\n1 Goldeen PBL 13\n4 Seaking PRE 21\n1 Psyduck ASC 39\n1 Shaymin DRI 10\n\nTrainer: 36\n4 Lillie's Determination MEG 119\n4 Gladion's Final Battle PBL 77\n1 Boss's Orders MEG 114\n4 Buddy-Buddy Poffin TEF 144\n4 Ultra Ball MEG 131\n4 Poké Pad POR 81\n1 Hand Trimmer TEF 150\n1 Secret Box TWM 163\n1 Night Stretcher ASC 196\n1 Tool Scrapper ASC 212\n1 Sacred Ash DRI 168\n3 Brave Bangle WHT 80\n3 Air Balloon ASC 181\n4 Festival Grounds TWM 149\n\nEnergy: 6\n4 Mist Energy TEF 161\n2 Grass Energy MEE 9",
-   "by": "Rol09",
+   "list": "Pokémon: 19\n4 Grookey TWM 14\n4 Thwackey TWM 15\n3 Goldeen TWM 44\n1 Goldeen PBL 13\n3 Seaking PRE 21\n1 Rellor TEF 23\n1 Rabsca TEF 24\n1 Moltres PFL 14\n1 Shaymin DRI 10\n\nTrainer: 36\n4 Lillie's Determination MEG 119\n3 Gladion's Final Battle PBL 77\n2 Boss's Orders MEG 114\n4 Ultra Ball MEG 131\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n1 Tool Scrapper ASC 212\n1 Switch MEG 130\n1 Hand Trimmer TEF 150\n1 Secret Box TWM 163\n1 Great Haul Net CRI 78\n1 Sacred Ash DRI 168\n3 Brave Bangle WHT 80\n2 Air Balloon ASC 181\n4 Festival Grounds TWM 149\n\nEnergy: 5\n3 Water Energy MEE 11\n2 Fire Energy MEE 10",
+   "by": "Rodrigo de las heras",
    "place": 1,
-   "players": 70,
-   "event": "⚡ Surge's Winner Takes All - 150 Codes ⚡",
-   "date": "2026-11-19",
+   "players": 126,
+   "event": "👑CrownOfSpain 👑 #16 (Winner 10€ paypal)",
+   "date": "2026-12-15",
    "src": "online",
-   "tid": "6afedd339c256f7bbd23fe5a"
-  },
-  "hops-trevenant": {
-   "name": "Hop's Trevenant",
-   "list": "Pokémon: 14\n4 Hop's Phantump ASC 95\n3 Hop's Trevenant ASC 96\n2 Hop's Snorlax JTG 117\n1 Hop's Wooloo JTG 135\n1 Hop's Dubwool JTG 136\n1 Latias ex SSP 76\n1 Hop's Cramorant JTG 138\n1 Flutter Mane TEF 78\n\nTrainer: 38\n4 Lillie's Determination MEG 119\n4 Team Rocket's Petrel DRI 176\n3 Boss's Orders MEG 114\n2 Hassel TWM 151\n1 Ruffian JTG 157\n4 Poké Pad POR 81\n2 Pokégear 3.0 SVI 186\n2 Night Stretcher ASC 196\n2 Hop's Bag JTG 147\n2 Special Red Card CRI 82\n1 Secret Box TWM 163\n1 Ultra Ball MEG 131\n1 Sacred Ash DRI 168\n1 Switch MEG 130\n4 Hop's Choice Band JTG 148\n4 Postwick JTG 154\n\nEnergy: 8\n4 Telepathic Psychic Energy POR 88\n4 Mist Energy TEF 161",
-   "by": "OwenShrimpy",
-   "place": 1,
-   "players": 117,
-   "event": "NOVEMBER CHEF CELEBRATIONS COOKOFF",
-   "date": "2026-11-21",
-   "src": "online",
-   "tid": "6adf7d1822fd412b92a4d43f"
+   "tid": "6b213550d3a8bbad6366a4e5"
   },
   "mega-golisopod-ex": {
    "name": "Mega Golisopod",
@@ -445,17 +445,6 @@
    "src": "online",
    "tid": "6b00af3eada8eea1c94ceea4"
   },
-  "iron-thorns-ex": {
-   "name": "Iron Thorns",
-   "list": "Pokémon: 4\n4 Iron Thorns ex TWM 77\n\nTrainer: 41\n4 Boss's Orders MEG 114\n4 Aarune DLR 89\n3 Crispin SCR 133\n3 Lillie's Determination MEG 119\n3 Judge POR 76\n1 Xerosic's Machinations SFA 64\n1 Colress's Tenacity SFA 57\n1 Team Rocket's Petrel DRI 176\n4 Crushing Hammer POR 71\n4 Pokégear 3.0 SVI 186\n2 Adventure Lantern DLR 90\n2 Jumbo Ice Cream PFL 91\n1 Ultra Ball MEG 131\n1 Hero's Cape TEF 152\n2 Nighttime Mine ASC 197\n2 Legendary Pyroduct DLR 94\n2 Legendary Pyroduct DLR 95\n1 Team Rocket's Watchtower DRI 180\n\nEnergy: 15\n4 Lightning Energy MEE 12\n4 Voltaic Lightning Energy PBL 84\n4 Fire Energy MEE 10\n3 Mist Energy TEF 161",
-   "by": "Bormataton",
-   "place": 4,
-   "players": 98,
-   "event": "SEASAC League Challenge #49 (SEASON 6) [50 CODES]",
-   "date": "2026-12-04",
-   "src": "online",
-   "tid": "6b0f08a0ada8eea1c94d6e71"
-  },
   "mega-charizard-y-ex": {
    "name": "Mega Charizard Y",
    "list": "Pokémon: 21\n4 Charmander PFL 11\n1 Charmeleon PFL 12\n2 Mega Charizard Y ex ASC 22\n1 Mega Charizard X ex PFL 13\n4 Mega Kangaskhan ex MEG 104\n2 Latias ex SSP 76\n2 Talonflame ex DLR 88\n2 Oricorio ex PFL 18\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n1 Ho-Oh CRI 10\n\nTrainer: 27\n3 Hilda WHT 84\n2 Cyrano SSP 170\n2 Lillie's Determination MEG 119\n1 Judge POR 76\n1 Dawn PFL 87\n1 Team Rocket's Petrel DRI 176\n1 Firebreather PFL 89\n1 Boss's Orders MEG 114\n4 Ultra Ball MEG 131\n2 Rare Candy MEG 125\n2 Switch MEG 130\n1 Energy Retrieval SVI 171\n1 Unfair Stamp TWM 165\n1 Poké Pad POR 81\n1 Night Stretcher ASC 196\n1 Mega Signal MEG 121\n1 Special Red Card CRI 82\n1 Jamming Tower TWM 153\n\nEnergy: 12\n8 Fire Energy MEE 10\n4 Ignition Energy WHT 86",
@@ -467,16 +456,16 @@
    "src": "online",
    "tid": "6b001963ada8eea1c94ce94c"
   },
-  "mega-malamar-ex": {
-   "name": "Mega Malamar",
-   "list": "Pokémon: 17\n4 Mega Kangaskhan ex MEG 104\n3 Inkay DLR 68\n3 Mega Malamar ex DLR 69\n3 Talonflame ex DLR 88\n2 Latias ex SSP 76\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n\nTrainer: 34\n4 Boss's Orders MEG 114\n4 Hilda WHT 84\n2 Janine's Secret Art PRE 112\n1 Judge POR 76\n1 Lillie's Determination MEG 119\n4 Ultra Ball MEG 131\n4 Dusk Ball SSP 175\n4 Accompanying Flute TWM 142\n3 Switch MEG 130\n1 Special Red Card CRI 82\n1 Buddy-Buddy Poffin TEF 144\n1 Energy Switch MEG 115\n1 Pokémon Catcher POR 82\n1 Hero's Cape TEF 152\n2 Battle Cage PFL 85\n\nEnergy: 9\n5 Darkness Energy MEE 15\n4 Ignition Energy WHT 86",
-   "by": "KUTF1",
-   "place": 3,
-   "players": 193,
-   "event": "Rare Candy Club Blitz #11 DELTA REIGN LEGAL",
-   "date": "2026-11-25",
+  "iron-thorns-ex": {
+   "name": "Iron Thorns",
+   "list": "Pokémon: 4\n4 Iron Thorns ex TWM 77\n\nTrainer: 41\n4 Boss's Orders MEG 114\n4 Aarune DLR 89\n3 Crispin SCR 133\n3 Lillie's Determination MEG 119\n3 Judge POR 76\n1 Xerosic's Machinations SFA 64\n1 Colress's Tenacity SFA 57\n1 Team Rocket's Petrel DRI 176\n4 Crushing Hammer POR 71\n4 Pokégear 3.0 SVI 186\n2 Adventure Lantern DLR 90\n2 Jumbo Ice Cream PFL 91\n1 Ultra Ball MEG 131\n1 Hero's Cape TEF 152\n2 Nighttime Mine ASC 197\n2 Legendary Pyroduct DLR 94\n2 Legendary Pyroduct DLR 95\n1 Team Rocket's Watchtower DRI 180\n\nEnergy: 15\n4 Lightning Energy MEE 12\n4 Voltaic Lightning Energy PBL 84\n4 Fire Energy MEE 10\n3 Mist Energy TEF 161",
+   "by": "Bormataton",
+   "place": 4,
+   "players": 98,
+   "event": "SEASAC League Challenge #49 (SEASON 6) [50 CODES]",
+   "date": "2026-12-04",
    "src": "online",
-   "tid": "6b05f92ce0b5cca158bbcbf8"
+   "tid": "6b0f08a0ada8eea1c94d6e71"
   },
   "manectric-eelektrik": {
    "name": "Manectric Eelektrik",
@@ -489,16 +478,27 @@
    "src": "online",
    "tid": "6b0d5056e0b5cca158bc09f9"
   },
-  "raging-bolt-ogerpon": {
-   "name": "Raging Bolt Ogerpon",
-   "list": "Pokémon: 13\n4 Raging Bolt ex TEF 123\n4 Teal Mask Ogerpon ex TWM 25\n1 Iron Leaves ex TEF 25\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n1 Koraidon SSP 116\n1 Latias ex SSP 76\n\nTrainer: 28\n4 Crispin SCR 133\n3 Lillie's Determination MEG 119\n1 Briar SCR 132\n1 Boss's Orders MEG 114\n3 Bug Catching Set TWM 143\n3 Pokégear 3.0 SVI 186\n3 Ultra Ball MEG 131\n2 Energy Retrieval SVI 171\n2 Tera Orb SSP 189\n2 Pokémon Catcher POR 82\n1 Unfair Stamp TWM 165\n1 Switch MEG 130\n1 Area Zero Underdepths SCR 131\n1 Levincia JTG 150\n\nEnergy: 19\n11 Grass Energy MEE 9\n4 Fighting Energy MEE 14\n4 Lightning Energy MEE 12",
-   "by": "Anabela M",
-   "place": 1,
-   "players": 12,
-   "event": "TCG Park Pokemon Championship S4 #5 CUP STANDARD",
-   "date": "2026-11-07",
-   "src": "inperson",
-   "tid": "6ae86097ae67092a407411de"
+  "mega-malamar-ex": {
+   "name": "Mega Malamar",
+   "list": "Pokémon: 17\n4 Mega Kangaskhan ex MEG 104\n3 Inkay DLR 68\n3 Mega Malamar ex DLR 69\n3 Talonflame ex DLR 88\n2 Latias ex SSP 76\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n\nTrainer: 34\n4 Boss's Orders MEG 114\n4 Hilda WHT 84\n2 Janine's Secret Art PRE 112\n1 Judge POR 76\n1 Lillie's Determination MEG 119\n4 Ultra Ball MEG 131\n4 Dusk Ball SSP 175\n4 Accompanying Flute TWM 142\n3 Switch MEG 130\n1 Special Red Card CRI 82\n1 Buddy-Buddy Poffin TEF 144\n1 Energy Switch MEG 115\n1 Pokémon Catcher POR 82\n1 Hero's Cape TEF 152\n2 Battle Cage PFL 85\n\nEnergy: 9\n5 Darkness Energy MEE 15\n4 Ignition Energy WHT 86",
+   "by": "KUTF1",
+   "place": 3,
+   "players": 193,
+   "event": "Rare Candy Club Blitz #11 DELTA REIGN LEGAL",
+   "date": "2026-11-25",
+   "src": "online",
+   "tid": "6b05f92ce0b5cca158bbcbf8"
+  },
+  "ceruledge-ex": {
+   "name": "Ceruledge",
+   "list": "Pokémon: 12\n3 Charcadet SSP 32\n1 Charcadet PFL 19\n3 Ceruledge ex SSP 36\n2 Solrock MEG 75\n2 Lunatone MEG 74\n1 Fezandipiti ex ASC 142\n\nTrainer: 27\n4 Explorer's Guidance TEF 147\n3 Carmine TWM 145\n2 Boss's Orders MEG 114\n4 Ultra Ball MEG 131\n4 Fighting Gong MEG 116\n3 Night Stretcher ASC 196\n2 Adventure Lantern DLR 90\n1 Poké Pad POR 81\n1 Buddy-Buddy Poffin TEF 144\n1 Special Red Card CRI 82\n2 Prism Tower CRI 80\n\nEnergy: 21\n10 Fighting Energy MEE 14\n6 Fire Energy MEE 10\n2 Lightning Energy MEE 12\n2 Mist Energy TEF 161\n1 Legacy Energy TWM 167",
+   "by": "TheMainRebel",
+   "place": 3,
+   "players": 84,
+   "event": "Elite Four Fridays (100 Code Card Prizing!!)",
+   "date": "2026-12-19",
+   "src": "online",
+   "tid": "6b134d4aada8eea1c94d94b3"
   },
   "starmie-dusknoir": {
    "name": "Starmie Dusknoir",
@@ -511,38 +511,27 @@
    "src": "online",
    "tid": "6aad8450e905c1db68744641"
   },
-  "okidogi-barbaracle": {
-   "name": "Okidogi Barbaracle",
-   "list": "Pokémon: 16\n3 Solrock MEG 75\n3 Okidogi TWM 111\n2 Binacle POR 42\n2 Barbaracle POR 43\n2 Lunatone MEG 74\n1 Shaymin DRI 10\n1 Patrat CRI 70\n1 Bloodmoon Ursaluna PRE 54\n1 Moltres PFL 14\n\nTrainer: 30\n4 Lillie's Determination MEG 119\n4 Boss's Orders MEG 114\n2 Tarragon POR 85\n1 Hassel TWM 151\n1 Colress's Tenacity SFA 57\n1 Gwynn PBL 78\n4 Poké Pad POR 81\n4 Fighting Gong MEG 116\n2 Night Stretcher ASC 196\n2 Pokégear 3.0 SVI 186\n2 Air Balloon ASC 181\n3 Battle Cage PFL 85\n\nEnergy: 14\n9 Fighting Energy MEE 14\n4 Prism Energy ASC 216\n1 Legacy Energy TWM 167",
-   "by": "SalvoCara",
-   "place": 4,
-   "players": 72,
-   "event": "Turtwig Den Revival Series Season 2 Challenge 9",
-   "date": "2026-11-20",
-   "src": "online",
-   "tid": "6a95d181629039f77d8a6afa"
-  },
-  "ceruledge-ex": {
-   "name": "Ceruledge",
-   "list": "Pokémon: 15\n3 Charcadet SSP 32\n1 Charcadet PFL 19\n3 Ceruledge ex SSP 36\n1 Armarouge PBL 12\n2 Lunatone MEG 74\n2 Solrock MEG 75\n1 Fezandipiti ex ASC 142\n1 Drilbur TEF 85\n1 Meowth ex POR 62\n\nTrainer: 26\n4 Carmine TWM 145\n3 Boss's Orders MEG 114\n1 Lillie's Determination MEG 119\n1 Briar SCR 132\n4 Fighting Gong MEG 116\n4 Ultra Ball MEG 131\n3 Night Stretcher ASC 196\n3 Poké Pad POR 81\n1 Brilliant Blender SSP 164\n1 Pokégear 3.0 SVI 186\n1 Prism Tower CRI 80\n\nEnergy: 19\n11 Fighting Energy MEE 14\n6 Fire Energy MEE 10\n2 Mist Energy TEF 161",
-   "by": "Cachilupi",
-   "place": 6,
-   "players": 128,
-   "event": "REFINE Winter Series Session 1: A Cold Wind Blows",
-   "date": "2026-12-03",
-   "src": "online",
-   "tid": "6b091224ada8eea1c94d39fe"
-  },
   "kangaskhan-bouffalant": {
    "name": "Kangaskhan Bouffalant",
-   "list": "Pokémon: 14\n3 Mega Kangaskhan ex MEG 104\n2 Bouffalant SCR 119\n1 Bouffalant SSP 151\n2 Joltik SCR 50\n1 Galvantula SFA 2\n2 Latias ex SSP 76\n1 Reshiram 30C 14\n1 Azurill DLR 80\n1 Shuckle MEG 11\n\nTrainer: 32\n4 Team Rocket's Petrel DRI 176\n4 Boss's Orders MEG 114\n3 Ciphermaniac's Codebreaking TEF 145\n4 Tasty Rice Ball DLR 101\n4 Jumbo Ice Cream PFL 91\n4 Team Rocket's Transceiver DRI 178\n2 Pokégear 3.0 SVI 186\n1 Precious Trolley SSP 185\n1 Night Stretcher ASC 196\n1 Ultra Ball MEG 131\n1 Handheld Fan TWM 150\n2 Team Rocket's Factory DRI 173\n1 Lumiose City POR 77\n\nEnergy: 14\n4 Grass Energy MEE 9\n4 Spiky Energy JTG 159\n3 Lightning Energy MEE 12\n2 Mist Energy TEF 161\n1 Fire Energy MEE 10",
-   "by": "Carter Malnaik",
-   "place": 3,
-   "players": 192,
-   "event": "AOB's Team Challenge",
-   "date": "2026-11-15",
+   "list": "Pokémon: 14\n4 Mega Kangaskhan ex MEG 104\n2 Bouffalant SCR 119\n1 Bouffalant SSP 151\n2 Munkidori TWM 95\n2 Mega Audino ex ASC 172\n2 Latias ex SSP 76\n1 Moltres PFL 14\n\nTrainer: 35\n4 Boss's Orders MEG 114\n4 Team Rocket's Petrel DRI 176\n3 Ciphermaniac's Codebreaking TEF 145\n1 Cyrano SSP 170\n4 Tasty Rice Ball DLR 101\n4 Pokégear 3.0 SVI 186\n4 Jumbo Ice Cream PFL 91\n2 Night Stretcher ASC 196\n2 Team Rocket's Transceiver DRI 178\n1 Precious Trolley SSP 185\n1 Special Red Card CRI 82\n1 Energy Search POR 72\n2 Backtrack Badge PBL 74\n2 Team Rocket's Factory DRI 173\n\nEnergy: 11\n5 Darkness Energy MEE 15\n3 Fire Energy MEE 10\n3 Mist Energy TEF 161",
+   "by": "epicfire5",
+   "place": 2,
+   "players": 193,
+   "event": "🪎Vault Of Games #15🪙|REGIONAL FORMAT🏆|WEEKLY",
+   "date": "2026-12-20",
    "src": "online",
-   "tid": "6af0cebee99f3235a75e4445"
+   "tid": "6b26075ad5f70d6bd1a1bf5e"
+  },
+  "okidogi-barbaracle": {
+   "name": "Okidogi Barbaracle",
+   "list": "Pokémon: 16\n3 Solrock MEG 75\n3 Okidogi TWM 111\n2 Binacle POR 42\n2 Barbaracle POR 43\n2 Lunatone MEG 74\n1 Shaymin DRI 10\n1 Patrat CRI 70\n1 Bloodmoon Ursaluna PRE 54\n1 Moltres PFL 14\n\nTrainer: 31\n4 Lillie's Determination MEG 119\n3 Boss's Orders MEG 114\n2 Tarragon POR 85\n1 Hassel TWM 151\n1 Ciphermaniac's Codebreaking TEF 145\n1 Gwynn PBL 78\n4 Poké Pad POR 81\n4 Fighting Gong MEG 116\n2 Night Stretcher ASC 196\n2 Pokégear 3.0 SVI 186\n1 Energy Retrieval SVI 171\n1 Premium Power Pro MEG 124\n2 Air Balloon ASC 181\n3 Battle Cage PFL 85\n\nEnergy: 13\n8 Fighting Energy MEE 14\n4 Prism Energy ASC 216\n1 Legacy Energy TWM 167",
+   "by": "stoffel78",
+   "place": 3,
+   "players": 88,
+   "event": "Nightshades Friday Challenge 11 (25 Codes)",
+   "date": "2026-12-18",
+   "src": "online",
+   "tid": "6aad8518f127b1b52c27c306"
   },
   "toxtricity-box": {
    "name": "Toxtricity Box",
@@ -566,6 +555,50 @@
    "src": "online",
    "tid": "6b16eb9410f9412be58b7e0f"
   },
+  "hops-trevenant": {
+   "name": "Hop's Trevenant",
+   "list": "Pokémon: 14\n4 Hop's Phantump ASC 95\n3 Hop's Trevenant ASC 96\n2 Hop's Snorlax JTG 117\n1 Hop's Wooloo JTG 135\n1 Hop's Dubwool JTG 136\n1 Latias ex SSP 76\n1 Hop's Cramorant JTG 138\n1 Flutter Mane TEF 78\n\nTrainer: 38\n4 Lillie's Determination MEG 119\n4 Team Rocket's Petrel DRI 176\n3 Boss's Orders MEG 114\n2 Hassel TWM 151\n1 Ruffian JTG 157\n4 Poké Pad POR 81\n2 Pokégear 3.0 SVI 186\n2 Night Stretcher ASC 196\n2 Hop's Bag JTG 147\n2 Special Red Card CRI 82\n1 Secret Box TWM 163\n1 Ultra Ball MEG 131\n1 Sacred Ash DRI 168\n1 Switch MEG 130\n4 Hop's Choice Band JTG 148\n4 Postwick JTG 154\n\nEnergy: 8\n4 Telepathic Psychic Energy POR 88\n4 Mist Energy TEF 161",
+   "by": "OwenShrimpy",
+   "place": 1,
+   "players": 117,
+   "event": "NOVEMBER CHEF CELEBRATIONS COOKOFF",
+   "date": "2026-11-21",
+   "src": "online",
+   "tid": "6adf7d1822fd412b92a4d43f"
+  },
+  "mega-camerupt-ex": {
+   "name": "Mega Camerupt",
+   "list": "Pokémon: 19\n4 Mega Kangaskhan ex MEG 104\n2 Numel ASC 27\n1 Numel MEG 21\n2 Mega Camerupt ex MEG 22\n2 Latias ex SSP 76\n2 Talonflame ex DLR 88\n2 Volcanion ex JTG 31\n1 Moltres PFL 14\n1 Meowth ex POR 62\n1 Mew ex 30C 66\n1 Fezandipiti ex ASC 142\n\nTrainer: 32\n4 Hilda WHT 84\n3 Boss's Orders MEG 114\n3 Cyrano SSP 170\n3 Lillie's Determination MEG 119\n1 Kieran TWM 154\n1 Wally's Compassion MEG 132\n4 Ultra Ball MEG 131\n4 Switch MEG 130\n3 Dusk Ball SSP 175\n2 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n1 Maximum Belt TEF 154\n2 Gravity Mountain SSP 177\n\nEnergy: 9\n5 Fire Energy MEE 10\n4 Ignition Energy WHT 86",
+   "by": "Aleylo",
+   "place": 2,
+   "players": 74,
+   "event": "Oceania Open! | Season 4 - Week 11",
+   "date": "2026-12-18",
+   "src": "online",
+   "tid": "6ac08812245696afb3514d80"
+  },
+  "metagross-cri": {
+   "name": "Metagross",
+   "list": "Pokémon: 18\n4 Beldum TEF 113\n4 Metang TEF 114\n2 Metagross CRI 61\n2 Genesect ex BLK 67\n2 Heatran TWM 123\n2 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n1 Shaymin DRI 10\n\nTrainer: 25\n4 Team Rocket's Petrel DRI 176\n2 Brock's Scouting JTG 146\n2 Boss's Orders MEG 114\n4 Team Rocket's Transceiver DRI 178\n2 Energy Recycler DRI 164\n2 Night Stretcher ASC 196\n2 Ultra Ball MEG 131\n2 Switch MEG 130\n1 Precious Trolley SSP 185\n1 Special Red Card CRI 82\n1 Buddy-Buddy Poffin TEF 144\n2 Gravity Mountain SSP 177\n\nEnergy: 17\n17 Metal Energy MEE 16",
+   "by": "owntempo",
+   "place": 1,
+   "players": 120,
+   "event": "Team Corna Weekly November #2",
+   "date": "2026-11-17",
+   "src": "online",
+   "tid": "6afaed8db2fccaf0272d3dc5"
+  },
+  "mega-chandelure-ex": {
+   "name": "Mega Chandelure",
+   "list": "Pokémon: 20\n4 Litwick PBL 36\n4 Lampent PBL 37\n3 Chandelure TWM 38\n3 Mega Chandelure ex PBL 38\n2 Dreepy TWM 128\n2 Drakloak TWM 129\n1 Dragapult ex TWM 130\n1 Chi-Yu MEG 31\n\nTrainer: 31\n4 Hilda WHT 84\n4 Boss's Orders MEG 114\n4 Lillie's Determination MEG 119\n1 Wally's Compassion MEG 132\n1 AZ's Tranquility CRI 76\n1 Lana's Aid TWM 155\n4 Poké Pad POR 81\n3 Buddy-Buddy Poffin TEF 144\n3 Rare Candy MEG 125\n2 Ultra Ball MEG 131\n2 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n1 Air Balloon ASC 181\n\nEnergy: 9\n3 Telepathic Psychic Energy POR 88\n3 Fire Energy MEE 10\n2 Psychic Energy MEE 13\n1 Neo Upper Energy TEF 162",
+   "by": "Lukat",
+   "place": 1,
+   "players": 24,
+   "event": "Circuito LGBTCG #11 🏳️‍🌈 Ginásio do Pirambu",
+   "date": "2026-11-14",
+   "src": "inperson",
+   "tid": "6adb5fda97e21d82e5c6d2e8"
+  },
   "mega-darkrai-ex": {
    "name": "Mega Darkrai",
    "list": "Pokémon: 18\n3 Mega Darkrai ex PBL 48\n2 Toxel PFL 67\n2 Toxtricity PFL 68\n2 Okidogi ex SFA 36\n2 Latias ex SSP 76\n2 Mega Kangaskhan ex MEG 104\n2 Pecharunt ex SFA 39\n1 Bloodmoon Ursaluna ex TWM 141\n1 Volcanion ex JTG 31\n1 Fezandipiti ex ASC 142\n\nTrainer: 32\n3 Boss's Orders MEG 114\n3 Janine's Secret Art PRE 112\n3 Cyrano SSP 170\n2 Black Belt's Training JTG 143\n2 Ciphermaniac's Codebreaking TEF 145\n2 Lillie's Determination MEG 119\n3 Dark Bell PBL 75\n3 Energy Switch MEG 115\n3 Ultra Ball MEG 131\n2 Night Stretcher ASC 196\n2 Pokégear 3.0 SVI 186\n2 Binding Mochi PRE 95\n2 Battle Cage PFL 85\n\nEnergy: 10\n9 Darkness Energy MEE 15\n1 Legacy Energy TWM 167",
@@ -576,6 +609,17 @@
    "date": "2026-10-19",
    "src": "online",
    "tid": "6ad56277115c12b73a5a7572"
+  },
+  "mega-charizard-x-ex": {
+   "name": "Mega Charizard X",
+   "list": "Pokémon: 18\n4 Charmander PFL 11\n2 Charmeleon PFL 12\n2 Mega Charizard X ex PFL 13\n1 Mega Charizard Y ex ASC 22\n2 Fennekin CRI 11\n1 Braixen CRI 12\n2 Delphox CRI 13\n2 Oricorio ex PFL 18\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n\nTrainer: 32\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Firebreather PFL 89\n1 AZ's Tranquility CRI 76\n1 Lana's Aid TWM 155\n1 Dawn PFL 87\n4 Ultra Ball MEG 131\n4 Rare Candy MEG 125\n4 Poké Pad POR 81\n4 Energy Retrieval SVI 171\n2 Night Stretcher ASC 196\n1 Switch MEG 130\n1 Unfair Stamp TWM 165\n1 Jamming Tower TWM 153\n\nEnergy: 10\n10 Fire Energy MEE 10",
+   "by": "Savid400",
+   "place": 3,
+   "players": 117,
+   "event": "NOVEMBER CHEF CELEBRATIONS COOKOFF",
+   "date": "2026-11-21",
+   "src": "online",
+   "tid": "6adf7d1822fd412b92a4d43f"
   },
   "gengar-ex": {
    "name": "Gengar",
@@ -599,27 +643,16 @@
    "src": "inperson",
    "tid": "6ab8b09c783097f8dcb71c8c"
   },
-  "mega-chandelure-ex": {
-   "name": "Mega Chandelure",
-   "list": "Pokémon: 20\n4 Litwick PBL 36\n4 Lampent PBL 37\n3 Chandelure TWM 38\n3 Mega Chandelure ex PBL 38\n2 Dreepy TWM 128\n2 Drakloak TWM 129\n1 Dragapult ex TWM 130\n1 Chi-Yu MEG 31\n\nTrainer: 31\n4 Hilda WHT 84\n4 Boss's Orders MEG 114\n4 Lillie's Determination MEG 119\n1 Wally's Compassion MEG 132\n1 AZ's Tranquility CRI 76\n1 Lana's Aid TWM 155\n4 Poké Pad POR 81\n3 Buddy-Buddy Poffin TEF 144\n3 Rare Candy MEG 125\n2 Ultra Ball MEG 131\n2 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n1 Air Balloon ASC 181\n\nEnergy: 9\n3 Telepathic Psychic Energy POR 88\n3 Fire Energy MEE 10\n2 Psychic Energy MEE 13\n1 Neo Upper Energy TEF 162",
-   "by": "Lukat",
-   "place": 1,
-   "players": 24,
-   "event": "Circuito LGBTCG #11 🏳️‍🌈 Ginásio do Pirambu",
-   "date": "2026-11-14",
-   "src": "inperson",
-   "tid": "6adb5fda97e21d82e5c6d2e8"
-  },
-  "metagross-cri": {
-   "name": "Metagross",
-   "list": "Pokémon: 18\n4 Beldum TEF 113\n4 Metang TEF 114\n2 Metagross CRI 61\n2 Genesect ex BLK 67\n2 Heatran TWM 123\n2 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n1 Shaymin DRI 10\n\nTrainer: 25\n4 Team Rocket's Petrel DRI 176\n2 Brock's Scouting JTG 146\n2 Boss's Orders MEG 114\n4 Team Rocket's Transceiver DRI 178\n2 Energy Recycler DRI 164\n2 Night Stretcher ASC 196\n2 Ultra Ball MEG 131\n2 Switch MEG 130\n1 Precious Trolley SSP 185\n1 Special Red Card CRI 82\n1 Buddy-Buddy Poffin TEF 144\n2 Gravity Mountain SSP 177\n\nEnergy: 17\n17 Metal Energy MEE 16",
-   "by": "owntempo",
-   "place": 1,
-   "players": 120,
-   "event": "Team Corna Weekly November #2",
-   "date": "2026-11-17",
+  "froslass-munkidori": {
+   "name": "Froslass Munkidori",
+   "list": "Pokémon: 18\n4 Snorunt ASC 46\n3 Froslass TWM 53\n2 Mega Froslass ex ASC 47\n4 Munkidori TWM 95\n3 Budew ASC 16\n1 Yveltal MEG 88\n1 Shaymin DRI 10\n\nTrainer: 34\n4 Lillie's Determination MEG 119\n4 Team Rocket's Petrel DRI 176\n3 Boss's Orders MEG 114\n2 Hilda WHT 84\n2 Gwynn PBL 78\n4 Poké Pad POR 81\n4 Night Stretcher ASC 196\n3 Buddy-Buddy Poffin TEF 144\n1 Secret Box TWM 163\n1 Special Red Card CRI 82\n1 Team Rocket's Transceiver DRI 178\n1 Pokégear 3.0 SVI 186\n1 Air Balloon ASC 181\n3 Team Rocket's Factory DRI 173\n\nEnergy: 8\n4 Darkness Energy MEE 15\n2 Prism Energy ASC 216\n2 Water Energy MEE 11",
+   "by": "Andrew Hier",
+   "place": 4,
+   "players": 101,
+   "event": "Rodeo Roundup by AshlasWRLD|Sealed Product Prizes",
+   "date": "2026-12-12",
    "src": "online",
-   "tid": "6afaed8db2fccaf0272d3dc5"
+   "tid": "6ae813feae67092a4074110d"
   },
   "hydreigon-ex": {
    "name": "Hydreigon",
@@ -632,28 +665,6 @@
    "src": "online",
    "tid": "6adf7d1822fd412b92a4d43f"
   },
-  "mega-charizard-x-ex": {
-   "name": "Mega Charizard X",
-   "list": "Pokémon: 18\n4 Charmander PFL 11\n2 Charmeleon PFL 12\n2 Mega Charizard X ex PFL 13\n1 Mega Charizard Y ex ASC 22\n2 Fennekin CRI 11\n1 Braixen CRI 12\n2 Delphox CRI 13\n2 Oricorio ex PFL 18\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n\nTrainer: 32\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Firebreather PFL 89\n1 AZ's Tranquility CRI 76\n1 Lana's Aid TWM 155\n1 Dawn PFL 87\n4 Ultra Ball MEG 131\n4 Rare Candy MEG 125\n4 Poké Pad POR 81\n4 Energy Retrieval SVI 171\n2 Night Stretcher ASC 196\n1 Switch MEG 130\n1 Unfair Stamp TWM 165\n1 Jamming Tower TWM 153\n\nEnergy: 10\n10 Fire Energy MEE 10",
-   "by": "Savid400",
-   "place": 3,
-   "players": 117,
-   "event": "NOVEMBER CHEF CELEBRATIONS COOKOFF",
-   "date": "2026-11-21",
-   "src": "online",
-   "tid": "6adf7d1822fd412b92a4d43f"
-  },
-  "mega-camerupt-ex": {
-   "name": "Mega Camerupt",
-   "list": "Pokémon: 20\n4 Mega Kangaskhan ex MEG 104\n2 Numel ASC 27\n1 Numel MEG 21\n2 Mega Camerupt ex MEG 22\n1 Camerupt ASC 28\n2 Volcanion ex JTG 31\n2 Talonflame ex DLR 88\n2 Latias ex SSP 76\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n1 Bloodmoon Ursaluna ex TWM 141\n1 Mew ex 30C 66\n\nTrainer: 32\n3 Lillie's Determination MEG 119\n3 Hilda WHT 84\n3 Boss's Orders MEG 114\n2 Kieran TWM 154\n2 Cyrano SSP 170\n1 Judge POR 76\n4 Switch MEG 130\n4 Ultra Ball MEG 131\n3 Dusk Ball SSP 175\n2 Night Stretcher ASC 196\n2 Special Red Card CRI 82\n1 Prime Catcher TEF 157\n2 Gravity Mountain SSP 177\n\nEnergy: 8\n4 Ignition Energy WHT 86\n4 Fire Energy MEE 10",
-   "by": "OGShih",
-   "place": 7,
-   "players": 145,
-   "event": "🪎Vault Of Games #14 🪙|REGIONAL FORMAT🏆|WEEKLY",
-   "date": "2026-12-06",
-   "src": "online",
-   "tid": "6b12691ee0b5cca158bc35d1"
-  },
   "mega-absol-box": {
    "name": "Mega Absol Box",
    "list": "Pokémon: 13\n3 Munkidori TWM 95\n2 Mega Absol ex MEG 86\n2 Mega Kangaskhan ex MEG 104\n2 Yveltal MEG 88\n1 Fezandipiti ex ASC 142\n1 Pecharunt ex SFA 39\n1 Latias ex SSP 76\n1 Azurill DLR 80\n\nTrainer: 37\n4 Lillie's Determination MEG 119\n4 Boss's Orders MEG 114\n2 Cyrano SSP 170\n2 Aarune DLR 89\n1 Janine's Secret Art PRE 112\n1 Ciphermaniac's Codebreaking TEF 145\n4 Ultra Ball MEG 131\n2 Mega Signal MEG 121\n2 Pokégear 3.0 SVI 186\n2 Energy Switch MEG 115\n2 Night Stretcher ASC 196\n2 Poké Pad POR 81\n2 Special Red Card CRI 82\n1 Hero's Cape TEF 152\n2 Legendary Pyroduct DLR 94\n2 Legendary Pyroduct DLR 95\n1 Team Rocket's Watchtower DRI 180\n1 Nighttime Mine ASC 197\n\nEnergy: 10\n9 Darkness Energy MEE 15\n1 Mist Energy TEF 161",
@@ -664,6 +675,39 @@
    "date": "2026-11-30",
    "src": "online",
    "tid": "6b060728ada8eea1c94d1fac"
+  },
+  "mega-dragonite-ex": {
+   "name": "Mega Dragonite",
+   "list": "Pokémon: 22\n3 Torchic DRI 40\n2 Combusken DRI 41\n3 Blaziken ex JTG 24\n3 Dratini ASC 150\n3 Dragonair ASC 151\n2 Mega Dragonite ex ASC 152\n1 Meowth ex POR 62\n1 Wellspring Mask Ogerpon ex TWM 64\n1 Tatsugiri TWM 131\n1 Munkidori TWM 95\n1 Fezandipiti ex ASC 142\n1 Shaymin DRI 10\n\nTrainer: 29\n4 Lillie's Determination MEG 119\n3 Crispin SCR 133\n2 Boss's Orders MEG 114\n1 Dawn PFL 87\n1 Wally's Compassion MEG 132\n1 Hilda WHT 84\n4 Poké Pad POR 81\n4 Ultra Ball MEG 131\n2 Buddy-Buddy Poffin TEF 144\n2 Rare Candy MEG 125\n1 Special Red Card CRI 82\n1 Secret Box TWM 163\n1 Powerglass SFA 63\n2 Lumiose City POR 77\n\nEnergy: 9\n4 Lightning Energy MEE 12\n2 Water Energy MEE 11\n2 Fire Energy MEE 10\n1 Darkness Energy MEE 15",
+   "by": "reque",
+   "place": 13,
+   "players": 211,
+   "event": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
+   "date": "2026-12-14",
+   "src": "online",
+   "tid": "6b18065d13afd1a674546b6c"
+  },
+  "flareon-noctowl": {
+   "name": "Flareon Noctowl",
+   "list": "Pokémon: 22\n4 Hoothoot SCR 114\n4 Noctowl SCR 115\n2 Eevee ex PRE 75\n2 Fan Rotom SCR 118\n1 Eevee SSP 143\n2 Flareon ex PRE 14\n1 Leafeon ex PRE 6\n1 Sylveon ex SSP 86\n1 Lillie's Clefairy ex JTG 56\n1 Fezandipiti ex ASC 142\n1 Wellspring Mask Ogerpon ex TWM 64\n1 Chien-Pao SSP 56\n1 Latias ex SSP 76\n\nTrainer: 29\n3 Crispin SCR 133\n2 Boss's Orders MEG 114\n1 Black Belt's Training JTG 143\n1 Hilda WHT 84\n1 Cyrano SSP 170\n4 Poké Pad POR 81\n3 Tera Orb SSP 189\n3 Ultra Ball MEG 131\n2 Buddy-Buddy Poffin TEF 144\n2 Night Stretcher ASC 196\n1 Energy Switch MEG 115\n1 Switch MEG 130\n1 Glass Trumpet SCR 135\n1 Sparkling Crystal SCR 142\n3 Area Zero Underdepths SCR 131\n\nEnergy: 9\n2 Water Energy MEE 11\n2 Lightning Energy MEE 12\n2 Psychic Energy MEE 13\n2 Fire Energy MEE 10\n1 Grass Energy MEE 9",
+   "by": "MAD_HAT",
+   "place": 2,
+   "players": 117,
+   "event": "NOVEMBER CHEF CELEBRATIONS COOKOFF",
+   "date": "2026-11-21",
+   "src": "online",
+   "tid": "6adf7d1822fd412b92a4d43f"
+  },
+  "doublade-por": {
+   "name": "Doublade",
+   "list": "Pokémon: 22\n4 Honedge POR 56\n4 Doublade POR 57\n4 Aegislash POR 58\n2 Beldum CRI 59\n2 Metang TEF 114\n1 Metagross CRI 61\n2 Genesect ex BLK 67\n1 Meowth ex POR 62\n1 Shaymin DRI 10\n1 Fezandipiti ex ASC 142\n\nTrainer: 25\n4 Philippe CRI 79\n3 Dawn PFL 87\n2 Boss's Orders MEG 114\n2 Lana's Aid TWM 155\n2 Team Rocket's Petrel DRI 176\n2 Switch MEG 130\n2 Poké Pad POR 81\n2 Pokégear 3.0 SVI 186\n2 Buddy-Buddy Poffin TEF 144\n1 Night Stretcher ASC 196\n1 Precious Trolley SSP 185\n1 Battle Cage PFL 85\n1 Jamming Tower TWM 153\n\nEnergy: 13\n13 Metal Energy MEE 16",
+   "by": "Kbn123",
+   "place": 5,
+   "players": 27,
+   "event": "PokéDoha 11th Masters Tournament",
+   "date": "2026-11-13",
+   "src": "inperson",
+   "tid": "6af029dec931f53978d96287"
   },
   "joltik-box": {
    "name": "Joltik Box",
@@ -687,50 +731,6 @@
    "src": "inperson",
    "tid": "6adb5fda97e21d82e5c6d2e8"
   },
-  "mega-dragonite-ex": {
-   "name": "Mega Dragonite",
-   "list": "Pokémon: 22\n3 Torchic DRI 40\n2 Combusken DRI 41\n3 Blaziken ex JTG 24\n3 Dratini ASC 150\n2 Dragonair ASC 151\n2 Mega Dragonite ex ASC 152\n1 Snorunt ASC 46\n1 Mega Froslass ex ASC 47\n1 Meowth ex POR 62\n1 Wellspring Mask Ogerpon ex TWM 64\n1 Tatsugiri TWM 131\n1 Munkidori TWM 95\n1 Fezandipiti ex ASC 142\n\nTrainer: 29\n4 Lillie's Determination MEG 119\n3 Crispin SCR 133\n2 Boss's Orders MEG 114\n1 Dawn PFL 87\n1 Wally's Compassion MEG 132\n1 Hilda WHT 84\n4 Poké Pad POR 81\n4 Ultra Ball MEG 131\n2 Buddy-Buddy Poffin TEF 144\n2 Rare Candy MEG 125\n1 Special Red Card CRI 82\n1 Secret Box TWM 163\n1 Powerglass SFA 63\n2 Lumiose City POR 77\n\nEnergy: 9\n4 Lightning Energy MEE 12\n2 Water Energy MEE 11\n2 Fire Energy MEE 10\n1 Darkness Energy MEE 15",
-   "by": "reque",
-   "place": 13,
-   "players": 161,
-   "event": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
-   "date": "2026-11-23",
-   "src": "online",
-   "tid": "6b045609e0b5cca158bbbb48"
-  },
-  "froslass-munkidori": {
-   "name": "Froslass Munkidori",
-   "list": "Pokémon: 18\n4 Snorunt ASC 46\n3 Froslass TWM 53\n2 Mega Froslass ex ASC 47\n4 Munkidori TWM 95\n3 Budew ASC 16\n1 Yveltal MEG 88\n1 Shaymin DRI 10\n\nTrainer: 34\n4 Lillie's Determination MEG 119\n4 Team Rocket's Petrel DRI 176\n3 Boss's Orders MEG 114\n2 Hilda WHT 84\n2 Gwynn PBL 78\n4 Poké Pad POR 81\n4 Night Stretcher ASC 196\n3 Buddy-Buddy Poffin TEF 144\n1 Secret Box TWM 163\n1 Special Red Card CRI 82\n1 Team Rocket's Transceiver DRI 178\n1 Pokégear 3.0 SVI 186\n1 Air Balloon ASC 181\n3 Team Rocket's Factory DRI 173\n\nEnergy: 8\n4 Darkness Energy MEE 15\n2 Prism Energy ASC 216\n2 Water Energy MEE 11",
-   "by": "Andrew Hier",
-   "place": 4,
-   "players": 101,
-   "event": "Rodeo Roundup by AshlasWRLD|Sealed Product Prizes",
-   "date": "2026-12-12",
-   "src": "online",
-   "tid": "6ae813feae67092a4074110d"
-  },
-  "mega-manectric-ex-meg": {
-   "name": "Mega Manectric",
-   "list": "Pokémon: 11\n4 Electrike PBL 23\n3 Manectric PBL 24\n3 Mega Manectric ex MEG 50\n1 Shaymin DRI 10\n\nTrainer: 37\n4 Lillie's Determination MEG 119\n4 Hilda WHT 84\n3 Boss's Orders MEG 114\n2 Wally's Compassion MEG 132\n2 Judge POR 76\n4 Ultra Ball MEG 131\n4 Dusk Ball SSP 175\n4 Night Stretcher ASC 196\n4 Poké Pad POR 81\n3 Buddy-Buddy Poffin TEF 144\n1 Redeemable Ticket JTG 156\n1 Hero's Cape TEF 152\n1 Gravity Mountain SSP 177\n\nEnergy: 12\n8 Lightning Energy MEE 12\n4 Voltaic Lightning Energy PBL 84",
-   "by": "Schnitzlerr",
-   "place": 7,
-   "players": 88,
-   "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
-   "date": "2026-11-09",
-   "src": "online",
-   "tid": "6af11320c931f53978d96cfb"
-  },
-  "flareon-noctowl": {
-   "name": "Flareon Noctowl",
-   "list": "Pokémon: 22\n4 Hoothoot SCR 114\n4 Noctowl SCR 115\n2 Eevee ex PRE 75\n2 Fan Rotom SCR 118\n1 Eevee SSP 143\n2 Flareon ex PRE 14\n1 Leafeon ex PRE 6\n1 Sylveon ex SSP 86\n1 Lillie's Clefairy ex JTG 56\n1 Fezandipiti ex ASC 142\n1 Wellspring Mask Ogerpon ex TWM 64\n1 Chien-Pao SSP 56\n1 Latias ex SSP 76\n\nTrainer: 29\n3 Crispin SCR 133\n2 Boss's Orders MEG 114\n1 Black Belt's Training JTG 143\n1 Hilda WHT 84\n1 Cyrano SSP 170\n4 Poké Pad POR 81\n3 Tera Orb SSP 189\n3 Ultra Ball MEG 131\n2 Buddy-Buddy Poffin TEF 144\n2 Night Stretcher ASC 196\n1 Energy Switch MEG 115\n1 Switch MEG 130\n1 Glass Trumpet SCR 135\n1 Sparkling Crystal SCR 142\n3 Area Zero Underdepths SCR 131\n\nEnergy: 9\n2 Water Energy MEE 11\n2 Lightning Energy MEE 12\n2 Psychic Energy MEE 13\n2 Fire Energy MEE 10\n1 Grass Energy MEE 9",
-   "by": "MAD_HAT",
-   "place": 2,
-   "players": 117,
-   "event": "NOVEMBER CHEF CELEBRATIONS COOKOFF",
-   "date": "2026-11-21",
-   "src": "online",
-   "tid": "6adf7d1822fd412b92a4d43f"
-  },
   "toxtricity-pfl": {
    "name": "Toxtricity",
    "list": "Pokémon: 17\n3 Toxel PFL 67\n3 Toxtricity PFL 68\n3 Mega Darkrai ex PBL 48\n1 Gastly POR 48\n1 Haunter PFL 55\n1 Mega Gengar ex PFL 56\n1 Munkidori TWM 95\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n1 Pecharunt ex SFA 39\n1 Qwilfish CRI 52\n\nTrainer: 33\n4 Lillie's Determination MEG 119\n2 Team Rocket's Petrel DRI 176\n2 Dawn PFL 87\n2 Janine's Secret Art PRE 112\n2 Boss's Orders MEG 114\n1 Lisia's Appeal SSP 179\n4 Poké Pad POR 81\n3 Dark Bell PBL 75\n3 Ultra Ball MEG 131\n2 Rare Candy MEG 125\n2 Buddy-Buddy Poffin TEF 144\n1 Energy Recycler DRI 164\n1 Night Stretcher ASC 196\n1 Unfair Stamp TWM 165\n1 Special Red Card CRI 82\n1 Air Balloon ASC 181\n1 Binding Mochi PRE 95\n\nEnergy: 10\n10 Darkness Energy MEE 15",
@@ -752,6 +752,28 @@
    "date": "2026-11-25",
    "src": "online",
    "tid": "6b03263ce0b5cca158bbb4ed"
+  },
+  "mega-manectric-ex-meg": {
+   "name": "Mega Manectric",
+   "list": "Pokémon: 11\n4 Electrike PBL 23\n3 Manectric PBL 24\n3 Mega Manectric ex MEG 50\n1 Shaymin DRI 10\n\nTrainer: 37\n4 Lillie's Determination MEG 119\n4 Hilda WHT 84\n3 Boss's Orders MEG 114\n2 Wally's Compassion MEG 132\n2 Judge POR 76\n4 Ultra Ball MEG 131\n4 Dusk Ball SSP 175\n4 Night Stretcher ASC 196\n4 Poké Pad POR 81\n3 Buddy-Buddy Poffin TEF 144\n1 Redeemable Ticket JTG 156\n1 Hero's Cape TEF 152\n1 Gravity Mountain SSP 177\n\nEnergy: 12\n8 Lightning Energy MEE 12\n4 Voltaic Lightning Energy PBL 84",
+   "by": "Schnitzlerr",
+   "place": 7,
+   "players": 88,
+   "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
+   "date": "2026-11-09",
+   "src": "online",
+   "tid": "6af11320c931f53978d96cfb"
+  },
+  "mega-froslass-ex": {
+   "name": "Mega Froslass",
+   "list": "Pokémon: 22\n4 Litwick PBL 36\n2 Lampent PBL 37\n4 Chandelure TWM 38\n2 Snorunt ASC 46\n2 Mega Froslass ex ASC 47\n2 Mew ex 30C 66\n2 Budew ASC 16\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n1 Lillie's Clefairy ex JTG 56\n1 Shaymin DRI 10\n\nTrainer: 31\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Gwynn PBL 78\n1 Lana's Aid TWM 155\n1 Black Belt's Training JTG 143\n4 Ultra Ball MEG 131\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n3 Rare Candy MEG 125\n2 Night Stretcher ASC 196\n2 Air Balloon ASC 181\n2 Battle Cage PFL 85\n\nEnergy: 7\n4 Fire Energy MEE 10\n3 Water Energy MEE 11",
+   "by": "jakee0411",
+   "place": 2,
+   "players": 64,
+   "event": "Turtwig Den Revival Series Season 2 Cup 1",
+   "date": "2026-10-02",
+   "src": "online",
+   "tid": "6a95d0c2abb9482237504c8a"
   },
   "mega-zygarde-ex": {
    "name": "Mega Zygarde",
@@ -775,28 +797,6 @@
    "src": "inperson",
    "tid": "6afcb590ee43ef7891477458"
   },
-  "mega-lopunny-ex": {
-   "name": "Mega Lopunny",
-   "list": "Pokémon: 14\n3 Talonflame ex DLR 88\n3 Mega Kangaskhan ex MEG 104\n2 Buneary PFL 83\n2 Mega Lopunny ex PFL 84\n2 Latias ex SSP 76\n1 Meowth ex POR 62\n1 Bloodmoon Ursaluna ex TWM 141\n\nTrainer: 37\n3 Hilda WHT 84\n2 Aarune DLR 89\n2 Boss's Orders MEG 114\n2 Judge POR 76\n2 Lillie's Determination MEG 119\n2 Wally's Compassion MEG 132\n1 Black Belt's Training JTG 143\n1 Cyrano SSP 170\n4 Dusk Ball SSP 175\n3 Ultra Ball MEG 131\n3 Buddy-Buddy Poffin TEF 144\n2 Night Stretcher ASC 196\n2 Switch MEG 130\n1 Special Red Card CRI 82\n2 Air Balloon ASC 181\n2 Legendary Pyroduct DLR 94\n2 Legendary Pyroduct DLR 95\n1 Gravity Mountain SSP 177\n\nEnergy: 9\n4 Ignition Energy WHT 86\n4 Psychic Energy MEE 13\n1 Legacy Energy TWM 167",
-   "by": "Shur4",
-   "place": 10,
-   "players": 74,
-   "event": "Pudding Weekly #23 | Los Vegas TV",
-   "date": "2026-12-02",
-   "src": "online",
-   "tid": "6b0a4febe0b5cca158bbf4c4"
-  },
-  "mega-froslass-ex": {
-   "name": "Mega Froslass",
-   "list": "Pokémon: 22\n4 Litwick PBL 36\n2 Lampent PBL 37\n4 Chandelure TWM 38\n2 Snorunt ASC 46\n2 Mega Froslass ex ASC 47\n2 Mew ex 30C 66\n2 Budew ASC 16\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n1 Lillie's Clefairy ex JTG 56\n1 Shaymin DRI 10\n\nTrainer: 31\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Gwynn PBL 78\n1 Lana's Aid TWM 155\n1 Black Belt's Training JTG 143\n4 Ultra Ball MEG 131\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n3 Rare Candy MEG 125\n2 Night Stretcher ASC 196\n2 Air Balloon ASC 181\n2 Battle Cage PFL 85\n\nEnergy: 7\n4 Fire Energy MEE 10\n3 Water Energy MEE 11",
-   "by": "jakee0411",
-   "place": 2,
-   "players": 64,
-   "event": "Turtwig Den Revival Series Season 2 Cup 1",
-   "date": "2026-10-02",
-   "src": "online",
-   "tid": "6a95d0c2abb9482237504c8a"
-  },
   "ogerpon-meganium": {
    "name": "Ogerpon Meganium",
    "list": "Pokémon: 14\n4 Teal Mask Ogerpon ex TWM 25\n2 Chikorita MEG 8\n2 Bayleef MEG 9\n2 Meganium MEG 10\n2 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n1 Tapu Bulu SFA 6\n\nTrainer: 32\n4 Lillie's Determination MEG 119\n2 Dawn PFL 87\n2 Boss's Orders MEG 114\n1 Lana's Aid TWM 155\n1 Briar SCR 132\n1 Judge POR 76\n1 Ciphermaniac's Codebreaking TEF 145\n4 Bug Catching Set TWM 143\n4 Ultra Ball MEG 131\n3 Energy Switch MEG 115\n2 Night Stretcher ASC 196\n1 Poké Pad POR 81\n1 Special Red Card CRI 82\n1 Hero's Cape TEF 152\n4 Forest of Vitality MEG 117\n\nEnergy: 14\n14 Grass Energy MEE 9",
@@ -807,6 +807,17 @@
    "date": "2026-11-21",
    "src": "online",
    "tid": "6ae97a1ce94eae0f94746407"
+  },
+  "mega-lopunny-ex": {
+   "name": "Mega Lopunny",
+   "list": "Pokémon: 14\n3 Talonflame ex DLR 88\n3 Mega Kangaskhan ex MEG 104\n2 Buneary PFL 83\n2 Mega Lopunny ex PFL 84\n2 Latias ex SSP 76\n1 Meowth ex POR 62\n1 Bloodmoon Ursaluna ex TWM 141\n\nTrainer: 37\n3 Hilda WHT 84\n2 Aarune DLR 89\n2 Boss's Orders MEG 114\n2 Judge POR 76\n2 Lillie's Determination MEG 119\n2 Wally's Compassion MEG 132\n1 Black Belt's Training JTG 143\n1 Cyrano SSP 170\n4 Dusk Ball SSP 175\n3 Ultra Ball MEG 131\n3 Buddy-Buddy Poffin TEF 144\n2 Night Stretcher ASC 196\n2 Switch MEG 130\n1 Special Red Card CRI 82\n2 Air Balloon ASC 181\n2 Legendary Pyroduct DLR 94\n2 Legendary Pyroduct DLR 95\n1 Gravity Mountain SSP 177\n\nEnergy: 9\n4 Ignition Energy WHT 86\n4 Psychic Energy MEE 13\n1 Legacy Energy TWM 167",
+   "by": "Shur4",
+   "place": 10,
+   "players": 74,
+   "event": "Pudding Weekly #23 | Los Vegas TV",
+   "date": "2026-12-02",
+   "src": "online",
+   "tid": "6b0a4febe0b5cca158bbf4c4"
   },
   "yanmega-ex": {
    "name": "Yanmega",
@@ -819,16 +830,16 @@
    "src": "online",
    "tid": "6af46ae1dcbca32da6c4e365"
   },
-  "doublade-por": {
-   "name": "Doublade",
-   "list": "Pokémon: 22\n4 Honedge POR 56\n4 Doublade POR 57\n4 Aegislash POR 58\n2 Beldum CRI 59\n2 Metang TEF 114\n1 Metagross CRI 61\n2 Genesect ex BLK 67\n1 Meowth ex POR 62\n1 Shaymin DRI 10\n1 Fezandipiti ex ASC 142\n\nTrainer: 25\n4 Philippe CRI 79\n3 Dawn PFL 87\n2 Boss's Orders MEG 114\n2 Lana's Aid TWM 155\n2 Team Rocket's Petrel DRI 176\n2 Switch MEG 130\n2 Poké Pad POR 81\n2 Pokégear 3.0 SVI 186\n2 Buddy-Buddy Poffin TEF 144\n1 Night Stretcher ASC 196\n1 Precious Trolley SSP 185\n1 Battle Cage PFL 85\n1 Jamming Tower TWM 153\n\nEnergy: 13\n13 Metal Energy MEE 16",
-   "by": "Kbn123",
-   "place": 5,
-   "players": 27,
-   "event": "PokéDoha 11th Masters Tournament",
-   "date": "2026-11-13",
-   "src": "inperson",
-   "tid": "6af029dec931f53978d96287"
+  "palafin-ex": {
+   "name": "Palafin",
+   "list": "Pokémon: 21\n4 Finizen TWM 59\n3 Palafin ex TWM 61\n2 Palafin TWM 60\n2 Dunsparce TEF 128\n2 Dudunsparce TEF 129\n2 Duskull PRE 35\n2 Dusclops PRE 36\n1 Dusknoir PRE 37\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n1 Budew ASC 16\n\nTrainer: 33\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n1 Lana's Aid TWM 155\n1 Colress's Tenacity SFA 57\n1 Surfer SSP 187\n1 Hilda WHT 84\n4 Buddy-Buddy Poffin TEF 144\n3 Poké Pad POR 81\n2 Ultra Ball MEG 131\n2 Switch MEG 130\n2 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n1 Prime Catcher TEF 157\n1 Rare Candy MEG 125\n1 Great Haul Net CRI 78\n1 Tool Scrapper ASC 212\n2 Air Balloon ASC 181\n3 Surfing Beach MEG 129\n\nEnergy: 6\n5 Water Energy MEE 11\n1 Bubbly Water Energy CRI 84",
+   "by": "minit",
+   "place": 11,
+   "players": 86,
+   "event": "Nightshades Monday Cup 5 (75 Codes)",
+   "date": "2026-11-10",
+   "src": "online",
+   "tid": "6aad840ff127b1b52c27c2fb"
   },
   "mega-froslass-dudunsparce": {
    "name": "Froslass Dudunsparce",
@@ -841,6 +852,17 @@
    "src": "online",
    "tid": "6af0ed10c931f53978d96bad"
   },
+  "raging-bolt-ex": {
+   "name": "Raging Bolt",
+   "list": "Pokémon: 21\n3 Jangmo-o 30C 110\n3 Kommo-o DLR 75\n2 Hakamo-o DLR 74\n3 Dunsparce JTG 120\n2 Dudunsparce TEF 129\n1 Dudunsparce ex JTG 121\n2 Raging Bolt ex TEF 123\n2 Raging Bolt SCR 111\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n1 Fan Rotom SCR 118\n\nTrainer: 27\n3 Lillie's Determination MEG 119\n3 Dawn PFL 87\n2 Boss's Orders MEG 114\n1 Team Rocket's Petrel DRI 176\n1 Aarune DLR 89\n3 Rare Candy MEG 125\n3 Buddy-Buddy Poffin TEF 144\n3 Poké Pad POR 81\n2 Night Stretcher ASC 196\n2 Energy Recycler DRI 164\n2 Ultra Ball MEG 131\n1 Precious Trolley SSP 185\n1 Levincia JTG 150\n\nEnergy: 12\n6 Fighting Energy MEE 14\n6 Lightning Energy MEE 12",
+   "by": "Caelanboy",
+   "place": 3,
+   "players": 13,
+   "event": "PokéDoha 7th Juniors/Seniors Tournament",
+   "date": "2026-11-27",
+   "src": "inperson",
+   "tid": "6b01d671e0b5cca158bba8fc"
+  },
   "archaludon-ex": {
    "name": "Archaludon",
    "list": "Pokémon: 18\n4 Beldum TEF 113\n4 Metang TEF 114\n2 Metagross CRI 61\n2 Duraludon SCR 106\n2 Archaludon ex SSP 130\n2 Genesect ex BLK 67\n1 Meowth ex POR 62\n1 Mega Skarmory ex POR 55\n\nTrainer: 23\n4 Lillie's Determination MEG 119\n3 Team Rocket's Petrel DRI 176\n2 Boss's Orders MEG 114\n2 Acerola's Mischief MEG 113\n2 Philippe CRI 79\n3 Poké Pad POR 81\n2 Ultra Ball MEG 131\n1 Special Red Card CRI 82\n1 Precious Trolley SSP 185\n3 Battle Cage PFL 85\n\nEnergy: 19\n16 Metal Energy MEE 16\n3 Magnetic Metal Energy CRI 85",
@@ -852,17 +874,6 @@
    "src": "online",
    "tid": "6aea2850e94eae0f947467c5"
   },
-  "raging-bolt-ex": {
-   "name": "Raging Bolt",
-   "list": "Pokémon: 18\n4 Jangmo-o DLR 73\n3 Kommo-o DLR 75\n2 Hakamo-o DLR 74\n2 Dunsparce JTG 120\n2 Dudunsparce TEF 129\n2 Raging Bolt ex TEF 123\n2 Raging Bolt SCR 111\n1 Fezandipiti ex ASC 142\n\nTrainer: 24\n4 Lillie's Determination MEG 119\n2 Dawn PFL 87\n1 Boss's Orders MEG 114\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n3 Rare Candy MEG 125\n1 Energy Recycler DRI 164\n1 Special Red Card CRI 82\n1 Prime Catcher TEF 157\n2 Battle Cage PFL 85\n1 Gravity Mountain SSP 177\n\nEnergy: 18\n9 Fighting Energy MEE 14\n9 Lightning Energy MEE 12",
-   "by": "GoruneK",
-   "place": 4,
-   "players": 8,
-   "event": "Hydra TCG Serbia Standard Tournament 09.12.2026",
-   "date": "2026-12-09",
-   "src": "inperson",
-   "tid": "6b17d46810f9412be58b87c5"
-  },
   "blaziken-ex-jtg": {
    "name": "Blaziken",
    "list": "Pokémon: 21\n4 Torchic DRI 40\n2 Combusken DRI 41\n3 Blaziken ex JTG 24\n1 Blaziken DRI 42\n3 Mega Kangaskhan ex MEG 104\n1 Lillie's Clefairy ex JTG 56\n1 Latias ex SSP 76\n1 Munkidori TWM 95\n1 Iron Crown ex TEF 81\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n1 Reshiram ex WHT 20\n1 Shaymin DRI 10\n\nTrainer: 30\n4 Crispin SCR 133\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n1 Dawn PFL 87\n4 Dusk Ball SSP 175\n4 Rare Candy MEG 125\n4 Ultra Ball MEG 131\n2 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n1 Hero's Cape TEF 152\n1 Air Balloon ASC 181\n2 Battle Cage PFL 85\n\nEnergy: 9\n4 Fire Energy MEE 10\n3 Psychic Energy MEE 13\n2 Darkness Energy MEE 15",
@@ -873,17 +884,6 @@
    "date": "2026-10-21",
    "src": "online",
    "tid": "6ad807f28a8383117e3f063d"
-  },
-  "palafin-ex": {
-   "name": "Palafin",
-   "list": "Pokémon: 21\n4 Finizen TWM 59\n3 Palafin ex TWM 61\n2 Palafin TWM 60\n2 Dunsparce TEF 128\n2 Dudunsparce TEF 129\n2 Duskull PRE 35\n2 Dusclops PRE 36\n1 Dusknoir PRE 37\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n1 Budew ASC 16\n\nTrainer: 33\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n1 Lana's Aid TWM 155\n1 Colress's Tenacity SFA 57\n1 Surfer SSP 187\n1 Hilda WHT 84\n4 Buddy-Buddy Poffin TEF 144\n3 Poké Pad POR 81\n2 Ultra Ball MEG 131\n2 Switch MEG 130\n2 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n1 Prime Catcher TEF 157\n1 Rare Candy MEG 125\n1 Great Haul Net CRI 78\n1 Tool Scrapper ASC 212\n2 Air Balloon ASC 181\n3 Surfing Beach MEG 129\n\nEnergy: 6\n5 Water Energy MEE 11\n1 Bubbly Water Energy CRI 84",
-   "by": "minit",
-   "place": 11,
-   "players": 86,
-   "event": "Nightshades Monday Cup 5 (75 Codes)",
-   "date": "2026-11-10",
-   "src": "online",
-   "tid": "6aad840ff127b1b52c27c2fb"
   },
   "mamoswine-ex": {
    "name": "Mamoswine",
@@ -898,14 +898,14 @@
   },
   "slaking-ex": {
    "name": "Slaking",
-   "list": "Pokémon: 16\n3 Slakoth SSP 145\n2 Vigoroth SSP 146\n2 Slaking ex SSP 147\n3 Mega Kangaskhan ex MEG 104\n2 Talonflame ex DLR 88\n2 Latias ex SSP 76\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n\nTrainer: 32\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Crispin SCR 133\n1 Black Belt's Training JTG 143\n1 Aarune DLR 89\n1 Team Rocket's Petrel DRI 176\n1 Dawn PFL 87\n1 Rosa's Encouragement POR 84\n1 Hilda WHT 84\n4 Ultra Ball MEG 131\n2 Switch MEG 130\n2 Night Stretcher ASC 196\n2 Rare Candy MEG 125\n1 Adventure Lantern DLR 90\n1 Special Red Card CRI 82\n1 Counter Gain SSP 169\n1 Maximum Belt TEF 154\n2 Legendary Pyroduct DLR 94\n2 Legendary Pyroduct DLR 95\n\nEnergy: 12\n4 Lightning Energy MEE 12\n4 Fire Energy MEE 10\n2 Ignition Energy WHT 86\n2 Boomerang Energy TWM 166",
-   "by": "minit",
-   "place": 12,
-   "players": 70,
-   "event": "⚡ Surge's Winner Takes All - 150 Codes ⚡",
-   "date": "2026-11-19",
+   "list": "Pokémon: 25\n4 Mega Kangaskhan ex MEG 104\n3 Duskull PRE 35\n3 Dusclops PRE 36\n2 Dusknoir PRE 37\n2 Slakoth SSP 145\n1 Vigoroth SSP 146\n2 Slaking ex SSP 147\n2 Talonflame ex DLR 88\n2 Meowth ex POR 62\n2 Latias ex SSP 76\n1 Bloodmoon Ursaluna ex TWM 141\n1 Fezandipiti ex ASC 142\n\nTrainer: 30\n4 Hilda WHT 84\n3 Dawn PFL 87\n2 Boss's Orders MEG 114\n2 Cyrano SSP 170\n1 Black Belt's Training JTG 143\n4 Buddy-Buddy Poffin TEF 144\n4 Ultra Ball MEG 131\n3 Switch MEG 130\n3 Rare Candy MEG 125\n2 Special Red Card CRI 82\n1 Night Stretcher ASC 196\n1 Jamming Tower TWM 153\n\nEnergy: 5\n4 Ignition Energy WHT 86\n1 Neo Upper Energy TEF 162",
+   "by": "Aminalfromthemuppets",
+   "place": 10,
+   "players": 117,
+   "event": "Pumpkaweekly",
+   "date": "2026-12-14",
    "src": "online",
-   "tid": "6afedd339c256f7bbd23fe5a"
+   "tid": "6b1f04b30b0fde77631dd526"
   },
   "lillie-clefairy": {
    "name": "Lillie's Clefairy",
@@ -918,49 +918,27 @@
    "src": "online",
    "tid": "6af265ade99f3235a75e55c4"
   },
-  "marnie-grimmsnarl-ex": {
-   "name": "Marnie's Grimmsnarl",
-   "list": "Pokémon: 20\n3 Marnie's Impidimp DRI 134\n2 Marnie's Morgrem DRI 135\n2 Marnie's Grimmsnarl ex DRI 136\n3 Dunsparce JTG 120\n2 Dudunsparce TEF 129\n1 Dudunsparce ex JTG 121\n3 Munkidori TWM 95\n1 Snorunt ASC 46\n1 Froslass TWM 53\n1 Budew ASC 16\n1 Shaymin DRI 10\n\nTrainer: 31\n4 Lillie's Determination MEG 119\n3 Boss's Orders MEG 114\n3 Dawn PFL 87\n2 Team Rocket's Petrel DRI 176\n1 Judge POR 76\n4 Poké Pad POR 81\n3 Buddy-Buddy Poffin TEF 144\n2 Rare Candy MEG 125\n2 Night Stretcher ASC 196\n1 Energy Switch MEG 115\n1 Ultra Ball MEG 131\n1 Hero's Cape TEF 152\n3 Spikemuth Gym DRI 169\n1 Risky Ruins MEG 127\n\nEnergy: 9\n9 Darkness Energy MEE 15",
-   "by": "Satoshi Tajiri",
-   "place": 3,
-   "players": 21,
-   "event": "Dark Pulse Fridays Casuals 11/06",
-   "date": "2026-11-06",
-   "src": "inperson",
-   "tid": "6a8d74d48302ae761e5fbdbf"
-  },
-  "misty-gyarados": {
-   "name": "Misty's Gyarados",
-   "list": "Pokémon: 24\n4 Misty's Magikarp DRI 48\n4 Misty's Gyarados DRI 49\n4 Misty's Staryu DRI 46\n4 Misty's Starmie DRI 47\n4 Misty's Psyduck DRI 45\n3 Misty's Lapras DRI 50\n1 Meowth ex POR 62\n\nTrainer: 29\n4 Lana's Aid TWM 155\n4 Lillie's Determination MEG 119\n1 Ciphermaniac's Codebreaking TEF 145\n1 Boss's Orders MEG 114\n1 Colress's Tenacity SFA 57\n4 Buddy-Buddy Poffin TEF 144\n4 Night Stretcher ASC 196\n4 Sacred Ash DRI 168\n4 Poké Pad POR 81\n1 Max Rod PRE 116\n1 Academy at Night SFA 54\n\nEnergy: 7\n7 Water Energy MEE 11",
-   "by": "tinopol",
-   "place": 16,
-   "players": 157,
-   "event": "Amyverse PTCG Live Weekly #25 💛 Cash Prize!",
-   "date": "2026-12-09",
+  "flareon-ex": {
+   "name": "Flareon",
+   "list": "Pokémon: 18\n3 Mega Kangaskhan ex MEG 104\n3 Mega Rayquaza ex DLR 84\n2 Flareon ex PRE 14\n2 Latias ex SSP 76\n2 Talonflame ex DLR 88\n2 Eevee ex PRE 75\n1 Ethan's Ho-Oh ex DRI 39\n1 Jolteon ex PRE 30\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n\nTrainer: 29\n3 Boss's Orders MEG 114\n3 Cyrano SSP 170\n2 Judge POR 76\n2 Crispin SCR 133\n1 Lillie's Determination MEG 119\n4 Ultra Ball MEG 131\n3 Glass Trumpet SCR 135\n2 Adventure Lantern DLR 90\n2 Energy Switch MEG 115\n1 Unfair Stamp TWM 165\n1 Switch MEG 130\n2 Legendary Pyroduct DLR 94\n2 Legendary Pyroduct DLR 95\n1 Prism Tower CRI 80\n\nEnergy: 13\n7 Fire Energy MEE 10\n6 Lightning Energy MEE 12",
+   "by": "Savid400",
+   "place": 4,
+   "players": 193,
+   "event": "🪎Vault Of Games #15🪙|REGIONAL FORMAT🏆|WEEKLY",
+   "date": "2026-12-20",
    "src": "online",
-   "tid": "6b110904e0b5cca158bc2ae7"
+   "tid": "6b26075ad5f70d6bd1a1bf5e"
   },
-  "mega-gengar-ex": {
-   "name": "Mega Gengar",
-   "list": "Pokémon: 24\n4 Gastly POR 48\n3 Haunter PFL 55\n2 Mega Gengar ex PFL 56\n2 Gengar ex 30C 90\n1 Gengar ex TEF 104\n2 Gengar POR 50\n2 Toxel PFL 67\n2 Toxtricity PFL 68\n2 Purrloin WHT 55\n1 Pecharunt ex SFA 39\n1 Fezandipiti ex ASC 142\n1 Chi-Yu PBL 59\n1 Yveltal MEG 88\n\nTrainer: 26\n4 Team Rocket's Petrel DRI 176\n2 Boss's Orders MEG 114\n1 Lillie's Determination MEG 119\n4 Rare Candy MEG 125\n4 Team Rocket's Transceiver DRI 178\n2 Night Stretcher ASC 196\n2 Poké Pad POR 81\n1 Buddy-Buddy Poffin TEF 144\n1 Precious Trolley SSP 185\n1 Ultra Ball MEG 131\n1 Special Red Card CRI 82\n1 Air Balloon ASC 181\n1 Risky Ruins MEG 127\n1 Team Rocket's Factory DRI 173\n\nEnergy: 10\n10 Darkness Energy MEE 15",
-   "by": "Saturn_WolffloW",
-   "place": 14,
-   "players": 117,
-   "event": "NOVEMBER CHEF CELEBRATIONS COOKOFF",
-   "date": "2026-11-21",
+  "sinistcha-ogerpon": {
+   "name": "Sinistcha Ogerpon",
+   "list": "Pokémon: 15\n4 Teal Mask Ogerpon ex TWM 25\n3 Poltchageist PBL 5\n2 Sinistcha TWM 22\n1 Sinistcha ex TWM 23\n2 Budew ASC 16\n1 Meowth ex POR 62\n1 Maractus JTG 8\n1 Fezandipiti ex ASC 142\n\nTrainer: 26\n4 Boss's Orders MEG 114\n4 Lillie's Determination MEG 119\n4 Poké Pad POR 81\n4 Ultra Ball MEG 131\n4 Bug Catching Set TWM 143\n2 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n1 Max Rod PRE 116\n2 Forest of Vitality MEG 117\n\nEnergy: 19\n19 Grass Energy MEE 9",
+   "by": "aguido",
+   "place": 7,
+   "players": 74,
+   "event": "Pudding Weekly #23 | Los Vegas TV",
+   "date": "2026-12-02",
    "src": "online",
-   "tid": "6adf7d1822fd412b92a4d43f"
-  },
-  "zygarde-barbaracle": {
-   "name": "Zygarde Barbaracle",
-   "list": "Pokémon: 16\n4 Binacle POR 42\n4 Barbaracle POR 43\n3 Solrock MEG 75\n2 Lunatone MEG 74\n2 Mega Zygarde ex POR 47\n1 Cornerstone Mask Ogerpon ex TWM 112\n\nTrainer: 30\n4 Team Rocket's Petrel DRI 176\n3 Tarragon POR 85\n2 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Gwynn PBL 78\n4 Poké Pad POR 81\n4 Fighting Gong MEG 116\n2 Ultra Ball MEG 131\n1 Special Red Card CRI 82\n1 Night Stretcher ASC 196\n1 Precious Trolley SSP 185\n1 Air Balloon ASC 181\n1 Core Memory POR 70\n2 Battle Cage PFL 85\n\nEnergy: 14\n11 Fighting Energy MEE 14\n3 Rocky Fighting Energy POR 87",
-   "by": "Nriquet",
-   "place": 3,
-   "players": 89,
-   "event": "⚡ Surge's TCG Vault Winner Takes All - 100 Codes",
-   "date": "2026-10-08",
-   "src": "online",
-   "tid": "6ab27766e905c1db68747ad3"
+   "tid": "6b0a4febe0b5cca158bbf4c4"
   },
   "eelektrik-blk": {
    "name": "Eelektrik",
@@ -973,16 +951,60 @@
    "src": "online",
    "tid": "6aa9fd46f1243e65f980283d"
   },
-  "sinistcha-ogerpon": {
-   "name": "Sinistcha Ogerpon",
-   "list": "Pokémon: 15\n4 Teal Mask Ogerpon ex TWM 25\n3 Poltchageist PBL 5\n2 Sinistcha TWM 22\n1 Sinistcha ex TWM 23\n2 Budew ASC 16\n1 Meowth ex POR 62\n1 Maractus JTG 8\n1 Fezandipiti ex ASC 142\n\nTrainer: 26\n4 Boss's Orders MEG 114\n4 Lillie's Determination MEG 119\n4 Poké Pad POR 81\n4 Ultra Ball MEG 131\n4 Bug Catching Set TWM 143\n2 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n1 Max Rod PRE 116\n2 Forest of Vitality MEG 117\n\nEnergy: 19\n19 Grass Energy MEE 9",
-   "by": "aguido",
-   "place": 7,
-   "players": 74,
-   "event": "Pudding Weekly #23 | Los Vegas TV",
-   "date": "2026-12-02",
+  "misty-gyarados": {
+   "name": "Misty's Gyarados",
+   "list": "Pokémon: 24\n4 Misty's Magikarp DRI 48\n4 Misty's Gyarados DRI 49\n4 Misty's Staryu DRI 46\n4 Misty's Starmie DRI 47\n4 Misty's Psyduck DRI 45\n3 Misty's Lapras DRI 50\n1 Meowth ex POR 62\n\nTrainer: 29\n4 Lana's Aid TWM 155\n4 Lillie's Determination MEG 119\n1 Ciphermaniac's Codebreaking TEF 145\n1 Boss's Orders MEG 114\n1 Colress's Tenacity SFA 57\n4 Buddy-Buddy Poffin TEF 144\n4 Night Stretcher ASC 196\n4 Sacred Ash DRI 168\n4 Poké Pad POR 81\n1 Max Rod PRE 116\n1 Academy at Night SFA 54\n\nEnergy: 7\n7 Water Energy MEE 11",
+   "by": "tinopol",
+   "place": 16,
+   "players": 157,
+   "event": "Amyverse PTCG Live Weekly #25 💛 Cash Prize!",
+   "date": "2026-12-09",
    "src": "online",
-   "tid": "6b0a4febe0b5cca158bbf4c4"
+   "tid": "6b110904e0b5cca158bc2ae7"
+  },
+  "zygarde-barbaracle": {
+   "name": "Zygarde Barbaracle",
+   "list": "Pokémon: 16\n4 Binacle POR 42\n4 Barbaracle POR 43\n3 Solrock MEG 75\n2 Lunatone MEG 74\n2 Mega Zygarde ex POR 47\n1 Cornerstone Mask Ogerpon ex TWM 112\n\nTrainer: 30\n4 Team Rocket's Petrel DRI 176\n3 Tarragon POR 85\n2 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Gwynn PBL 78\n4 Poké Pad POR 81\n4 Fighting Gong MEG 116\n2 Ultra Ball MEG 131\n1 Special Red Card CRI 82\n1 Night Stretcher ASC 196\n1 Precious Trolley SSP 185\n1 Air Balloon ASC 181\n1 Core Memory POR 70\n2 Battle Cage PFL 85\n\nEnergy: 14\n11 Fighting Energy MEE 14\n3 Rocky Fighting Energy POR 87",
+   "by": "Nriquet",
+   "place": 3,
+   "players": 89,
+   "event": "⚡ Surge's TCG Vault Winner Takes All - 100 Codes",
+   "date": "2026-10-08",
+   "src": "online",
+   "tid": "6ab27766e905c1db68747ad3"
+  },
+  "marnie-grimmsnarl-ex": {
+   "name": "Marnie's Grimmsnarl",
+   "list": "Pokémon: 20\n3 Marnie's Impidimp DRI 134\n2 Marnie's Morgrem DRI 135\n2 Marnie's Grimmsnarl ex DRI 136\n3 Dunsparce JTG 120\n2 Dudunsparce TEF 129\n1 Dudunsparce ex JTG 121\n3 Munkidori TWM 95\n1 Snorunt ASC 46\n1 Froslass TWM 53\n1 Budew ASC 16\n1 Shaymin DRI 10\n\nTrainer: 31\n4 Lillie's Determination MEG 119\n3 Boss's Orders MEG 114\n3 Dawn PFL 87\n2 Team Rocket's Petrel DRI 176\n1 Judge POR 76\n4 Poké Pad POR 81\n3 Buddy-Buddy Poffin TEF 144\n2 Rare Candy MEG 125\n2 Night Stretcher ASC 196\n1 Energy Switch MEG 115\n1 Ultra Ball MEG 131\n1 Hero's Cape TEF 152\n3 Spikemuth Gym DRI 169\n1 Risky Ruins MEG 127\n\nEnergy: 9\n9 Darkness Energy MEE 15",
+   "by": "Satoshi Tajiri",
+   "place": 3,
+   "players": 21,
+   "event": "Dark Pulse Fridays Casuals 11/06",
+   "date": "2026-11-06",
+   "src": "inperson",
+   "tid": "6a8d74d48302ae761e5fbdbf"
+  },
+  "mega-gengar-ex": {
+   "name": "Mega Gengar",
+   "list": "Pokémon: 24\n4 Gastly POR 48\n3 Haunter PFL 55\n2 Mega Gengar ex PFL 56\n2 Gengar ex 30C 90\n1 Gengar ex TEF 104\n2 Gengar POR 50\n2 Toxel PFL 67\n2 Toxtricity PFL 68\n2 Purrloin WHT 55\n1 Pecharunt ex SFA 39\n1 Fezandipiti ex ASC 142\n1 Chi-Yu PBL 59\n1 Yveltal MEG 88\n\nTrainer: 26\n4 Team Rocket's Petrel DRI 176\n2 Boss's Orders MEG 114\n1 Lillie's Determination MEG 119\n4 Rare Candy MEG 125\n4 Team Rocket's Transceiver DRI 178\n2 Night Stretcher ASC 196\n2 Poké Pad POR 81\n1 Buddy-Buddy Poffin TEF 144\n1 Precious Trolley SSP 185\n1 Ultra Ball MEG 131\n1 Special Red Card CRI 82\n1 Air Balloon ASC 181\n1 Risky Ruins MEG 127\n1 Team Rocket's Factory DRI 173\n\nEnergy: 10\n10 Darkness Energy MEE 15",
+   "by": "Saturn_WolffloW",
+   "place": 14,
+   "players": 117,
+   "event": "NOVEMBER CHEF CELEBRATIONS COOKOFF",
+   "date": "2026-11-21",
+   "src": "online",
+   "tid": "6adf7d1822fd412b92a4d43f"
+  },
+  "dragapult-alakazam": {
+   "name": "Dragapult Alakazam",
+   "list": "Pokémon: 23\n4 Abra MEG 54\n4 Kadabra MEG 55\n3 Alakazam MEG 56\n3 Dreepy TWM 128\n3 Drakloak TWM 129\n2 Dragapult ex TWM 130\n1 Fezandipiti ex ASC 142\n1 Shaymin DRI 10\n1 Psyduck ASC 39\n1 Team Rocket's Chingling DRI 85\n\nTrainer: 30\n4 Dawn PFL 87\n4 Hilda WHT 84\n3 Boss's Orders MEG 114\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n3 Night Stretcher ASC 196\n3 Rare Candy MEG 125\n2 Special Red Card CRI 82\n3 Team Rocket's Watchtower DRI 180\n\nEnergy: 7\n4 Telepathic Psychic Energy POR 88\n1 Neo Upper Energy TEF 162\n1 Psychic Energy MEE 13\n1 Fire Energy MEE 10",
+   "by": "Rosh Patel",
+   "place": 9,
+   "players": 192,
+   "event": "AOB's Team Challenge",
+   "date": "2026-11-15",
+   "src": "online",
+   "tid": "6af0cebee99f3235a75e4445"
   },
   "dragapult-iron-thorns": {
    "name": "Dragapult Iron Thorns",
@@ -1006,16 +1028,27 @@
    "src": "online",
    "tid": "6af448f700d53a11f5b90ffe"
   },
-  "dragapult-alakazam": {
-   "name": "Dragapult Alakazam",
-   "list": "Pokémon: 23\n4 Abra MEG 54\n4 Kadabra MEG 55\n3 Alakazam MEG 56\n3 Dreepy TWM 128\n3 Drakloak TWM 129\n2 Dragapult ex TWM 130\n1 Fezandipiti ex ASC 142\n1 Shaymin DRI 10\n1 Psyduck ASC 39\n1 Team Rocket's Chingling DRI 85\n\nTrainer: 30\n4 Dawn PFL 87\n4 Hilda WHT 84\n3 Boss's Orders MEG 114\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n3 Night Stretcher ASC 196\n3 Rare Candy MEG 125\n2 Special Red Card CRI 82\n3 Team Rocket's Watchtower DRI 180\n\nEnergy: 7\n4 Telepathic Psychic Energy POR 88\n1 Neo Upper Energy TEF 162\n1 Psychic Energy MEE 13\n1 Fire Energy MEE 10",
-   "by": "Rosh Patel",
-   "place": 9,
-   "players": 192,
-   "event": "AOB's Team Challenge",
-   "date": "2026-11-15",
+  "archaludon-zoroark": {
+   "name": "Archaludon Zoroark",
+   "list": "Pokémon: 18\n4 N's Zorua JTG 97\n4 N's Zoroark ex JTG 98\n4 Duraludon SCR 106\n3 Archaludon ex SSP 130\n1 Mega Mawile ex MEG 94\n1 Relicanth TEF 84\n1 Meowth ex POR 62\n\nTrainer: 32\n4 Morty's Conviction TEF 155\n4 Lillie's Determination MEG 119\n3 Boss's Orders MEG 114\n2 Black Belt's Training JTG 143\n4 Ultra Ball MEG 131\n4 Poké Pad POR 81\n3 Pokégear 3.0 SVI 186\n2 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n2 Air Balloon ASC 181\n1 Hero's Cape TEF 152\n2 Battle Cage PFL 85\n\nEnergy: 10\n10 Metal Energy MEE 16",
+   "by": "Pyrodachef",
+   "place": 4,
+   "players": 405,
+   "event": "TOURNAMENT OF DOOM! Did you know...",
+   "date": "2026-10-03",
    "src": "online",
-   "tid": "6af0cebee99f3235a75e4445"
+   "tid": "6a8723115a307140955752fb"
+  },
+  "ursaluna-lunatone": {
+   "name": "Ursaluna Lunatone",
+   "list": "Pokémon: 16\n3 Munkidori TWM 95\n2 Bunnelby POR 64\n2 Diggersby POR 65\n2 Lunatone MEG 74\n2 Solrock MEG 75\n2 Bloodmoon Ursaluna PRE 54\n1 Lillie's Clefairy ex JTG 56\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n\nTrainer: 33\n3 Crispin SCR 133\n3 Lillie's Determination MEG 119\n2 Ciphermaniac's Codebreaking TEF 145\n2 Boss's Orders MEG 114\n4 Poké Pad POR 81\n3 Fighting Gong MEG 116\n3 Energy Retrieval SVI 171\n2 Energy Switch MEG 115\n2 Night Stretcher ASC 196\n2 Ultra Ball MEG 131\n1 Unfair Stamp TWM 165\n1 Switch MEG 130\n1 Special Red Card CRI 82\n1 Air Balloon ASC 181\n1 Counter Gain SSP 169\n2 Team Rocket's Watchtower DRI 180\n\nEnergy: 11\n7 Fighting Energy MEE 14\n3 Darkness Energy MEE 15\n1 Psychic Energy MEE 13",
+   "by": "Slypsylon",
+   "place": 10,
+   "players": 153,
+   "event": "Pumpkaweekly",
+   "date": "2026-09-28",
+   "src": "online",
+   "tid": "6aba3f73880ed327106de5ae"
   },
   "tapu-koko-spread": {
    "name": "Tapu Koko Spread",
@@ -1038,17 +1071,6 @@
    "date": "2026-11-22",
    "src": "inperson",
    "tid": "6a7c9e5a2b308b6067b52122"
-  },
-  "ursaluna-lunatone": {
-   "name": "Ursaluna Lunatone",
-   "list": "Pokémon: 16\n3 Munkidori TWM 95\n2 Bunnelby POR 64\n2 Diggersby POR 65\n2 Lunatone MEG 74\n2 Solrock MEG 75\n2 Bloodmoon Ursaluna PRE 54\n1 Lillie's Clefairy ex JTG 56\n1 Fezandipiti ex ASC 142\n1 Meowth ex POR 62\n\nTrainer: 33\n3 Crispin SCR 133\n3 Lillie's Determination MEG 119\n2 Ciphermaniac's Codebreaking TEF 145\n2 Boss's Orders MEG 114\n4 Poké Pad POR 81\n3 Fighting Gong MEG 116\n3 Energy Retrieval SVI 171\n2 Energy Switch MEG 115\n2 Night Stretcher ASC 196\n2 Ultra Ball MEG 131\n1 Unfair Stamp TWM 165\n1 Switch MEG 130\n1 Special Red Card CRI 82\n1 Air Balloon ASC 181\n1 Counter Gain SSP 169\n2 Team Rocket's Watchtower DRI 180\n\nEnergy: 11\n7 Fighting Energy MEE 14\n3 Darkness Energy MEE 15\n1 Psychic Energy MEE 13",
-   "by": "Slypsylon",
-   "place": 10,
-   "players": 153,
-   "event": "Pumpkaweekly",
-   "date": "2026-09-28",
-   "src": "online",
-   "tid": "6aba3f73880ed327106de5ae"
   }
  }
 }

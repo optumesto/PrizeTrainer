@@ -1,8 +1,8 @@
 # Weekly card check
 
-Run 2026-12-15. 456 requests.
+Run 2026-12-21. 466 requests.
 
-342 cards checked on TCGdex. 328 match pokemon-tcg-data exactly. 0 disagree.
+340 cards checked on TCGdex. 325 match pokemon-tcg-data exactly. 0 disagree.
 
 ## Fixes written to data.json
 
@@ -18,11 +18,11 @@ Nothing.
 
 ## Not checked
 
+- MEE 9: no TCGdex set for MEE
 - MEE 13: no TCGdex set for MEE
+- MEE 12: no TCGdex set for MEE
+- MEE 14: no TCGdex set for MEE
+- MEE 11: no TCGdex set for MEE
 - MEE 10: no TCGdex set for MEE
 - MEE 15: no TCGdex set for MEE
 - MEE 16: no TCGdex set for MEE
-- MEE 9: no TCGdex set for MEE
-- MEE 14: no TCGdex set for MEE
-- MEE 12: no TCGdex set for MEE
-- MEE 11: no TCGdex set for MEE
