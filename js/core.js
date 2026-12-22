@@ -9606,7 +9606,8 @@ const WHATS_NEW = {
   date: 'Dec 19, 2026',
   kind: 'small',
   items: [
-    { t: 'Added: Paste a Battle Log', d: "Paste a TCG Live battle log into Log a Match and it fills in the result, the Prize cards and who went first. Each match then has a Battle Log with the Prize race and the Prize cards you took." }
+    { t: 'Added: Paste a Battle Log', d: "Paste a TCG Live battle log into Log a Match and it fills in the result, the Prize cards and who went first. Each match then has a Battle Log with the Prize race and the Prize cards you took." },
+    { t: 'Added: Guess the Deck', d: "A fifth daily game. Your opponent plays a real tournament deck and one more of its cards shows each turn. Name the deck within 5 turns." }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.

@@ -1,5 +1,5 @@
 // ═══════════ 3.4.21: Daily games ═══════════
-// The four daily games (Daily challenge, Daily puzzle, Rare Pull, Guess the Grade) sit in one
+// The daily games (Daily challenge, Daily puzzle, Rare Pull, Guess the Grade and, from 3.8.4, Guess the Deck) sit in one
 // section on home, under the decks, so the grader stays the first thing on the screen. Each game
 // still draws its own row (js/core.js, js/rare-pull.js, js/gtg.js); this file marks the rows
 // played today and counts them in the section's heading. Nothing here leaves the device.
@@ -13,13 +13,16 @@ function dgPlayedToday() {
     'puzzle-card': has(state.puzzle),
     'rp-card': has(typeof rpStore === 'function' ? rpStore() : null),
     'gtg-card': has(typeof gtgStore === 'function' ? gtgStore() : null, true),
+    // 3.8.4: Guess the Deck, once a guess or Next Card is in (opening it only works out the game).
+    'gtd-card': (() => { try { const r = typeof gtdStore === 'function' && gtdStore().results[k]; return !!(r && r.g && r.g.length); } catch (_) { return false; } })(),
   };
 }
 // 3.4.22: one streak for the section. A day counts when any of the four games was played that day
 // (Guess the Grade once it is finished), shown from the first day.
 function dgDayPlayed(k) {
   const has = (st, done) => { try { const r = st && st.results && st.results[k]; return !!(r && (!done || r.done)); } catch (_) { return false; } };
-  return has(state.daily) || has(state.puzzle) || has(typeof rpStore === 'function' ? rpStore() : null) || has(typeof gtgStore === 'function' ? gtgStore() : null, true);
+  if (has(state.daily) || has(state.puzzle) || has(typeof rpStore === 'function' ? rpStore() : null) || has(typeof gtgStore === 'function' ? gtgStore() : null, true)) return true;
+  try { const r = typeof gtdStore === 'function' && gtdStore().results[k]; return !!(r && r.done); } catch (_) { return false; }
 }
 function dgStreak() {
   let n = 0; const d = new Date();

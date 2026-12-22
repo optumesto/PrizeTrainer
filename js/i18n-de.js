@@ -4153,3 +4153,55 @@ I18N_MORE.de.pat.unshift(
   [/^(\d+) matches$/, "$1 Matches"],
   [/^vs Unknown deck$/, "vs Unbekanntes Deck"]
 );
+
+// 3.8.4: Guess the Deck (js/gtd.js) and its line in What's New. Added only where a key is missing.
+(function () {
+  const d = I18N_MORE.de.dict;
+  const o = {
+  "Guess the Deck": "Errate das Deck",
+  "Reading today's decks…": "Heutige Decks werden gelesen…",
+  "Guess the Deck needs a connection to read today's decks. Try again in a moment.": "Errate das Deck braucht eine Verbindung, um die heutigen Decks zu lesen. Versuch es gleich noch einmal.",
+  "Guess the Deck could not read today's decks. Try again in a moment.": "Errate das Deck konnte die heutigen Decks nicht lesen. Versuch es gleich noch einmal.",
+  "Your opponent is playing a real tournament deck, the same for everyone today. Each turn shows one more card from their list. Name the deck within 5 turns.": "Dein Gegner spielt ein echtes Turnierdeck, heute für alle dasselbe. Jeder Zug zeigt eine weitere Karte aus seiner Liste. Errate das Deck in höchstens 5 Zügen.",
+  "Skipped": "Übersprungen",
+  "Wrong": "Falsch",
+  "Plays the card shown": "Spielt die gezeigte Karte",
+  "Does not play the card shown": "Spielt die gezeigte Karte nicht",
+  "Your Guesses": "Deine Tipps",
+  "Next Card": "Nächste Karte",
+  "Today's Deck": "Heutiges Deck",
+  "A new deck tomorrow.": "Morgen gibt es ein neues Deck.",
+  "See the List": "Liste ansehen",
+  "Pick a deck, then tap Guess.": "Wähl ein Deck und tippe dann auf Raten.",
+  "Search decks": "Decks suchen",
+  "Decks": "Decks",
+  "Guess": "Raten",
+  "No deck matches that search.": "Kein Deck passt zu dieser Suche.",
+  "That list is not in this week's top lists any more.": "Diese Liste ist nicht mehr unter den Top-Listen dieser Woche.",
+  "A real tournament deck, the same for everyone today.": "Ein echtes Turnierdeck, heute für alle dasselbe.",
+  "Name today's deck in 5 turns. Can you get it?": "Errate das heutige Deck in 5 Zügen. Schaffst du es?",
+  "Finish today's Guess the Deck first.": "Spiel zuerst das heutige Errate das Deck zu Ende.",
+  "The picture shows each turn, with no cards and no deck. The link opens today's game.": "Das Bild zeigt jeden Zug, ohne Karten und ohne Deck. Der Link öffnet das heutige Spiel.",
+  "Name your opponent's deck in 5 turns": "Errate das Deck deines Gegners in 5 Zügen",
+  "Share Guess the Deck result": "Ergebnis von Errate das Deck teilen",
+  "Result of Guess the Deck": "Ergebnis von Errate das Deck",
+  "Continue Guess the Deck": "Errate das Deck fortsetzen",
+  "Play Guess the Deck": "Errate das Deck spielen",
+  "Everyone faces the same opponent today. Name their deck from one card a turn, in 5 turns or less.": "Heute treffen alle auf denselben Gegner. Errate sein Deck mit einer Karte pro Zug, in höchstens 5 Zügen.",
+  "Added: Guess the Deck": "Neu: Errate das Deck",
+  "A fifth daily game. Your opponent plays a real tournament deck and one more of its cards shows each turn. Name the deck within 5 turns.": "Ein fünftes Tagesspiel. Dein Gegner spielt ein echtes Turnierdeck, und jeder Zug zeigt eine weitere Karte daraus. Errate das Deck in höchstens 5 Zügen."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.de.pat.unshift(
+  [/^Guess the Deck #(\d+)$/, "Errate das Deck #$1"],
+  [/^Turn (\d+)$/, "Zug $1"],
+  [/^Turn (\d+) of (\d+)$/, "Zug $1 von $2"],
+  [/^Plays (\d+) of the (\d+) cards shown$/, "Spielt $1 der $2 gezeigten Karten"],
+  [/^Got it on turn (\d+) of (\d+)$/, "Gelöst in Zug $1 von $2"],
+  [/^Today: Got it on turn (\d+) of (\d+)$/, "Heute: gelöst in Zug $1 von $2"],
+  [/^Today: Not solved in (\d+) turns$/, "Heute: in $1 Zügen nicht gelöst"],
+  [/^Today: Turn (\d+) of (\d+)$/, "Heute: Zug $1 von $2"],
+  [/^RdyDeck Guess the Deck #(\d+): Got it on turn (\d+) of (\d+)$/, "RdyDeck Errate das Deck #$1: gelöst in Zug $2 von $3"],
+  [/^RdyDeck Guess the Deck #(\d+): Not solved in (\d+) turns$/, "RdyDeck Errate das Deck #$1: in $2 Zügen nicht gelöst"]
+);

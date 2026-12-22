@@ -3518,6 +3518,43 @@ document.documentElement.classList.add('rd-boot');
   .progress-dots:focus-visible { outline:2px solid var(--mark); outline-offset:3px; border-radius:6px; }
   .pz-src .pz-date { font-weight:600; color:var(--text); }
 </style>
+<style id="gtd-css">
+  /* 3.8.4: Guess the Deck (js/gtd.js). Five card slots, one turned over a turn, the deck picker under them. */
+  .gtd-hint { margin:-0.2rem 0 0.75rem; }
+  .gtd-cards { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:0.45rem; margin:0 0 0.8rem; }
+  .gtd-slot { min-width:0; display:flex; flex-direction:column; align-items:center; gap:0.15rem; }
+  .gtd-img { width:100%; aspect-ratio:63/88; border-radius:var(--r-sm); overflow:hidden; background:var(--surface-2); border:2px solid var(--line-2); display:flex; align-items:center; justify-content:center; }
+  .gtd-img img { width:100%; height:100%; object-fit:cover; display:block; }
+  .gtd-back .gtd-img { border-style:dashed; border-color:var(--line); }
+  .gtd-back .gtd-img span { font-family:var(--display); font-size:1.6rem; font-weight:800; color:var(--text-3); }
+  .gtd-slot.miss .gtd-img { border-color:var(--danger); } .gtd-slot.hit .gtd-img { border-color:var(--success); }
+  .gtd-new .gtd-img { border-color:var(--mark); }
+  @media (prefers-reduced-motion: no-preference) { .gtd-new .gtd-img { animation:gtdIn 320ms ease-out; } }
+  @keyframes gtdIn { from { transform:rotateY(90deg); } to { transform:none; } }
+  .gtd-t { font-size:var(--fs-xs); font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-3); }
+  .gtd-n { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--fs-xs); font-weight:600; color:var(--text-2); }
+  .gtd-gh { margin:0.2rem 0 0.35rem; font-size:var(--fs-xs); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-3); }
+  .gtd-gl { list-style:none; margin:0 0 0.7rem; padding:0; display:flex; flex-direction:column; gap:0.3rem; }
+  .gtd-gl li { display:flex; align-items:baseline; gap:0.55rem; flex-wrap:wrap; padding:0.35rem 0.6rem; border:1px solid var(--line-2); border-radius:var(--r-sm); font-size:var(--fs-sm); }
+  .gtd-gl li b { font-family:var(--mono); color:var(--text-3); }
+  .gtd-gl .gtd-gn { font-weight:700; color:var(--text); }
+  .gtd-gl .gtd-gs { margin-left:auto; color:var(--text-2); }
+  .gtd-gl li.miss { border-left:3px solid var(--danger); } .gtd-gl li.hit { border-left:3px solid var(--success); } .gtd-gl li.skip .gtd-gn { color:var(--text-2); font-weight:600; }
+  .gtd-ask { position:sticky; bottom:0; z-index:4; padding:0.7rem 0 0.2rem; background:var(--surface); border-top:2px solid var(--rule, var(--line-2)); }
+  .gtd-q { display:flex; align-items:baseline; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.45rem; font-size:var(--fs-sm); color:var(--text-2); }
+  .gtd-q b { font-family:var(--display); font-size:var(--fs-md); color:var(--text); }
+  .gtd-find { width:100%; min-height:44px; }
+  .gtd-opts { display:flex; flex-wrap:wrap; gap:0.35rem; max-height:11.5rem; overflow-y:auto; margin:0.5rem 0 0; padding:0.1rem; }
+  .gtd-o { padding:0.4rem 0.7rem; min-height:36px; border-radius:999px; border:1px solid var(--line-2); background:var(--surface-2); color:var(--text); font:inherit; font-size:var(--fs-sm); cursor:pointer; }
+  .gtd-o.on { background:var(--mark); border-color:var(--mark); color:#fff; }
+  .gtd-o:disabled { opacity:0.4; cursor:default; text-decoration:line-through; }
+  .gtd-none { font-size:var(--fs-sm); color:var(--text-3); padding:0.3rem 0; }
+  .gtd-acts { display:flex; gap:0.5rem; margin-top:0.6rem; }
+  .gtd-acts .btn { flex:1 1 0; justify-content:center; min-height:44px; }
+  .gtd-ans { margin-top:0.2rem; }
+  .gtd-done-tx { display:flex; flex-direction:column; gap:0.15rem; margin:0 0 0.7rem; font-size:var(--fs-sm); color:var(--text-2); }
+  .gtd-done-tx b { font-size:var(--fs-md); color:var(--text); }
+</style>
 <style id="dg51-css">
   /* 3.4.21: Daily games. The four daily games as one ruled list under the decks, like More below it:
      a slim row each, the games still to play keep the filled Play button, played ones go quiet. */
@@ -4565,6 +4602,7 @@ document.documentElement.classList.add('rd-boot');
         <div id="puzzle-card"></div>
         <div id="rp-card"></div>
         <div id="gtg-card"></div>
+        <div id="gtd-card"></div>
       </div>
     </section>
     <section class="td90" id="td90" aria-labelledby="td90-h" hidden>
@@ -5348,7 +5386,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/report-errors.js?v=8883917e"></script>
 <script id="tcg-enrich-inline" src="js/tcg-enrich.js?v=306ba4b0"></script>
 
-<script src="js/core.js?v=fc958708"></script>
+<script src="js/core.js?v=292b27c4"></script>
 
 <!-- SHARE MODAL -->
 <div class="modal-overlay" id="share-modal-overlay">
@@ -5480,8 +5518,9 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/creator-kit.js?v=72eb3afd"></script>
 <script src="js/offline-starters.js?v=51e73c16"></script>
 <script src="js/gtg.js?v=06817801"></script>
-<script src="js/daily-games.js?v=23a5242e"></script>
-<script src="js/dg-look.js?v=4d23814b"></script>
+<script src="js/gtd.js?v=fa63710f"></script>
+<script src="js/daily-games.js?v=ae168df6"></script>
+<script src="js/dg-look.js?v=1d3ebd7b"></script>
 <script src="js/anon-counts.js?v=03919950"></script>
 <script src="js/v90-top-decks.js?v=0ea1c215"></script>
 <script src="js/v91-quick-add.js?v=8e421abe"></script>
@@ -5505,9 +5544,9 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/v98-hand-tips.js?v=fc11721e"></script>
 <script src="js/v99-matchup-overview.js?v=a3d2a4a8"></script>
 <script src="js/v99-battle-log.js?v=6e40032d"></script>
-<script src="js/i18n.js?v=047de007"></script>
+<script src="js/i18n.js?v=0c4c421f"></script>
 <!-- 3.0.2: more languages, downloaded only when picked (js/i18n.js loads them). -->
-<template id="i18n-files"><script src="js/i18n-fr.js?v=7c628cf5"></script><script src="js/i18n-de.js?v=82cbcd49"></script><script src="js/i18n-it.js?v=647040c4"></script></template>
+<template id="i18n-files"><script src="js/i18n-fr.js?v=85f08acc"></script><script src="js/i18n-de.js?v=4c00c8e1"></script><script src="js/i18n-it.js?v=e4de662d"></script></template>
 <!-- Photo deck import: the reader downloads only when a player picks a picture (js/photo-import.js loads it). -->
 <script src="js/photo-import.js?v=593ec817"></script>
 <template id="photo-files"><script src="js/photo-scan.js?v=6dac5465"></script></template>

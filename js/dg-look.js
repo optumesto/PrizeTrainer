@@ -16,7 +16,7 @@
 // everything appears in its final state. No ads, and nothing new leaves the device: the pictures
 // are drawn on the device, like the grade card's.
 
-const DG_COL = { daily: 'var(--electric)', puzzle: 'var(--grass)', rp: 'var(--psychic)', gtg: 'var(--water)' };
+const DG_COL = { daily: 'var(--electric)', puzzle: 'var(--grass)', rp: 'var(--psychic)', gtg: 'var(--water)', gtd: 'var(--fire)' };
 // Canvas colors, the dark theme's (the share pictures are always dark, like the grade card).
 const DG_CV = { daily: '#d9b24a', puzzle: '#6aae6a', rp: '#b77ac4', gtg: '#6f9fd0', cold: '#7aa6d1', warm: '#d9b24a', hot: '#e5483a' };
 const dgReduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } };
@@ -626,6 +626,11 @@ function dgHomeArt(id) {
     }
     if (id === 'puzzle-card') return { s: 'MEG', no: '114' };
     if (id === 'gtg-card') return { s: 'POR', no: '76' };
+    // 3.8.4: Guess the Deck shows today's turn 1 card once the game is open (it is no clue past turn 1), else Hilda.
+    if (id === 'gtd-card') {
+      const r = typeof gtdStore === 'function' ? gtdStore().results[dailyKey()] : null, c = r && r.p && r.p.cards && r.p.cards[0];
+      return c && c.s && c.no ? { s: c.s, no: c.no } : { s: 'WHT', no: '84' };
+    }
     if (id === 'rp-card') {
       const r = rpStore().results[dailyKey()];
       const bp = r && typeof r.bp === 'string' ? r.bp.split(' ') : null;
@@ -636,7 +641,7 @@ function dgHomeArt(id) {
   return null;
 }
 function dgHomeDress() {
-  const ids = { 'daily-card': 'daily', 'puzzle-card': 'puzzle', 'rp-card': 'rp', 'gtg-card': 'gtg' };
+  const ids = { 'daily-card': 'daily', 'puzzle-card': 'puzzle', 'rp-card': 'rp', 'gtg-card': 'gtg', 'gtd-card': 'gtd' };
   Object.keys(ids).forEach(id => {
     const el = document.getElementById(id), card = el && el.querySelector('.dc-card');
     if (!card) return;
