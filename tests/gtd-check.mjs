@@ -1,4 +1,4 @@
-// 3.8.4 Guess the Deck check: runs the game's own code (js/gtd.js) in Node on this week's data
+// 3.8.4 Strategy Scout check: runs the game's own code (js/gtd.js) in Node on this week's data
 // (top-lists.json and meta-stats.json in this folder), for every day from #1 on.
 // - Every day has a game, and its answer is one of the decks a player can name.
 // - Each card shown is a card in the answer's own top list, with the set and number the list has.
@@ -96,12 +96,12 @@ console.log(`${seen.size} different answers over ${DAYS} days: ${[...seen].map((
   if (X.gtdSay(r, 2) !== 'Right') bad('right guess line');
   if (X.gtdShown(r) !== 5) bad('all five show once done');
   const s = X.gtdShareText(r, '2026-12-23');
-  if (s !== 'RdyDeck Guess the Deck #2: Got it on turn 3 of 5\n⬜ 🟥 🟩') bad('share text: ' + JSON.stringify(s));
+  if (s !== 'RdyDeck Strategy Scout #2: Got it on turn 3 of 5\n⬜ 🟥 🟩') bad('share text: ' + JSON.stringify(s));
   if (p.cards.some(c => s.includes(c.n)) || s.includes(p.name)) bad('share text names a card or the deck');
   const one = { p, g: [wrong.id] };
   const l1 = X.gtdSay(one, 0);
   if (l1 !== (wrong.has[0] ? 'Plays the card shown' : 'Does not play the card shown')) bad('first turn line: ' + l1);
 }
 
-console.log(fails ? `${fails} problem(s)` : 'Guess the Deck check passed');
+console.log(fails ? `${fails} problem(s)` : 'Strategy Scout check passed');
 process.exit(fails ? 1 : 0);

@@ -548,7 +548,7 @@ const SCREENS = [
     w.openSheet('<div class="modal-hint">' + w.esc(w.eval('(() => { const t = rdI18n.t; rdI18n.t = s => s; try { return gtgShareText(gtgStore().results[dailyKey()], dailyKey()); } finally { rdI18n.t = t; } })()').split('\n')[0]) + '</div>'); await tick(100);
   }],
   ['home: guess the grade lost', async w => { shut(w); w.showScreen('home'); w.renderHome(); await tick(100); w.eval('delete state.gtg'); }],
-  // 3.8.4: Guess the Deck, worked out from this folder's top-lists.json and meta-stats.json.
+  // 3.8.4: Strategy Scout, worked out from this folder's top-lists.json and meta-stats.json.
   ['guess the deck', async w => { shut(w); w.eval('delete state.gtd'); await w.openGtd(); await tick(300); }],
   ['guess the deck: a skip, a wrong guess and a search', async w => {
     w.eval(`(() => { const r = gtdStore().results[dailyKey()]; gtdGo(''); const o = r.p.opts.find(x => x.id !== r.p.id); gtdChoose(o.id); gtdGo(o.id); gtdFindSet('zzzz'); })()`); await tick(100);

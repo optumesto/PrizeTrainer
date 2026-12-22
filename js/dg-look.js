@@ -626,7 +626,7 @@ function dgHomeArt(id) {
     }
     if (id === 'puzzle-card') return { s: 'MEG', no: '114' };
     if (id === 'gtg-card') return { s: 'POR', no: '76' };
-    // 3.8.4: Guess the Deck shows today's turn 1 card once the game is open (it is no clue past turn 1), else Hilda.
+    // 3.8.4: Strategy Scout shows today's turn 1 card once the game is open (it is no clue past turn 1), else Hilda.
     if (id === 'gtd-card') {
       const r = typeof gtdStore === 'function' ? gtdStore().results[dailyKey()] : null, c = r && r.p && r.p.cards && r.p.cards[0];
       return c && c.s && c.no ? { s: c.s, no: c.no } : { s: 'WHT', no: '84' };

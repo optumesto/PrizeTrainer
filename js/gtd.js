@@ -1,5 +1,6 @@
-// ═══════════ 3.8.4: Guess the Deck (working name) ═══════════
+// ═══════════ 3.8.4: Strategy Scout ═══════════
 // Mason, 22 Dec 2026: "Guess what deck your opponent is playing, it reveals 1 card per turn, you have 5 turns".
+// Named Strategy Scout on his pick ("As you change strategies based on decks"). Code names keep gtd.
 //
 // A daily game beside the other four. Everyone gets the same opponent each day: the best placed list
 // of one of the decks played most (top-lists.json, built weekly). Each turn shows one more card from
@@ -26,7 +27,7 @@
 const GTD_TURNS = 5;
 const GTD_OPTS = 36, GTD_ANS = 24;
 const GTD_LEFT = [0.45, 0.2, 0.08, 0.03];   // share of the nameable decks still possible after turns 1 to 4
-const GTD_EPOCH = [2026, 11, 22];           // Guess the Deck #1 is 22 Dec 2026 (months count from 0)
+const GTD_EPOCH = [2026, 11, 22];           // Strategy Scout #1 is 22 Dec 2026 (months count from 0)
 let _gtdKey = '', _gtdPick = '', _gtdFind = '';
 
 function gtdNumber(key) {
@@ -197,15 +198,15 @@ async function openGtd() {
   closeSheet();
   showLoading('Reading today\'s decks…');
   let r = null;
-  try { r = await gtdToday(key); } catch (e) { console.warn('[guess the deck]', e); }
+  try { r = await gtdToday(key); } catch (e) { console.warn('[strategy scout]', e); }
   hideLoading();
   if (!r) {
     showToast(typeof navigator !== 'undefined' && navigator.onLine === false
-      ? 'Guess the Deck needs a connection to read today\'s decks. Try again in a moment.'
-      : 'Guess the Deck could not read today\'s decks. Try again in a moment.');
+      ? 'Strategy Scout needs a connection to read today\'s decks. Try again in a moment.'
+      : 'Strategy Scout could not read today\'s decks. Try again in a moment.');
     return;
   }
-  openSheet(`<div class="modal-title">Guess the Deck #${gtdNumber(key)}</div>
+  openSheet(`<div class="modal-title"><span><span data-no-tr>Strategy Scout</span> #${gtdNumber(key)}</span></div>
     <div class="modal-hint gtd-hint">Your opponent is playing a real tournament deck, the same for everyone today. Each turn shows one more card from their list. Name the deck within 5 turns.</div>
     <div class="gtd-play" id="gtd-play" aria-live="polite">${gtdPlayHtml()}</div>`, true);
 }
@@ -296,14 +297,14 @@ const GTD_MARK = { hit: '🟩', miss: '🟥', skip: '⬜' };
 function gtdShareText(r, key) {
   const n = gtdNumber(key);
   const marks = r.g.map(g => (!g ? GTD_MARK.skip : g === r.p.id ? GTD_MARK.hit : GTD_MARK.miss)).join(' ');
-  const head = r.won ? `RdyDeck Guess the Deck #${n}: Got it on turn ${r.g.length} of ${GTD_TURNS}` : `RdyDeck Guess the Deck #${n}: Not solved in ${GTD_TURNS} turns`;
+  const head = r.won ? `RdyDeck Strategy Scout #${n}: Got it on turn ${r.g.length} of ${GTD_TURNS}` : `RdyDeck Strategy Scout #${n}: Not solved in ${GTD_TURNS} turns`;
   const t = typeof rdI18n === 'object' && rdI18n && rdI18n.t ? rdI18n.t(head) : head;
   return t + '\n' + marks;
 }
 /** The share picture: one tile a turn, with no card and no deck, so a friend's game is not spoiled. */
 async function gtdDrawPic(r, key, size) {
   const col = '#d97a4a';
-  const g = await dgCanvas(size, col, `Guess the Deck #${gtdNumber(key)}`);
+  const g = await dgCanvas(size, col, `Strategy Scout #${gtdNumber(key)}`);
   if (!g) return null;
   const { x, sq, D, B, L, R } = g;
   const T = s => (typeof dgT === 'function' ? dgT(s) : s);
@@ -329,14 +330,14 @@ async function gtdDrawPic(r, key, size) {
 }
 async function shareGtd(k) {
   const key = dailyOkKey(k) || dailyKey(), r = gtdStore().results[key];
-  if (!r || !r.done) { showToast('Finish today\'s Guess the Deck first.'); return; }
-  const text = gtdShareText(r, key), url = shareBaseUrl() + '?ref=deck#deckguess';
+  if (!r || !r.done) { showToast('Finish today\'s Strategy Scout first.'); return; }
+  const text = gtdShareText(r, key), url = shareBaseUrl() + '?ref=scout#scout';
   if (typeof dgShareSheet === 'function' && typeof dgCanvas === 'function') {
     dgShareSheet({
       title: 'Share Your Result',
       hint: 'The picture shows each turn, with no cards and no deck. The link opens today\'s game.',
-      text, url, name: 'rdydeck-deck',
-      alt: `Guess the Deck #${gtdNumber(key)}: ` + (r.won ? `Got it on turn ${r.g.length} of ${GTD_TURNS}` : 'Not this time'),
+      text, url, name: 'rdydeck-scout',
+      alt: `Strategy Scout #${gtdNumber(key)}: ` + (r.won ? `Got it on turn ${r.g.length} of ${GTD_TURNS}` : 'Not this time'),
       draw: size => gtdDrawPic(r, key, size),
     });
     return;
@@ -362,10 +363,10 @@ function renderGtdCard() {
     : g ? `Today: Turn ${g + 1} of ${GTD_TURNS}` : 'Name your opponent\'s deck in 5 turns';
   el.innerHTML = `<div class="dc-card">
     <div class="dc-ic">${ic23('search')}</div>
-    <div class="dc-tx"><div class="dc-t">Guess the Deck #${gtdNumber(key)}</div>
+    <div class="dc-tx"><div class="dc-t"><span data-no-tr>Strategy Scout</span> #${gtdNumber(key)}</div>
       <div class="dc-s">${sub}</div></div>
-    ${done ? `<button class="btn btn-sm" onclick="shareGtd()" aria-label="Share Guess the Deck result">${ic23('share')}Share</button>` : ''}
-    <button class="btn btn-sm btn-primary" onclick="openGtd()" aria-label="${done ? 'Result of Guess the Deck' : g ? 'Continue Guess the Deck' : 'Play Guess the Deck'}">${done ? 'Result' : g ? 'Continue' : 'Play'}</button>
+    ${done ? `<button class="btn btn-sm" onclick="shareGtd()" aria-label="Share Strategy Scout result">${ic23('share')}Share</button>` : ''}
+    <button class="btn btn-sm btn-primary" onclick="openGtd()" aria-label="${done ? 'Result of Strategy Scout' : g ? 'Continue Strategy Scout' : 'Play Strategy Scout'}">${done ? 'Result' : g ? 'Continue' : 'Play'}</button>
   </div>`;
 }
 (function () {
@@ -373,19 +374,19 @@ function renderGtdCard() {
   const _pz = renderPuzzleCard;
   renderPuzzleCard = function () {
     const out = _pz.apply(this, arguments);
-    try { renderGtdCard(); } catch (e) { console.warn('[guess the deck]', e); }
+    try { renderGtdCard(); } catch (e) { console.warn('[strategy scout]', e); }
     return out;
   };
 })();
 
-// ── A shared link (#deckguess) opens the game ──
+// ── A shared link (#scout) opens the game ──
 function handleGtdHash() {
-  if (!/^#deckguess\b/.test(location.hash || '')) return;
+  if (!/^#scout\b/.test(location.hash || '')) return;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
   showScreen('home');
   const r = gtdStore().results[dailyKey()];
   if (r && r.done) { openGtd(); return; }
-  openSheet(`<div class="modal-title">Guess the Deck</div>
+  openSheet(`<div class="modal-title"><span data-no-tr>Strategy Scout</span></div>
     <div class="modal-hint" style="margin-bottom:1rem">Everyone faces the same opponent today. Name their deck from one card a turn, in 5 turns or less.</div>
     <div class="modal-actions"><button class="btn btn-ghost" onclick="closeSheet()">Not now</button><button class="btn btn-primary" onclick="openGtd()">${ic23('play')}Play</button></div>`);
 }

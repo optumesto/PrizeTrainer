@@ -4085,14 +4085,13 @@ I18N_MORE.it.pat.unshift(
   [/^vs Unknown deck$/, "vs Mazzo sconosciuto"]
 );
 
-// 3.8.4: Guess the Deck (js/gtd.js) and its line in What's New. Added only where a key is missing.
+// 3.8.4: Strategy Scout (js/gtd.js; the name stays English, like Rare Pull) and its line in What's New. Added only where a key is missing.
 (function () {
   const d = I18N_MORE.it.dict;
   const o = {
-  "Guess the Deck": "Indovina il mazzo",
   "Reading today's decks…": "Lettura dei mazzi di oggi…",
-  "Guess the Deck needs a connection to read today's decks. Try again in a moment.": "Indovina il mazzo ha bisogno di una connessione per leggere i mazzi di oggi. Riprova tra un momento.",
-  "Guess the Deck could not read today's decks. Try again in a moment.": "Indovina il mazzo non è riuscito a leggere i mazzi di oggi. Riprova tra un momento.",
+  "Strategy Scout needs a connection to read today's decks. Try again in a moment.": "Strategy Scout ha bisogno di una connessione per leggere i mazzi di oggi. Riprova tra un momento.",
+  "Strategy Scout could not read today's decks. Try again in a moment.": "Strategy Scout non è riuscito a leggere i mazzi di oggi. Riprova tra un momento.",
   "Your opponent is playing a real tournament deck, the same for everyone today. Each turn shows one more card from their list. Name the deck within 5 turns.": "Il tuo avversario gioca un vero mazzo da torneo, uguale per tutti oggi. Ogni turno mostra un'altra carta della sua lista. Indovina il mazzo entro 5 turni.",
   "Skipped": "Saltato",
   "Wrong": "Sbagliato",
@@ -4111,21 +4110,20 @@ I18N_MORE.it.pat.unshift(
   "That list is not in this week's top lists any more.": "Quella lista non è più tra le liste top di questa settimana.",
   "A real tournament deck, the same for everyone today.": "Un vero mazzo da torneo, uguale per tutti oggi.",
   "Name today's deck in 5 turns. Can you get it?": "Indovina il mazzo di oggi in 5 turni. Ce la fai?",
-  "Finish today's Guess the Deck first.": "Finisci prima l'Indovina il mazzo di oggi.",
+  "Finish today's Strategy Scout first.": "Finisci prima lo Strategy Scout di oggi.",
   "The picture shows each turn, with no cards and no deck. The link opens today's game.": "L'immagine mostra ogni turno, senza carte e senza mazzo. Il link apre il gioco di oggi.",
   "Name your opponent's deck in 5 turns": "Indovina il mazzo del tuo avversario in 5 turni",
-  "Share Guess the Deck result": "Condividi il risultato di Indovina il mazzo",
-  "Result of Guess the Deck": "Risultato di Indovina il mazzo",
-  "Continue Guess the Deck": "Continua Indovina il mazzo",
-  "Play Guess the Deck": "Gioca a Indovina il mazzo",
+  "Share Strategy Scout result": "Condividi il risultato di Strategy Scout",
+  "Result of Strategy Scout": "Risultato di Strategy Scout",
+  "Continue Strategy Scout": "Continua Strategy Scout",
+  "Play Strategy Scout": "Gioca a Strategy Scout",
   "Everyone faces the same opponent today. Name their deck from one card a turn, in 5 turns or less.": "Oggi tutti affrontano lo stesso avversario. Indovina il suo mazzo con una carta per turno, entro 5 turni.",
-  "Added: Guess the Deck": "Aggiunto: Indovina il mazzo",
+  "Added: Strategy Scout": "Aggiunto: Strategy Scout",
   "A fifth daily game. Your opponent plays a real tournament deck and one more of its cards shows each turn. Name the deck within 5 turns.": "Un quinto gioco giornaliero. Il tuo avversario gioca un vero mazzo da torneo e ogni turno mostra un'altra sua carta. Indovina il mazzo entro 5 turni."
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
 I18N_MORE.it.pat.unshift(
-  [/^Guess the Deck #(\d+)$/, "Indovina il mazzo #$1"],
   [/^Turn (\d+)$/, "Turno $1"],
   [/^Turn (\d+) of (\d+)$/, "Turno $1 di $2"],
   [/^Plays (\d+) of the (\d+) cards shown$/, "Gioca $1 delle $2 carte mostrate"],
@@ -4133,6 +4131,6 @@ I18N_MORE.it.pat.unshift(
   [/^Today: Got it on turn (\d+) of (\d+)$/, "Oggi: indovinato al turno $1 di $2"],
   [/^Today: Not solved in (\d+) turns$/, "Oggi: non indovinato in $1 turni"],
   [/^Today: Turn (\d+) of (\d+)$/, "Oggi: turno $1 di $2"],
-  [/^RdyDeck Guess the Deck #(\d+): Got it on turn (\d+) of (\d+)$/, "RdyDeck Indovina il mazzo #$1: indovinato al turno $2 di $3"],
-  [/^RdyDeck Guess the Deck #(\d+): Not solved in (\d+) turns$/, "RdyDeck Indovina il mazzo #$1: non indovinato in $2 turni"]
+  [/^RdyDeck Strategy Scout #(\d+): Got it on turn (\d+) of (\d+)$/, "RdyDeck Strategy Scout #$1: indovinato al turno $2 di $3"],
+  [/^RdyDeck Strategy Scout #(\d+): Not solved in (\d+) turns$/, "RdyDeck Strategy Scout #$1: non indovinato in $2 turni"]
 );

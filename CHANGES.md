@@ -2,10 +2,10 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
-## RdyDeck 3.8.4 (build 237): Paste a Battle Log and Guess the Deck (19 Dec 2026)
+## RdyDeck 3.8.4 (build 237): Paste a Battle Log and Strategy Scout (19 Dec 2026)
 
 - Added: Paste a Battle Log. In Log a Match I added a box for the battle log TCG Live copies after a game. I read it on your device and fill in the result, the Prize cards each side took and who went first, plus a guess at the opponent's deck when that box is empty. In best of three, each log fills the next game. Each match with a log gets a Battle Log button: the Prize race turn by turn, the Prize cards you took, your opening hand, the opponent's Pokémon, and the cards in your list the log never shows. I keep a short summary only, never the log itself or player names. English logs only for now.
-- Added: Guess the Deck. I added a fifth daily game. Your opponent plays a real tournament deck, the best placed list of one of the decks played most, the same for everyone that day. Each turn shows one more card from it, and you get 5 turns to name the deck. A wrong guess says how many of the cards shown that deck's own top list plays. I pick the cards from the top lists so each one rules out more decks and the fifth card always leaves only one, so every game can be solved.
+- Added: Strategy Scout. I added a fifth daily game. Your opponent plays a real tournament deck, the best placed list of one of the decks played most, the same for everyone that day. Each turn shows one more card from it, and you get 5 turns to name the deck. A wrong guess says how many of the cards shown that deck's own top list plays. I pick the cards from the top lists so each one rules out more decks and the fifth card always leaves only one, so every game can be solved.
 
 ## RdyDeck 3.8.3 (build 236): Casual and Expert switch at the top (16 Dec 2026)
 

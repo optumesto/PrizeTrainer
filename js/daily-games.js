@@ -1,5 +1,5 @@
 // ═══════════ 3.4.21: Daily games ═══════════
-// The daily games (Daily challenge, Daily puzzle, Rare Pull, Guess the Grade and, from 3.8.4, Guess the Deck) sit in one
+// The daily games (Daily challenge, Daily puzzle, Rare Pull, Guess the Grade and, from 3.8.4, Strategy Scout) sit in one
 // section on home, under the decks, so the grader stays the first thing on the screen. Each game
 // still draws its own row (js/core.js, js/rare-pull.js, js/gtg.js); this file marks the rows
 // played today and counts them in the section's heading. Nothing here leaves the device.
@@ -13,7 +13,7 @@ function dgPlayedToday() {
     'puzzle-card': has(state.puzzle),
     'rp-card': has(typeof rpStore === 'function' ? rpStore() : null),
     'gtg-card': has(typeof gtgStore === 'function' ? gtgStore() : null, true),
-    // 3.8.4: Guess the Deck, once a guess or Next Card is in (opening it only works out the game).
+    // 3.8.4: Strategy Scout, once a guess or Next Card is in (opening it only works out the game).
     'gtd-card': (() => { try { const r = typeof gtdStore === 'function' && gtdStore().results[k]; return !!(r && r.g && r.g.length); } catch (_) { return false; } })(),
   };
 }

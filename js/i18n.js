@@ -8947,14 +8947,13 @@ I18N_PAT.unshift(
   [/^(\d+) matches$/, "$1 partidas", "$1 partidas"],
   [/^vs Unknown deck$/, "vs Baraja desconocida", "vs Deck desconhecido"]
 );
-// 3.8.4: Guess the Deck (js/gtd.js) and its line in What's New. Added only where a key is missing.
+// 3.8.4: Strategy Scout (js/gtd.js; the name stays English, like Rare Pull) and its line in What's New. Added only where a key is missing.
 (function () {
   const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };
   add(I18N_ES, {
-  "Guess the Deck": "Adivina la baraja",
   "Reading today's decks…": "Leyendo las barajas de hoy…",
-  "Guess the Deck needs a connection to read today's decks. Try again in a moment.": "Adivina la baraja necesita conexión para leer las barajas de hoy. Vuelve a intentarlo en un momento.",
-  "Guess the Deck could not read today's decks. Try again in a moment.": "Adivina la baraja no pudo leer las barajas de hoy. Vuelve a intentarlo en un momento.",
+  "Strategy Scout needs a connection to read today's decks. Try again in a moment.": "Strategy Scout necesita conexión para leer las barajas de hoy. Vuelve a intentarlo en un momento.",
+  "Strategy Scout could not read today's decks. Try again in a moment.": "Strategy Scout no pudo leer las barajas de hoy. Vuelve a intentarlo en un momento.",
   "Your opponent is playing a real tournament deck, the same for everyone today. Each turn shows one more card from their list. Name the deck within 5 turns.": "Tu rival juega una baraja real de torneo, la misma para todos hoy. Cada turno muestra una carta más de su lista. Adivina la baraja en 5 turnos o menos.",
   "Skipped": "Saltado",
   "Wrong": "Incorrecto",
@@ -8973,22 +8972,21 @@ I18N_PAT.unshift(
   "That list is not in this week's top lists any more.": "Esa lista ya no está entre las listas top de esta semana.",
   "A real tournament deck, the same for everyone today.": "Una baraja real de torneo, la misma para todos hoy.",
   "Name today's deck in 5 turns. Can you get it?": "Adivina la baraja de hoy en 5 turnos. ¿Lo logras?",
-  "Finish today's Guess the Deck first.": "Primero termina el Adivina la baraja de hoy.",
+  "Finish today's Strategy Scout first.": "Primero termina el Strategy Scout de hoy.",
   "The picture shows each turn, with no cards and no deck. The link opens today's game.": "La imagen muestra cada turno, sin cartas ni baraja. El enlace abre el juego de hoy.",
   "Name your opponent's deck in 5 turns": "Adivina la baraja de tu rival en 5 turnos",
-  "Share Guess the Deck result": "Compartir el resultado de Adivina la baraja",
-  "Result of Guess the Deck": "Resultado de Adivina la baraja",
-  "Continue Guess the Deck": "Seguir con Adivina la baraja",
-  "Play Guess the Deck": "Jugar a Adivina la baraja",
+  "Share Strategy Scout result": "Compartir el resultado de Strategy Scout",
+  "Result of Strategy Scout": "Resultado de Strategy Scout",
+  "Continue Strategy Scout": "Seguir con Strategy Scout",
+  "Play Strategy Scout": "Jugar a Strategy Scout",
   "Everyone faces the same opponent today. Name their deck from one card a turn, in 5 turns or less.": "Hoy todos enfrentan al mismo rival. Adivina su baraja con una carta por turno, en 5 turnos o menos.",
-  "Added: Guess the Deck": "Novedad: Adivina la baraja",
+  "Added: Strategy Scout": "Novedad: Strategy Scout",
   "A fifth daily game. Your opponent plays a real tournament deck and one more of its cards shows each turn. Name the deck within 5 turns.": "Un quinto juego diario. Tu rival juega una baraja real de torneo y cada turno se muestra una carta más de ella. Adivina la baraja en 5 turnos o menos."
   });
   add(I18N_PT, {
-  "Guess the Deck": "Adivinhe o deck",
   "Reading today's decks…": "Lendo os decks de hoje…",
-  "Guess the Deck needs a connection to read today's decks. Try again in a moment.": "O Adivinhe o deck precisa de conexão para ler os decks de hoje. Tente de novo daqui a pouco.",
-  "Guess the Deck could not read today's decks. Try again in a moment.": "O Adivinhe o deck não conseguiu ler os decks de hoje. Tente de novo daqui a pouco.",
+  "Strategy Scout needs a connection to read today's decks. Try again in a moment.": "O Strategy Scout precisa de conexão para ler os decks de hoje. Tente de novo daqui a pouco.",
+  "Strategy Scout could not read today's decks. Try again in a moment.": "O Strategy Scout não conseguiu ler os decks de hoje. Tente de novo daqui a pouco.",
   "Your opponent is playing a real tournament deck, the same for everyone today. Each turn shows one more card from their list. Name the deck within 5 turns.": "Seu oponente está jogando um deck real de torneio, o mesmo para todos hoje. Cada turno mostra mais uma carta da lista dele. Descubra o deck em até 5 turnos.",
   "Skipped": "Pulou",
   "Wrong": "Errado",
@@ -9007,20 +9005,19 @@ I18N_PAT.unshift(
   "That list is not in this week's top lists any more.": "Essa lista não está mais nas listas top desta semana.",
   "A real tournament deck, the same for everyone today.": "Um deck real de torneio, o mesmo para todos hoje.",
   "Name today's deck in 5 turns. Can you get it?": "Descubra o deck de hoje em 5 turnos. Consegue?",
-  "Finish today's Guess the Deck first.": "Termine primeiro o Adivinhe o deck de hoje.",
+  "Finish today's Strategy Scout first.": "Termine primeiro o Strategy Scout de hoje.",
   "The picture shows each turn, with no cards and no deck. The link opens today's game.": "A imagem mostra cada turno, sem cartas e sem deck. O link abre o jogo de hoje.",
   "Name your opponent's deck in 5 turns": "Descubra o deck do oponente em 5 turnos",
-  "Share Guess the Deck result": "Compartilhar o resultado do Adivinhe o deck",
-  "Result of Guess the Deck": "Resultado do Adivinhe o deck",
-  "Continue Guess the Deck": "Continuar o Adivinhe o deck",
-  "Play Guess the Deck": "Jogar o Adivinhe o deck",
+  "Share Strategy Scout result": "Compartilhar o resultado do Strategy Scout",
+  "Result of Strategy Scout": "Resultado do Strategy Scout",
+  "Continue Strategy Scout": "Continuar o Strategy Scout",
+  "Play Strategy Scout": "Jogar o Strategy Scout",
   "Everyone faces the same opponent today. Name their deck from one card a turn, in 5 turns or less.": "Hoje todos enfrentam o mesmo oponente. Descubra o deck dele com uma carta por turno, em até 5 turnos.",
-  "Added: Guess the Deck": "Novo: Adivinhe o deck",
+  "Added: Strategy Scout": "Novo: Strategy Scout",
   "A fifth daily game. Your opponent plays a real tournament deck and one more of its cards shows each turn. Name the deck within 5 turns.": "Um quinto jogo diário. Seu oponente joga um deck real de torneio e cada turno mostra mais uma carta dele. Descubra o deck em até 5 turnos."
   });
 })();
 I18N_PAT.unshift(
-  [/^Guess the Deck #(\d+)$/, "Adivina la baraja #$1", "Adivinhe o deck #$1"],
   [/^Turn (\d+)$/, "Turno $1", "Turno $1"],
   [/^Turn (\d+) of (\d+)$/, "Turno $1 de $2", "Turno $1 de $2"],
   [/^Plays (\d+) of the (\d+) cards shown$/, "Juega $1 de las $2 cartas mostradas", "Usa $1 das $2 cartas mostradas"],
@@ -9028,8 +9025,8 @@ I18N_PAT.unshift(
   [/^Today: Got it on turn (\d+) of (\d+)$/, "Hoy: acertaste en el turno $1 de $2", "Hoje: acertou no turno $1 de $2"],
   [/^Today: Not solved in (\d+) turns$/, "Hoy: sin acertar en $1 turnos", "Hoje: não acertou em $1 turnos"],
   [/^Today: Turn (\d+) of (\d+)$/, "Hoy: turno $1 de $2", "Hoje: turno $1 de $2"],
-  [/^RdyDeck Guess the Deck #(\d+): Got it on turn (\d+) of (\d+)$/, "RdyDeck Adivina la baraja #$1: acerté en el turno $2 de $3", "RdyDeck Adivinhe o deck #$1: acertei no turno $2 de $3"],
-  [/^RdyDeck Guess the Deck #(\d+): Not solved in (\d+) turns$/, "RdyDeck Adivina la baraja #$1: no acerté en $2 turnos", "RdyDeck Adivinhe o deck #$1: não acertei em $2 turnos"]
+  [/^RdyDeck Strategy Scout #(\d+): Got it on turn (\d+) of (\d+)$/, "RdyDeck Strategy Scout #$1: acerté en el turno $2 de $3", "RdyDeck Strategy Scout #$1: acertei no turno $2 de $3"],
+  [/^RdyDeck Strategy Scout #(\d+): Not solved in (\d+) turns$/, "RdyDeck Strategy Scout #$1: no acerté en $2 turnos", "RdyDeck Strategy Scout #$1: não acertei em $2 turnos"]
 );
 // 3.8.3: the Casual and Expert switch at the top of the Grade and Odds tabs (js/v94-meta-stats.js) and What's New for the release.
 (function () {
