@@ -9603,7 +9603,7 @@ function handleDailyHash() {
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
   version: 'v3.8.4',
-  date: 'Dec 19, 2026',
+  date: 'Dec 22, 2026',
   kind: 'small',
   items: [
     { t: 'Added: Paste a Battle Log', d: "Paste a TCG Live battle log into Log a Match and it fills in the result, the Prize cards and who went first. Each match then has a Battle Log with the Prize race and the Prize cards you took." },
