@@ -1538,6 +1538,9 @@
   .x-date { display:block; line-height:1.4; text-align:left; }
   input[type="date"]::-webkit-date-and-time-value { text-align:left; margin:0; line-height:1.4; min-height:1.4em; }
   .tl-two > * { min-width:0; }
+  /* iPhone draws a text box's line taller than its line height (51px on the Simulator against 47px for the
+     date box and dropdowns), so on iPhone only the two get the same height as the text boxes. */
+  @supports (-webkit-touch-callout: none) { select.x-select, .x-date { min-height:calc(1.4rem + 1.69em + 2px); } }
   .tl-gp select.x-select { min-height:0; padding-top:0; padding-bottom:0; padding-right:1.5rem; background-position:calc(100% - 13px) 52%, calc(100% - 8px) 52%; }
   .icon-btn.sm { width:36px; height:36px; min-height:36px; flex-shrink:0; }
   .icon-btn.sm .ic { width:16px; height:16px; }
