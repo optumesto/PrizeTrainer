@@ -1533,13 +1533,13 @@
      height than the text boxes, and a date could spill into the box beside it. These make them match the text
      boxes on every phone: same height, same corners, our own arrow on dropdowns, the date's text on the left. */
   .x-select, .x-date, input[type="date"] { -webkit-appearance:none; appearance:none; min-width:0; }
-  select.x-select, .x-date { min-height:calc(1.4rem + 1.4rem + 2px); border-radius:var(--r-sm); font-size:1rem; }
+  select.x-select, .x-date { min-height:calc(1.4rem + 1.4rem + 2px); border-radius:var(--r-sm); font-size:1rem; font-weight:500; line-height:1.4; padding-top:0.7rem; padding-bottom:0.7rem; padding-left:0.85rem; }
   select.x-select { padding-right:2rem; background-image:linear-gradient(45deg, transparent 50%, var(--text-2) 50%), linear-gradient(135deg, var(--text-2) 50%, transparent 50%);
     background-position:calc(100% - 17px) 52%, calc(100% - 12px) 52%; background-size:5px 5px, 5px 5px; background-repeat:no-repeat; }
   .x-date { display:block; line-height:1.4; text-align:left; }
-  input[type="date"]::-webkit-date-and-time-value { text-align:left; margin:0; }
+  input[type="date"]::-webkit-date-and-time-value { text-align:left; margin:0; line-height:1.4; min-height:1.4em; }
   .tl-two > * { min-width:0; }
-  .tl-gp select.x-select { min-height:0; padding-right:1.5rem; background-position:calc(100% - 13px) 52%, calc(100% - 8px) 52%; }
+  .tl-gp select.x-select { min-height:0; padding-top:0; padding-bottom:0; padding-right:1.5rem; background-position:calc(100% - 13px) 52%, calc(100% - 8px) 52%; }
   .icon-btn.sm { width:36px; height:36px; min-height:36px; flex-shrink:0; }
   .icon-btn.sm .ic { width:16px; height:16px; }
   .danger-txt { color:var(--danger); }
