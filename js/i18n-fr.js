@@ -3852,7 +3852,11 @@ I18N_MORE.fr.pat.unshift(
   "Deck Compare Mode Label Bug Fixed": "Bug de l'indication du mode dans Comparer des decks corrigé",
   "Language Switch Bug Fixed": "Bug du changement de langue corrigé",
   "Footer Disclaimer Layout Bug Fixed": "Bug de mise en page de l'avertissement en bas de page corrigé",
-  "Clearer Wording in Odds, Guides and Sharing": "Textes plus clairs dans Probas, guides et partage"
+  "Clearer Wording in Odds, Guides and Sharing": "Textes plus clairs dans Probas, guides et partage",
+  "Added: Playing Tips and Matchup Notes in Every Deck Guide": "Ajouté : conseils de jeu et notes de matchups dans tous les guides de decks",
+  "iPhone Date Box and Dropdown Layout Bug Fixed": "Bug d'affichage de la date et des listes déroulantes sur iPhone corrigé",
+  "iPhone Save Bar Gap Bug Fixed": "Bug de l'espace sous la barre Enregistrer sur iPhone corrigé",
+  "iPhone Deck Tabs Under the Status Bar Bug Fixed": "Bug des onglets du deck sous la barre d'état sur iPhone corrigé"
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

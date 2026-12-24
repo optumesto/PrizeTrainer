@@ -3894,7 +3894,11 @@ I18N_MORE.de.pat.unshift(
   "Deck Compare Mode Label Bug Fixed": "Fehler bei der Modusanzeige im Deck-Vergleich behoben",
   "Language Switch Bug Fixed": "Fehler beim Sprachwechsel behoben",
   "Footer Disclaimer Layout Bug Fixed": "Fehler beim Layout des Hinweises in der Fußzeile behoben",
-  "Clearer Wording in Odds, Guides and Sharing": "Klarere Texte bei Chancen, Guides und Teilen"
+  "Clearer Wording in Odds, Guides and Sharing": "Klarere Texte bei Chancen, Guides und Teilen",
+  "Added: Playing Tips and Matchup Notes in Every Deck Guide": "Neu: Spieltipps und Matchup-Notizen in allen Deck-Guides",
+  "iPhone Date Box and Dropdown Layout Bug Fixed": "Fehler beim Layout von Datumsfeld und Auswahllisten auf dem iPhone behoben",
+  "iPhone Save Bar Gap Bug Fixed": "Fehler mit der Lücke unter der Speichern-Leiste auf dem iPhone behoben",
+  "iPhone Deck Tabs Under the Status Bar Bug Fixed": "Fehler mit den Deck-Tabs unter der Statusleiste auf dem iPhone behoben"
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

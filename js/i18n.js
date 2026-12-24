@@ -8836,7 +8836,11 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
   "Deck Compare Mode Label Bug Fixed": "Error de la etiqueta de modo en Comparar barajas corregido",
   "Language Switch Bug Fixed": "Error al cambiar de idioma corregido",
   "Footer Disclaimer Layout Bug Fixed": "Error del diseño del aviso al pie de página corregido",
-  "Clearer Wording in Odds, Guides and Sharing": "Textos más claros en Probabilidades, guías y compartir"
+  "Clearer Wording in Odds, Guides and Sharing": "Textos más claros en Probabilidades, guías y compartir",
+  "Added: Playing Tips and Matchup Notes in Every Deck Guide": "Novedad: consejos de juego y notas de enfrentamientos en todas las guías de barajas",
+  "iPhone Date Box and Dropdown Layout Bug Fixed": "Error del diseño de la fecha y las listas desplegables en iPhone corregido",
+  "iPhone Save Bar Gap Bug Fixed": "Error del hueco bajo la barra Guardar en iPhone corregido",
+  "iPhone Deck Tabs Under the Status Bar Bug Fixed": "Error de las pestañas de la baraja bajo la barra de estado en iPhone corregido"
   });
   add(I18N_PT, {
   "Shuffled": "Embaralhadas",
@@ -8874,7 +8878,11 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
   "Deck Compare Mode Label Bug Fixed": "Erro do rótulo de modo em Comparar decks corrigido",
   "Language Switch Bug Fixed": "Erro ao trocar de idioma corrigido",
   "Footer Disclaimer Layout Bug Fixed": "Erro do layout do aviso no rodapé corrigido",
-  "Clearer Wording in Odds, Guides and Sharing": "Textos mais claros em Chances, guias e compartilhamento"
+  "Clearer Wording in Odds, Guides and Sharing": "Textos mais claros em Chances, guias e compartilhamento",
+  "Added: Playing Tips and Matchup Notes in Every Deck Guide": "Novidade: dicas de jogo e notas de confrontos em todos os guias de decks",
+  "iPhone Date Box and Dropdown Layout Bug Fixed": "Erro do layout da data e das listas suspensas no iPhone corrigido",
+  "iPhone Save Bar Gap Bug Fixed": "Erro do espaço sob a barra Salvar no iPhone corrigido",
+  "iPhone Deck Tabs Under the Status Bar Bug Fixed": "Erro das abas do deck sob a barra de status no iPhone corrigido"
   });
 })();
 I18N_PAT.unshift(
