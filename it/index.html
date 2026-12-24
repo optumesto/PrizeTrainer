@@ -1542,6 +1542,11 @@
   /* iPhone draws a text box's line taller than its line height (51px on the Simulator against 47px for the
      date box and dropdowns), so on iPhone only the two get the same height as the text boxes. */
   @supports (-webkit-touch-callout: none) { select.x-select, .x-date { min-height:calc(1.4rem + 1.69em + 2px); } }
+  /* 3.8.6: on iPhone a sheet kept space for the home bar below everything, so a button bar stuck to the bottom of
+     a sheet sat that far up and the form showed through under it. A sheet that ends in a button bar gives that
+     space to the bar itself, and the other bottom bars in sheets reach the edge too. */
+  #x-modal .modal:has(> .modal-inner > .modal-actions:last-child), #edit-modal .modal:has(> .modal-inner > .modal-actions:last-child) { padding-bottom:0; }
+  .modal .pi-acts, .modal .gtg-play, .modal .gtd-ask { bottom:calc(-1 * env(safe-area-inset-bottom,0px)); padding-bottom:calc(0.2rem + env(safe-area-inset-bottom,0px)); }
   .tl-gp select.x-select { min-height:0; padding-top:0; padding-bottom:0; padding-right:1.5rem; background-position:calc(100% - 13px) 52%, calc(100% - 8px) 52%; }
   .icon-btn.sm { width:36px; height:36px; min-height:36px; flex-shrink:0; }
   .icon-btn.sm .ic { width:16px; height:16px; }
