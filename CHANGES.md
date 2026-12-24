@@ -13,6 +13,7 @@ What changed in each release, newest first. Pages only means the site's pages ch
 - Fixed: Top Fix Prediction. Upgrades grade a swap in the order the saved list will have, and a swap that lifts only Synergy or Power says the grade stays.
 - Fixed: Sparring. It opens the deck you picked, counts what each Special Energy provides, logs both sides' setup and the cards an attack discards, and says who is ahead at the 5 turn limit.
 - Fixed: Goldfish. A search that must take a card no longer offers Take nothing, and the log shows the whole game.
+- Fixed: No ad loads behind the age question on a slow device.
 - Fixed: The Strategy Scout search box showed dark text on a dark page. It takes the app's colors now.
 - Fixed: Prize Game Move. A tap on a side card places the card you carry on a computer too, and the Sort button reads Custom Order after a move.
 - Fixed: Quickest Win and Sparring say when a Knock Out is worth more Prize cards than are left.
