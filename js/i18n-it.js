@@ -4009,3 +4009,128 @@ I18N_MORE.it.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.8.4: Paste a Battle Log in Log a Match and the Battle Log sheet (js/v99-battle-log.js), and What's New for the release.
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Battle Log": "Registro di battaglia",
+  "Battle log": "Registro di battaglia",
+  "Battle log attached": "Registro di battaglia allegato",
+  "Battle logs attached": "Registri di battaglia allegati",
+  "Which player were you?": "Quale giocatore eri?",
+  "Paste the battle log here": "Incolla qui il registro di battaglia",
+  "In TCG Live, open Battle Log after a game and tap the export button at the top right to copy it.": "In TCG Live, apri il registro di battaglia dopo una partita e tocca il pulsante di esportazione in alto a destra per copiarlo.",
+  "Read Log": "Leggi registro",
+  "Paste the Next Game": "Incolla la partita successiva",
+  "Paste a Battle Log": "Incolla un registro di battaglia",
+  "Battle log removed. Save to keep the change.": "Registro di battaglia rimosso. Salva per mantenere la modifica.",
+  "Paste a battle log first.": "Prima incolla un registro di battaglia.",
+  "For now RdyDeck reads battle logs in English only.": "Per ora RdyDeck legge solo registri di battaglia in inglese.",
+  "That doesn't look like a TCG Live battle log.": "Non sembra un registro di battaglia di TCG Live.",
+  "I couldn't find the two players in that log.": "Non ho trovato i due giocatori in quel registro.",
+  "All three games already have a log.": "Tutte e tre le partite hanno già un registro.",
+  "Battle log removed: paste it again for this kind of match.": "Registro di battaglia rimosso: incollalo di nuovo per questo tipo di incontro.",
+  "Filled in from the log, but it doesn't say who won. Pick the result before you save.": "Compilato dal registro, ma non dice chi ha vinto. Scegli il risultato prima di salvare.",
+  "Filled in from the log, with a guess at the opponent's deck. Check it before you save.": "Compilato dal registro, con un'ipotesi sul mazzo avversario. Controlla prima di salvare.",
+  "Filled in from the log. Check it before you save.": "Compilato dal registro. Controlla prima di salvare.",
+  "Win": "Vittoria",
+  "Loss": "Sconfitta",
+  "Tie": "Pareggio",
+  "Not Shown": "Non indicato",
+  "First": "Per primo",
+  "Second": "Per secondo",
+  "Result": "Risultato",
+  "You Went": "Hai giocato",
+  "How It Ended": "Come è finita",
+  "All Prize Cards Taken": "Tutte le carte Premio prese",
+  "A Player Conceded": "Un giocatore si è arreso",
+  "They Conceded": "L'avversario si è arreso",
+  "You Conceded": "Ti sei arreso",
+  "No Pokémon Left in Play": "Nessun Pokémon in gioco",
+  "Deck Out": "Mazzo finito",
+  "Prize Race": "Corsa ai Premi",
+  "Turn": "Turno",
+  "Knocked Out": "KO",
+  "Prizes Left": "Premi rimasti",
+  "You": "Tu",
+  "Them": "Avversario",
+  "Yours": "Tuo",
+  "Theirs": "Avversario",
+  "None": "Nessuno",
+  "Prizes left: yours / theirs, after each turn.": "Premi rimasti: tuoi / dell'avversario, dopo ogni turno.",
+  "Prize Cards You Took": "Carte Premio che hai preso",
+  "Not Seen in the Log": "Non viste nel registro",
+  "Cards in your list that the log never shows you drawing, playing or searching. Some of them were likely Prize cards.": "Carte della tua lista che il registro non ti mostra mai pescare, giocare o cercare. Alcune erano probabilmente carte Premio.",
+  "Every card in your list shows up in the log.": "Tutte le carte della tua lista compaiono nel registro.",
+  "Your Opening Hand": "La tua mano iniziale",
+  "Their Pokémon": "Pokémon dell'avversario",
+  "Read from the TCG Live battle log on this device. The log itself and player names are not kept.": "Letto dal registro di battaglia di TCG Live su questo dispositivo. Il registro e i nomi dei giocatori non vengono conservati.",
+  "Remove": "Rimuovi",
+  "Cancel": "Annulla",
+  "Done": "Fatto",
+  "Added: Paste a Battle Log": "Aggiunto: incolla un registro di battaglia",
+  "Paste a TCG Live battle log into Log a Match and it fills in the result, the Prize cards and who went first. Each match then has a Battle Log with the Prize race and the Prize cards you took.": "Incolla un registro di battaglia di TCG Live in Registra un incontro e compila il risultato, le carte Premio e chi ha giocato per primo. Ogni incontro ha poi un registro di battaglia con la corsa ai Premi e le carte Premio che hai preso.",
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.it.pat.unshift(
+  [/^Prizes (\d+) to (\d+)$/, "Premi $1 a $2"],
+  [/^(\d+) turns$/, "$1 turni"],
+  [/^Mulligans: you (\d+), them (\d+)$/, "Mulligan: tu $1, avversario $2"],
+  [/^Game (\d+)$/, "Partita $1"],
+  // A Tournament Log with one match, and a match saved with no opponent, showed English.
+  [/^1 match$/, "1 incontro"],
+  [/^(\d+) matches$/, "$1 incontri"],
+  [/^vs Unknown deck$/, "vs Mazzo sconosciuto"]
+);
+
+// 3.8.4: Strategy Scout (js/gtd.js; the name stays English, like Rare Pull) and its line in What's New. Added only where a key is missing.
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Reading today's decks…": "Lettura dei mazzi di oggi…",
+  "Strategy Scout needs a connection to read today's decks. Try again in a moment.": "Strategy Scout ha bisogno di una connessione per leggere i mazzi di oggi. Riprova tra un momento.",
+  "Strategy Scout could not read today's decks. Try again in a moment.": "Strategy Scout non è riuscito a leggere i mazzi di oggi. Riprova tra un momento.",
+  "Your opponent is playing a real tournament deck, the same for everyone today. Each turn shows one more card from their list. Name the deck within 5 turns.": "Il tuo avversario gioca un vero mazzo da torneo, uguale per tutti oggi. Ogni turno mostra un'altra carta della sua lista. Indovina il mazzo entro 5 turni.",
+  "Skipped": "Saltato",
+  "Wrong": "Sbagliato",
+  "Plays the card shown": "Gioca la carta mostrata",
+  "Does not play the card shown": "Non gioca la carta mostrata",
+  "Your Guesses": "I tuoi tentativi",
+  "Next Card": "Carta successiva",
+  "Today's Deck": "Mazzo di oggi",
+  "A new deck tomorrow.": "Domani un nuovo mazzo.",
+  "See the List": "Vedi la lista",
+  "Pick a deck, then tap Guess.": "Scegli un mazzo, poi tocca Indovina.",
+  "Search decks": "Cerca mazzi",
+  "Decks": "Mazzi",
+  "Guess": "Indovina",
+  "No deck matches that search.": "Nessun mazzo corrisponde a questa ricerca.",
+  "That list is not in this week's top lists any more.": "Quella lista non è più tra le liste top di questa settimana.",
+  "A real tournament deck, the same for everyone today.": "Un vero mazzo da torneo, uguale per tutti oggi.",
+  "Name today's deck in 5 turns. Can you get it?": "Indovina il mazzo di oggi in 5 turni. Ce la fai?",
+  "Finish today's Strategy Scout first.": "Finisci prima lo Strategy Scout di oggi.",
+  "The picture shows each turn, with no cards and no deck. The link opens today's game.": "L'immagine mostra ogni turno, senza carte e senza mazzo. Il link apre il gioco di oggi.",
+  "Name your opponent's deck in 5 turns": "Indovina il mazzo del tuo avversario in 5 turni",
+  "Share Strategy Scout result": "Condividi il risultato di Strategy Scout",
+  "Result of Strategy Scout": "Risultato di Strategy Scout",
+  "Continue Strategy Scout": "Continua Strategy Scout",
+  "Play Strategy Scout": "Gioca a Strategy Scout",
+  "Everyone faces the same opponent today. Name their deck from one card a turn, in 5 turns or less.": "Oggi tutti affrontano lo stesso avversario. Indovina il suo mazzo con una carta per turno, entro 5 turni.",
+  "Added: Strategy Scout": "Aggiunto: Strategy Scout",
+  "A fifth daily game. Your opponent plays a real tournament deck and one more of its cards shows each turn. Name the deck within 5 turns.": "Un quinto gioco giornaliero. Il tuo avversario gioca un vero mazzo da torneo e ogni turno mostra un'altra sua carta. Indovina il mazzo entro 5 turni."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.it.pat.unshift(
+  [/^Turn (\d+)$/, "Turno $1"],
+  [/^Turn (\d+) of (\d+)$/, "Turno $1 di $2"],
+  [/^Plays (\d+) of the (\d+) cards shown$/, "Gioca $1 delle $2 carte mostrate"],
+  [/^Got it on turn (\d+) of (\d+)$/, "Indovinato al turno $1 di $2"],
+  [/^Today: Got it on turn (\d+) of (\d+)$/, "Oggi: indovinato al turno $1 di $2"],
+  [/^Today: Not solved in (\d+) turns$/, "Oggi: non indovinato in $1 turni"],
+  [/^Today: Turn (\d+) of (\d+)$/, "Oggi: turno $1 di $2"],
+  [/^RdyDeck Strategy Scout #(\d+): Got it on turn (\d+) of (\d+)$/, "RdyDeck Strategy Scout #$1: indovinato al turno $2 di $3"],
+  [/^RdyDeck Strategy Scout #(\d+): Not solved in (\d+) turns$/, "RdyDeck Strategy Scout #$1: non indovinato in $2 turni"]
+);

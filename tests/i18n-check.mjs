@@ -343,6 +343,23 @@ const SCREENS = [
   ['progress', async w => { shut(w); w.openWeakSpots(id0(w)); await tick(200); }],
   ['tournament log', async w => { shut(w); w.showScreen('home'); w.openTlog(); await tick(300); }],
   ['log a match', async w => { w.openTlogForm(); await tick(100); }],
+  // 3.8.4: Paste a Battle Log: the open box, a short log read into the form, and the match's Battle Log sheet.
+  ['log a match: paste a battle log', async w => { w.bl99Toggle(true); await tick(50); }],
+  ['log a match: battle log read', async w => {
+    w.eval(`(() => { const c = [...new Set(state.decks[0].cards.map(x => x.name))]; const A = 'QqPlayerOne', B = 'ZzRivalTwo';
+      document.getElementById('bl99-text').value = [A + ' decided to go first.', A + ' drew 7 cards for the opening hand.', '- 7 drawn cards.', '- ' + c.slice(0, 7).join(', '),
+        B + ' drew 7 cards for the opening hand.', '- 7 drawn cards.', B + ' took a mulligan.', A + ' played ' + c[0] + ' to the Active Spot.', B + ' played Dreepy to the Active Spot.',
+        A + "'s Turn", A + ' drew ' + c[1] + '.', A + ' ended their turn.', B + "'s Turn", B + ' drew a card.', A + "'s " + c[0] + ' was Knocked Out!', B + ' took a Prize card.', 'A card was added to ' + B + "'s hand.",
+        A + "'s Turn", A + ' drew ' + c[2] + '.', B + "'s Dreepy was Knocked Out!", A + ' took a Prize card.', c[3] + ' was added to ' + A + "'s hand.", 'Opponent conceded. ' + A + ' wins.'].join('\\n');
+      bl99Go(); })()`);
+    await tick(100);
+  }],
+  ['battle log sheet', async w => { w.eval(`document.getElementById('tl-deck').value = String(state.decks[0].id)`); await w.saveTlog(''); await tick(100); w.eval('bl99Open(state.tlog[state.tlog.length - 1].id)'); await tick(100); }],
+  ['log a match: which player', async w => {
+    shut(w); w.openTlogForm(); await tick(50); w.bl99Toggle(true);
+    w.eval(`document.getElementById('bl99-text').value = ['QqPlayerOne decided to go first.', 'QqPlayerOne drew 7 cards for the opening hand.', 'ZzRivalTwo drew 7 cards for the opening hand.', "QqPlayerOne's Turn", 'QqPlayerOne drew a card.', 'QqPlayerOne ended their turn.', "ZzRivalTwo's Turn", 'ZzRivalTwo drew a card.', 'ZzRivalTwo wins.'].join('\\n'); bl99Go();`);
+    await tick(50);
+  }],
   // 3.7: Your Results on the Grade tab (matches logged against tournament decks, one typed without
   // "ex", one rogue deck), then the Tier List Maker: empty, with decks placed and one picked, every deck,
   // a shared link, and the words its toasts, questions and picture use.
@@ -531,6 +548,25 @@ const SCREENS = [
     w.openSheet('<div class="modal-hint">' + w.esc(w.eval('(() => { const t = rdI18n.t; rdI18n.t = s => s; try { return gtgShareText(gtgStore().results[dailyKey()], dailyKey()); } finally { rdI18n.t = t; } })()').split('\n')[0]) + '</div>'); await tick(100);
   }],
   ['home: guess the grade lost', async w => { shut(w); w.showScreen('home'); w.renderHome(); await tick(100); w.eval('delete state.gtg'); }],
+  // 3.8.4: Strategy Scout, worked out from this folder's top-lists.json and meta-stats.json.
+  ['guess the deck', async w => { shut(w); w.eval('delete state.gtd'); await w.openGtd(); await tick(300); }],
+  ['guess the deck: a skip, a wrong guess and a search', async w => {
+    w.eval(`(() => { const r = gtdStore().results[dailyKey()]; gtdGo(''); const o = r.p.opts.find(x => x.id !== r.p.id); gtdChoose(o.id); gtdGo(o.id); gtdFindSet('zzzz'); })()`); await tick(100);
+  }],
+  ['guess the deck: won', async w => {
+    w.eval(`(() => { const r = gtdStore().results[dailyKey()]; gtdFindSet(''); gtdChoose(r.p.id); gtdGo(r.p.id); })()`); await tick(100);
+  }],
+  ['guess the deck: share line won', async w => {
+    w.openSheet('<div class="modal-hint">' + w.esc(w.eval('(() => { const t = rdI18n.t; rdI18n.t = s => s; try { return gtdShareText(gtdStore().results[dailyKey()], dailyKey()); } finally { rdI18n.t = t; } })()').split('\n')[0]) + '</div>'); await tick(100);
+  }],
+  ['guess the deck: lost', async w => {
+    shut(w); w.eval('delete state.gtd'); await w.openGtd(); await tick(200);
+    w.eval(`(() => { const r = gtdStore().results[dailyKey()]; r.p.opts.filter(x => x.id !== r.p.id).slice(0, 5).forEach(o => gtdGo(o.id)); })()`); await tick(100);
+  }],
+  ['guess the deck: share line lost', async w => {
+    w.openSheet('<div class="modal-hint">' + w.esc(w.eval('(() => { const t = rdI18n.t; rdI18n.t = s => s; try { return gtdShareText(gtdStore().results[dailyKey()], dailyKey()); } finally { rdI18n.t = t; } })()').split('\n')[0]) + '</div>'); await tick(100);
+  }],
+  ['home: guess the deck lost', async w => { shut(w); w.showScreen('home'); w.renderHome(); await tick(100); w.eval('delete state.gtd'); }],
   // 3.4.21: the Daily games heading, with none, some and all of today's games played.
   ['home: daily games none played', async w => {
     shut(w); w.eval('(() => { const k = dailyKey(); [state.daily, state.puzzle, state.gtg].forEach(st => { if (st && st.results) delete st.results[k]; }); delete rpStore().results[k]; dailyStore().results[dailyKey(Date.now() - 864e5)] = { score: 6, time: 75, ts: 1 }; dailyStore().results[dailyKey(Date.now() - 2 * 864e5)] = { score: 4, time: 90, ts: 1 }; })()');
@@ -541,9 +577,9 @@ const SCREENS = [
     w.showScreen('home'); w.renderHome(); await tick(100);
   }],
   ['home: daily games all played', async w => {
-    shut(w); w.eval('(() => { const k = dailyKey(); puzzleStore().results[k] = { won: true, moves: 3, num: 1, ts: Date.now() }; gtgStore().results[k] = { ans: 8.1, g: [8.1], done: true, won: true, ts: 1 }; })()');
+    shut(w); w.eval('(() => { const k = dailyKey(); puzzleStore().results[k] = { won: true, moves: 3, num: 1, ts: Date.now() }; gtgStore().results[k] = { ans: 8.1, g: [8.1], done: true, won: true, ts: 1 }; gtdStore().results[k] = { g: ["x"], done: true, won: true, ts: 1 }; })()');
     w.showScreen('home'); w.renderHome(); await tick(100);
-    w.eval('(() => { const k = dailyKey(); [k, dailyKey(Date.now() - 864e5), dailyKey(Date.now() - 2 * 864e5)].forEach(d => delete dailyStore().results[d]); delete rpStore().results[k]; delete puzzleStore().results[k]; delete state.gtg; })()');
+    w.eval('(() => { const k = dailyKey(); [k, dailyKey(Date.now() - 864e5), dailyKey(Date.now() - 2 * 864e5)].forEach(d => delete dailyStore().results[d]); delete rpStore().results[k]; delete puzzleStore().results[k]; delete state.gtg; delete state.gtd; })()');
   }],
   ['home: daily games 1 day streak', async w => {
     shut(w); w.eval('(() => { const k = dailyKey(); delete state.gtg; [state.daily, state.puzzle, rpStore()].forEach(st => { if (st && st.results) for (const d in st.results) delete st.results[d]; }); rpStore().results[k] = { score: 210, p: [30], ts: Date.now() }; })()');
