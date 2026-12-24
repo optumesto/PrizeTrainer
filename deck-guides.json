@@ -188,6 +188,19 @@
         ["Enriching Energy", "Draws 4 cards when you attach it, a big boost to Powerful Hand."],
         ["Battle Cage", "Keeps damage counters off your Bench, a shield against spread decks."]
       ],
+      "tips": [
+        "Work out the hand you need before you play cards down, since every card you spend is 20 less from Powerful Hand: 10 cards for 200, 14 for a 280 HP Pokémon, 16 for Dragapult ex (320 HP).",
+        "Enriching Energy provides Colorless, so it can't pay for Powerful Hand. Attach it to Dudunsparce to draw 4, then Run Away Draw draws 3 more and puts it back in your deck to find again.",
+        "Mist Energy stops Powerful Hand, because placing damage counters is an effect of the attack. Rocky Fighting Energy does the same for Fighting Pokémon. Discard them with Enhanced Hammer, or attack with Dudunsparce's Land Crush for 90.",
+        "Dudunsparce is a Colorless Pokémon, so Team Rocket's Watchtower turns off Run Away Draw. Play Battle Cage over it before you count on those 3 cards."
+      ],
+      "vs": [
+        ["Dragapult", "Keep Battle Cage in play: it stops Phantom Dive and Adrena-Brain from putting counters on your Benched Abra and Kadabra. They play Risky Ruins to replace it, so save a second one. With Lillie's Clefairy ex's Fairy Zone, Full Moon Rondo does 320 to Dragapult ex once 7 Pokémon are Benched in all."],
+        ["Crustle", "Their lists play Mist Energy, which stops Powerful Hand, and Xerosic's Machinations cuts your hand to 3. Discard Mist Energy with Enhanced Hammer if you play it. Otherwise Dudunsparce's Land Crush does 90, so expect two or three hits: Growing Grass Energy and Hero's Cape add to its 150 HP."],
+        ["Rocket's Honchkrow", "Alakazam is weak to Darkness, so two discarded Supporters make Rocket Feathers 240. Seven cards in hand take Team Rocket's Honchkrow (130 HP). After you do, Team Rocket's Archer can leave you with 3 cards, so keep a Dudunsparce ready to refill."],
+        ["Dhelmise", "Hide 'n' Sneak stops Powerful Hand from placing counters on Shuppet, Banette, Poltchageist and Sinistcha. Aim it at Dhelmise (140 HP), which takes 7 cards in hand. Battle Cage keeps Matcha Spin's counters off your Bench."],
+        ["Slowking", "Slowking has 120 HP, so 6 cards in hand take it for one Energy. Kyurem's Trifrost does 110, enough for Abra, Kadabra and Dunsparce, but Shaymin's Flower Curtain protects your Benched Pokémon without a Rule Box."]
+      ],
       "grade": "Synergy is close to perfect for this deck: every evolution has its line and the deck draws every turn. Power holds it back a little. RdyDeck estimates Powerful Hand at about 220 from an 11 card hand, which means two hits for the biggest Pokémon ex, though each Alakazam gives up only one prize."
     },
     {
@@ -256,6 +269,12 @@
         "Run Away Draw draws 3, then shuffles Dudunsparce and its cards back into your deck. Use it on a Dudunsparce that holds nothing you need.",
         "Phantom Dive can put 60 on a Benched Drakloak and Munkidori's Adrena-Brain moves the last 30, a Knock Out on its 90 HP."
       ],
+      "vs": [
+        ["Dragapult", "Tenacious Tail is weak here, since they usually have only a few Pokémon ex in play, so win with Phantom Dive. Their 6 counters take a Benched Dunsparce (60 HP), or a Dreepy (70 HP) that already took 20 from Risky Ruins."],
+        ["Basic Box", "With five Pokémon ex in play, Tenacious Tail does 300, exactly Mega Kangaskhan ex's HP, for one Energy and 3 Prizes. Expect Koraidon ex back: Dudunsparce ex is weak to Fighting."],
+        ["Mega Rayquaza", "Nearly every Pokémon they bench is a Pokémon ex, and five make Tenacious Tail 300 against Mega Rayquaza ex (280 HP). Legendary Pyroduct turns off Recon Directive and Run Away Draw, so replace it with Risky Ruins."],
+        ["N's Zoroark", "Night Joker only copies N's Pokémon on their Bench. Put Phantom Dive's counters on N's Zekrom (130 HP): two attacks and one Adrena-Brain take it, and Rampaging Thunder goes with the last one."]
+      ],
       "grade": "RdyDeck grades this among the highest of the top decks. Its cards grade the same way as Dragapult's, with spread counted above the printed 200 and Drakloak keeping Setup speed high, and its online record is among the best in the data, which lifts the grade further. The record comes from fewer games than the main build, so the results part counts for a little less."
     },
     {
@@ -272,7 +291,7 @@
       "plan": [
         "Shuppet, Banette, Poltchageist and Sinistcha all have Hide 'n' Sneak, which prevents all effects of your opponent's attacks and Abilities on them, though damage still goes through. Gwynn discards up to 2 Pokémon without a Rule Box from your hand and draws 3 cards for each one, so one card fills the discard pile and draws up to 6. Ultra Ball and Prism Tower discard more cards along the way.",
         "With 4 Hide 'n' Sneak Pokémon in the discard pile, Vengeful Anchor does 30 plus 140, so 170 damage. Dhelmise is a Basic Pokémon with 140 HP that gives up one prize. Sinistcha's Matcha Spin places 4 damage counters on each of your opponent's Pokémon once 6 Hide 'n' Sneak Pokémon are in your discard pile, which softens the whole board for Dhelmise. Banette's Puppet Pull does 80 and lets you search your deck for any card.",
-        "Telepathic Psychic Energy searches for up to 2 Basic Psychic Pokémon and puts them onto your Bench when you attach it from your hand to a Psychic Pokémon. Every list plays 2 Lillie's Clefairy ex, whose Fairy Zone makes your opponent's Dragon Pokémon weak to Psychic, so Vengeful Anchor does double damage to Dragapult ex. Legacy Energy, the usual ACE SPEC, makes your opponent take one fewer Prize card the first time a Pokémon with it attached is Knocked Out by an attack."
+        "Telepathic Psychic Energy searches for up to 2 Basic Psychic Pokémon and puts them onto your Bench when you attach it from your hand to a Psychic Pokémon. Nearly every list plays Lillie's Clefairy ex, whose Fairy Zone makes your opponent's Dragon Pokémon weak to Psychic, so Vengeful Anchor does double damage to Dragapult ex. Legacy Energy, the usual ACE SPEC, makes your opponent take one fewer Prize card the first time a Pokémon with it attached is Knocked Out by an attack."
       ],
       "keys": [
         ["Dhelmise", "Vengeful Anchor does 170 for one Psychic Energy with 4 Hide 'n' Sneak Pokémon in your discard pile."],
@@ -281,6 +300,19 @@
         ["Gwynn", "Discards up to 2 Pokémon without a Rule Box and draws 3 for each."],
         ["Telepathic Psychic Energy", "Benches 2 Basic Psychic Pokémon when attached to a Psychic Pokémon."],
         ["Legacy Energy", "Your opponent takes one fewer prize the first time its Pokémon is Knocked Out."]
+      ],
+      "tips": [
+        "Count your discard pile before you play Night Stretcher. Under 4 Hide 'n' Sneak Pokémon, Vengeful Anchor drops from 170 to 30, and under 6, Matcha Spin does nothing.",
+        "Play Gwynn with 2 Hide 'n' Sneak Pokémon in hand when you can: that is 2 for the discard pile and 6 new cards. With only 1 it still draws 3.",
+        "Explorer's Guidance discards the 4 cards you don't keep. Hide 'n' Sneak Pokémon left there count for Vengeful Anchor, so keep the Energy or Supporter and let them go.",
+        "Dhelmise has a Retreat Cost of 3, and Latias ex's Skyliner makes it free. Banette and Sinistcha are Stage 1, so Skyliner doesn't help them."
+      ],
+      "vs": [
+        ["Dragapult", "Lillie's Clefairy ex makes Dragapult ex weak to Psychic, so Vengeful Anchor does 340 to its 320 HP. Phantom Dive and Adrena-Brain can't put counters on your Hide 'n' Sneak Pokémon, so bench Clefairy ex, the 2 Prize target, on the turn you need it."],
+        ["N's Zoroark", "Dhelmise is weak to Darkness, so Night Joker copying N's Zekrom's Shred does 140, exactly its HP. Take N's Zorua (70 HP) early with Boss's Orders and Puppet Pull. A full N's Zoroark ex (280 HP) takes two Vengeful Anchors, or one after Matcha Spin and Puppet Pull have put 120 on it."],
+        ["Basic Box", "Matcha Spin puts 4 counters on every Pokémon they have, Benched Tera Pokémon too, since Tera only stops damage. After one, Vengeful Anchor's 170 takes a 210 HP Latias ex or Teal Mask Ogerpon ex. Meowth ex (170 HP) needs no help."],
+        ["Mega Rayquaza", "Two Vengeful Anchors (340) take Mega Rayquaza ex (280 HP) for 3 Prizes, and Dhelmise only gives up 1. About half of top lists add Dudunsparce ex: Tenacious Tail does 60 for each of their Pokémon ex in play, so five make 300."],
+        ["Lucario Hariyama", "Mega Lucario ex (340 HP) and Hariyama are weak to Psychic, so Vengeful Anchor does 340 and takes either in one hit. Dhelmise resists Fighting, so Aura Jab's 130 does only 100 to its 140 HP."]
       ],
       "grade": "Synergy is high: the discard plan has every piece it needs. Power reads the deck's best hit as two hits for the biggest Pokémon ex, which still keeps the prize race even, since Dhelmise gives up one prize. Its online record is about even, which keeps the results part of the grade near the middle."
     },
@@ -410,6 +442,19 @@
         ["Metagross", "Metallic Hammer does 300 when you discard 3 Metal Energy."],
         ["Energy Recycler", "Puts 5 Basic Energy back in the deck for Metal Maker to find."]
       ],
+      "tips": [
+        "Use every Metang's Metal Maker before your Energy attachment for the turn, so you know which Pokémon still needs it.",
+        "Maximum Drilling needs 5 Energy for 330. With 3 or 4 it does 200, so check whether 200 already takes the Knock Out before you wait.",
+        "Mega Skarmory ex's Sonic Ripper does 220 to any one of their Pokémon, enough for a Benched 210 HP Latias ex or Fezandipiti ex. Its Energy goes back into your deck for Metal Maker. It can't damage a Benched Tera Pokémon.",
+        "Mega Excadrill ex has a Retreat Cost of 4. Keep Switch or Kieran for the turn it has to leave the Active Spot."
+      ],
+      "vs": [
+        ["Dragapult", "Maximum Drilling with 5 Energy does 330 and takes Dragapult ex (320 HP) in one hit, while Phantom Dive needs two for Mega Excadrill ex (340 HP). The spread goes for your Bench, so evolve Beldum (70 HP) into Metang (100 HP) quickly."],
+        ["Mega Lucario", "Maximum Drilling's 330 leaves Mega Lucario ex (340 HP) with 10. Kieran adds 30 against an Active Pokémon ex and closes the gap. Mega Brave needs three Premium Power Pro to take Mega Excadrill ex in one hit, so heal between hits with Jumbo Ice Cream."],
+        ["Lucario Hariyama", "Hariyama's Heave-Ho Catcher pulls up a Benched Metang (100 HP) for Aura Jab's 130, so get two or three Metang down. Kieran makes Maximum Drilling 360, enough for Mega Lucario ex (340 HP)."],
+        ["Rocket's Honchkrow", "Their Pokémon give up one Prize each, and six discarded Supporters (360) take Mega Excadrill ex for 3. Lead with Metagross when you can: it gives up one Prize, and Metallic Hammer's 150 takes Team Rocket's Honchkrow (130 HP)."],
+        ["Crustle", "Mysterious Rock Inn stops all attack damage from your Pokémon ex, so attack with Metagross. Metallic Hammer's 150 takes a 150 HP Crustle. With Hero's Cape or Growing Grass Energy on it, discard 3 Metal Energy for 300."]
+      ],
       "grade": "Power is among the highest of any deck RdyDeck grades, since Maximum Drilling Knocks Out most Pokémon in one hit. Synergy reads lower and varies more between lists. Its online record is close to even."
     },
     {
@@ -440,6 +485,13 @@
         "Cursed Blast puts 13 damage counters from Dusknoir or 5 from Dusclops, and Knocks Out the Pokémon that uses it. Spend that Prize when it wins the trade, like 60 from Phantom Dive plus 130 on a 190 HP Benched Pokémon.",
         "A fresh Duskull is a cheap Prize for them, and Knocking it Out lets you play Unfair Stamp. Come and Get You puts up to 3 Duskull from your discard pile back on your Bench.",
         "Psyduck's Damp turns off Cursed Blast while it is in play, so take it out first when you see it."
+      ],
+      "vs": [
+        ["Dragapult", "Phantom Dive and Dusknoir's Cursed Blast make 330, enough for Dragapult ex (320 HP) in one turn. You give up 1 Prize to take 2, so it is best when they have no other Dragapult ex ready."],
+        ["Basic Box", "Add Cursed Blast to Phantom Dive's 200. Dusknoir makes 330 and takes Mega Kangaskhan ex (300 HP) for 3 Prizes. Dusclops makes 250, enough for Raging Bolt ex (240 HP) or a 210 HP Latias ex."],
+        ["N's Zoroark", "Night Joker only copies N's Pokémon on their Bench, and Dusknoir's Cursed Blast does exactly N's Zekrom's 130 HP. If they have only one down, that takes Rampaging Thunder away."],
+        ["Slowking", "Trifrost does 110 to 3 Pokémon, enough for Drakloak, Duskull or Dusclops, but Dusknoir (160 HP) survives it. Dusknoir's Cursed Blast takes a Benched Slowking (120 HP) before it attacks."],
+        ["Ogerpon Meganium Hydrapple", "Meganium (160 HP) is the target: Dusknoir's 130 and 30 from Phantom Dive's spread take it off the Bench. Phantom Dive and Cursed Blast together also make exactly Hydrapple ex's 330 HP."]
       ],
       "grade": "Its cards grade about the same as the main Dragapult build's. Its online record is close to even, below the main build's, so its grade comes out a little lower."
     },
@@ -502,6 +554,19 @@
         ["Munkidori", "Adrena-Brain moves 3 damage counters from your Pokémon to your opponent's."],
         ["Tatsugiri", "Attract Customers finds a Supporter from the top 6 cards."]
       ],
+      "tips": [
+        "Two Toxtricity power up a Benched Mega Sharpedo ex in one turn. Using Sinister Surge twice gives it 2 Darkness Energy and 40 damage, so Hungry Jaws is ready without your attachment.",
+        "Leave at least 1 damage counter on Mega Sharpedo ex when you use Adrena-Brain. With none, Hungry Jaws drops from 270 to 120.",
+        "Binding Mochi only works while Mega Sharpedo ex is Poisoned, and going to the Bench ends the Poison. Use Subjugating Chains on the turn you attack, and Hungry Jaws does 310.",
+        "Sinister Surge only reaches Benched Darkness Pokémon. Munkidori is Psychic, so it needs your attachment for the turn to use Adrena-Brain."
+      ],
+      "vs": [
+        ["Dragapult", "Hungry Jaws with Binding Mochi does 310, 10 short of Dragapult ex (320 HP). Adrena-Brain adds 30, or Gravity Mountain brings it down to 290. One Phantom Dive doesn't take a fresh Mega Sharpedo ex, and the damage it leaves keeps Hungry Jaws on."],
+        ["Basic Box", "Hungry Jaws with Binding Mochi does 310, enough for Mega Kangaskhan ex (300 HP) and 3 Prizes. Watch for Teal Mask Ogerpon ex: Mega Sharpedo ex is weak to Grass, so its 3 Energy and your 2 make Myriad Leaf Shower 360."],
+        ["N's Zoroark", "Hungry Jaws does 270, 10 short of N's Zoroark ex (280 HP), so add Binding Mochi or one Adrena-Brain. A copied Rampaging Thunder with their own Binding Mochi does 290, which takes Mega Sharpedo ex once it has 40 damage on it."],
+        ["Mega Excadrill", "Hungry Jaws with Binding Mochi does 310, and Adrena-Brain adds 30, exactly Mega Excadrill ex's 340 HP. Do both in one turn, before Jumbo Ice Cream heals 80."],
+        ["Ogerpon Meganium Hydrapple", "One of the hardest matchups in our numbers, because Mega Sharpedo ex is weak to Grass. Three Basic Grass Energy with Meganium make Syrup Storm 210, doubled to 420. Go for Meganium (160 HP) early with Boss's Orders: without Wild Growth, Syrup Storm does about half as much."]
+      ],
       "grade": "RdyDeck grades it a little below most top decks. Synergy is solid, and Power is the lower part. Its online record is close to even."
     },
     {
@@ -533,6 +598,13 @@
         "Cursed Blast from Dusknoir plus Talon Hunt is 130 and 150, enough for a 280 HP Pokémon. Use the smallest Blast that finishes the job, Dusclops's 50 when that is enough.",
         "Cursed Blast Knocks Out your own Pokémon and gives them a Prize. If that leaves them at 3 Prizes or fewer, Special Red Card is live.",
         "Blood Moon costs one less Colorless Energy for each Prize they have taken, so Bloodmoon Ursaluna ex is a strong closer."
+      ],
+      "vs": [
+        ["Dragapult", "Dragapult ex (320 HP) takes everything: Talon Hunt's 150, Dusknoir's 130 and 40 from Black Belt's Training make exactly 320. Talon Hunt alone takes a Drakloak (90 HP), so hit those early."],
+        ["Mega Rayquaza", "Talon Hunt and Dusknoir's Cursed Blast make exactly Mega Rayquaza ex's 280 HP, for 3 Prizes. Legendary Pyroduct turns off Cursed Blast, so replace it with Jamming Tower first."],
+        ["Basic Box", "Talon Hunt and Dusknoir's Cursed Blast make 280, 20 short of Mega Kangaskhan ex (300 HP). Black Belt's Training adds 40. Lillie's Clefairy ex (190 HP) only needs Dusclops."],
+        ["N's Zoroark", "Talon Hunt and Dusknoir's Cursed Blast make exactly N's Zoroark ex's 280 HP. A copied Rampaging Thunder (250) leaves Talonflame ex with 30, but with Binding Mochi it does 290 and takes it."],
+        ["Dhelmise", "Talon Hunt's 150 takes Dhelmise (140 HP) in one hit. Hide 'n' Sneak stops Cursed Blast on Shuppet, Banette, Poltchageist and Sinistcha, so save it for Lillie's Clefairy ex (190 HP): Dusclops's 50 and Talon Hunt's 150 take it."]
       ],
       "grade": "RdyDeck counts the deck's hardest hit as Bloodmoon Ursaluna ex's Blood Moon with Dusknoir's Cursed Blast added, and counts Mega Kangaskhan ex for its Run Errand draw, not its attack. Rare Candy and four Kangaskhan keep the setup and the draw steady. The deck's online record since Delta Reign is a little under even, which holds the grade below the top decks."
     },
@@ -629,6 +701,12 @@
         "Rocket Feathers does 60 for each Team Rocket's Supporter you discard from your hand, so hold spare Supporters for it.",
         "Team Rocket's Porygon2's R Command does 20 for each Team Rocket's Supporter in your discard pile, so it gets stronger late. Ignition Energy counts as 3 on an Evolution Pokémon, enough for its cost in one attachment."
       ],
+      "vs": [
+        ["Dragapult", "Dragapult ex (320 HP) costs six Supporters, so take Drakloak (90 HP) with two while you can. Team Rocket's Articuno keeps Phantom Dive's counters off your Basic Team Rocket's Pokémon, but not off a Benched Team Rocket's Honchkrow."],
+        ["Slowking", "Slowking is weak to Darkness, so one discarded Supporter does 120, exactly its HP. Trifrost does 110 to 3 Pokémon, enough for Team Rocket's Murkrow (80 HP) and Team Rocket's Porygon (60 HP), so keep a Night Stretcher."],
+        ["Basic Box", "Latias ex is weak to Darkness, so two discarded Supporters do 240 to its 210 HP. Mega Kangaskhan ex (300 HP) costs five, for 3 Prizes."],
+        ["Festival Lead", "One of the hardest matchups in our numbers. Festival Lead only attacks twice while Festival Grounds is in play, so save a Team Rocket's Factory to replace it. Two discarded Supporters take a Dipplin (80 HP) or Thwackey (100 HP)."]
+      ],
       "grade": "Rocket's Honchkrow gets one of the highest Synergy readings in RdyDeck, because nearly every card supports the Team Rocket Supporter plan. Power is lower: the grade counts Porygon2's R Command as the hardest hit and treats its full damage as a late game plan, since it grows only as Supporters reach the discard pile. Every Pokémon gives up a single prize, so your opponent needs six Knock Outs to win."
     },
     {
@@ -650,6 +728,19 @@
         ["Ignition Energy", "Provides 3 Colorless Energy on an Evolution Pokémon for one turn."],
         ["Mega Starmie ex", "Nebula Beam does 210, not changed by Weakness, Resistance or effects."]
       ],
+      "tips": [
+        "Bench two Froakie on your first turn. Grand Tree and Rare Candy don't work on your first turn or on a Basic Pokémon benched that turn, so both are ready the turn after.",
+        "Check their hand before you pick an attacker. Mega Froslass ex's Resentful Refrain does 50 for each card in it for one Water Energy, so 6 cards make 300. When it is a big hand, don't play Judge or Special Red Card first.",
+        "Cursed Blast adds to Shinobi Blade's 170: Dusclops makes it 220, enough for a 210 HP Teal Mask Ogerpon ex, and Dusknoir makes it 300.",
+        "On your Bench, Greninja ex takes no damage from attacks, but damage counters from Phantom Dive or Cursed Blast still land on it."
+      ],
+      "vs": [
+        ["Dragapult", "Mirage Barrage does 120 to 2 Pokémon, enough for two Benched Drakloak (90 HP) or Munkidori (110 HP). With Gravity Mountain in play, Dragapult ex has 290 HP, and Shinobi Blade plus Dusknoir's Cursed Blast makes 300. Your Greninja ex loses 30 HP too."],
+        ["Basic Box", "Mega Kangaskhan ex (300 HP), Meowth ex and Fezandipiti ex are weak to Fighting, so Shinobi Blade does 340 and takes any of them in one hit. Greninja ex is weak to Psychic: with 7 Pokémon Benched in all, Lillie's Clefairy ex's Full Moon Rondo does 320 to its 310 HP."],
+        ["N's Zoroark", "Shinobi Blade plus Dusknoir's Cursed Blast makes 300, enough for N's Zoroark ex (280 HP). Early on, Mirage Barrage takes two Benched N's Zorua (70 HP) at once."],
+        ["Slowking", "Mirage Barrage does exactly Slowking's 120 HP, so it takes two on their Bench at once. Greninja ex is weak to Psychic, so Slowking copying Trifrost does 220 to it in the Active Spot."],
+        ["Ogerpon Meganium Hydrapple", "Bring up Meganium (160 HP) with Boss's Orders and take it with Shinobi Blade's 170. Without Wild Growth, Syrup Storm does about half as much."]
+      ],
       "grade": "RdyDeck grades Greninja lower than most top decks. Its hardest hit comes from Mega Starmie ex with Dusknoir's Cursed Blast added, and the grade notes that the biggest Pokémon in the format take two hits. Synergy reads lower than in most decks, and its online record since Delta Reign is a little under even."
     },
     {
@@ -660,7 +751,7 @@
       "lead": "Arboliva ex is the main attacker in this Grass deck. Teal Mask Ogerpon ex and Meganium are its Energy engine: Teal Dance attaches a Basic Grass Energy every turn, and Wild Growth makes each Basic Grass Energy provide two Grass Energy.",
       "plan": [
         "Arboliva ex is a 310 HP Stage 2 Pokémon that evolves from Dolliv and Smoliv. Oil Salvo costs one Grass Energy and does 20 damage six times to your opponent's Pokémon, split any way you like, and that damage is not affected by Weakness or Resistance, so it can finish damaged Pokémon anywhere on their board. Aroma Shot does 160 and recovers Arboliva ex from all Special Conditions. It costs three Colorless, so with Meganium in play two Basic Grass Energy pay for it.",
-        "Teal Mask Ogerpon ex and Meganium power it. Teal Dance attaches a Basic Grass Energy from your hand to Ogerpon once a turn and draws a card, Meganium's Wild Growth makes every Basic Grass Energy on your Pokémon provide two Grass Energy, and Energy Switch moves a Basic Energy onto Arboliva ex. Ogerpon is a backup attacker: Myriad Leaf Shower does 30 plus 30 for each Energy attached to both Active Pokémon. Dolliv's Nutrients heals 40 damage from one of your Pokémon.",
+        "Teal Mask Ogerpon ex and Meganium power it. Teal Dance attaches a Basic Grass Energy from your hand to Ogerpon once a turn and draws a card, Meganium's Wild Growth makes every Basic Grass Energy on your Pokémon provide two Grass Energy, and Energy Switch moves a Basic Energy onto Arboliva ex. Ogerpon is a backup attacker: Myriad Leaf Shower does 30 plus 30 for each Energy attached to both Active Pokémon.",
         "Meganium and Arboliva ex are both Stage 2 Pokémon and the list plays no Rare Candy. Forest of Vitality lets Grass Pokémon evolve during the turn they are played, except on a player's first turn, and Dawn searches your deck for a Basic Pokémon, a Stage 1 Pokémon and a Stage 2 Pokémon. Bug Catching Set takes Grass Pokémon and Basic Grass Energy from the top 7 cards, Meowth ex's Last-Ditch Catch finds a Supporter when you bench it, and with Briar you take one more Prize card when Teal Mask Ogerpon ex, a Tera Pokémon, knocks out your opponent's Active Pokémon while they have exactly 2 Prize cards left."
       ],
       "keys": [
@@ -675,6 +766,13 @@
         "Oil Salvo picks a Pokémon 6 times for 20 each, so split it. Finish a damaged Pokémon and put two picks on a 30 HP Budew.",
         "Play Bug Catching Set on your first turn to find Grass Pokémon and Basic Grass Energy.",
         "Briar's extra Prize needs a Knock Out by your Tera Pokémon, so only play it when Teal Mask Ogerpon ex is the attacker."
+      ],
+      "vs": [
+        ["Dragapult", "One Oil Salvo can take a Dreepy (70 HP, four picks) and a Budew (30 HP, two picks). Dragapult ex takes no damage on the Bench, so spend your picks before they evolve."],
+        ["Basic Box", "With Meganium in play, four Basic Grass Energy on Teal Mask Ogerpon ex count as 8. If Mega Kangaskhan ex has 1 Energy, Myriad Leaf Shower does 300, exactly its HP. Oil Salvo can't damage their Benched Tera Pokémon."],
+        ["N's Zoroark", "N's Zoroark ex is weak to Grass, so Aroma Shot does 320 to its 280 HP. Oil Salvo ignores Weakness, so use it on Benched N's Zorua (70 HP, four picks)."],
+        ["Slowking", "Oil Salvo's six picks do exactly Slowking's 120 HP, and four take a Slowpoke (80 HP). Use them on the Bench to keep a second Slowking from getting ready."],
+        ["Ogerpon Meganium Hydrapple", "Go for the small Pokémon early. Oil Salvo takes an Applin (40 HP) with two picks and a Dipplin (80 HP) with four, both in one attack."]
       ],
       "grade": "Setup speed is where this deck loses points: Meganium and Arboliva ex both evolve the long way without Rare Candy, so RdyDeck expects Arboliva ex to attack from your third turn. Synergy loses a little for the number of single copies, and the deck's record above even over the last two sets lifts its grade."
     },
@@ -696,6 +794,15 @@
         ["Solrock", "Cosmic Beam does 70 for one Energy, ignoring Weakness and Resistance, with Lunatone on the Bench."],
         ["Lunatone", "Lunar Cycle discards a Basic Fighting Energy to draw 3 with Solrock in play."],
         ["Battle Cage", "Stops your opponent's attack and Ability effects from putting damage counters on the Bench."]
+      ],
+      "tips": [
+        "Okidogi needs only two Energy for Good Punch at 170: one Basic Fighting Energy and one Prism Energy, which counts as Darkness for Adrena-Power and as Fighting for the attack.",
+        "Protect Okidogi's Darkness source. If it has 130 or more damage on it and loses its Prism Energy, the extra 100 HP goes too and it is Knocked Out.",
+        "Bench Bloodmoon Ursaluna on the turn it attacks. Battle-Hardened attaches 2 Basic Fighting Energy, Stone Arms adds the third for Mad Bite, and Air Balloon lets Okidogi retreat for free.",
+        "Stone Arms, Lunar Cycle and Battle-Hardened all use Basic Fighting Energy from your hand. Power your attacker first, discard a spare to Lunar Cycle, and get up to 4 back with Tarragon."
+      ],
+      "vs": [
+        ["Dragapult", "Phantom Dive's 200 and Munkidori's 30 make exactly a powered Okidogi's 230 HP, so take Munkidori (110 HP) when you can. Keep Battle Cage in play for your Bench. After Good Punch does 170 to Dragapult ex, Bloodmoon Ursaluna's Mad Bite finishes it."]
       ],
       "grade": "RdyDeck expects this deck to need two hits for the biggest Pokémon in the format, with Bloodmoon Ursaluna's Mad Bite as its hardest single hit. Every Pokémon gives up one Prize card, so the trade stays even against decks of Pokémon ex. Synergy loses points for spreading the Pokémon over many lines with several single copies, and the deck's record above even since Delta Reign lifts its grade over what the cards alone earn."
     },
@@ -722,6 +829,18 @@
         ["Telepathic Psychic Energy", "Benches up to 2 Basic Psychic Pokémon from your deck when you attach it to a Psychic Pokémon."],
         ["Dawn", "Finds a Basic, a Stage 1 and a Stage 2 Pokémon with one card."]
       ],
+      "tips": [
+        "Count both together: Dusknoir's Cursed Blast (130) and Powerful Hand with 10 cards in hand (200) make 330, enough for Dragapult ex (320 HP) or Hydrapple ex (330 HP).",
+        "Use Strange Timepiece on an Alakazam you won't attack with this turn, since it can't evolve again until your next one. If you take it back to Abra it has only 50 HP, so don't do that with 50 or more damage on it.",
+        "Discard spare Duskull to Gwynn. Each one draws 3 cards, and another Duskull's Come and Get You puts up to 3 of them back on your Bench for one Psychic Energy.",
+        "Prime Catcher is an Item, so you can bring up a Benched Pokémon and still play Gwynn or Hilda for more cards in the same turn."
+      ],
+      "vs": [
+        ["Dragapult", "Most lists here play no Battle Cage, so each Phantom Dive can take an Abra (50 HP) or a Duskull (60 HP) off your Bench. Evolve them early. Five cards in hand take a Drakloak (90 HP) before it becomes Dragapult ex."],
+        ["Basic Box", "Mega Kangaskhan ex (300 HP) is worth 3 Prizes. Dusknoir's Cursed Blast and 9 cards in hand make 310. The Blast costs you a Prize, so save it for a Mega."],
+        ["N's Zoroark", "N's Zoroark ex has 280 HP: 14 cards with Powerful Hand alone, or 8 with Dusknoir's Cursed Blast. Alakazam is weak to Darkness, so Night Joker copying N's Zekrom's Shred does 140, exactly its HP."],
+        ["Slowking", "Slowking has 120 HP, so 6 cards in hand take it, and Dusknoir's Cursed Blast takes one on the Bench. Shaymin's Flower Curtain stops Trifrost from damaging your Benched Pokémon without a Rule Box."]
+      ],
       "grade": "Synergy reads as perfect for this deck: every evolution has its line and the deck draws every turn. RdyDeck counts Powerful Hand at about 220 from an 11 card hand, with Dusknoir's Cursed Blast added to it, and each Alakazam gives up only one prize. The deck's tournament record is below even, worst against Dragapult, and the grade counts that too."
     },
     {
@@ -742,6 +861,18 @@
         ["Latias ex", "Skyliner gives your Basic Pokémon no Retreat Cost."],
         ["Bronzong", "Evolution Jammer stops your opponent evolving from their hand for a turn."],
         ["Telepathic Psychic Energy", "Benches up to 2 Basic Psychic Pokémon from your deck when you attach it to a Psychic Pokémon."]
+      ],
+      "tips": [
+        "Latias ex gives free retreat to Basic Pokémon only, and Mega Lopunny ex is a Stage 1. To reset Gale Thrust, play Switch into Mega Kangaskhan ex, use Run Errand, then retreat it for free back into Mega Lopunny ex.",
+        "Mew ex can use Gale Thrust from a Benched Mega Lopunny ex. If Mew ex moved up from your Bench that turn it does the full 230, and you risk 2 Prizes instead of 3.",
+        "Cursed Blast adds to Gale Thrust's 230: Dusclops makes it 280 and Dusknoir makes it 360. Each one gives them a Prize, so use the smallest that works.",
+        "Attach Enriching Energy to the Pokémon that will use Gale Thrust. It pays the whole cost and draws 4 cards."
+      ],
+      "vs": [
+        ["Dragapult", "Bronzong's Evolution Jammer stops them evolving Dreepy or Drakloak from their hand on their next turn. Once Dragapult ex (320 HP) is up, Gale Thrust and Dusknoir's Cursed Blast take it together with 360."],
+        ["Basic Box", "One of the hardest matchups in our numbers: their Pokémon are nearly all Basic, so Evolution Jammer does little. Most of their lists play Koraidon ex, whose Orichalcum Fang does 340 to Mega Lopunny ex on the turn after your attack takes a Knock Out. Use Dusknoir's Cursed Blast with Gale Thrust (360) on Mega Kangaskhan ex for 3 Prizes."],
+        ["N's Zoroark", "Gale Thrust and Dusclops's Cursed Blast make exactly N's Zoroark ex's 280 HP, so save Dusknoir for later. Evolution Jammer keeps N's Zorua from evolving for a turn."],
+        ["Alakazam Dudunsparce", "Evolution Jammer stops Abra and Kadabra from evolving from their hand, and Psychic Draw with them. Their Battle Cage keeps Cursed Blast's counters off their Bench, so replace it with Jamming Tower first or aim at the Active Pokémon."]
       ],
       "grade": "RdyDeck's grade check has no Lopunny Dusknoir list in its test set yet, so this page has no grade summary for the deck. Its tournament record is below even over the whole window and close to even since Delta Reign, with its weakest results against Basic Box and N's Zoroark."
     },
@@ -764,6 +895,19 @@
         ["Rocky Fighting Energy", "Prevents the effects of your opponent's attacks on the Fighting Pokémon it is attached to."],
         ["Premium Power Pro", "Fighting attacks do 30 more to the Active Pokémon this turn."]
       ],
+      "tips": [
+        "Count your Cynthia's Roserade before you attack: Draconic Buster does 290 with one, 320 with two and 350 with three.",
+        "Leave a Cynthia's Gabite unevolved when you can. Each one can use Champion's Call every turn, and evolving it into Garchomp ex ends that.",
+        "Cynthia's Garchomp ex has no Retreat Cost. After Draconic Buster discards its Energy, move it back for free next turn and attack with a second one.",
+        "Cynthia's Spiritomb uses the damage on your Bench. A Benched Garchomp ex with 300 damage on it makes Raging Curse do 300 for one Energy, from a Pokémon that gives up one Prize."
+      ],
+      "vs": [
+        ["Dragapult", "Two Cynthia's Roserade make Draconic Buster 320, exactly Dragapult ex's HP. Phantom Dive's spread goes after Cynthia's Gible and Cynthia's Roselia (70 HP each), so bench more than one of each and evolve them quickly."],
+        ["Basic Box", "Mega Kangaskhan ex is weak to Fighting, so Corkscrew Dive with two Cynthia's Roserade does 320 to its 300 HP for one Energy. Garchomp ex is weak to Grass, so take Teal Mask Ogerpon ex before it loads up."],
+        ["N's Zoroark", "One Cynthia's Roserade is enough: Draconic Buster does 290 to N's Zoroark ex (280 HP). With Cynthia's Power Weight, Garchomp ex has 400 HP, more than the 330 a copied Rampaging Thunder reaches with Binding Mochi and Black Belt's Training."],
+        ["Mega Rayquaza", "Legendary Pyroduct turns off Cynthia's Roserade and Cynthia's Gabite, so replace it with your own Stadium before you attack. Mega Rayquaza ex (280 HP) resists Fighting: Draconic Buster does 290 with two Roserade, but only 260 with one."],
+        ["Ogerpon Meganium Hydrapple", "One of the hardest matchups in our numbers, because Garchomp ex is weak to Grass. Three Basic Grass Energy with Meganium make Syrup Storm 210, doubled to 420, more than Garchomp ex has even with Cynthia's Power Weight. Go for Meganium: Corkscrew Dive with two Cynthia's Roserade does exactly its 160 HP."]
+      ],
       "grade": "RdyDeck counts Draconic Buster with Premium Power Pro and two Cynthia's Roserade as a 350 damage hit, and marks it down a little because the attack discards all of Garchomp ex's Energy. It still reads the biggest Pokémon in the format as a two hit job, while each Garchomp ex gives up 2 prizes. Gabite's search keeps the setup steady, and the deck's tournament record is close to even."
     },
     {
@@ -785,6 +929,19 @@
         ["Solrock", "Turns on Lunar Cycle. Cosmic Beam does 70 with Lunatone on the Bench."],
         ["Fighting Gong", "Searches for a Basic Fighting Energy card or a Basic Fighting Pokémon."]
       ],
+      "tips": [
+        "Heave-Ho Catcher is an Ability, so you can bring up the Pokémon you want and still play a Supporter like Judge that turn.",
+        "Keep Makuhita on the Bench until you need the pull. Heave-Ho Catcher only works on the turn you play Hariyama from your hand to evolve.",
+        "Wally's Compassion heals all damage from Mega Lucario ex, then puts its Energy in your hand. Attach one Fighting Energy again and it can still use Aura Jab that turn.",
+        "Premium Power Pro stacks. Mega Brave does 300 with one, 330 with two and 360 with three."
+      ],
+      "vs": [
+        ["Dragapult", "Bring up a Benched Drakloak (90 HP) with Heave-Ho Catcher, and Aura Jab takes it while it powers your Bench. With Gravity Mountain in play, Dragapult ex has 290 HP, so Mega Brave needs only one Premium Power Pro."],
+        ["Basic Box", "Mega Kangaskhan ex is weak to Fighting, so Aura Jab with one Premium Power Pro does 320 to its 300 HP. Lillie's Clefairy ex hits your Psychic Weakness: with 8 Pokémon Benched in all, Full Moon Rondo does 360 to Mega Lucario ex, so bench only what you need."],
+        ["N's Zoroark", "Mega Brave with one Premium Power Pro does 300 to N's Zoroark ex (280 HP). Heave-Ho Catcher can also bring up N's Zekrom, and Aura Jab does exactly its 130 HP. Night Joker only copies N's Pokémon on their Bench."],
+        ["Slowking", "Slowking resists Fighting, so Aura Jab does 100 to its 120 HP. One Premium Power Pro makes it a Knock Out. Mega Lucario ex is weak to Psychic, so Slowking copying Trifrost does 220 to it in the Active Spot."],
+        ["Dhelmise", "One of the hardest matchups in our numbers: Mega Lucario ex is weak to Psychic, and Vengeful Anchor does exactly its 340 HP. Attack with Hariyama and Solrock, which give up one Prize each. Wild Press does 180 to Dhelmise (140 HP) after Resistance."]
+      ],
       "grade": "RdyDeck counts Mega Brave with Premium Power Pro as a 300 damage hit, which takes most Pokémon in one hit and the biggest in two, and marks it down a little because it can't be used two turns in a row. Mega Lucario ex gives up 3 prizes when it is Knocked Out, so the grade marks the trade as costly. The deck's tournament record is below even."
     },
     {
@@ -805,6 +962,18 @@
         ["Spikemuth Gym", "Searches your deck for a Marnie's Pokémon once a turn."],
         ["Team Rocket's Petrel", "Searches your deck for any Trainer card."],
         ["Budew", "Itchy Pollen stops your opponent's Items for a turn, for no Energy."]
+      ],
+      "tips": [
+        "Punk Up attaches only to Marnie's Pokémon. Put 2 Darkness Energy on Grimmsnarl ex and the rest on a Benched Impidimp or Morgrem, and keep your attachments for the turn for Munkidori.",
+        "Each Munkidori with Darkness Energy can use Adrena-Brain, so three of them move up to 90 damage a turn.",
+        "Grimmsnarl ex and Munkidori have Abilities, so your own Freezing Shroud puts counters on them. Move those across with Adrena-Brain every turn.",
+        "Each Froslass places its own damage counter, and Pokémon Checkup comes after both players' turns. With two in play, every other Pokémon with an Ability takes 40 damage a round."
+      ],
+      "vs": [
+        ["Dragapult", "Freezing Shroud wears down Drakloak and Munkidori, but Dragapult ex has no Ability, so it takes nothing. Shadow Bullet's 30 to the Bench and two Adrena-Brain (60) take a Benched Drakloak (90 HP) in one turn."],
+        ["Slowking", "Slowking and Slowpoke are weak to Darkness. Marnie's Morgrem's Corkscrew Punch does 60, doubled to exactly Slowking's 120 HP, from a Pokémon that gives up one Prize. Slowking has no Ability, so Freezing Shroud doesn't touch it."],
+        ["Basic Box", "Grimmsnarl ex is weak to Grass, and Myriad Leaf Shower counts your Energy too: Teal Mask Ogerpon ex's 3 and your 2 make 360, more than its 320 HP. Put the spare Punk Up Energy on a Benched Marnie's Pokémon, so one Knock Out doesn't take all of it."],
+        ["N's Zoroark", "Shadow Bullet's 180 and three Adrena-Brain (90) make 270. N's Zoroark ex has an Ability, so one counter from Freezing Shroud covers the last 10 of its 280 HP."]
       ],
       "grade": "RdyDeck grades its top list above the middle of its test set. It reads the deck as one that closes games through spread rather than one big hit: Shadow Bullet does 180, and Freezing Shroud, Adrena-Brain and the 30 to the Bench do the rest. Punk Up powers Grimmsnarl ex in one step, so the deck sets up on time, and its tournament record is a little above even."
     }
