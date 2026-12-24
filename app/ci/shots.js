@@ -96,11 +96,11 @@
         setTimeout(function () { write('ready-' + (LAST + 1) + '-sparring-take-back'); }, 1500);
         return;
       }
-      if (/class="result"/.test(h)) { if (go) { location.reload(); } return; }
+      if (/class="result"/.test(h)) { try { P.again(); } catch (e) {} setTimeout(step, 600); return; }
       var did = '';
       try { did = press(P, h) || ''; } catch (e) { did = 'error ' + e; }
       dbg.push(n + ' ' + did);
-      if (n % 25 === 1) FS.writeFile({ path: 'ci/spar-debug.txt', data: dbg.join('\n') + '\n---\n' + h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 1500), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true }).catch(function () {});
+      if (n % 10 === 1) FS.writeFile({ path: 'ci/spar-debug.txt', data: dbg.join('\n') + '\n---\n' + h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 1500), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true }).catch(function () {});
       setTimeout(step, 350);
     })();
   }
@@ -125,6 +125,9 @@
     var btn = []; var rd = /RdyPlay\.do\((\d+)\)">([^<]*)</g; while ((m = rd.exec(h))) btn.push({ i: +m[1], l: m[2] });
     if (!btn.length) return 'none';
     // Prefer playing a card from hand (where a discard cost can come up) over ending the turn.
+    // Ultra Ball asks for its discard first, which is when Take it back shows, so I play it whenever I can.
+    var ub = btn.filter(function (b) { return /Ultra Ball/.test(b.l); });
+    if (ub.length) { P.do(ub[0].i); return 'do ' + ub[0].l; }
     var nonEnd = btn.filter(function (b) { return !/End your turn/.test(b.l); });
     var b = nonEnd.length && rnd() < 0.9 ? nonEnd[Math.floor(rnd() * nonEnd.length)] : btn[btn.length - 1];
     P.do(b.i); return 'do ' + b.l;
