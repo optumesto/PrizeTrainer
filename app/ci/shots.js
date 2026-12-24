@@ -122,7 +122,7 @@
       var chips = []; var rt = /RdyPlay\.tog\(&quot;(.*?)&quot;\)/g; while ((m = rt.exec(h))) chips.push(m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
       P.tog(JSON.parse('"' + chips[Math.floor(rnd() * chips.length)] + '"')); return 'tog';
     }
-    var btn = []; var rd = /RdyPlay\.do\((\d+)\)">([^<]*)</g; while ((m = rd.exec(h))) btn.push({ i: +m[1], l: m[2] });
+    var btn = []; var rd = /RdyPlay\.do\((\d+)\)">([\s\S]*?)<\/button>/g; while ((m = rd.exec(h))) btn.push({ i: +m[1], l: m[2].replace(/<[^>]+>/g, '') });
     if (!btn.length) return 'none';
     // Prefer playing a card from hand (where a discard cost can come up) over ending the turn.
     // Ultra Ball asks for its discard first, which is when Take it back shows, so I play it whenever I can.
