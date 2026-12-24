@@ -60,7 +60,8 @@
           var b = document.getElementById('gf-next'), box = b && b.parentElement, why = [];
           while (box && box !== document.body) { var cs = getComputedStyle(box); if (/(auto|scroll)/.test(cs.overflowY) && box.scrollHeight > box.clientHeight) break; box = box.parentElement; }
           if (b && box && box !== document.body) { box.scrollTop += b.getBoundingClientRect().top - window.innerHeight / 2; why.push('box ' + (box.id || box.className)); }
-          else why.push('no box, button ' + !!b);
+          else if (b) { window.scrollBy(0, b.getBoundingClientRect().top - window.innerHeight / 2); why.push('page scrolled'); }
+          else why.push('no button');
           if (b) why.push('text ' + b.textContent.trim() + ' top ' + b.getBoundingClientRect().top.toFixed(0) + ' doc ' + document.scrollingElement.scrollTop);
           FS.writeFile({ path: 'ci/goldfish-debug.txt', data: why.join('\n'), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true }).catch(function () {});
         }, 3500);
