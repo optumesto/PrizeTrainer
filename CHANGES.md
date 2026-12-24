@@ -2,6 +2,12 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.8.6 (build 239): iPhone layout fixes (24 Dec 2026)
+
+- Fixed: iPhone Date Box and Dropdowns. On iPhone the Log a Match date box ran into Event, and date boxes and dropdowns were a different height and shape from the text boxes. I made them match the text boxes, with my own arrow on dropdowns. The Sparring dropdowns are full height too.
+- Fixed: iPhone Save Bar Gap. The Save bar on Log a Match and other sheets sat above the bottom of the screen, with the form showing under it. It now reaches the bottom.
+- Fixed: iPhone Deck Tabs Under the Status Bar. With RdyDeck on the home screen, the deck tabs and top bars slid up under the status bar as you scrolled. They now stop below it.
+
 ## RdyDeck 3.8.5 (build 238): import, grade, Sparring and wording fixes (23 Dec 2026)
 
 - Added: Cancel When a Pasted List Grades Itself. A pasted list still grades itself after a moment, and I put a Cancel beside that line. The list stays in the box.
