@@ -44,6 +44,10 @@
         var go = Array.prototype.slice.call(document.querySelectorAll('#bl99-box button')).filter(function (x) { return x.textContent === 'Read Log'; })[0];
         if (go) go.click();
         var form = document.getElementById('bl99-box'); if (form && form.scrollIntoView) form.scrollIntoView({ block: 'start' });
+        setTimeout(function () {
+          var hs = ['tl-day', 'tl-event', 'tl-round', 'tl-deck', 'tl-opp'].map(function (id) { var e = document.getElementById(id); if (!e) return id + ' none'; var r = e.getBoundingClientRect(); return id + ' h=' + r.height.toFixed(1) + ' top=' + r.top.toFixed(1) + ' left=' + r.left.toFixed(1) + ' w=' + r.width.toFixed(1); });
+          FS.writeFile({ path: 'ci/field-sizes.txt', data: hs.join('\n'), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true }).catch(function () {});
+        }, 800);
       }, 1500);
     }, 8000],
     ['goldfish', function () {
