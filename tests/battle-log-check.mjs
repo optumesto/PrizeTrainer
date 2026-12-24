@@ -310,9 +310,11 @@ for (const m of src.matchAll(/'([A-Z][^'\n$]{1,200}?)'|"([A-Z][^"\n$]{1,200}?)"/
 for (const m of src.matchAll(/>([A-Z][^<>${}`'"\n]{1,200}?)</g)) keys.push(m[1].trim());
 for (const m of src.matchAll(/(?:placeholder|aria-label)="([A-Z][^"${}]{1,200})"/g)) keys.push(m[1]);
 const core = read('js/core.js');
-const wn = /version: 'v3\.8\.4'[\s\S]*?t: '([^']+)', d: "([^"]+)"/.exec(core);
-ok(!!wn, "What's New for 3.8.4");
-if (wn) keys.push(wn[1], wn[2]);
+// 3.8.5: an older version's list holds short lines only, once it moves down to the history.
+const wn = /version: 'v3\.8\.4'[\s\S]*?items: \[([\s\S]*?)\n  \]/.exec(core);
+const wnl = wn ? [...wn[1].matchAll(/'([^'\n]+)'|"([^"\n]+)"/g)].map(m => m[1] || m[2]) : [];
+ok(wnl.some(s => /Battle Log/.test(s)), "What's New for 3.8.4");
+keys.push(...wnl);
 const want = [...new Set(keys)];
 const ictx = {};
 vm.createContext(ictx);
