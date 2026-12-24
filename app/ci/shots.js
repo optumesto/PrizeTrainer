@@ -43,7 +43,8 @@
         var t = document.getElementById('bl99-text'); if (t) t.value = battleLog();
         var go = Array.prototype.slice.call(document.querySelectorAll('#bl99-box button')).filter(function (x) { return x.textContent === 'Read Log'; })[0];
         if (go) go.click();
-        var form = document.getElementById('bl99-box'); if (form && form.scrollIntoView) form.scrollIntoView({ block: 'start' });
+        // Scroll the sheet partway, so the bottom bar shows over the middle of the form.
+        var sheet = document.querySelector('#x-modal .modal'); if (sheet) sheet.scrollTop = Math.round((sheet.scrollHeight - sheet.clientHeight) * 0.45);
         setTimeout(function () {
           var hs = ['tl-day', 'tl-event', 'tl-round', 'tl-deck', 'tl-opp'].map(function (id) { var e = document.getElementById(id); if (!e) return id + ' none'; var r = e.getBoundingClientRect(); return id + ' h=' + r.height.toFixed(1) + ' top=' + r.top.toFixed(1) + ' left=' + r.left.toFixed(1) + ' w=' + r.width.toFixed(1); });
           FS.writeFile({ path: 'ci/field-sizes.txt', data: hs.join('\n'), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true }).catch(function () {});
@@ -54,7 +55,15 @@
       closeSheet(); openReview(state.activeDeckId); showReviewTab('hand'); setHandMode('gold');
       setTimeout(function () {
         try { goldfishToNextTurn(); } catch (e) { log('goldfish ' + e); }
-        setTimeout(function () { var b = document.getElementById('gf-next'), box = b && b.closest('.scrollable'); if (box) box.scrollTop = Math.max(0, b.getBoundingClientRect().top + box.scrollTop - 420); }, 3500);
+        setTimeout(function () {
+          // Scroll whichever box around Next Turn scrolls, so the button sits mid screen, without moving the page.
+          var b = document.getElementById('gf-next'), box = b && b.parentElement, why = [];
+          while (box && box !== document.body) { var cs = getComputedStyle(box); if (/(auto|scroll)/.test(cs.overflowY) && box.scrollHeight > box.clientHeight) break; box = box.parentElement; }
+          if (b && box && box !== document.body) { box.scrollTop += b.getBoundingClientRect().top - window.innerHeight / 2; why.push('box ' + (box.id || box.className)); }
+          else why.push('no box, button ' + !!b);
+          if (b) why.push('text ' + b.textContent.trim() + ' top ' + b.getBoundingClientRect().top.toFixed(0) + ' doc ' + document.scrollingElement.scrollTop);
+          FS.writeFile({ path: 'ci/goldfish-debug.txt', data: why.join('\n'), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true }).catch(function () {});
+        }, 3500);
       }, 1500);
     }, 9000],
     ['sparring', function () { location.assign('/opponent/play.html?deck=' + encodeURIComponent(String(state.activeDeckId))); }]
