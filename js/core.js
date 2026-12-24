@@ -9665,6 +9665,7 @@ const WHATS_NEW = {
     { t: 'Sparring Energy Count Bug Fixed' },
     { t: 'Goldfish Search and Log Bugs Fixed' },
     { t: 'Prize Game Move Bug Fixed' },
+    { t: 'Strategy Scout Search Box Colors Bug Fixed' },
     { t: 'Tournament Log Prize Averages Bug Fixed' },
     { t: 'Tier List Show All Decks Bug Fixed' },
     { t: 'Deck Compare Mode Label Bug Fixed' },

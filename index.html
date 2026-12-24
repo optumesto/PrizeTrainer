@@ -3549,8 +3549,13 @@ document.documentElement.classList.add('rd-boot');
   .gtd-ask { position:sticky; bottom:0; z-index:4; padding:0.7rem 0 0.2rem; background:var(--surface); border-top:2px solid var(--rule, var(--line-2)); }
   .gtd-q { display:flex; align-items:baseline; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.45rem; font-size:var(--fs-sm); color:var(--text-2); }
   .gtd-q b { font-family:var(--display); font-size:var(--fs-md); color:var(--text); }
-  .gtd-find { width:100%; min-height:44px; }
-  .opp-find { width:100%; min-height:44px; margin-bottom:0.5rem; }
+  /* 3.8.5: both search boxes take the app's own colors. Without them the typed text was dark on a dark page. */
+  .gtd-find, .opp-find {
+    width:100%; min-height:44px; padding:0 0.75rem; border-radius:12px;
+    font-family:var(--font); font-size:var(--fs-md); color:var(--text);
+    background:var(--surface-2); border:1px solid var(--line-2);
+  }
+  .opp-find { margin-bottom:0.5rem; }
   .opp-none { margin:0.4rem 0 0; }
   .ez265-no { margin-left:0.6rem; min-height:44px; vertical-align:middle; }
   .gtd-opts { display:flex; flex-wrap:wrap; gap:0.35rem; max-height:11.5rem; overflow-y:auto; margin:0.5rem 0 0; padding:0.1rem; }
@@ -5401,7 +5406,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/report-errors.js?v=8883917e"></script>
 <script id="tcg-enrich-inline" src="js/tcg-enrich.js?v=306ba4b0"></script>
 
-<script src="js/core.js?v=c66b5824"></script>
+<script src="js/core.js?v=c8da69f6"></script>
 
 <!-- SHARE MODAL -->
 <div class="modal-overlay" id="share-modal-overlay">
@@ -5559,9 +5564,9 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/v98-hand-tips.js?v=fc11721e"></script>
 <script src="js/v99-matchup-overview.js?v=a3d2a4a8"></script>
 <script src="js/v99-battle-log.js?v=6e40032d"></script>
-<script src="js/i18n.js?v=d57bbad2"></script>
+<script src="js/i18n.js?v=8b130011"></script>
 <!-- 3.0.2: more languages, downloaded only when picked (js/i18n.js loads them). -->
-<template id="i18n-files"><script src="js/i18n-fr.js?v=18b8fc86"></script><script src="js/i18n-de.js?v=c02a2d48"></script><script src="js/i18n-it.js?v=8f3803d5"></script></template>
+<template id="i18n-files"><script src="js/i18n-fr.js?v=10d605df"></script><script src="js/i18n-de.js?v=068282a0"></script><script src="js/i18n-it.js?v=35dad1f6"></script></template>
 <!-- Photo deck import: the reader downloads only when a player picks a picture (js/photo-import.js loads it). -->
 <script src="js/photo-import.js?v=593ec817"></script>
 <template id="photo-files"><script src="js/photo-scan.js?v=6dac5465"></script></template>
