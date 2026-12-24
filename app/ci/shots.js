@@ -50,7 +50,7 @@
       closeSheet(); openReview(state.activeDeckId); showReviewTab('hand'); setHandMode('gold');
       setTimeout(function () {
         try { goldfishToNextTurn(); } catch (e) { log('goldfish ' + e); }
-        setTimeout(function () { var b = document.getElementById('gf-next'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'center' }); }, 3500);
+        setTimeout(function () { var b = document.getElementById('gf-next'), box = b && b.closest('.scrollable'); if (box) box.scrollTop = Math.max(0, b.getBoundingClientRect().top + box.scrollTop - 420); }, 3500);
       }, 1500);
     }, 9000],
     ['sparring', function () { location.assign('/opponent/play.html?deck=' + encodeURIComponent(String(state.activeDeckId))); }]
@@ -88,7 +88,7 @@
     var P = window.RdyPlay, lvl = document.getElementById('m-level'), go = document.getElementById('m-go');
     if (lvl) lvl.value = 'easy';
     if (go) go.click();
-    var n = 0;
+    var n = 0, dbg = ['start ' + location.href + ' P=' + !!P + ' go=' + !!go];
     (function step() {
       var app = document.getElementById('app'), h = app ? app.innerHTML : '';
       if (/id="take-back"/.test(h) || n++ > 400) {
@@ -97,7 +97,10 @@
         return;
       }
       if (/class="result"/.test(h)) { if (go) { location.reload(); } return; }
-      try { press(P, h); } catch (e) { log('spar ' + e); }
+      var did = '';
+      try { did = press(P, h) || ''; } catch (e) { did = 'error ' + e; }
+      dbg.push(n + ' ' + did);
+      if (n % 25 === 1) FS.writeFile({ path: 'ci/spar-debug.txt', data: dbg.join('\n') + '\n---\n' + h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 1500), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true }).catch(function () {});
       setTimeout(step, 350);
     })();
   }
@@ -107,21 +110,21 @@
       list = []; var re = /RdyPlay\.su\((\d+)\)/g; while ((m = re.exec(h))) list.push(+m[1]);
       if (!/RdyPlay\.sgo\(\)/.test(h)) { P.su(list[Math.floor(rnd() * list.length)]); return; }
       var rb = /RdyPlay\.sb\((\d+)\)/g; while ((m = rb.exec(h))) { if (rnd() < 0.6) P.sb(+m[1]); }
-      P.sgo(); return;
+      P.sgo(); return 'sgo';
     }
     if (/RdyPlay\.go\(\)/.test(h)) { P.go(); return; }
     if (/RdyPlay\.tog\(/.test(h)) {
       var none = h.match(/RdyPlay\.do\((\d+)\)">(?:Take|Discard) nothing/), any = h.match(/RdyPlay\.do\((\d+)\)/);
-      if (none || any) { P.do(+(none || any)[1]); return; }
+      if (none || any) { P.do(+(none || any)[1]); return 'tog-do'; }
       var chips = []; var rt = /RdyPlay\.tog\(&quot;(.*?)&quot;\)/g; while ((m = rt.exec(h))) chips.push(m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
-      P.tog(JSON.parse('"' + chips[Math.floor(rnd() * chips.length)] + '"')); return;
+      P.tog(JSON.parse('"' + chips[Math.floor(rnd() * chips.length)] + '"')); return 'tog';
     }
     var btn = []; var rd = /RdyPlay\.do\((\d+)\)">([^<]*)</g; while ((m = rd.exec(h))) btn.push({ i: +m[1], l: m[2] });
-    if (!btn.length) return;
+    if (!btn.length) return 'none';
     // Prefer playing a card from hand (where a discard cost can come up) over ending the turn.
     var nonEnd = btn.filter(function (b) { return !/End your turn/.test(b.l); });
     var b = nonEnd.length && rnd() < 0.9 ? nonEnd[Math.floor(rnd() * nonEnd.length)] : btn[btn.length - 1];
-    P.do(b.i);
+    P.do(b.i); return 'do ' + b.l;
   }
 
   // Goldfish: deal going second until the hand has a Basic Pokemon with an attack that needs no Energy, make it

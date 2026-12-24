@@ -65,5 +65,6 @@ xcrun simctl openurl "$DEV" "rdydeck://open/index.html#deck=$CODE" || true
 sleep 10
 shot "14-deck-link"
 
+cp "$DOCS"/*.txt "$OUT"/ 2>/dev/null || true
 kill $LOGPID 2>/dev/null || true
 ls -la "$OUT"
