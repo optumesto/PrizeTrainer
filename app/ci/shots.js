@@ -107,10 +107,13 @@
   function press(P, h) {
     var m, list;
     if (/RdyPlay\.su\(/.test(h)) {
-      list = []; var re = /RdyPlay\.su\((\d+)\)/g; while ((m = re.exec(h))) list.push(+m[1]);
-      if (!/RdyPlay\.sgo\(\)/.test(h)) { P.su(list[Math.floor(rnd() * list.length)]); return; }
-      var rb = /RdyPlay\.sb\((\d+)\)/g; while ((m = rb.exec(h))) { if (rnd() < 0.6) P.sb(+m[1]); }
-      P.sgo(); return 'sgo';
+      // Setup: tap the buttons themselves, as a player would, then start the game in the same step.
+      var q = function (sel) { return document.querySelector('#app [onclick^="' + sel + '"]'); };
+      var go1 = q('RdyPlay.sgo(');
+      if (!go1) { var b1 = q('RdyPlay.su('); if (b1) b1.click(); go1 = q('RdyPlay.sgo('); }
+      if (!go1) return 'su no start ' + ((h.match(/RdyPlay\.su\([^)]*\)/g) || []).join(','));
+      document.querySelectorAll('#app [onclick^="RdyPlay.sb("]').forEach(function (b) { if (rnd() < 0.6) b.click(); });
+      go1 = q('RdyPlay.sgo('); if (go1) go1.click(); return 'sgo';
     }
     if (/RdyPlay\.go\(\)/.test(h)) { P.go(); return; }
     if (/RdyPlay\.tog\(/.test(h)) {
