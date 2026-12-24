@@ -3819,6 +3819,7 @@ I18N_MORE.it.pat.unshift(
   "Sparring Energy Count Bug Fixed": "Bug del conteggio dell'Energia nello Sparring corretto",
   "Goldfish Search and Log Bugs Fixed": "Bug della ricerca e del registro nel Goldfish corretti",
   "Prize Game Move Bug Fixed": "Bug di Sposta nel Gioco dei Premi corretto",
+  "Strategy Scout Search Box Colors Bug Fixed": "Bug dei colori della casella di ricerca di Strategy Scout corretto",
   "Tournament Log Prize Averages Bug Fixed": "Bug delle medie dei Premi nel registro tornei corretto",
   "Tier List Show All Decks Bug Fixed": "Bug del creatore di tier list nel mostrare tutti i mazzi corretto",
   "Deck Compare Mode Label Bug Fixed": "Bug dell'etichetta della modalità in Confronta mazzi corretto",

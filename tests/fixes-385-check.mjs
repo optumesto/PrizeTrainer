@@ -132,6 +132,14 @@ ok(d.getElementById('opp-src').value === 'd:d7', 'the pick is the last deck open
 }
 // (left open: a card data read may still be running in it)
 
+// ── Search boxes ──
+for (const c of ['gtd-find', 'opp-find']) {
+  const x = d.createElement('input'); x.type = 'search'; x.className = c; d.body.appendChild(x);
+  const g = w.getComputedStyle(x);
+  ok(/var\(--text\)|rgb/.test(g.color) && g.color !== 'rgb(0, 0, 0)' && !!g.backgroundColor + !!g.background && g.minHeight === '44px', `${c} takes the app's colors: ${g.color}`);
+  x.remove();
+}
+
 // ── Install App in every language ──
 for (const [l, want] of [['es', 'Instalar la app'], ['pt', 'Instalar o app'], ['fr', "Installer l'appli"], ['de', 'App installieren'], ['it', "Installa l'app"]]) {
   const x = await open('en');

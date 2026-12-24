@@ -3888,6 +3888,7 @@ I18N_MORE.de.pat.unshift(
   "Sparring Energy Count Bug Fixed": "Fehler beim Energie-Zählen im Sparring behoben",
   "Goldfish Search and Log Bugs Fixed": "Fehler bei Suche und Protokoll im Goldfish behoben",
   "Prize Game Move Bug Fixed": "Fehler beim Verschieben im Preiskartenspiel behoben",
+  "Strategy Scout Search Box Colors Bug Fixed": "Fehler bei den Farben des Suchfelds in Strategy Scout behoben",
   "Tournament Log Prize Averages Bug Fixed": "Fehler bei den Preiskarten-Durchschnitten im Turnierprotokoll behoben",
   "Tier List Show All Decks Bug Fixed": "Fehler beim Anzeigen aller Decks im Tierlist-Ersteller behoben",
   "Deck Compare Mode Label Bug Fixed": "Fehler bei der Modusanzeige im Deck-Vergleich behoben",

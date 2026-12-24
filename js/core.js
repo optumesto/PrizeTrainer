@@ -9652,7 +9652,7 @@ function handleDailyHash() {
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
   version: 'v3.8.5',
-  date: 'Dec 24, 2026',
+  date: 'Dec 23, 2026',
   kind: 'small',
   items: [
     { t: 'Added: Cancel When a Pasted List Grades Itself' },
@@ -9665,6 +9665,7 @@ const WHATS_NEW = {
     { t: 'Sparring Energy Count Bug Fixed' },
     { t: 'Goldfish Search and Log Bugs Fixed' },
     { t: 'Prize Game Move Bug Fixed' },
+    { t: 'Strategy Scout Search Box Colors Bug Fixed' },
     { t: 'Tournament Log Prize Averages Bug Fixed' },
     { t: 'Tier List Show All Decks Bug Fixed' },
     { t: 'Deck Compare Mode Label Bug Fixed' },

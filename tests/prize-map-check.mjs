@@ -162,6 +162,12 @@ const LOCAL = /\/(top-lists|meta-stats|matchups|rulings)\.json$/;
 async function fakeFetch(input, init) {
   const url = typeof input === 'string' ? input : (input && input.url) || String(input);
   const m = LOCAL.exec(new URL(url, 'https://rdydeck.com/').pathname);
+  // The three pinned lists stand in for this week's, so the screen shows the numbers worked out above.
+  if (m && m[1] === 'top-lists') {
+    const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'top-lists.json'), 'utf8'));
+    for (const id in TOP) if (j.decks[id]) j.decks[id].list = TOP[id].list + '\n\n' + j.decks[id].list.slice(j.decks[id].list.indexOf('Trainer'));
+    return new Response(JSON.stringify(j), { status: 200, headers: { 'content-type': 'application/json' } });
+  }
   if (m) return new Response(fs.readFileSync(path.join(ROOT, m[1] + '.json'), 'utf8'), { status: 200, headers: { 'content-type': 'application/json' } });
   const hit = cache[((init && init.method) || 'GET').toUpperCase() + ' ' + url];
   return hit ? new Response(hit.b, { status: hit.s, headers: { 'content-type': hit.t } }) : new Response('', { status: 503 });
