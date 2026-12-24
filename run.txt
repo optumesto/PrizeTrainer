@@ -1,0 +1,12 @@
+scout-desktop: page errors: none
+scout-phone: page errors: none
+desktop: after Cancel: decks 0, "Parsed 26 unique cards, 60 total. 60 cards, ready."
+phone: after Cancel: decks 0, "Parsed 26 unique cards, 60 total. 60 cards, ready."
+phone: More button: 48px x 48px
+desktop: More button: 46px x 44px
+phone: search "luc": Test Deck 9 / Test Deck 3 / Paste their list
+desktop: search "luc": Test Deck 9 / Test Deck 3 / Paste their list
+phone: Move: carried Crushing Hammer from place 1; after the tap it is at 2 (Crushing Hammer), still carrying: false, sort says Custom Order
+phone: page errors: none
+desktop: Move: carried Fire Energy from place 1; after the tap it is at 2 (Fire Energy), still carrying: false, sort says Custom Order
+desktop: page errors: none
