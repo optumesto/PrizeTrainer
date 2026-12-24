@@ -287,7 +287,9 @@ let mine = {}, pats = [];
 try { mine = JSON.parse(fs.readFileSync(path.join(SD, 'table-brew.json'), 'utf8')); } catch (_) {}
 try { pats = JSON.parse(fs.readFileSync(path.join(SD, 'table-brew-pat.json'), 'utf8')); } catch (_) {}
 const ES = w.eval('I18N_ES');
-const known = s => /^[\d\s.,+\-×]*$/.test(s) || ES[s] || mine[s] || pats.some(p => new RegExp(p.re).test(s))
+// 3.8.5: a word that is also an attack name (Psychic) is translated only inside the elements I18N_SCOPED names.
+const SC = w.eval('I18N_SCOPED');
+const known = s => /^[\d\s.,+\-×]*$/.test(s) || ES[s] || (SC[s] && /bf96/.test(SC[s][0])) || mine[s] || pats.some(p => new RegExp(p.re).test(s))
   || (s.split(/(?<=[.!?:])\s+/).length > 1 && s.split(/(?<=[.!?:])\s+/).every(x => ES[x] || mine[x]));
 const miss = [...new Set(tableTexts.concat(brewTexts))].filter(s => !known(s));
 ok(!miss.length, 'every English label is known: ' + (miss.length ? miss.join(' | ') : 'yes'));

@@ -164,7 +164,7 @@ async function clearAllStorage() {
   try { await idbSet(STORAGE_KEY, null); } catch(e) {}
   safeLocalSet(STORAGE_KEY, null);
   // 2.5.1: the deck builder draft and the Against the meta picks go too.
-  try { ['rd_builder_draft_v1', 'pt_mu60_pick', 'pt_mu71_ask'].forEach(k => localStorage.removeItem(k)); } catch (_) {}
+  try { ['rd_builder_draft_v1', 'pt_mu60_pick', 'pt_mu71_ask', 'rd_deck_seen'].forEach(k => localStorage.removeItem(k)); } catch (_) {}
   try { if (typeof bld !== 'undefined') bld = { rows: [], arch: null, from: null, name: '' }; } catch (_) {}
   state = { decks: [], activeDeckId: null };
   renderHome();
@@ -459,7 +459,7 @@ function parseDeckList(raw) {
   return cards;
 }
 /** 2.5.1: the import and edit box line under the list: card count, and any lines not read. */
-function parsePreviewText(parsed, want) {
+function parsePreviewText(parsed, want, fmt) {
   const total = parsed.reduce((a, c) => a + c.count, 0), n = parsed.skipped || 0;
   const skip = n ? ` ${n} line${n === 1 ? ' was' : 's were'} not read. Check ${n === 1 ? 'it' : 'them'} against the list.` : '';
   // 3.2.8: unique cards by name, and what the rules flag before any card is read: more than 4 with one name,
@@ -473,8 +473,11 @@ function parsePreviewText(parsed, want) {
   const old = parsed.filter(c => c.set && ((typeof r29OldSet === 'function' && r29OldSet(c.set)) || (typeof r29PocketSet === 'function' && r29PocketSet(c.set))))
     .reduce((a, c) => a + c.count, 0);
   const oldT = old ? ` ${old} card${old === 1 ? ' is' : 's are'} from a set that is not Standard legal now.` : '';
-  return { warn: !!n || total !== want || !!over.length || !!old,
-    t: `Parsed ${byName.size} unique cards, ${total} total.${total !== want ? ' Expected ' + want + '.' : ' ' + want + ' cards, ready.'}${overT}${oldT}${skip}` };
+  // 3.8.5: the printing each line will get (js/v82-copy-tcg-live.js): a name with no Standard legal card, and
+  // lines whose set and number were another card's.
+  const rsT = typeof rs3712Say === 'function' ? rs3712Say(parsed, fmt || (typeof importFormat === 'string' ? importFormat : 'standard')) : '';
+  return { warn: !!n || total !== want || !!over.length || !!old || !!rsT,
+    t: `Parsed ${byName.size} unique cards, ${total} total.${total !== want ? ' Expected ' + want + '.' : ' ' + want + ' cards, ready.'}${overT}${oldT}${rsT}${skip}` };
 }
 
 /** Deck list text grouped under section headers, for the edit box. */
@@ -498,6 +501,7 @@ function openReview(deckId) {
   const deck = state.decks.find(d => d.id === deckId);
   if (!deck) return;
   state.activeDeckId = deckId;
+  deckSeenMark385(deckId);
   renderReview(deck);
   showScreen('review');
   if (deckNeedsData(deck)) refreshDeckData(deck);
@@ -4970,14 +4974,19 @@ function renderOdds() {
     const nOf = c => c < 3 ? all.n[c] : c === 3 ? all.ns : null;
     const rows = all.rows.slice().sort((a, b) => b.w - a.w || (b.all.f + b.all.s) - (a.all.f + a.all.s));
     const anyNeed = rows.some(o => o.need);
+    // 3.8.5 (Tapu Bulu, Meowth ex and Fezandipiti ex read 0/0 in every prize scenario but 15 to 20 in Main Attacker
+    // Knocked Out): a three or four Energy attack with nothing to speed it up cannot be ready by your second turn, so 0/0 is
+    // right; Main Attacker Knocked Out plays a backup 2 turns later. The table now says both, so the two tables agree.
+    const never = rows.filter(o => [0, 1, 2].every(c => o.sc[c] && !(o.sc[c].f + o.sc[c].s)));
     // 3.6.28: two tables of three, so each fits a phone: the prize scenarios, then the bad start and the two your opponent causes.
-    const tbl = cs => `<div class="o-table-wrap"><table class="o-table o-sc"><thead><tr><th>Attacker</th>${cs.map(c => `<th>${esc(G80_SC[c])}<span class="o-sub">${esc(subTxt[c])}</span>${nOf(c) != null ? `<span class="o-sub">${esc(oOf(nOf(c)))} of 100 games</span>` : ''}</th>`).join('')}</tr></thead><tbody>
+    const tbl = cs => `<div class="o-table-wrap"><table class="o-table o-sc"><thead><tr><th>Attacker</th>${cs.map(c => `<th>${esc(G80_SC[c])}<span class="o-sub">${esc(subTxt[c])}</span>${nOf(c) != null ? `<span class="o-sub">${esc(oOf(nOf(c)))} of 100 games</span>` : ''}${c === 5 && all.koT ? `<span class="o-sub">By turn ${all.koT + 2}</span>` : ''}</th>`).join('')}</tr></thead><tbody>
       <tr class="o-all"><td>Whole Deck</td>${cs.map(c => `<td>${fs(all.deck.sc[c])}</td>`).join('')}</tr>
       ${rows.map(o => `<tr><td><span data-no-tr>${esc(gCap(o.name))}${o.need ? ' *' : ''}</span>${o.main ? '<span class="o-sub">Main attacker</span>' : ''}<span class="o-sub"><span data-no-tr>${esc(o.atk)}</span>, by turn ${o.turn}</span></td>${cs.map(c => `<td>${fs(o.sc[c])}</td>`).join('')}</tr>`).join('')}
       </tbody></table></div>`;
     h += `<div class="g-sec xp94"><div class="g-sec-t">Every Attacker by Scenario</div>
       <div class="g-sec-i">How often each attacker is in play with the Energy for its attack on time, going first / going second, out of 100 games.</div>
       ${tbl([0, 1, 2])}
+      ${never.length ? `<p class="o-cc-note"><span>Never ready on time in these games, even with no key card prized:</span> <span data-no-tr>${never.map(o => esc(gCap(o.name))).join(', ')}.</span> <span>Main Attacker Knocked Out, below, gives a backup 2 more turns, so they can count there.</span></p>` : ''}
       <p class="o-cc-note">On time is your second turn, or your third for a Stage 2. Whole Deck counts each game by the hardest hitter ready on time, so a weaker attacker counts for part of a game.${anyNeed ? ' <span>* Also needs more than Energy for full damage, which this does not count.</span>' : ''}</p>
       <p class="o-cc-note"><span>${all.byData ? 'Key cards, and the games in 100 a prized copy costs:' : 'No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:'}</span> <span data-no-tr>${all.key.map(k => esc(k.name) + (k.d != null ? ' ' + Math.round(100 * k.d) : '')).join(', ')}</span></p>
       <div class="g-sec-i">Bad starts and what your opponent does to you.</div>
@@ -5015,7 +5024,7 @@ function renderOdds() {
   if (ccIdx.length) {
     const cur = ocChoice(deck, S, ccIdx);
     h += `<div class="g-sec xp94" id="o-cc"><div class="g-sec-t">Copy Counts<span class="fs325-line">Try more or fewer copies of a card</span></div>
-      <div class="g-sec-i">Pick a card to see how more or fewer copies move your odds. Each copy you add or cut swaps with a card that does not help setup, so the list stays the same size.</div>
+      <div class="g-sec-i">Pick a setup card to see how more or fewer copies move your odds. Only the cards these odds read are listed: Basics, your main attacker's line, draw and search cards, and Rare Candy. Each copy you add or cut swaps with a card that does not help setup, so the list stays the same size.</div>
       <select class="x-select o-cc-pick" data-no-tr aria-label="Card" onchange="ocPick(this.value)">${ccIdx.map(i => `<option value="${esc(S.groups[i].key)}"${S.groups[i].key === cur ? ' selected' : ''}>${esc(S.groups[i].name)}</option>`).join('')}</select>
       <div id="o-cc-body"></div></div>`;
   }
@@ -5162,13 +5171,20 @@ function startGameFromReview() {
  * Silence here would be worse than a warning: a partial read still
  * groups every card somewhere, so the screen looks complete either way.
  */
+/** 3.8.5: card copies read and in all, the unit the Grade tab counts in ("4 cards not read"). The import
+ *  toast and the note above the cards said "3/4 entries" (lines) beside it. */
+function covCopies(cards) {
+  let all = 0, read = 0;
+  (cards || []).forEach(c => { const n = +(c && c.count) || 0; if (n <= 0) return; all += n; if (c.supertype) read += n; });
+  return { all, read };
+}
 function renderCoverageNote(deck) {
   const el = document.getElementById('review-coverage');
   if (!el) return;
   // 3.3.2: while this deck's cards are being read, the reading note stays; any other note replaces it.
   if (el.dataset.reading) { if (_dataBusy.has(deck.id) && el.dataset.reading === String(deck.id)) return; delete el.dataset.reading; }
-  const cov = deck.coverage;
-  if (!cov || !cov.total || cov.unresolved === 0) { el.style.display = 'none'; return; }
+  const cov = deck.coverage, k = covCopies(deck.cards);
+  if (!cov || !cov.total || cov.unresolved === 0 || k.read >= k.all) { el.style.display = 'none'; return; }
   const fromList = deck.cards.some(c => c.section);
   // v59: when the read finished and cards were still not found, name them: usually a spelling slip.
   const miss = !cov.partial && Array.isArray(cov.missing) ? cov.missing : [];
@@ -5177,7 +5193,7 @@ function renderCoverageNote(deck) {
     el.style.display = 'block';
     return;
   }
-  el.textContent = `\u26A0 Card data read for ${cov.resolved}/${cov.total} entries. `
+  el.textContent = `\u26A0 Card data read for ${k.read} of ${k.all} cards. `
     + (fromList ? `Cards are grouped by your list's sections.`
                 : `Grouping for the rest is based on card names.`);
   el.style.display = 'block';
@@ -5783,7 +5799,8 @@ async function handleShareHash() {
   const shared = await decodeDeckShare(raw);
   _shareHashOpen = true;
   if (!shared || shared.unsupported) clearShareHash();
-  if (!shared) { showToast('That deck link could not be read.'); return; }
+  // 3.8.5: a link cut short (a chat app trimming it) says how to get the deck another way.
+  if (!shared) { showToast('That deck link could not be read. It may be cut short, so copy the whole link again or ask for the list as text.'); return; }
   if (shared.unsupported) { showToast('This browser cannot open compressed deck links. Try an up to date browser.'); return; }
   showScreen('home');
   const have = state.decks.find(d => deckListText(d.cards) === deckListText(parseDeckList(shared.list)));
@@ -7566,7 +7583,7 @@ function gfRenderGrid() {
     ${S.cards.length ? `<div class="hp-hand gf-grid">${S.cards.map(cell).join('')}</div>` : '<div class="nt-empty">No cards here.</div>'}
     <div class="modal-actions">
       ${S.cancel ? `<button class="btn btn-ghost" onclick="gfGridDone(false)">${esc(S.cancel)}</button>` : ''}
-      <button class="btn btn-primary" onclick="gfGridDone(true)" ${ok ? '' : 'disabled'}>${esc(picks.length || !S.none ? S.ok : S.none)}</button>
+      <button class="btn btn-primary" onclick="gfGridDone(true)" ${ok ? '' : 'disabled'}>${esc(picks.length || !S.none || S.min > 0 ? S.ok : S.none)}</button>
     </div>`, true);
 }
 function gfGridTap(uid) {
@@ -7614,7 +7631,8 @@ function gfSheetLook(s) {
   const min = Math.min(s.min || 0, cards.filter(y => gfSpecFits(s.spec, y)).length);
   const where = s.dest === 'self' ? 'attach to ' + gfNm(gfTop(gfMon(R.mon) || { stack: [{ card: { name: '' } }] })) : 'put into your hand';
   gfSheetGrid({
-    title: R.name, hint: `The ${s.from} ${n} card${n !== 1 ? 's' : ''} of your deck. Pick ${min && min === max ? min : gfCountLbl(max)} to ${where}. Cards that do not fit are dimmed.`,
+    // 3.8.5: "Take nothing" only when the card lets you take none (gfRenderGrid), and the dimmed note only when a card is dimmed.
+    title: R.name, hint: `The ${s.from} ${n} card${n !== 1 ? 's' : ''} of your deck. Pick ${min && min === max ? min : gfCountLbl(max)} to ${where}.${cards.some(y => !gfSpecFits(s.spec, y)) ? ' Cards that do not fit are dimmed.' : ''}`,
     cards, fit: y => gfSpecFits(s.spec, y), min, max, valid: p => gfSlotsOk(s.spec, p), ok: s.dest === 'self' ? 'Attach' : 'Take', none: 'Take nothing',
     onDone: picks => {
       const rest = cards.filter(y => !picks.includes(y));
@@ -7632,7 +7650,7 @@ function gfSheetLook(s) {
 function gfSheetRecover(s) {
   const R = gf.run;
   gfSheetGrid({
-    title: R.name, hint: `Your discard pile. Pick ${gfCountLbl(gfMaxOf(s.spec))} to ${s.dest === 'deck' ? 'shuffle into your deck' : 'put into your hand'}. Cards that do not fit are dimmed.`,
+    title: R.name, hint: `Your discard pile. Pick ${gfCountLbl(gfMaxOf(s.spec))} to ${s.dest === 'deck' ? 'shuffle into your deck' : 'put into your hand'}.${gf.discard.some(y => !gfSpecFits(s.spec, y)) ? ' Cards that do not fit are dimmed.' : ''}`,
     cards: gf.discard.slice(), fit: y => gfSpecFits(s.spec, y), min: 0, max: gfMaxOf(s.spec), valid: p => gfSlotsOk(s.spec, p), ok: 'Take', none: 'Take nothing',
     onDone: picks => {
       gf.discard = gf.discard.filter(y => !picks.includes(y));
@@ -7767,6 +7785,8 @@ function gfEndTurn() {
     renderHand();
     return;
   }
+  // 3.8.5: a turn ended with the button is logged too, as one ended by an attack is (gfFinish).
+  if (!gf.turnOver) gfLog('Your turn ends');
   const opts = handLineOptions(deck, gf.groups);
   opts.forEach((l, i) => { if (gf.ready[i] == null && gfLineReady(l)) gf.ready[i] = gf.turn; });
   if (gf.turn >= GF_TURNS) {
@@ -7974,14 +7994,15 @@ function renderGoldfish() {
         <button class="btn btn-sm" onclick="gfTool2('search')" ${lock ? 'disabled' : ''}>${ic23('search')}Search deck</button>
         <button class="btn btn-sm" onclick="gfTool2('shuffle')" ${lock ? 'disabled' : ''}>Shuffle hand in</button>` : ''}</div>
       <div class="hp-actions"><button class="btn" onclick="gfDeal(${!gf.first})">New deal ${gf.first ? 'going second' : 'going first'}</button>
-      <button class="btn btn-primary" id="gf-next" onclick="gfEndTurn()" ${lock || gf.needActive ? 'disabled' : ''}>${t === 0 ? 'Start turn 1' : t >= GF_TURNS ? 'Finish' : 'End turn ' + t}</button></div>`;
+      <button class="btn btn-primary" id="gf-next" onclick="gfEndTurn()" ${lock || gf.needActive ? 'disabled' : ''}>${t === 0 ? 'Start turn 1' : t >= GF_TURNS ? 'Finish' : gf.turnOver ? 'Next Turn' : 'End turn ' + t}</button></div>`;
   } else {
     h += gfSummary(deck);
   }
 
+  // 3.8.5: the whole game so far (it showed only the last 8 moves, so setup and earlier plays looked missing).
   if (gf.log.length) {
     h += `<div class="g-sec"><div class="g-sec-t" style="font-size:var(--fs-md)">${gf.done ? 'Every move' : 'This game so far'}</div><ol class="gf-log">${
-      (gf.done ? gf.log : gf.log.slice(-8)).map(l => `<li><span>${l.t ? 'T' + l.t : 'Setup'}</span>${l.s}</li>`).join('')}</ol></div>`;
+      gf.log.map(l => `<li><span>${l.t ? 'T' + l.t : 'Setup'}</span>${l.s}</li>`).join('')}</ol></div>`;
   }
   h += `<div class="g-wip"><b>Goldfish rules.</b> You draw every turn, one Energy and one Supporter a turn, no Supporter and no attack on turn 1 going first, and no evolving on your first turn or onto a Pokémon that came in this turn. Abilities, attacks, Items, Supporters and Stadiums do what their card text says, with each card's own limits, and an attack ends your turn. Damage stays on your Pokémon, and a Pokémon is Knocked Out when its damage reaches its HP. There is no opponent, so effects on your opponent do nothing here. When the app cannot follow a card yet, it shows the text and you use Draw, Search, Discard and the damage counter buttons.</div>`;
   h += `</div></div>`;
@@ -8186,8 +8207,34 @@ function renderResDrill(deck) {
 }
 
 // Opponent prize read: their list, what they have shown, and six hidden prizes.
+// 3.8.5: the decks you opened last come first (a time per deck id, kept on this device), then the newest saved.
+const SEEN385 = 'rd_deck_seen';
+function deckSeen385() { try { const m = JSON.parse(safeLocalGet(SEEN385) || '{}'); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; } catch (_) { return {}; } }
+function deckSeenMark385(id) {
+  const m = deckSeen385(), out = {};
+  m[id] = Date.now();
+  state.decks.forEach(d => { if (Number.isFinite(m[d.id])) out[d.id] = m[d.id]; });
+  safeLocalSet(SEEN385, JSON.stringify(out));
+}
 function oppSources() {
-  return state.decks.map(d => ({ val: 'd:' + d.id, label: d.name, cards: d.cards })).concat([{ val: 'paste', label: 'Paste their list', cards: null }]);
+  const m = deckSeen385(), at = d => Number.isFinite(m[d.id]) ? m[d.id] : 0;
+  return state.decks.map((d, i) => ({ d, i })).sort((a, b) => at(b.d) - at(a.d) || b.i - a.i)
+    .map(({ d }) => ({ val: 'd:' + d.id, label: d.name, cards: d.cards })).concat([{ val: 'paste', label: 'Paste their list', cards: null }]);
+}
+// 3.8.5: a search box over the list once it is long. The deck picked now and Paste their list always stay in it.
+const OPP_FIND = 8;
+let _oppFind = '';
+function oppOpts385(srcs) {
+  const q = _oppFind.trim().toLowerCase(), hit = s => !q || s.val === 'paste' || String(s.label).toLowerCase().includes(q);
+  const n = srcs.filter(s => s.val !== 'paste' && hit(s)).length;
+  return { n, h: srcs.filter(s => hit(s) || s.val === _oppSrc).map(s => `<option value="${esc(s.val)}"${s.val === _oppSrc ? ' selected' : ''}>${esc(s.label)}</option>`).join('') };
+}
+/** Search without drawing the tab again, so the box keeps the keyboard. */
+function oppFind385(v) {
+  _oppFind = String(v || '').slice(0, 60);
+  const sel = document.getElementById('opp-src'), none = document.getElementById('opp-none'), o = oppOpts385(oppSources());
+  if (sel) sel.innerHTML = o.h;
+  if (none) none.style.display = o.n ? 'none' : '';
 }
 function oppCards() {
   if (_oppSrc === 'paste') return parseDeckList(clean23(_oppPaste, 8000));
@@ -8236,7 +8283,9 @@ function renderReadDrill(deck) {
     <div class="g-sec-i">Load your opponent's list. You see everything they have shown. Six of the rest are prized and the others are still in their deck or hand. Name the six.</div>
     <div class="hp-meta">${statLine(st)}</div>
     <label for="opp-src">Their list</label>
-    <select id="opp-src" class="x-select" onchange="setOppSrc(this.value)">${srcs.map(s => `<option value="${esc(s.val)}"${s.val === _oppSrc ? ' selected' : ''}>${esc(s.label)}</option>`).join('')}</select>
+    ${srcs.length > OPP_FIND ? `<input type="search" class="opp-find" id="opp-find" placeholder="Search decks" aria-label="Search decks" autocomplete="off" value="${esc(_oppFind)}" oninput="oppFind385(this.value)">` : ''}
+    <select id="opp-src" class="x-select" onchange="setOppSrc(this.value)">${oppOpts385(srcs).h}</select>
+    ${srcs.length > OPP_FIND ? `<p class="nt-muted opp-none" id="opp-none"${oppOpts385(srcs).n ? ' style="display:none"' : ''}>No deck matches that search.</p>` : ''}
     ${_oppSrc === 'paste' ? `<textarea id="opp-paste" class="nt-area" maxlength="8000" aria-label="Opponent's deck list" placeholder="Paste their 60 card list. It stays on this device and is not saved as a deck.">${esc(_oppPaste)}</textarea>` : ''}
     <div class="seg read-seg" style="margin:0.6rem 0">
       <div class="mode-opt${stage === 'late' ? ' active' : ''}" onclick="setReadStage('late')">Late Game <small>8 still in deck or hand</small></div>
@@ -9602,17 +9651,35 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.8.4',
-  date: 'Dec 22, 2026',
+  version: 'v3.8.5',
+  date: 'Dec 24, 2026',
   kind: 'small',
   items: [
-    { t: 'Added: Paste a Battle Log', d: "Paste a TCG Live battle log into Log a Match and it fills in the result, the Prize cards and who went first. Each match then has a Battle Log with the Prize race and the Prize cards you took." },
-    { t: 'Added: Strategy Scout', d: "A fifth daily game. Your opponent plays a real tournament deck and one more of its cards shows each turn. Name the deck within 5 turns." }
+    { t: 'Added: Cancel When a Pasted List Grades Itself' },
+    { t: 'Added: Take Back a Card in Sparring Before You Discard' },
+    { t: 'Changed: Opponent Prize Read Lists Recent Decks First' },
+    { t: 'Pasted Card Names Bug Fixed' },
+    { t: 'Home Grade Bug Fixed' },
+    { t: 'Top Fix Prediction Bug Fixed' },
+    { t: 'Sparring Selected Deck Bug Fixed' },
+    { t: 'Sparring Energy Count Bug Fixed' },
+    { t: 'Goldfish Search and Log Bugs Fixed' },
+    { t: 'Prize Game Move Bug Fixed' },
+    { t: 'Tournament Log Prize Averages Bug Fixed' },
+    { t: 'Tier List Show All Decks Bug Fixed' },
+    { t: 'Deck Compare Mode Label Bug Fixed' },
+    { t: 'Language Switch Bug Fixed' },
+    { t: 'Footer Disclaimer Layout Bug Fixed' },
+    { t: 'Clearer Wording in Odds, Guides and Sharing' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.8.4', date: 'Dec 22, 2026', kind: 'small', items: [
+    { t: 'Added: Paste a Battle Log' },
+    { t: 'Added: Strategy Scout' }
+  ] },
   { version: 'v3.8.3', date: 'Dec 16, 2026', kind: 'small', items: [
     { t: 'Changed: Casual and Expert Switch at the Top' }
   ] },
@@ -10437,33 +10504,44 @@ function tlogRecord(list, f) {
   const xs = (list || []).filter(f);
   // Prizes are an average per game: a best of three match adds each game it
   // has prizes for, so a 2-0 sweep counts as two games of 6, not one of 12.
-  const r = { n: xs.length, w: 0, l: 0, t: 0, avgTaken: 0, avgGiven: 0, pgames: 0 };
+  // 3.8.5: a side left blank (a won game fills in 6 taken and leaves "They took" empty) is not a 0, so each
+  // average counts only the games that side was logged for: pgames for taken, ggames for given.
+  const r = { n: xs.length, w: 0, l: 0, t: 0, avgTaken: 0, avgGiven: 0, pgames: 0, ggames: 0 };
   xs.forEach(x => {
     if (x.result === 'W') r.w++; else if (x.result === 'L') r.l++; else r.t++;
-    tlPrizeGames(x).forEach(g => { r.pgames++; r.avgTaken += g.pt; r.avgGiven += g.pg; });
+    tlPrizeGames(x).forEach(g => {
+      if (g.pt != null) { r.pgames++; r.avgTaken += g.pt; }
+      if (g.pg != null) { r.ggames++; r.avgGiven += g.pg; }
+    });
   });
-  if (r.pgames) { r.avgTaken /= r.pgames; r.avgGiven /= r.pgames; }
+  if (r.pgames) r.avgTaken /= r.pgames;
+  if (r.ggames) r.avgGiven /= r.ggames;
   return r;
 }
-// Prizes for each game of a match that has them, as { pt, pg }. Best of
+// Prizes for each game of a match that has them, as { pt, pg }, null where that side was left blank. Best of
 // three matches saved before per game prizes only kept the last game's.
 const tlNum = v => v !== '' && v != null && Number.isFinite(+v) ? Math.max(0, Math.min(6, +v | 0)) : null;
 function tlPrizeGames(x) {
   if (!x) return [];
   if (x.bo === 3 && Array.isArray(x.games) && x.games.some(g => g && (tlNum(g.pt) != null || tlNum(g.pg) != null))) {
     return x.games.filter(g => g && ['W', 'L', 'T'].includes(g.r) && (tlNum(g.pt) != null || tlNum(g.pg) != null))
-      .map(g => ({ pt: tlNum(g.pt) || 0, pg: tlNum(g.pg) || 0 }));
+      .map(g => ({ pt: tlNum(g.pt), pg: tlNum(g.pg) }));
   }
   if (tlNum(x.taken) == null && tlNum(x.given) == null) return [];
-  return [{ pt: tlNum(x.taken) || 0, pg: tlNum(x.given) || 0 }];
+  return [{ pt: tlNum(x.taken), pg: tlNum(x.given) }];
 }
 function tlPrizeText(x) {
   const gs = tlPrizeGames(x);
   if (!gs.length) return 'prizes not logged';
-  const t = gs.reduce((a, g) => a + g.pt, 0), g = gs.reduce((a, g) => a + g.pg, 0);
+  const t = gs.reduce((a, g) => a + (g.pt || 0), 0), g = gs.reduce((a, g) => a + (g.pg || 0), 0);
+  const noT = !gs.some(z => z.pt != null), noG = !gs.some(z => z.pg != null);
+  const perGame = x.bo === 3 && Array.isArray(x.games) && x.games.some(z => z && (tlNum(z.pt) != null || tlNum(z.pg) != null));
+  const games = perGame ? ` in ${gs.length} game${gs.length === 1 ? '' : 's'}` : '';
+  // 3.8.5: a side nobody filled in says so instead of reading 0.
+  if (noG) return perGame ? `${t} taken${games}, given not logged` : `${t} taken, given not logged`;
+  if (noT) return `taken not logged, ${g} given${games}`;
   if (x.bo !== 3) return `${t} taken, ${g} given`;
-  const perGame = Array.isArray(x.games) && x.games.some(z => z && tlNum(z.pt) != null);
-  return perGame ? `${t} taken, ${g} given in ${gs.length} game${gs.length === 1 ? '' : 's'}` : `${t} taken, ${g} given in the last game`;
+  return perGame ? `${t} taken, ${g} given${games}` : `${t} taken, ${g} given in the last game`;
 }
 function openTlog(deckId) {
   _tlogDeck = deckId || '';
@@ -10485,7 +10563,7 @@ function renderTlog() {
     <div class="pg-tiles" style="margin-top:0.75rem">
       <div class="pg-tile"><div class="pl">Record</div><div class="pv">${rec.w}-${rec.l}-${rec.t}</div><div class="ps">${rec.n} match${rec.n !== 1 ? 'es' : ''}</div></div>
       <div class="pg-tile"><div class="pl">Win rate</div><div class="pv">${rec.n ? Math.round(rec.w / rec.n * 100) + '%' : '?'}</div><div class="ps">Ties count as not won</div></div>
-      <div class="pg-tile"><div class="pl">Prizes</div><div class="pv">${rec.pgames ? rec.avgTaken.toFixed(1) : '?'}</div><div class="ps">${rec.pgames ? 'Taken a game, ' + rec.avgGiven.toFixed(1) + ' given' : 'Taken a game'}</div></div>
+      <div class="pg-tile"><div class="pl">Prizes</div><div class="pv">${rec.pgames ? rec.avgTaken.toFixed(1) : '?'}</div><div class="ps">${rec.ggames ? 'Taken a game, ' + rec.avgGiven.toFixed(1) + ' given' : 'Taken a game'}</div></div>
     </div>
     <div class="hp-actions"><button class="btn btn-primary" id="tl-add" onclick="openTlogForm()">${ic23('plus')}Log a match</button>${list.length ? `<button class="btn" onclick="exportTlog()">${ic23('file')}Export CSV</button>` : ''}</div>`;
   if (!list.length) h += `<div class="nt-empty">No matches logged${dk ? ' for this deck' : ''} yet. Log each round at your next event: who you played, the result and how many prizes each of you took.</div>`;
@@ -11021,7 +11099,7 @@ function openEditModal(deckId) {
     const prev = document.getElementById('edit-preview');
     if (!parsed.length) { prev.textContent = ''; prev.classList.remove('warn'); return; }
     const want = editFormat === 'prerelease' ? 40 : 60;
-    const pv = parsePreviewText(parsed, want);
+    const pv = parsePreviewText(parsed, want, editFormat);
     prev.textContent = pv.t; prev.classList.toggle('warn', pv.warn);
   };
   document.getElementById('edit-modal').classList.add('active');
@@ -11052,6 +11130,7 @@ async function saveEditDeck() {
   deck.format = editFormat;
   closeEditModal();
   showLoading('Updating deck…');
+  if (typeof rs3712Apply === 'function') { try { await rs3712Apply(cards); } catch (_) {} }   // 3.8.5
   deck.cards = await Promise.all(cards.map(c => fetchCardImage(c)));
   deck.coverage = await enrichDeckCards(deck.cards);
   deck.enrichVer = ENRICH_VER;
@@ -11074,6 +11153,7 @@ async function duplicateDeckFromEdit() {
   const fmt = editFormat || orig.format || 'standard';
   closeEditModal();
   showLoading('Saving…');
+  if (parsed.length && typeof rs3712Apply === 'function') { try { await rs3712Apply(parsed); } catch (_) {} }   // 3.8.5
   const newCards = await Promise.all((parsed.length ? parsed : orig.cards).map(c => fetchCardImage(c)));
   const cov = await enrichDeckCards(newCards);
   hideLoading();
@@ -11104,7 +11184,7 @@ function initImportListener() {
     if (!preview) return;
     if (parsed.length === 0) { preview.textContent = ''; preview.classList.remove('warn'); return; }
     const want = importFormat === 'prerelease' ? 40 : 60;
-    const pv = parsePreviewText(parsed, want);
+    const pv = parsePreviewText(parsed, want, importFormat);
     preview.textContent = pv.t; preview.classList.toggle('warn', pv.warn);
   });
 }
@@ -11294,6 +11374,8 @@ async function importDeck() {
 
   closeImportModal();
   showLoading('Preparing deck…');
+  // 3.8.5: a line with no set and number, or one whose set and number are another card's, gets a legal printing.
+  if (typeof rs3712Apply === 'function') { try { await rs3712Apply(cards); } catch (_) {} }
 
   const fetched = await Promise.all(cards.map(c => fetchCardImage(c)));
   showLoading('Reading card data\u2026');
@@ -11313,8 +11395,9 @@ async function importDeck() {
   await saveState();
   renderHome();
   // Say plainly when card data is incomplete rather than looking fully loaded.
-  showToast(cov.unresolved > 0
-    ? `"${name}" imported (${total} cards). Card data read for ${cov.resolved}/${cov.total} entries.`
+  const k = covCopies(fetched);
+  showToast(cov.unresolved > 0 && k.read < k.all
+    ? `"${name}" imported (${total} cards). Card data read for ${k.read} of ${total} cards.`
     : `"${name}" imported! ${total} cards.`);
 }
 
@@ -12908,8 +12991,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.8.4';
-const PT_BUILD = 237;
+const PT_VERSION = 'v3.8.5';
+const PT_BUILD = 238;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

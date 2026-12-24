@@ -24,6 +24,10 @@ let OWN_ACTIVE = null; // the deck open in RdyDeck when you left it
 // 3.6.31: the deck whose Hand tab opened this page (opponent/play.html?deck=<id>), or null.
 let fromPlayed = false;
 const FROM_DECK = (() => { try { return new URLSearchParams(location.search).get('deck'); } catch (_) { return null; } })();
+// 3.8.5: a reload (or Back) brings the game back as it was, a finished one too. Opened afresh (from a deck's Hand tab),
+// only an unfinished game with the deck it was opened for comes back. Unknown (no Navigation Timing): a reload, as before.
+const RELOADED = (() => { try { const n = performance.getEntriesByType('navigation')[0]; if (n && n.type) return n.type !== 'navigate';
+  return performance.navigation ? performance.navigation.type !== 0 : true; } catch (_) { return true; } })();
 // 3.7.4: a drill from a deck guide (opponent/play.html?drill=<id>, opponent/drills.js): one turn on a preset board.
 // A drill is never saved, never counted as a game, and never replaces a Sparring game you have in progress.
 const DRILL_ID = (() => { try { return new URLSearchParams(location.search).get('drill'); } catch (_) { return null; } })();
@@ -216,11 +220,13 @@ function hpLine(s, m) { const hp = E.maxHp(s, m), left = Math.max(0, hp - m.dmg)
 function cond(m) { return [m.cond, m.poison ? 'poisoned' : '', m.burn ? 'burned' : ''].filter(Boolean).map(x => `<span>${x[0].toUpperCase() + x.slice(1)}</span>`).join(', '); }
 // Can this Pokémon pay for this attack now? Your Active asks the rules (what you can really do this turn);
 // any other Pokémon counts its Energy against the cost. Missing: how many more Energy it needs, at least.
+// 3.8.5: Energy is counted by what each card provides, as the attack check reads it (Team Rocket's Energy provides 2).
+function energyCount(m) { return m.energy.reduce((n, e) => n + ((E.internals.provides(e, m) || [0]).length), 0); }
 function attackState(s, m, k, i, okSet) {
   const a = E.topOf(m).card.attacks[i];
-  if (okSet && k === 0 && s.players[0].active === m) return okSet.has(i) ? { ok: true } : { ok: false, miss: Math.max(0, a.cost.length - m.energy.length) };
+  if (okSet && k === 0 && s.players[0].active === m) return okSet.has(i) ? { ok: true } : { ok: false, miss: Math.max(0, (a.cost || []).length - energyCount(m)) };
   const r = E.costMet(m.energy, a.cost || [], m);
-  return r === true ? { ok: true } : { ok: false, miss: Math.max(0, (a.cost || []).length - m.energy.length), unknown: r == null };
+  return r === true ? { ok: true } : { ok: false, miss: Math.max(0, (a.cost || []).length - energyCount(m)), unknown: r == null };
 }
 function attacksHTML(s, m, k, okSet, full) {
   const c = E.topOf(m).card, out = [];
@@ -344,13 +350,14 @@ function actionsHTML(s) {
     return list + (promoting ? '' : `<button class="btn primary" onclick="RdyPlay.go()">Take your turn</button>`) + '</div>' + (promoting ? promoteHTML(s, X) : '');
   }
   if (X.who !== 0) return '';
+  const undo = S.back && askingCost(s) ? `<div class="btns"><button class="btn ghost" id="take-back" onclick="RdyPlay.undo()">Take it back</button></div>` : '';
   const acts = E.legalActions(s, { why: true });
   let h = '';
   if (promoting) return promoteHTML(s, X);
   if (s.pending && s.pending.ask && s.pending.ask.kind === 'search' && s.cur === 0) return multiHTML(s, X, true);
-  if (s.pending && s.pending.ask && /^(cost|search|recover|look)$/.test(s.pending.ask.kind) && X.actions.length > 6) return multiHTML(s, X);
+  if (s.pending && s.pending.ask && /^(cost|search|recover|look)$/.test(s.pending.ask.kind) && X.actions.length > 6) return multiHTML(s, X) + undo;
   if (s.pending && s.pending.ask) {
-    return `<div class="q">${askText(s)}</div><div class="btns">${X.actions.map((a, i) => `<button class="btn" onclick="RdyPlay.do(${i})">${(l => l[0] === OPT_TEXT ? cn(l.slice(1)) : esc(cap(l)))(pickLabel(s, a.v))}${pickTw(s, a.v)}</button>`).join('')}</div>`;
+    return `<div class="q">${askText(s)}</div><div class="btns">${X.actions.map((a, i) => `<button class="btn" onclick="RdyPlay.do(${i})">${(l => l[0] === OPT_TEXT ? cn(l.slice(1)) : esc(cap(l)))(pickLabel(s, a.v))}${pickTw(s, a.v)}</button>`).join('')}</div>${undo}`;
   }
   const ok = [], no = [], seen = new Set();
   acts.forEach(a => { const l = label(s, a), key = l + (a.why || ''); if (seen.has(key)) return; seen.add(key); (a.why ? no : ok).push({ a, l, i: X.actions.findIndex(b => JSON.stringify(b) === JSON.stringify({ ...a, why: undefined })) }); });
@@ -423,7 +430,8 @@ function multiHTML(s, X, deck) {
 // The end: who won. At the turn limit, whoever took more Prize cards wins, and the same number is a draw.
 function resultText(s) {
   const R = G.result(s) || { winner: -1, took: [6 - s.players[0].prizes.length, 6 - s.players[1].prizes.length], by: 'game' }, t = R.took;
-  const head = R.by === 'prizes' ? (R.winner === 0 ? 'You win on Prize cards.' : R.winner === 1 ? 'Your opponent wins on Prize cards.' : "It's a draw.")
+  // 3.8.5: at the turn limit nobody has taken all their Prize cards, so the verdict says who is ahead, not who won.
+  const head = R.by === 'prizes' ? (R.winner === 0 ? 'You are ahead on Prize cards.' : R.winner === 1 ? 'Your opponent is ahead on Prize cards.' : "It's a draw.")
     : R.by === 'tie' ? 'Tie: a tiebreaker game decides it.' : R.winner === 0 ? 'You win.' : R.winner === 1 ? 'Your opponent wins.' : 'Game over.';
   // 3.6.25: a tie (both players won at once, the same number of ways) is settled by a tiebreaker game: a new game,
   // and the first player to take a Prize card wins. Play again starts it.
@@ -489,9 +497,10 @@ function render() {
 }
 
 /* ---------------- Playing ---------------- */
+const isOver = s => G.winner(s) >= 0 || s.gameOver != null || !!s.timeUp;
 function checkOver() {
   const s = S.s;
-  if (G.winner(s) >= 0 || s.gameOver != null || s.timeUp) {
+  if (isOver(s)) {
     // 3.4.12: the result goes in the game log too, once. 3.4.18: the game itself already logs "You win" or
     // "Your opponent wins" when a Knock Out or the last Prize card ends it, so that line is not said twice.
     if (!S.over) {
@@ -549,6 +558,8 @@ function drop() { store.del(SAVE_KEY); }
 function resume() {
   const R = store.get(SAVE_KEY);
   if (!R || R.v !== SAVE_V) return false;
+  // 3.8.5: opened from a deck's Hand tab, a saved game with another deck stays saved but does not open in its place.
+  if (FROM_DECK != null && !(R.a && R.a.o != null && String(R.a.o) === String(FROM_DECK))) return false;
   const a = deckOf(R.a), b = deckOf(R.b);
   if (!a || !b || !AI.LEVELS[R.level]) { drop(); return false; }
   try {
@@ -562,24 +573,40 @@ function resume() {
     S = { s, mode: R.mode, level: R.level, levelName: AI.LEVELS[R.level].name, ai: new AI.Player(R.level, (R.seed + 1 + R.acts.length) >>> 0), deckA: a, deckB: b, busy: false, oppLog: null, over: false, opts, rec: R };
     if (!R.me) { S.setup = { active: null, bench: [] }; render(); return true; }
     s = G.setUp(s, 0, R.me.active, R.me.bench);
-    for (const x of R.acts) s = G.step(s, x);
-    S.s = s; S.oppLog = R.oppLog || null; S.oppTurn = R.oppTurn || null; S.sel = R.sel || null;
+    let back = null;
+    for (const x of R.acts) { const b = s; s = G.step(s, x); back = backFrom(b, x, s); }
+    // 3.8.5: a finished game comes back only on a reload; opened afresh, Sparring starts at the menu.
+    if (!RELOADED && isOver(s)) { S = null; drop(); return false; }
+    S.s = s; S.back = back; S.oppLog = R.oppLog || null; S.oppTurn = R.oppTurn || null; S.sel = R.sel || null;
   } catch (e) { S = null; drop(); return false; }
   if (checkOver()) { render(); return true; }
   oppStep();
   return true;
 }
 
+/* 3.8.5: "Take it back", before a cost is paid only (as Goldfish does). A card or Ability that asks you to discard first has
+ * shown you nothing new until you pay, so the play can be taken back whole. Once the cost is paid it stands: a search or a
+ * draw shows cards you can't unsee. The state before the play is kept only while its cost is being asked. */
+const askingCost = s => !!(s && s.pending && s.pending.ask && s.pending.ask.kind === 'cost' && s.pending.ask.step === 0 && s.cur === 0 && G.next(s).who === 0);
+function backFrom(before, a, after) { return /^(trainer|ability|handAbility)$/.test(a.t) && !before.pending && askingCost(after) ? before : null; }
+
 const api = {
   do(i) {
     if (!S || S.busy || S.over) return;
     const X = G.next(S.s); const a = X.actions[i]; if (!a || X.who !== 0) return;
-    S.s = G.step(S.s, a); S.sel = null; S.full = false; S.open = null;
+    const before = S.s;
+    S.s = G.step(S.s, a); S.back = backFrom(before, a, S.s); S.sel = null; S.full = false; S.open = null;
     // A drill ends when your turn does; the opponent never plays.
     if (S.drill) { if (RdyDrills.turnDone(G, S.s)) S.over = true; render(); return; }
     rec(a);
     if (checkOver()) { save(); render(); return; }
     oppStep();
+  },
+  undo() {
+    if (!S || S.busy || S.over || !S.back || !askingCost(S.s)) return;
+    S.s = S.back; S.back = null; S.sel = null; S.full = false; S.open = null;
+    if (S.rec) S.rec.acts.pop();
+    save(); render();
   },
   tog(n) {
     const sel = S.sel || (S.sel = {}), X = G.next(S.s), keys = X.actions.map(a => pickKey(S.s, a.v));
@@ -699,6 +726,8 @@ function menu() {
   $('m-go').onclick = () => { const a = pickDeck($('m-a').value), b = pickDeck($('m-b').value); if (a.block || b.block) return;
     store.set(MENU_KEY, { a: deckRef(a), b: deckRef(b), level: $('m-level').value });
     fromPlayed = true;   // after a game here, the menu keeps the decks you picked
+    // 3.8.5: the address names the deck of the game being played, so a reload brings this game back (resume).
+    try { const u = new URL(location.href); if (a.own) u.searchParams.set('deck', String(a.id)); else u.searchParams.delete('deck'); history.replaceState(history.state, '', u.href); } catch (_) {}
     api.start({ mode: $('m-mode') ? $('m-mode').value : '5turn', level: $('m-level').value, deckA: a, deckB: b }); };
 }
 // Your saved decks are read once, then the menu is drawn again with them (and again once the language file is in).
