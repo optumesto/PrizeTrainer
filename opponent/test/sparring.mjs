@@ -156,6 +156,34 @@ for (let g = +(process.env.G0 || 0); g < N; g++) {
   const log = logOf(pg.html());
   ok(log.some(x => /^Your Active Pokémon: /.test(x)) && log.some(x => /^Your opponent's Active Pokémon: /.test(x)), 'the log says what each side put in play at setup');
 }
+// 3.8.5: Take it back shows only while a card's or Ability's first cost is being asked, puts the game back as it was, holds
+// through a reload, and is gone once the cost is paid.
+{
+  const snap = pg => { const s = pg.P._s(); return JSON.stringify([s.players.map(P => [P.hand.map(x => x.uid).sort(), P.deck.map(x => x.uid), P.discard.map(x => x.uid), P.used, P.lim, P.active && P.active.ab]), s.log, s.turn]); };
+  let undone = 0, kept = 0, paid = 0, wrong = 0;
+  for (let g = 0; g < 14 && undone < 6; g++) {
+    for (const k in disk) delete disk[k];
+    let pg = page(); pg.el('m-a').value = 'm' + (g % 7); pg.el('m-b').value = 'm1'; pg.el('m-level').value = 'easy'; pg.el('m-go').onclick(); pg.run();
+    let was = null, spent = 0;
+    for (let i = 0; i < 400; i++) {
+      const h = pg.html(), on = /id="take-back"/.test(h), P = pg.P._s().pending;
+      if (on && !(P && P.ask && P.ask.kind === 'cost')) wrong++;
+      if (on && was && !spent) {
+        if (undone % 2) { pg = page(); if (/id="take-back"/.test(pg.html())) kept++; }   // every other time through a reload
+        const acts = JSON.parse(disk.rd_spar_game).acts.length;
+        pg.P.undo(); undone++;
+        ok(snap(pg) === was && !/id="take-back"/.test(pg.html()) && JSON.parse(disk.rd_spar_game).acts.length === acts - 1, `Take it back ${undone}: hand, deck, discard pile and log are as before the play`);
+        was = null; spent = 1; continue;
+      }
+      if (on) { for (let j = 0; j < 40 && /id="take-back"/.test(pg.html()); j++) press(pg); if (!/id="take-back"/.test(pg.html())) { paid++; spent = 0; } was = null; continue; }
+      was = snap(pg);
+      if (!press(pg)) break;
+    }
+  }
+  ok(undone >= 4 && kept >= 2, `Take it back was offered and used (${undone} times, ${kept} after a reload)`);
+  ok(!wrong, 'it never shows outside a cost');
+  ok(paid >= 1, 'once the cost is paid it is gone (' + paid + ')');
+}
 ok(reloads + short === N - +(process.env.G0 || 0) && reloads >= (N - +(process.env.G0 || 0)) / 2, `every game that lasted was reloaded once (${reloads} reloaded, ${short} ended first, of ${N})`);
 console.log(`sparring: ${pass} passed, ${fail} failed (verdicts ${JSON.stringify(verdicts)}, new Active chosen under the opponent's turn ${promoteSeen} times)`);
 process.exit(fail ? 1 : 0);
