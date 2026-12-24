@@ -602,7 +602,9 @@ function checkKOs(s) {
         const n = prizeValue(s, m), taker = s.players[1 - k], got = Math.min(n, taker.prizes.length);
         if (s.kos) s.kos[k]++;
         if (k !== s.cur) s.koIds.push(m.id);
-        log(s, `${who} is Knocked Out (${got} Prize card${got !== 1 ? 's' : ''} taken)`);
+        // 3.8.5: a Pokémon worth more Prize cards than are left says so, rather than reading as a 1 Prize Pokémon.
+        if (got < n && got > 0) log(s, `${who} is Knocked Out (worth ${n} Prize cards, only ${got} ${got === 1 ? 'was' : 'were'} left to take)`);
+        else log(s, `${who} is Knocked Out (${got} Prize card${got !== 1 ? 's' : ''} taken)`);
         if (wasActive && P.bench.length) s.promote = (s.promote || []).concat(k);
         out.push({ m, k, wasActive, got });
       }
@@ -1074,7 +1076,7 @@ function attack(s, i, via) {
   if (REAL && R.partial) log(s, '(Not played: ' + R.partial.join('; ') + ')');
   if (REAL) { for (const h of HOOKS.preAttack) if (h(s, att, a) === 'fail') { checkKOs(s); return endTurn(s); } if (R.pre) R.pre(s, att); }
   if (R.luck) s.luck = true;
-  if (O.active) { const d = damageTo(s, att, R, O.active, true); O.active.dmg += d; if (REAL && (d || R.base || HIT_WHY && HIT_WHY.off)) log(s, hitLine(d, O.active, false, s)); HIT_WHY = null; if (REAL) HOOKS.hit.forEach(h => h(s, att, O.active, d)); }
+  if (O.active) { const d = damageTo(s, att, R, O.active, true); O.active.dmg += d; if (REAL && (d || (R.base && !R.later) || HIT_WHY && HIT_WHY.off)) log(s, hitLine(d, O.active, false, s)); HIT_WHY = null; if (REAL) HOOKS.hit.forEach(h => h(s, att, O.active, d)); }
   // "1 (or 2) of your opponent's Benched Pokémon": with that many or fewer on the Bench each one is hit;
   // with more, the player chooses which, and Knock Outs are checked once all the damage is placed.
   const nb = R.bench && R.bench.who !== 'each' ? +R.bench.who : 0, chooseBench = nb > 0 && O.bench.length > nb;

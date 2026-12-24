@@ -615,6 +615,7 @@ I18N_MORE.it = {
     "One problem also stops this deck from working.": "Anche un altro problema impedisce a questo mazzo di funzionare.",
     "One other change would make it stronger.": "Un'altra modifica lo renderebbe più forte.",
     "No problems found.": "Nessun problema trovato.",
+    "The grade's checks found nothing that stops the deck or is worth fixing.": "I controlli del voto non hanno trovato nulla che blocchi il mazzo o che sia da migliorare.",
     "Top fix": "La correzione principale",
     "Top three fixes": "Le tre correzioni principali",
     "Top fixes": "Correzioni principali",
@@ -812,7 +813,8 @@ I18N_MORE.it = {
     "Draw Supporters, search cards and Energy are played out, as in the setup speed part of your grade.": "Gli Aiuti di pesca, le carte di ricerca e l'Energia vengono giocati, come nella parte velocità di preparazione del tuo voto.",
     "Copy Counts": "Numero di copie",
     "Try more or fewer copies of a card": "Prova più o meno copie di una carta",
-    "Pick a card to see how more or fewer copies move your odds.": "Scegli una carta per vedere come più o meno copie cambiano le tue probabilità.",
+    "Pick a setup card to see how more or fewer copies move your odds.": "Scegli una carta di preparazione per vedere come più o meno copie cambiano le tue probabilità.",
+    "Only the cards these odds read are listed: Basics, your main attacker's line, draw and search cards, and Rare Candy.": "Sono elencate solo le carte che queste probabilità leggono: Pokémon Base, la linea del tuo attaccante principale, carte di pesca e di ricerca, e Rare Candy.",
     "Each copy you add or cut swaps with a card that does not help setup, so the list stays the same size.": "Ogni copia che aggiungi o togli si scambia con una carta che non aiuta la preparazione, così la lista resta della stessa dimensione.",
     "Games out of 100.": "Partite su 100.",
     "Draw card T1": "Carta di pesca T1",
@@ -1642,6 +1644,9 @@ I18N_MORE.it = {
     [/^(\d+) cards have no price and are not counted\.$/, "$1 carte non hanno prezzo e non vengono contate."],
     [/^The prices of (\d+) cards could not be read yet, so they are not counted\.$/, "I prezzi di $1 carte non sono ancora stati letti, quindi non vengono contati."],
     [/^You have guessed (\d+) of (\d+)\.$/, "Risposte date: $1 su $2."],
+    [/^RdyDeck found no Standard legal card named (.+?)(?: and (\d+) more)?\.$/, (m, x, n) => 'RdyDeck non ha trovato nessuna carta valida nello Standard di nome ' + x + (n ? ' e altre ' + n : '') + '.'],
+    [/^Add the set code and number, or check the spelling\.$/, 'Aggiungi il codice dell\'espansione e il numero, oppure controlla l\'ortografia.'],
+    [/^(\d+) lines? had a set code and number that did not match the card name, so RdyDeck went by the name\.$/, (m, n) => n === '1' ? '1 riga aveva un codice dell\'espansione e un numero che non corrispondevano al nome della carta, quindi RdyDeck si è basato sul nome.' : n + ' righe avevano un codice dell\'espansione e un numero che non corrispondevano al nome della carta, quindi RdyDeck si è basato sul nome.'],
     [/^Parsed (\d+) unique cards, (\d+) total\.$/, 'Lette $1 carte diverse, $2 in totale.'],
     [/^(\d+) cards, ready\.$/, '$1 carte, tutto pronto.'],
     [/^Expected (\d+)\.$/, 'Ne servono $1.'],
@@ -1698,6 +1703,7 @@ I18N_MORE.it = {
     [/^Graded (.+)$/, "Valutato $1"],
     [/^(\d+) days? ago$/, (m, n) => n === '1' ? '1 giorno fa' : n + ' giorni fa'],
     [/^(\d+) cards? may rotate in ([A-Z][a-z]+ \d{4})$/, (m, n, w) => n + (n === '1' ? ' carta potrebbe ruotare ' : ' carte potrebbero ruotare ') + itI18nA(w)],
+    [/^(\d+) cards? expected to rotate in ([A-Z][a-z]+ \d{4})$/, (m, n, w) => n + (n === '1' ? ' carta dovrebbe ruotare ' : ' carte dovrebbero ruotare ') + itI18nA(w)],
     [/^(\d+) cards? (?:rotate|rotates) in ([A-Z][a-z]+ \d{4})$/, (m, n, w) => n + (n === '1' ? ' carta ruota ' : ' carte ruotano ') + itI18nA(w)],
     [/^(\d+) cards? may rotate in ([A-Z][a-z]+ \d{4}) \(not announced yet\)\.$/, (m, n, w) => n + (n === '1' ? ' carta potrebbe ruotare ' : ' carte potrebbero ruotare ') + itI18nA(w) + ' (non ancora annunciata).'],
     [/^(\d+) cards? not confirmed Standard legal$/, (m, n) => n + (n === '1' ? ' carta non confermata valida nello Standard' : ' carte non confermate valide nello Standard')],
@@ -1721,7 +1727,7 @@ I18N_MORE.it = {
     [/^A card counts as safe only when its mark is confirmed, so check the (\d+) not confirmed before an event\.$/, "Una carta conta come sicura solo quando il suo simbolo è confermato, quindi controlla le $1 non confermate prima di un evento."],
     [/^(\d+) cards? (?:was|were) read from pokemontcg\.io, the backup card database, because TCGdex could not read (?:it|them)\.$/, (m, n) => n + (n === '1' ? ' carta è stata letta' : ' carte sono state lette') + ' da pokemontcg.io, il database di carte di riserva, perché TCGdex non è riuscito a leggerl' + (n === '1' ? 'a.' : 'e.')],
     [/^"(.+)" imported! (\d+) cards\.$/, "\"$1\" importato! $2 carte."],
-    [/^"(.+)" imported \((\d+) cards\)\. Card data read for (\d+)\/(\d+) entries\.$/, "\"$1\" importato ($2 carte). Dati delle carte letti per $3/$4 voci."],
+    [/^"(.+)" imported \((\d+) cards\)\. Card data read for (\d+) of (\d+) cards\.$/, "\"$1\" importato ($2 carte). Dati delle carte letti per $3 carte su $4."],
     [/^You already have this list as "(.+)"\.$/, "Hai già questa lista come \"$1\"."],
     [/^The (\d+) problems that cost you the most, worst first\.$/, "I $1 problemi che ti costano di più, dal peggiore."],
     [/^(\d+) problems stop this deck from working\. Fix those first\.$/, "$1 problemi impediscono a questo mazzo di funzionare. Sistemali prima."],
@@ -1807,6 +1813,8 @@ I18N_MORE.it = {
     [/^([\d.]+) to ([\d.]+)$/, "da $1 a $2"],
     [/^((?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}|\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2})$/, m => i18nGtDate(m, 'it') || m],
     [/^Synergy shows ([\d.]+) after a cut for how tightly the list fits, but that cut lowers the grade only when the fit is loose, so the grade uses Synergy before the cut, ([\d.]+): ([\d.]+) times ([\d.]+), divided by 10, is ([\d.]+)\.$/, "Sinergia mostra $1 dopo una riduzione per la compattezza della lista, ma quella riduzione abbassa il voto solo quando la lista è dispersa, quindi il voto usa Sinergia prima della riduzione, cioè $2: $3 per $4 diviso 10 fa $5."],
+    [/^Card Strength is 0\.0: Synergy times Power, divided by 10, is ([\d.]+), and draw and search, knockout payoffs, damage cuts and gusts take off ([\d.]+), so it stops at 0\.$/, "La Forza delle carte è 0.0: Sinergia per Potenza, diviso 10, fa $1, e pesca e ricerca, carte che premiano dopo un KO, riduzioni dei danni e scambi dell'avversario tolgono $2, quindi si ferma a 0."],
+    [/^In what was read, the grade's checks found nothing that stops the deck or is worth fixing, but (?:one card was|(\d+) cards were) not read, so check (?:its|their) spelling in Edit deck\.$/, (m, n) => 'In ciò che è stato letto, i controlli del voto non hanno trovato nulla che blocchi il mazzo o che sia da migliorare, ma ' + (n ? n + ' carte non sono state lette, quindi controllane' : 'una carta non è stata letta, quindi controllane') + ' l\'ortografia in Modifica mazzo.'],
     [/^Draw and search, knockout payoffs, damage cuts and gusts (add|take off) ([\d.]+), so the grade is ([\d.]+)\.$/, (m, a, n, g) => 'Pesca e ricerca, carte che premiano dopo un KO, riduzioni dei danni e scambi dell\'avversario ' + (a === 'add' ? 'aggiungono' : 'tolgono') + ' ' + n + ', quindi il voto è ' + g + '.'],
     [/^The grade is Synergy times Power, divided by 10, so the weaker one pulls the whole grade down: ([\d.]+) times ([\d.]+), divided by 10, is ([\d.]+)\.$/, "Il voto è Sinergia per Potenza, diviso 10, quindi la più debole abbassa tutto il voto: $1 per $2, diviso 10, fa $3."],
     [/^(\d+)% of the grade comes from (.+)'s online tournament results(?: since (.+?))?(?: \(as of (.+?)\))?: ([\d.]+%) wins over ([\d,]+) games(, with games since the newest set counted three times)?\.$/, (m, p, n, s, a, w, g, x) => itI18nCap(itI18nNum('il', p)) + '% del voto viene dai risultati di ' + n + ' nei tornei online' + (s ? ' ' + itI18nDay('dal', s) : '') + (a ? ' (' + itI18nDay('al', a) + ')' : '') + ': ' + w + ' di vittorie su ' + g + ' partite' + (x ? ', con le partite dalla nuova espansione contate tre volte' : '') + '.'],
@@ -1907,7 +1915,7 @@ I18N_MORE.it = {
     [/^(.+?) can only reach the board when (.+?) brings (it|them) back from your discard pile(?: with (.+?))?, but nothing in the list discards cards from your hand or deck, like Ultra Ball or Brilliant Blender\.$/, (m, l, r, p, v) => l.replace(/ and /g, ' e ') + (p === 'it' ? ' può' : ' possono') + ' arrivare in gioco solo quando ' + r + (p === 'it' ? ' lo' : ' li') + ' riporta dalla tua pila degli scarti' + (v ? ' con ' + v : '') + ', ma niente nella lista scarta carte dalla mano o dal mazzo, come Ultra Ball o Brilliant Blender.'],
     // 3.2.7: the card data note above a grade read from part of the list.
     [/^(\d+) cards? (?:are|is) not legal in Standard now\. (?:They stay|It stays) in the list, and the grade counts (?:them|it) as not legal\.$/, (m, n) => n + (n === '1' ? ' carta non è valida ora nello Standard. Resta nella lista, e il voto la conta come non valida.' : ' carte non sono valide ora nello Standard. Restano nella lista, e il voto le conta come non valide.')],
-    [/^⚠ Card data read for (\d+)\/(\d+) entries\. (Cards are grouped by your list's sections|Grouping for the rest is based on card names)\.$/, (m, a, b, k) => '\u26A0 Dati delle carte letti per ' + a + '/' + b + ' voci. ' + (k[0] === 'C' ? 'Le carte sono raggruppate secondo le sezioni della tua lista.' : 'Il resto è raggruppato in base al nome delle carte.')],
+    [/^⚠ Card data read for (\d+) of (\d+) cards\. (Cards are grouped by your list's sections|Grouping for the rest is based on card names)\.$/, (m, a, b, k) => '\u26A0 Dati delle carte letti per ' + a + ' carte su ' + b + '. ' + (k[0] === 'C' ? 'Le carte sono raggruppate secondo le sezioni della tua lista.' : 'Il resto è raggruppato in base al nome delle carte.')],
     [/^⚠ RdyDeck could not find (.+)\. Check the spelling in Edit deck, because the grade cannot read what (these cards do|this card does)\.$/, (m, n, k) => '\u26A0 RdyDeck non ha trovato ' + n + '. Controlla l\'ortografia in Modifica mazzo, perché il voto non può leggere ciò che ' + (k === 'these cards do' ? 'fanno queste carte.' : 'fa questa carta.')],
     // 3.2.7: a discard pile revival line that rarely comes together, and the cap on lists with cards not Standard legal now.
     [/^(.+?) rarely reaches the board$/, (m, x) => x + ' arriva raramente in gioco'],
@@ -1953,6 +1961,8 @@ I18N_MORE.it = {
     [/^(.+): the cards most top lists run, at their usual counts\.$/, "$1: le carte che usano quasi tutte le liste top, nelle quantità abituali."],
     [/^Updated to RdyDeck (.+)$/, "Aggiornato a RdyDeck $1"],
     [/^and (\d+) more in What's new$/, "e altre $1 in Novità"],
+    [/^Not Standard legal now, (?:(\d+) cards, )?(?:no prize games yet|(\d+) prize games? played)$/,
+      (m, c, n) => 'Non valido ora nello Standard, ' + (c ? c + ' carte, ' : '') + (!n ? 'ancora nessuna partita dei Premi' : n === '1' ? '1 partita dei Premi giocata' : n + ' partite dei Premi giocate')],
     [/^Standard, (\d+) prize games? played$/, (m, n) => n === '1' ? 'Standard, 1 partita dei Premi giocata' : 'Standard, ' + n + ' partite dei Premi giocate'],
     [/^Session (\d+) of (\d+)$/, "Sessione $1 di $2"],
     [/^Game (\d+) of (\d+)$/, "Partita $1 di $2"],
@@ -2881,6 +2891,14 @@ Object.assign(I18N_MORE.it.dict, {
   "Key cards, and the games in 100 a prized copy costs:": "Carte chiave, e le partite su 100 che costa una copia nei Premi:",
   "No single card costs 3 games in 100 when prized, so the key cards are the attacker lines:": "Nessuna carta costa 3 partite su 100 quando è nei Premi, quindi le carte chiave sono le linee di attaccanti:",
 });
+// 3.8.5 (odds-meta): Every Attacker by Scenario says which attackers are never on time, and the turn Main Attacker
+// Knocked Out is read on; the Bracket Predictor says a mirror match is even.
+Object.assign(I18N_MORE.it.dict, {
+  "Never ready on time in these games, even with no key card prized:": "Mai pronti in tempo in queste partite, nemmeno senza carte chiave nei Premi:",
+  "Main Attacker Knocked Out, below, gives a backup 2 more turns, so they can count there.": "Attaccante principale KO, più sotto, dà a un rimpiazzo 2 turni in più, quindi lì possono contare.",
+  "Same deck on both sides, so this is an even match.": "Lo stesso mazzo da entrambe le parti, quindi è al 50%.",
+});
+I18N_MORE.it.pat.unshift([/^By turn (\d+)$/, (m, n) => 'Entro il turno ' + n]);
 I18N_MORE.it.pat.unshift(
   [/^(<1|>99|\d+) of 100 games$/, (m, n) => n + ' su 100 partite'],
   [/^, by turn (\d)$/, (m, n) => ', entro il turno ' + n],
@@ -2895,6 +2913,10 @@ I18N_MORE.it.pat.unshift(...i18nA29Pats({
   tlPg: (m, d, t, g, n) => `${d}: ${i18nPl(t, 'Premio preso', 'Premi presi')}, ${g} ${+g === 1 ? 'concesso' : 'concessi'} in ${i18nPl(n, 'partita', 'partite')}`,
   tlPl: (m, d, t, g) => `${d}: ${i18nPl(t, 'Premio preso', 'Premi presi')}, ${g} ${+g === 1 ? 'concesso' : 'concessi'} nell'ultima partita`,
   tlPn: '$1: Premi non registrati',
+  tlPu: (m, d, t) => `${d}: ${i18nPl(t, 'Premio preso', 'Premi presi')}, concessi non registrati`,
+  tlPgu: (m, d, t, n) => `${d}: ${i18nPl(t, 'Premio preso', 'Premi presi')} in ${i18nPl(n, 'partita', 'partite')}, concessi non registrati`,
+  tlPt: (m, d, g) => `${d}: presi non registrati, ${g} ${+g === 1 ? 'concesso' : 'concessi'}`,
+  tlPgt: (m, d, g, n) => `${d}: presi non registrati, ${g} ${+g === 1 ? 'concesso' : 'concessi'} in ${i18nPl(n, 'partita', 'partite')}`,
   recG: (m, r, n) => r + ' in ' + i18nPl(n, 'partita', 'partite'),
   recNm: '$1, $2 non segnate',
   recIn: '($1 nelle partite)',
@@ -3789,7 +3811,21 @@ I18N_MORE.it.pat.unshift(
   "Language Pages Now Open Already Translated": "Le pagine nelle altre lingue ora si aprono già tradotte",
   "About RdyDeck Now Says Who Runs It": "Info su RdyDeck ora dice chi lo gestisce",
   "Draw Ability Card Strength Bug Fixed": "Bug nella Forza delle carte con le Abilità di pesca corretto",
-  "Night Joker Lock Grading Bug Fixed": "Bug nel voto del blocco di Night Joker corretto"
+  "Night Joker Lock Grading Bug Fixed": "Bug nel voto del blocco di Night Joker corretto",
+  "Pasted Card Names Bug Fixed": "Bug dei nomi delle carte incollati corretto",
+  "Home Grade Bug Fixed": "Bug del voto nella schermata iniziale corretto",
+  "Top Fix Prediction Bug Fixed": "Bug della previsione della correzione principale corretto",
+  "Sparring Selected Deck Bug Fixed": "Bug del mazzo scelto nello Sparring corretto",
+  "Sparring Energy Count Bug Fixed": "Bug del conteggio dell'Energia nello Sparring corretto",
+  "Goldfish Search and Log Bugs Fixed": "Bug della ricerca e del registro nel Goldfish corretti",
+  "Prize Game Move Bug Fixed": "Bug di Sposta nel Gioco dei Premi corretto",
+  "Strategy Scout Search Box Colors Bug Fixed": "Bug dei colori della casella di ricerca di Strategy Scout corretto",
+  "Tournament Log Prize Averages Bug Fixed": "Bug delle medie dei Premi nel registro tornei corretto",
+  "Tier List Show All Decks Bug Fixed": "Bug del creatore di tier list nel mostrare tutti i mazzi corretto",
+  "Deck Compare Mode Label Bug Fixed": "Bug dell'etichetta della modalità in Confronta mazzi corretto",
+  "Language Switch Bug Fixed": "Bug del cambio di lingua corretto",
+  "Footer Disclaimer Layout Bug Fixed": "Bug dell'impaginazione dell'avviso a piè di pagina corretto",
+  "Clearer Wording in Odds, Guides and Sharing": "Testi più chiari in Probabilità, guide e condivisione"
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
@@ -4134,3 +4170,30 @@ I18N_MORE.it.pat.unshift(
   [/^RdyDeck Strategy Scout #(\d+): Got it on turn (\d+) of (\d+)$/, "RdyDeck Strategy Scout #$1: indovinato al turno $2 di $3"],
   [/^RdyDeck Strategy Scout #(\d+): Not solved in (\d+) turns$/, "RdyDeck Strategy Scout #$1: non indovinato in $2 turni"]
 );
+// 3.8.5: fixes (Custom Order after a move, the Deck Compare mode card, share link copy).
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Custom Order": "Ordine personalizzato",
+  "Sort: Custom Order": "Ordina: ordine personalizzato",
+  "Every comparison is showing. Casual Mode keeps the grades, Head to Head and Card Differences.": "Tutti i confronti sono visibili. La modalità base tiene i voti, Testa a testa e Differenze di carte.",
+  "If they already have this list, their saved copy opens instead.": "Se ha già questa lista, si apre invece la copia salvata.",
+  "It fills Import with the list, and nothing saves until they tap Import.": "Riempie Importa con la lista, e niente viene salvato finché non tocca Importa.",
+  "That deck link could not be read. It may be cut short, so copy the whole link again or ask for the list as text.": "Impossibile leggere quel link del mazzo. Potrebbe essere troncato: copia di nuovo il link intero o chiedi la lista come testo."
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.it.pat.unshift([/^Taken a game, (\d+(?:[.,]\d+)?) given$/, "Presi a partita, $1 concessi"]);
+// 3.8.5: Next Turn, Take it back, the Prize Map mode card and What's New.
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+  "Next Turn": "Turno successivo",
+  "Take it back": "Annulla la giocata",
+  "The hits every attack needs are showing.": "Sono mostrati i colpi che servono a ogni attacco.",
+  "Added: Cancel When a Pasted List Grades Itself": "Nuovo: Annulla quando una lista incollata si valuta da sola",
+  "Added: Take Back a Card in Sparring Before You Discard": "Nuovo: annulla una carta in Sparring prima di scartare",
+  "Changed: Opponent Prize Read Lists Recent Decks First": "Modificato: Lettura Premi avversari mostra prima i mazzi recenti"
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();

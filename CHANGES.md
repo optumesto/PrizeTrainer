@@ -2,6 +2,29 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.8.5 (build 238): import, grade, Sparring and wording fixes (23 Dec 2026)
+
+- Added: Cancel When a Pasted List Grades Itself. A pasted list still grades itself after a moment, and I put a Cancel beside that line. The list stays in the box.
+- Added: Take Back a Card in Sparring Before You Discard. A card or Ability that asks you to discard first can be taken back until you pay. Once you discard, the play stands.
+- Changed: Opponent Prize Read Lists Recent Decks First. The decks you opened last come first, and I added a search box once you have more than 8 choices.
+- Changed: Goldfish says Next Turn, not End turn, once an attack has ended your turn.
+- Fixed: Pasted Card Names. A line with only a card name now gets a Standard legal printing with its picture. The import box names any card with no legal printing, and goes by the name when a set code and number belong to another card.
+- Fixed: Home Grade. I work the saved grade out again when a card's data changes, so home and the deck page agree. Home says when a Standard deck has cards that are not Standard legal now.
+- Fixed: Top Fix Prediction. Upgrades grade a swap in the order the saved list will have, and a swap that lifts only Synergy or Power says the grade stays.
+- Fixed: Sparring. It opens the deck you picked, counts what each Special Energy provides, logs both sides' setup and the cards an attack discards, and says who is ahead at the 5 turn limit.
+- Fixed: Goldfish. A search that must take a card no longer offers Take nothing, and the log shows the whole game.
+- Fixed: No ad loads behind the age question on a slow device.
+- Fixed: The Strategy Scout search box showed dark text on a dark page. It takes the app's colors now.
+- Fixed: Prize Game Move. A tap on a side card places the card you carry on a computer too, and the Sort button reads Custom Order after a move.
+- Fixed: Quickest Win and Sparring say when a Knock Out is worth more Prize cards than are left.
+- Fixed: Tournament Log Prize Averages. A side left blank no longer counts as 0.
+- Fixed: Tier List Maker shows its Show All Decks button at every screen width.
+- Fixed: Deck Compare and Prize Map Planner name the mode you are in when you switch.
+- Fixed: Switching language keeps the right address and tab title, years are not written like counts, and the privacy and delete data footers follow the language.
+- Fixed: The fan-made notice on home has its own place on wide screens, and Tournament Strength fits on the wide grade picture.
+- Fixed: Odds, Up and Coming, Trends, Bracket, share sheets and the deck and card guides say what their numbers mean, with N/A in place of blank cells.
+- Privacy Policy: a paragraph on the Creator Kit, Share the App and backups, in all 6 languages. The Privacy Policy, Terms and Delete Your Data now share one date.
+
 ## RdyDeck 3.8.4 (build 237): Paste a Battle Log and Strategy Scout (22 Dec 2026)
 
 - Added: Paste a Battle Log. In Log a Match I added a box for the battle log TCG Live copies after a game. I read it on your device and fill in the result, the Prize cards each side took and who went first, plus a guess at the opponent's deck when that box is empty. In best of three, each log fills the next game. Each match with a log gets a Battle Log button: the Prize race turn by turn, the Prize cards you took, your opening hand, the opponent's Pokémon, and the cards in your list the log never shows. I keep a short summary only, never the log itself or player names. English logs only for now.

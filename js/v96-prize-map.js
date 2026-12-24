@@ -437,8 +437,12 @@ function pm96Body(A, B) {
     if (q.length) notes.push(`<p class="ms94-note"><span>${who}:</span> <span>Resistance not read for</span> <span data-no-tr>${esc(q.join(', '))}</span><span>.</span> <span>Counted as none.</span></p>`);
     if (S.unread.length) notes.push(`<p class="ms94-note"><span>${who}:</span> <span>Card data not read for</span> <span data-no-tr>${esc([...new Set(S.unread)].join(', '))}</span><span>.</span> <span>Left out.</span>${S.wait ? ' <span>Connect once to read them.</span>' : ''}</p>`);
   });
-  if (typeof md94Expert === 'function' && !md94Expert()) h += `<div class="md94-card"><div class="md94-top"><span class="md94-h">Casual Mode</span>${md94Seg()}</div>
-    <p class="md94-p">Expert Mode adds the hits every attack needs against every Pokémon.</p></div>`;
+  // 3.8.5: the card shows in both modes and follows the switch (md94Set), as on Deck Compare. It kept reading Casual Mode.
+  if (typeof md94Expert === 'function') {
+    const x = md94Expert(), cas = 'Expert Mode adds the hits every attack needs against every Pokémon.', exp = 'The hits every attack needs are showing.';
+    h += `<div class="md94-card" data-cas="${esc(cas)}" data-exp="${esc(exp)}"><div class="md94-top"><span class="md94-h">${x ? 'Expert Mode' : 'Casual Mode'}</span>${md94Seg()}</div>
+    <p class="md94-p">${x ? exp : cas}</p></div>`;
+  }
   h += notes.join('') + `<p class="ms94-note">From card text only. Nothing here uses win rates or changes a grade. Nothing is saved.</p>`;
   return h;
 }

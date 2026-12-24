@@ -72,7 +72,7 @@ if (process.env.CI_SHOTS === '1') {
   const d = Object.values(t.decks || {}).find(x => x && x.list && x.place === 1);
   const js = readFileSync(join(here, 'ci', 'shots.js'), 'utf8').replace('__DECK_LIST__', JSON.stringify({ name: d.name, list: d.list }));
   writeFileSync(join(out, 'js', 'ci-shots.js'), js);
-  for (const name of ['index.html', 'rulings.html']) {
+  for (const name of ['index.html', join('opponent', 'play.html')]) {
     const page = join(out, name);
     writeFileSync(page, readFileSync(page, 'utf8').replace('</body>', '<script src="/js/ci-shots.js"></script>\n</body>'));
   }

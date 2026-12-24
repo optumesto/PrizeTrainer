@@ -63,6 +63,7 @@ async function load(lang) {
       w.clip = null;
       Object.defineProperty(w.navigator, 'clipboard', { configurable: true, value: { writeText: t => { if (w.clipBlocked) return Promise.reject(new Error('blocked')); w.clip = t; return Promise.resolve(); } } });
       w.document.execCommand = () => false;
+      w.localStorage.setItem('pt_v29_seen', '1');   // its one-time tip could land on top of the message checked below
       if (lang) w.localStorage.setItem('rd_lang', lang);
     },
   });

@@ -6,10 +6,10 @@
   var C = window.Capacitor;
   if (!C || !C.registerPlugin || window.top !== window) return;
   var FS = C.registerPlugin('Filesystem');
-  var LAST = 11;
+  var LAST = 12;
   // The last step opens another page (copy-web adds this file there too): say it is ready from there.
-  if (/rulings\.html$/.test(location.pathname)) {
-    if (sessionStorage.getItem('rd_ci_step') === String(LAST)) window.addEventListener('load', function () { setTimeout(function () { write('ready-' + LAST + '-rules-page'); }, 5000); });
+  if (/opponent\/play\.html$/.test(location.pathname)) {
+    if (sessionStorage.getItem('rd_ci_step') === String(LAST)) window.addEventListener('load', function () { setTimeout(function () { write('ready-' + LAST + '-sparring'); }, 5000); });
     return;
   }
   if (location.pathname.replace(/\/index\.html$/, '/') !== '/' || sessionStorage.getItem('rd_ci_ran')) return;
@@ -25,7 +25,10 @@
     ['quickest-win', function () { showScreen('home'); openPuzzle(); }, 12000],
     ['meta-stats', function () { showScreen('home'); openMetaStats(); }],
     ['settings', function () { showScreen('home'); openSettings(); }],
-    ['strategy-scout', function () { closeSheet(); showScreen('home'); openGtd(); }, 9000],
+    ['strategy-scout', function () {
+      closeSheet(); showScreen('home'); openGtd();
+      setTimeout(function () { var f = document.getElementById('gtd-find'); if (f) { f.value = 'Drag'; gtdFindSet('Drag'); } }, 4000);
+    }, 9000],
     ['battle-log', function () {
       closeSheet(); showScreen('home'); openTlog(state.activeDeckId); openTlogForm();
       setTimeout(function () {
@@ -36,7 +39,8 @@
         var form = document.getElementById('bl99-box'); if (form && form.scrollIntoView) form.scrollIntoView({ block: 'start' });
       }, 1500);
     }, 8000],
-    ['rules-page', function () { location.assign('/rulings.html?src=play'); }]
+    ['goldfish', function () { closeSheet(); openReview(state.activeDeckId); showReviewTab('hand'); setHandMode('gold'); setTimeout(function () { try { gfEndTurn(); } catch (_) {} }, 1500); }, 7000],
+    ['sparring', function () { location.assign('/opponent/play.html?deck=' + encodeURIComponent(String(state.activeDeckId))); }]
   ];
 
   // A made up game in the shape TCG Live copies a battle log, using card names from the imported list.

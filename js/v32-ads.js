@@ -156,6 +156,9 @@ function ads32Load() {
 function ads32Make(where, place) {
   if (document.getElementById('ad32-' + where)) return;
   if (!ads32On(where) || !age32Get() || !age32Online() || !place) return;
+  // 3.8.5: while the age question is up, no ad loads behind it, also when home redraws on a slow device.
+  const q = document.getElementById('age32-in');
+  if (q && q.closest('.modal-overlay.active')) return;
   const now = Date.now();
   if (ads32Last[where] && now - ads32Last[where] < AD32_GAP) return;
   const size = ads32Size(where, place.parent);

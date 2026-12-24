@@ -164,7 +164,7 @@ const gb = d.getElementById('grade-body');
 ok(!d.getElementById('g29-about') && gb.querySelector('.gw336-a'), 'the Grade tab has the How the grade works link, not the old fold');
 w.gw336Open();
 const acc = d.getElementById('acc80');
-ok(acc && /How accurate the grades are/.test(acc.textContent) && acc.querySelector('a[href="how-grading-works.html#accuracy"]'), 'accuracy line under How the grade works: ' + (acc && acc.textContent.replace(/\s+/g, ' ').trim()));
+ok(acc && /How accurate the grades are/.test(acc.textContent) && acc.querySelector('a[href$="how-grading-works.html#accuracy"]'), 'accuracy line under How the grade works: ' + (acc && acc.textContent.replace(/\s+/g, ' ').trim()));
 ok(acc && acc.closest('#x-modal-inner .gw336-body') && d.querySelector('#x-modal-inner .g29-scale'), 'the accuracy line and grade scale sit in the How the grade works sheet');
 w.closeSheet();
 const mx = d.getElementById('mx80');
@@ -250,7 +250,7 @@ ok(!!set && /What's Next/.test(set.textContent), "Settings has What's next");
 set.click();
 const list = d.getElementById('wx80-list');
 const items = list ? [...list.querySelectorAll('li b')].map(x => x.textContent) : [];
-ok(items.length === w.eval('WHATS_NEXT.length') && items.includes('Google Play app') && items.includes('Puzzle mode'), "What's next lists: " + items.join(', '));
+ok(items.length === w.eval('WHATS_NEXT.length') && !items.includes('Google Play app') && items.includes('Puzzle mode'), "What's next lists: " + items.join(', '));
 ok(!/discord/i.test(d.querySelector('.modal-overlay.active') ? d.querySelector('.modal-overlay.active').innerHTML : d.body.innerHTML), 'no Discord link shows');
 const fb = d.getElementById('wx80-fb');
 ok(!!fb, "What's next has Send feedback");
@@ -302,8 +302,11 @@ ok(ns && ns.innerHTML === '', 'Close hides the new set line');
 // Pump still counts. And a single main attacker an Ability brings back (Gengar's Netherworld Gate) earns
 // Power by the odds its second life comes together, with a line in Why Power is.
 {
-  const res = JSON.parse(w.eval(`(() => {
-    const src = state.decks.find(x => x.starter === STARTER_DECKS[0].id);
+  // 3.8.5: a Dragapult ex list saved with the grade check, since the first starter deck changes with the weekly data.
+  const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'grade-lists.json'), 'utf8')).find(x => x.deck === 'dragapult-ex');
+  const res = JSON.parse(await w.eval(`(async () => {
+    const src = { id: 'x385', name: 'Dragapult', format: 'standard', history: [], cards: parseDeckList(${JSON.stringify(L.cards.map(c => `${c.count} ${c.name} ${c.set} ${c.number}`).join('\n'))}) };
+    src.coverage = await enrichDeckCards(src.cards);
     const base = () => toGradeDeck(src).map(e => Object.assign({}, e, { card: e.card && Object.assign({}, e.card) }))
       .filter(e => !/Munkidori|Blaziken|Torchic|Chi-Yu|Meowth|Fezandipiti/.test(e.name));
     const flat = en => en.forEach(e => { if (e.card && e.card.attacks) e.card.attacks = e.card.attacks.map(a => Object.assign({}, a, { fx: null })); });

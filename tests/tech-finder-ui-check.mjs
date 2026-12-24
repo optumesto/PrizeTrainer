@@ -29,7 +29,10 @@ if (stale.length) { console.error('Stamps out of date (node app-file.mjs --stamp
 
 // meta-cards.json as the next weekly run builds it (vs), from the committed caches.
 const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-const mc0 = read('meta-cards.json'), mu = read('matchups.json'), mcache = read('.github/matchups-cache.json');
+// 3.8.5: the repo's file has the split by count now (vs), so the file from before it is the same one without vs.
+const mc0 = read('meta-cards.json');
+mc0.decks.forEach(x => { delete x.vs; delete x.vsEvents; delete x.vsFull; });
+const mu = read('matchups.json'), mcache = read('.github/matchups-cache.json');
 const names = {};
 for (const e of mcache.events) if (!e.skip && Date.parse(e.date) >= Date.parse(mc0.since) - 86400000) for (const [id, x] of Object.entries(e.decks)) if (!names[id]) names[id] = x.name;
 const mcNew = buildMetaCards(read('.github/cards-cache.json').events, { since: mc0.since, newest: mc0.newest && mc0.newest.since, newestName: mc0.newest && mc0.newest.name, from: mc0.from, cols: mu.cols, names });
@@ -37,6 +40,7 @@ const mcNew = buildMetaCards(read('.github/cards-cache.json').events, { since: m
 async function fakeFetch(input) {
   const url = new URL(typeof input === 'string' ? input : (input && input.url) || String(input), 'https://rdydeck.com/');
   if (url.hostname === 'rdydeck.com') {
+    if (url.pathname === '/meta-cards.json') return new Response(JSON.stringify(mc0), { status: 200, headers: { 'content-type': 'application/json' } });
     const f = path.join(ROOT, url.pathname);
     if (fs.existsSync(f) && fs.statSync(f).isFile()) return new Response(fs.readFileSync(f), { status: 200, headers: { 'content-type': 'application/json' } });
   }
@@ -71,7 +75,7 @@ ok(w.eval('typeof tf96Set') === 'function', 'v96-tech-finder.js loaded');
 
 w.eval(`openMetaStats('copies')`);
 for (let i = 0; i < 40 && !w.eval('mv92MC'); i++) await sleep(100);
-ok(!!w.eval('mv92MC') && !w.eval('mv92MC.decks.some(d => d.vs)'), 'meta-cards.json in the repo has no vs yet');
+ok(!!w.eval('mv92MC') && !w.eval('mv92MC.decks.some(d => d.vs)'), 'a meta-cards.json from before the split by count has no vs');
 w.eval(`cc94Deck = 'dragapult-ex'; ms94Render()`);
 const body = () => d.getElementById('stats-body');
 const pick = () => d.getElementById('tf96-pick-ms');

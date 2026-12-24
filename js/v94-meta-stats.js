@@ -48,6 +48,12 @@ function md94Set(m) {
   try { safeLocalSet(MD94_KEY, m === 'expert' ? 'expert' : 'casual'); } catch (_) {}
   md94Apply();
   document.querySelectorAll('.md94-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === md94Get())));
+  // 3.8.5: a mode card that carries its own words (data-cas, data-exp), such as Deck Compare's, follows the mode too.
+  document.querySelectorAll('.md94-card[data-cas]').forEach(c => {
+    const x = md94Expert(), h = c.querySelector('.md94-h'), p = c.querySelector('.md94-p');
+    if (h) h.textContent = x ? 'Expert Mode' : 'Casual Mode';
+    if (p) p.textContent = x ? c.dataset.exp : c.dataset.cas;
+  });
   const scr = document.getElementById('screen-review');
   if (scr && scr.classList.contains('active')) {
     try { const g = document.getElementById('grade-body'); if (g && g.style.display !== 'none') renderGrade(); } catch (_) {}
@@ -299,7 +305,8 @@ function tr94Chart(D, ids) {
   let g = '';
   for (let v = 0; v <= yMax; v += yMax / 4) g += `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="tr94-gl"/><text x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" class="tr94-ax">${Math.round(v / 10)}%</text>`;
   const every = n > 8 ? 2 : 1;
-  D.weeks.forEach((w, i) => { if ((n - 1 - i) % every === 0) g += `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="tr94-ax">${esc(ms94Date(w.from))}</text>`; });
+  // 3.8.5 (the last date read "Nov 3"): the rightmost date ends at the chart edge instead of centring past it.
+  D.weeks.forEach((w, i) => { if ((n - 1 - i) % every === 0) g += `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="${n > 1 && i === n - 1 ? 'end' : 'middle'}" class="tr94-ax">${esc(ms94Date(w.from))}</text>`; });
   for (const s of D.sets) {
     const i = D.weeks.findIndex(w => s.day >= w.from && s.day <= w.to);
     if (i < 0) continue;
@@ -448,7 +455,7 @@ function br94Html() {
     const i = order[m] - 1, j = order[m + 1] - 1, a = S.seeds[i], b = S.seeds[j];
     const P = a && b ? br94P(a, b) : null;
     const pct = P ? `<span class="br94-p ${mu60Tone(P.p * 100)}">${Math.round(P.p * 100)}%</span>` : '<span class="br94-p"></span>';
-    pairs += `<div class="br94-m"><div class="br94-s"><span class="br94-n">${i + 1}</span>${sel(i)}${pct}</div><div class="br94-s"><span class="br94-n">${j + 1}</span>${sel(j)}${P ? `<span class="br94-p ${mu60Tone(100 - P.p * 100)}">${100 - Math.round(P.p * 100)}%</span>` : '<span class="br94-p"></span>'}</div>${P && P.n < MS94_FEW ? '<p class="br94-few">Few games between these two, so this leans toward even.</p>' : ''}</div>`;
+    pairs += `<div class="br94-m"><div class="br94-s"><span class="br94-n">${i + 1}</span>${sel(i)}${pct}</div><div class="br94-s"><span class="br94-n">${j + 1}</span>${sel(j)}${P ? `<span class="br94-p ${mu60Tone(100 - P.p * 100)}">${100 - Math.round(P.p * 100)}%</span>` : '<span class="br94-p"></span>'}</div>${a && a === b ? '<p class="br94-few">Same deck on both sides, so this is an even match.</p>' : P && P.n < MS94_FEW ? '<p class="br94-few">Few games between these two, so this leans toward even.</p>' : ''}</div>`;
   }
   let out = '';
   if (br94Out) {

@@ -41,7 +41,45 @@ const P = require(path.join(ROOT, 'js/v96-prize-map.js'));
 const sandbox = {};
 new Function('window', fs.readFileSync(path.join(ROOT, 'opponent/decks.js'), 'utf8'))(sandbox);
 const K = sandbox.RdyOppDecks.cards;
-const TOP = JSON.parse(fs.readFileSync(path.join(ROOT, 'top-lists.json'), 'utf8')).decks;
+// 3.8.5: the three lists' Pokémon as top-lists.json had them on 6 Dec 2026. The file changes every week (Dragapult
+// dropped Dudunsparce ex), and the numbers below were worked out by hand for these lists.
+const TOP = {
+  'dragapult-ex': { list: `Pokémon: 20
+4 Dreepy TWM 128
+4 Drakloak TWM 129
+3 Dragapult ex TWM 130
+2 Munkidori TWM 95
+2 Budew ASC 16
+1 Dunsparce TEF 128
+1 Dudunsparce TEF 129
+1 Dudunsparce ex JTG 121
+1 Fezandipiti ex ASC 142
+1 Meowth ex POR 62` },
+  'mega-lucario-ex': { list: `Pokémon: 18
+3 Riolu PRE 50
+3 Mega Lucario ex MEG 77
+3 Dunsparce JTG 120
+2 Dudunsparce TEF 129
+1 Dudunsparce ex JTG 121
+2 Lunatone MEG 74
+2 Solrock MEG 75
+1 Makuhita MEG 72
+1 Hariyama MEG 73` },
+  'basic-box-m': { list: `Pokémon: 21
+4 Mega Kangaskhan ex MEG 104
+3 Meowth ex POR 62
+2 Teal Mask Ogerpon ex TWM 25
+2 Latias ex SSP 76
+2 Lillie's Clefairy ex JTG 56
+1 Wellspring Mask Ogerpon ex TWM 64
+1 Fezandipiti ex ASC 142
+1 Iron Leaves ex TEF 25
+1 Raging Bolt ex TEF 123
+1 Chien-Pao SSP 56
+1 Talonflame ex DLR 88
+1 Koraidon ex ASC 121
+1 Tapu Koko ex JTG 51` },
+};
 /** A top list's Pokémon as the planner reads them, exact printing from the Sparring card file. */
 function side(id) {
   const out = [];
@@ -124,6 +162,12 @@ const LOCAL = /\/(top-lists|meta-stats|matchups|rulings)\.json$/;
 async function fakeFetch(input, init) {
   const url = typeof input === 'string' ? input : (input && input.url) || String(input);
   const m = LOCAL.exec(new URL(url, 'https://rdydeck.com/').pathname);
+  // The three pinned lists stand in for this week's, so the screen shows the numbers worked out above.
+  if (m && m[1] === 'top-lists') {
+    const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'top-lists.json'), 'utf8'));
+    for (const id in TOP) if (j.decks[id]) j.decks[id].list = TOP[id].list + '\n\n' + j.decks[id].list.slice(j.decks[id].list.indexOf('Trainer'));
+    return new Response(JSON.stringify(j), { status: 200, headers: { 'content-type': 'application/json' } });
+  }
   if (m) return new Response(fs.readFileSync(path.join(ROOT, m[1] + '.json'), 'utf8'), { status: 200, headers: { 'content-type': 'application/json' } });
   const hit = cache[((init && init.method) || 'GET').toUpperCase() + ' ' + url];
   return hit ? new Response(hit.b, { status: hit.s, headers: { 'content-type': hit.t } }) : new Response('', { status: 503 });

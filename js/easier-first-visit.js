@@ -12,6 +12,12 @@
 const EZ265_WAIT = 2500;
 let _ez265Timer = null;
 function ez265Stop() { if (_ez265Timer) { clearTimeout(_ez265Timer); _ez265Timer = null; } }
+/** Stop the automatic grade and put the usual preview line back. The list stays in the box. */
+function ez265Cancel() {
+  ez265Stop();
+  const ta = document.getElementById('import-list');
+  if (ta) { ta.dispatchEvent(new Event('input')); try { ta.focus({ preventScroll: true }); } catch (_) {} }
+}
 function ez265Check() {
   ez265Stop();
   const modal = document.getElementById('import-modal');
@@ -25,6 +31,11 @@ function ez265Check() {
   if (!parsed.length || parsePreviewText(parsed, want).warn) return;
   pv.classList.remove('warn');
   pv.textContent = `${want} cards read. Grading it in a moment. Tap the name box to name it first.`;
+  // 3.8.5: a Cancel beside the line, so a pasted list can wait for Import and save.
+  const no = document.createElement('button');
+  no.type = 'button'; no.className = 'btn btn-sm ez265-no'; no.id = 'ez265-no'; no.textContent = 'Cancel';
+  no.onclick = ez265Cancel;
+  pv.appendChild(no);
   const snap = ta.value;
   _ez265Timer = setTimeout(() => {
     _ez265Timer = null;
@@ -202,7 +213,9 @@ function tf265Items(deck) {
   raise.forEach(s => out.push({ t: `Swap 1 ${s.out} for 1 ${s.in}`, n: `grade ${g(s.from, s.to)}`, j: 'up75-sec', sw: s }));
   probs.filter(f => f.sev !== 'crit').forEach(f => out.push({ t: f.t, tone: 'warn', j: 'g29-fix' }));
   lift.forEach(s => {
-    const n = s.syn[1] > s.syn[0] ? `Synergy ${g(s.syn[0], s.syn[1])}` : s.pow[1] > s.pow[0] ? `Power ${g(s.pow[0], s.pow[1])}` : '';
+    // 3.8.5: a swap that lifts Synergy or Power but not the grade says so, so Try It is not read as a grade change.
+    const n0 = s.syn[1] > s.syn[0] ? `Synergy ${g(s.syn[0], s.syn[1])}` : s.pow[1] > s.pow[0] ? `Power ${g(s.pow[0], s.pow[1])}` : '';
+    const n = n0 && s.to === s.from ? `${n0}, grade stays ${s.from.toFixed(1)}` : n0;
     out.push({ t: `Swap 1 ${s.out} for 1 ${s.in}`, n, j: 'up75-sec', sw: s });
   });
   // 3.3.1 (Muse 3.3 retest): the list waits for Upgrades, so it settles once instead of reordering

@@ -6,7 +6,8 @@
 /* ═══════════ Prize game viewer (Prize Check, deck Play, drills, Table Check, tournaments) ═══════════ */
 
 const MV97_SORTS = ['shuffled', 'list', 'alpha'];
-const MV97_SORT_NAME = { shuffled: 'Shuffled', list: 'Deck List', alpha: 'A to Z' };
+// 3.8.5: once a card is moved by hand the label says Custom Order; the next tap starts over at Shuffled.
+const MV97_SORT_NAME = { shuffled: 'Shuffled', list: 'Deck List', alpha: 'A to Z', custom: 'Custom Order' };
 
 /** A new deal gives game.visible a new array, so that is when the order, sort and moving card reset. */
 function mv97Sync() {
@@ -73,7 +74,7 @@ function mv97Carry() {
   const v = game.visible, from = v.indexOf(c);
   if (from < 0) { game._mvCard = null; return; }
   const to = Math.max(0, Math.min(v.length - 1, game.currentIdx));
-  if (from !== to) { v.splice(from, 1); v.splice(to, 0, c); }
+  if (from !== to) { v.splice(from, 1); v.splice(to, 0, c); game._mvSort = 'custom'; }
 }
 
 function mv97Paint() {
@@ -121,11 +122,25 @@ function mv97Paint() {
   let drag = null, eatClick = false;
 
   // A tap on a side card while one is picked up puts it down there; a tap on the lifted card puts it down.
+  // 3.8.5: the side cards sit behind the track's flat plane in 3D, so some browsers send a tap on them to
+  // the track. The track no longer takes taps (index.html), and the card under the pointer is looked up here too.
+  const slotAt = e => {
+    const t = e.target.closest && e.target.closest('.card-display');
+    if (t) return t;
+    if (typeof document.elementsFromPoint !== 'function' || !isFinite(e.clientX)) return null;
+    return document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains('card-display') && stage.contains(el)) || null;
+  };
   stage.addEventListener('click', e => {
     if (eatClick) { eatClick = false; e.stopPropagation(); e.preventDefault(); return; }
-    if (!mv97Sync() || !game._mvCard) return;
-    const slot = e.target.closest('.card-display');
+    if (!mv97Sync()) return;
+    const slot = slotAt(e);
     if (!slot || !stage.contains(slot)) return;
+    if (!game._mvCard) {
+      // Not moving: a tap that missed the side card's own handler still steps to it.
+      const off = parseInt(slot.dataset.off, 10) || 0;
+      if (off && !e.target.closest('.card-display')) { e.stopPropagation(); e.preventDefault(); navigate(off); }
+      return;
+    }
     e.stopPropagation(); e.preventDefault();
     const off = parseInt(slot.dataset.off, 10) || 0;
     if (off) { game.currentIdx = Math.max(0, Math.min(game.visible.length - 1, game.currentIdx + off)); renderCard(); }
@@ -133,7 +148,7 @@ function mv97Paint() {
     renderCard();
   }, true);
 
-  // Mouse: drag the middle card left or right to move it.
+  // Mouse: drag the middle card left or right to move it (3.7.10).
   stage.addEventListener('dragstart', e => { if (e.target.closest('.card-display')) e.preventDefault(); });
   stage.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -181,7 +196,8 @@ function mv97Paint() {
 /* ═══════════ Quickest Win: your hand ═══════════ */
 
 const MV97_PZ_SORTS = ['dealt', 'poke', 'alpha'];
-const MV97_PZ_NAME = { dealt: 'As Dealt', poke: 'Pokémon First', alpha: 'A to Z' };
+// 3.8.5: a hand ordered by moving cards reads Custom Order; the next tap starts over at As Dealt.
+const MV97_PZ_NAME = { dealt: 'As Dealt', poke: 'Pokémon First', alpha: 'A to Z', custom: 'Custom Order' };
 
 /** The hand's sort lives on pzS, so each new puzzle starts as dealt. */
 function mv97Pz() {
@@ -256,7 +272,7 @@ function mv97PzPut(hand, a, b) {
   const i = keys.indexOf(a), j = keys.indexOf(b);
   if (!st || i < 0 || j < 0 || i === j) return;
   keys.splice(i, 1); keys.splice(j, 0, a);
-  st.order = keys; st.pick = null;
+  st.order = keys; st.pick = null; st.sort = 'custom';
   mv97PzDraw();
 }
 
