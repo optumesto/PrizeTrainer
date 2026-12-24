@@ -2,7 +2,7 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
-## RdyDeck 3.8.5 (build 238): import, grade, Sparring and wording fixes (24 Dec 2026)
+## RdyDeck 3.8.5 (build 238): import, grade, Sparring and wording fixes (23 Dec 2026)
 
 - Added: Cancel When a Pasted List Grades Itself. A pasted list still grades itself after a moment, and I put a Cancel beside that line. The list stays in the box.
 - Added: Take Back a Card in Sparring Before You Discard. A card or Ability that asks you to discard first can be taken back until you pay. Once you discard, the play stands.
