@@ -9,7 +9,14 @@
   var LAST = 12;
   // The last step opens another page (copy-web adds this file there too): say it is ready from there.
   if (/opponent\/play\.html$/.test(location.pathname)) {
-    if (sessionStorage.getItem('rd_ci_step') === String(LAST)) window.addEventListener('load', function () { setTimeout(function () { write('ready-' + LAST + '-sparring'); }, 5000); });
+    // Step LAST is the Sparring menu (its dropdowns); step LAST + 1 is a game at Take it back.
+    if (sessionStorage.getItem('rd_ci_step') === String(LAST)) window.addEventListener('load', function () {
+      setTimeout(function () {
+        if (sessionStorage.getItem('rd_ci_menu')) { sparToTakeBack(); return; }
+        sessionStorage.setItem('rd_ci_menu', '1');
+        write('ready-' + LAST + '-sparring-menu').then(function () { return waitDone(LAST, 240); }).then(sparToTakeBack);
+      }, 3000);
+    });
     return;
   }
   if (location.pathname.replace(/\/index\.html$/, '/') !== '/' || sessionStorage.getItem('rd_ci_ran')) return;
@@ -39,7 +46,13 @@
         var form = document.getElementById('bl99-box'); if (form && form.scrollIntoView) form.scrollIntoView({ block: 'start' });
       }, 1500);
     }, 8000],
-    ['goldfish', function () { closeSheet(); openReview(state.activeDeckId); showReviewTab('hand'); setHandMode('gold'); setTimeout(function () { try { gfEndTurn(); } catch (_) {} }, 1500); }, 7000],
+    ['goldfish', function () {
+      closeSheet(); openReview(state.activeDeckId); showReviewTab('hand'); setHandMode('gold');
+      setTimeout(function () {
+        try { goldfishToNextTurn(); } catch (e) { log('goldfish ' + e); }
+        setTimeout(function () { var b = document.getElementById('gf-next'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'center' }); }, 3500);
+      }, 1500);
+    }, 9000],
     ['sparring', function () { location.assign('/opponent/play.html?deck=' + encodeURIComponent(String(state.activeDeckId))); }]
   ];
 
@@ -65,6 +78,69 @@
       TH + "'s Pidgey was Knocked Out!", ME + ' took 4 Prize cards.', '- 4 cards were added to ' + ME + "'s hand.",
       '   \u2022 ' + c[15] + ', ' + c[16] + ', ' + c[17] + ', ' + c[18],
       'Opponent took all of their Prize cards. ' + ME + ' wins.'].join('\n');
+  }
+
+  // Sparring: start an easy game and play it, the way tests/sparring.mjs presses buttons, until a card asks
+  // for its discard first, which is when Take it back shows. Then that screen is the screenshot.
+  var seed = 11;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function sparToTakeBack() {
+    var P = window.RdyPlay, lvl = document.getElementById('m-level'), go = document.getElementById('m-go');
+    if (lvl) lvl.value = 'easy';
+    if (go) go.click();
+    var n = 0;
+    (function step() {
+      var app = document.getElementById('app'), h = app ? app.innerHTML : '';
+      if (/id="take-back"/.test(h) || n++ > 400) {
+        var t = document.getElementById('take-back'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'center' });
+        setTimeout(function () { write('ready-' + (LAST + 1) + '-sparring-take-back'); }, 1500);
+        return;
+      }
+      if (/class="result"/.test(h)) { if (go) { location.reload(); } return; }
+      try { press(P, h); } catch (e) { log('spar ' + e); }
+      setTimeout(step, 350);
+    })();
+  }
+  function press(P, h) {
+    var m, list;
+    if (/RdyPlay\.su\(/.test(h)) {
+      list = []; var re = /RdyPlay\.su\((\d+)\)/g; while ((m = re.exec(h))) list.push(+m[1]);
+      if (!/RdyPlay\.sgo\(\)/.test(h)) { P.su(list[Math.floor(rnd() * list.length)]); return; }
+      var rb = /RdyPlay\.sb\((\d+)\)/g; while ((m = rb.exec(h))) { if (rnd() < 0.6) P.sb(+m[1]); }
+      P.sgo(); return;
+    }
+    if (/RdyPlay\.go\(\)/.test(h)) { P.go(); return; }
+    if (/RdyPlay\.tog\(/.test(h)) {
+      var none = h.match(/RdyPlay\.do\((\d+)\)">(?:Take|Discard) nothing/), any = h.match(/RdyPlay\.do\((\d+)\)/);
+      if (none || any) { P.do(+(none || any)[1]); return; }
+      var chips = []; var rt = /RdyPlay\.tog\(&quot;(.*?)&quot;\)/g; while ((m = rt.exec(h))) chips.push(m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
+      P.tog(JSON.parse('"' + chips[Math.floor(rnd() * chips.length)] + '"')); return;
+    }
+    var btn = []; var rd = /RdyPlay\.do\((\d+)\)">([^<]*)</g; while ((m = rd.exec(h))) btn.push({ i: +m[1], l: m[2] });
+    if (!btn.length) return;
+    // Prefer playing a card from hand (where a discard cost can come up) over ending the turn.
+    var nonEnd = btn.filter(function (b) { return !/End your turn/.test(b.l); });
+    var b = nonEnd.length && rnd() < 0.9 ? nonEnd[Math.floor(rnd() * nonEnd.length)] : btn[btn.length - 1];
+    P.do(b.i);
+  }
+
+  // Goldfish: deal going second until the hand has a Basic Pokemon with an attack that needs no Energy, make it
+  // Active, start turn 1 and attack. The attack ends the turn, so the button reads Next Turn.
+  function goldfishToNextTurn() {
+    for (var k = 0; k < 60; k++) {
+      gfDeal(false);
+      var pick = null, ai = -1;
+      gf.hand.forEach(function (x) {
+        if (pick || !gfIsBasic(x)) return;
+        (x.card.attacks || []).forEach(function (a, i) { if (!pick && (!a.cost || !a.cost.length)) { pick = x; ai = i; } });
+      });
+      if (pick) {
+        gfPlayBasic(pick.uid, 'active');
+        setTimeout(function () { gfEndTurn(); setTimeout(function () { gfAttack(ai); log('goldfish attack ' + ai); }, 900); }, 700);
+        return;
+      }
+    }
+    log('goldfish: no free attack found');
   }
   function log(m) { console.log('[shots] ' + m); }
   function write(name) { return FS.writeFile({ path: 'ci/' + name, data: String(Date.now()), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true }); }

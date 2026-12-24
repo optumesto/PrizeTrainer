@@ -40,9 +40,9 @@ DOCS="$(xcrun simctl get_app_container "$DEV" "$BUNDLE" data)/Documents/ci"
 
 shot() { xcrun simctl io "$DEV" screenshot --type=png "$OUT/$1.png" >/dev/null 2>&1 && echo "Saved $1.png"; }
 
-for i in $(seq 0 12); do
+for i in $(seq 0 13); do
   ready=""
-  for t in $(seq 1 180); do
+  for t in $(seq 1 300); do
     ready=$(ls "$DOCS" 2>/dev/null | grep "^ready-$i-" | head -1 || true)
     [ -n "$ready" ] && break
     sleep 1
@@ -63,7 +63,7 @@ print("1" + base64.urlsafe_b64encode(t.encode()).decode().rstrip("="))
 ')
 xcrun simctl openurl "$DEV" "rdydeck://open/index.html#deck=$CODE" || true
 sleep 10
-shot "13-deck-link"
+shot "14-deck-link"
 
 kill $LOGPID 2>/dev/null || true
 ls -la "$OUT"
