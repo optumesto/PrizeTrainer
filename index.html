@@ -4083,6 +4083,13 @@ document.documentElement.classList.add('rd-boot');
     html:not(#z) body .home42 .home-action { width:100%; font-family:inherit; text-align:left; cursor:pointer; }
     html:not(#z) body .home-content > .about38 { margin-top:1.25rem !important; }
   }
+  /* 3.8.6: on an iPhone home screen (and the iOS app) the page runs under the status bar, so the deck tabs and the
+     top bars that stay put slid up under it. They now stop below it, and a strip in the page color covers it.
+     Where there is no status bar over the page, the inset is 0 and nothing changes. */
+  html:not(#z) body .review-header, html:not(#z) body .game-header, html:not(#z) body .ws-header { top:env(safe-area-inset-top,0px); }
+  html:not(#z) body .review-tabs { top:calc(68px + env(safe-area-inset-top,0px)); }
+  @media (max-width:767px), (orientation:landscape) and (max-height:560px) { html:not(#z) body #screen-review .review-tabs { top:env(safe-area-inset-top,0px); } }
+  html:not(#z) body::after { content:""; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top,0px); background:var(--bg); z-index:900; pointer-events:none; }
 </style>
 <style id="er-css">
   /* 3.6.30: Edit Deck as card rows (js/edit-rows.js). Cards view by default; Text keeps the plain list. */
