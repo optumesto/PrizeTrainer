@@ -90,6 +90,11 @@ ok(!body().querySelector('[class*="ad32"], ins'), 'no ad on the screen');
 body().querySelector('.td91-open').click(); await tick(1200);
 const sheet = d.getElementById('x-modal-inner');
 ok(sheet.textContent.includes(J.decks[0].name) && sheet.querySelectorAll('.td91-grps li').length > 10 && /Add to your decks/.test(sheet.textContent), 'a tap opens the list with its cards and Add to your decks');
+w.eval(`rg100Add('${J.decks[0].id}')`); await tick(600);
+const mine = JSON.parse(w.eval("JSON.stringify(state.decks[state.decks.length - 1] || null)"));
+ok(mine && mine.name.startsWith(J.decks[0].name) && mine.topList === J.decks[0].id && mine.cards.reduce((a, c) => a + c.count, 0) === 60, 'Add to your decks saves the 60 cards as that deck');
+w.eval(`rg100Show('${J.decks[0].id}')`); await tick(500);
+ok(/Open my copy/.test(sheet.textContent), 'the sheet then opens my copy instead of adding twice');
 w.eval('closeSheet()');
 
 // Every string, in every language: whatever shows in English and in the other language must be a name, a number or the same word.
