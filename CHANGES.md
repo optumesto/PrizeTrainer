@@ -2,6 +2,10 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.9.0 (build 242): Rogue Decks (25 Dec 2026)
+
+- Added: Rogue Decks. I added a screen, under More on the home page, for decks few players bring that still made a Top 8: in under 0.5% of lists over the last 4 weeks, with a Top 8 at an event of 64 or more players. Each row shows the deck's best finish, how many Top 8s it made, its share of lists and the list's grade. Tap one for the 60 cards, its other Top 8s and one tap to add it to Your Decks. It updates weekly from the tournaments RdyDeck already reads, and rdydeck.com/#rogue opens it.
+
 ## RdyDeck 3.8.8 (build 241): top lists graded with their own results (25 Dec 2026)
 
 - Fixed: Top List Grades. I grade a tournament list with the results of the deck its event recorded it as. Before, 12 of the 97 top lists used another deck's results or showed N/A, like the Flareon list, which used Mega Rayquaza's. The top list screen, Deck Compare and your saved copy show the same grade.

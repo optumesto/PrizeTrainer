@@ -28,6 +28,7 @@ PrizeTrainer/
   manifest.json                        name and icons for Install app
   data.json                            meta, starter decks, rotation, set codes, card fixes
   card-check.md                        the weekly card check report (the job writes it)
+  rogue-lists.json, rogue-lists.mjs    Rogue Decks: rarely played decks that made Top 8 (the job writes the file, tests/rogue-grades.mjs adds the grades)
   matchups.json                        win rates for Against the meta on the Grade tab (the job writes it)
   terms.html, privacy.html             Terms of Service and Privacy Policy
   rulings.json                         official rules the card details show: each in our own words, with its TPCi document, page and the day it was checked

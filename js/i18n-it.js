@@ -4202,3 +4202,32 @@ I18N_MORE.it.dict['Top List Grades Bug Fixed'] = 'Bug nel voto delle liste top c
 I18N_MORE.it.dict["iPhone Date Box and Dropdown Layout Bug Fixed"] = "Bug dell'aspetto della data e dei menu a tendina su iPhone corretto";
 I18N_MORE.it.dict["iPhone Save Bar Gap Bug Fixed"] = "Bug dello spazio sotto la barra Salva su iPhone corretto";
 I18N_MORE.it.dict["iPhone Deck Tabs Under the Status Bar Bug Fixed"] = "Bug delle schede del mazzo sotto la barra di stato su iPhone corretto";
+// 3.9.0: Rogue Decks.
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+    "Rogue Decks": "Mazzi rogue",
+    "Rogue Deck": "Mazzo rogue",
+    "Added: Rogue Decks": "Novità: Mazzi rogue",
+    "Rarely played decks that made Top 8 in the last 4 weeks.": "Mazzi poco giocati che sono arrivati in Top 8 nelle ultime 4 settimane.",
+    "Best Finish": "Miglior piazzamento",
+    "Newest": "Più recenti",
+    "Other Top 8s": "Altri Top 8",
+    "No rogue deck made Top 8 lately. Check back after the next weekly update.": "Nessun mazzo rogue è arrivato in Top 8 di recente. Torna dopo il prossimo aggiornamento settimanale.",
+    "Rogue Decks did not load. Check your connection.": "I mazzi rogue non sono stati caricati. Controlla la connessione.",
+    "Something went wrong drawing this screen.": "Qualcosa è andato storto nel mostrare questa schermata.",
+    "Each deck is in under 0.5% of lists and made Top 8 at an event with 64 or more players.": "Ogni mazzo è in meno dello 0,5% delle liste ed è arrivato in Top 8 in un evento con 64 o più giocatori.",
+    "A finish is one event, and the grade is for that list.": "Un piazzamento riguarda un solo evento, e il voto è di quella lista.",
+    "This deck's best finish in the last 4 weeks. Updated weekly.": "Il miglior piazzamento di questo mazzo nelle ultime 4 settimane. Aggiornato ogni settimana.",
+    "Data: Limitless TCG, {a} to {b}. Updated weekly.": "Dati: Limitless TCG, dal {a} al {b}. Aggiornato ogni settimana."
+     };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.it.pat.unshift(
+  [/^(\d+)(?:st|nd|rd|th) of ([\d,]+) players$/, (m, n, p) => n + '° su ' + p.replace(/,/g, '.') + ' giocatori'],
+  [/^1 Top 8$/, '1 Top 8'],
+  [/^(\d+) Top 8s$/, '$1 Top 8'],
+  [/^([\d.]+)% of lists$/, '$1% delle liste'],
+  [/^Under 0\.1% of lists$/, 'Meno dello 0,1% delle liste'],
+  [/^Rogue lists make Top 8 ([\d.]+)% of the time, against ([\d.]+)% for other decks\.$/, 'Tasso di Top 8: liste rogue $1%, altri mazzi $2%.']
+);

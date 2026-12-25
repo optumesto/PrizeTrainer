@@ -94,6 +94,14 @@ jobs:
         continue-on-error: true
         run: node top-lists.mjs top-lists.json .github/top-lists-cache.json .github/matchups-cache.json matchups.json cards.json
 
+      - name: Refresh Rogue Decks
+        if: ${{ !inputs.cards_only }}
+        # 3.9.0: decks in under 0.5% of lists that made Top 8 in the last 4 weeks (rogue-lists.json), from the
+        # events matchups.json just used. Reads an event only when none of the saved lists hold it.
+        # A failed run keeps last week's file; it never blocks the refresh.
+        continue-on-error: true
+        run: node rogue-lists.mjs rogue-lists.json .github/rogue-cache.json .github/matchups-cache.json .github/top-lists-cache.json cards.json
+
       - name: Refresh the Watch out for box
         if: ${{ !inputs.slow }}
         # Which types each meta deck attacks with, and who plays the cards the box warns about, from
@@ -113,6 +121,15 @@ jobs:
         run: |
           npm ci --prefix tests --no-audit --no-fund
           node tests/grade-check.mjs --results=grade-results.md --board=accuracy.json
+
+      - name: Grade the Rogue Decks lists
+        if: ${{ !inputs.cards_only && !inputs.slow }}
+        # The Overall grade each Rogue Decks row shows, from the app's own code. A list that cannot be read shows N/A.
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          npm ci --prefix tests --no-audit --no-fund
+          node tests/rogue-grades.mjs
 
       - name: Update the accuracy scoreboard page
         if: ${{ !inputs.cards_only && !inputs.slow }}
@@ -136,7 +153,7 @@ jobs:
 
       - name: Commit if it changed
         run: |
-          FILES="meta-stats.json top-lists.json .github/top-lists-cache.json data.json builder.json cards.json cards-text.json rotated-cards.json prints.json card-check.md matchups.json .github/matchups-cache.json meta-cards.json .github/cards-cache.json sitemap.xml grade-results.md accuracy.json how-grading-works.html js/v83-watch-out.js index.html es/index.html pt/index.html fr/index.html de/index.html it/index.html"
+          FILES="meta-stats.json rogue-lists.json .github/rogue-cache.json top-lists.json .github/top-lists-cache.json data.json builder.json cards.json cards-text.json rotated-cards.json prints.json card-check.md matchups.json .github/matchups-cache.json meta-cards.json .github/cards-cache.json sitemap.xml grade-results.md accuracy.json how-grading-works.html js/v83-watch-out.js index.html es/index.html pt/index.html fr/index.html de/index.html it/index.html"
           if git diff --quiet -- $FILES && [ -z "$(git ls-files --others --exclude-standard $FILES)" ]; then
             echo "No change this week."
             exit 0

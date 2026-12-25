@@ -43,6 +43,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { cardDigest, buildMetaCards, CARD_VERSION, COPY_VERSION } from './meta-cards.mjs';
 import { buildMetaStats, writeMetaStats } from './meta-stats.mjs';
+import { topEight } from './list-tools.mjs';
 
 const OUT = process.argv[2] || 'matchups.json';
 const CACHE = process.argv[3] || '.github/matchups-cache.json';
@@ -50,6 +51,8 @@ const DATA = process.argv[4] || 'data.json';
 // The deck builder's card data (2.6): what each deck's lists run, from the same standings and pairings.
 const CARDS_OUT = process.env.PT_CARDS_OUT || 'meta-cards.json';
 const CARDS_CACHE = process.env.PT_CARDS_CACHE || '.github/cards-cache.json';
+// 3.9.0: the Top 8 lists of each big event, kept as they are read so rogue-lists.mjs (Rogue Decks) needs no request of its own.
+const ROGUE_CACHE = process.env.PT_ROGUE_CACHE || '.github/rogue-cache.json';
 // PT_CARDS_ONLY=1 reads no new events and leaves matchups.json alone: it only reads events already in
 // the window once more for their card data (each event is read again only once), newest first.
 const CARDS_ONLY = !!process.env.PT_CARDS_ONLY;
@@ -363,6 +366,7 @@ const fromName = isDay(process.env.PT_SINCE) ? null : rot > since && rot <= now 
 since = Math.max(since, rot <= now ? rot : 0);
 
 const notes = [];
+const topLists8 = {};
 let fresh = 0;
 const have = new Map((cache.events || []).map(e => [e.id, e]));
 // PT_OFFLINE=1 rebuilds the file from the cache alone, without reading Limitless.
@@ -379,6 +383,7 @@ if (!process.env.PT_OFFLINE && !CARDS_ONLY) try {
     have.set(String(t.id), digest(t, standings, pairings) || { id: String(t.id), date: day(t.date), skip: true });
     const cd = cardDigest(t, standings, pairings);
     if (cd) cardHave.set(cd.id, cd);
+    topLists8[String(t.id)] = { date: day(t.date), tops: topEight(standings) };
   }
   // Events read before placements were kept: read their standings once more, a few a run.
   let again = 0;
@@ -468,6 +473,11 @@ if (!process.env.PT_OFFLINE) try {
   }
   notes.push(`card data: ${cardAgain} earlier events read again, ${todo.length - cardAgain} left (copy counts in ${[...cardHave.values()].filter(c => c.qv >= COPY_VERSION).length} events)`);
 } catch (e) { notes.push('Limitless (card data): ' + e.message + `, kept what was read (${cardAgain} events)`); }
+if (Object.keys(topLists8).length) {
+  const rc = await readJSON(ROGUE_CACHE, { schema: 1, events: {} });
+  rc.events = Object.assign(rc.events || {}, topLists8);
+  await writeFile(ROGUE_CACHE, JSON.stringify(rc) + '\n');
+}
 // Events read before a stop are kept too, so the next run does not read them again.
 cache.events = [...have.values()].filter(e => Date.parse(e.date) >= since - DAY);
 notes.push(`requests: ${calls} (rate limit: ${limitSeen})`);
