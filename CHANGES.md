@@ -2,6 +2,12 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.8.8 (build 241): top lists graded with their own results (25 Dec 2026)
+
+- Fixed: Top List Grades. I grade a tournament list with the results of the deck its event recorded it as. Before, 12 of the 97 top lists used another deck's results or showed N/A, like the Flareon list, which used Mega Rayquaza's. The top list screen, Deck Compare and your saved copy show the same grade.
+- Fixed: Edited Top Lists. A top list you add and edit stays the same deck while it still plays the Pokémon that deck is built on, so I no longer move it to another deck's results after a small change.
+- Fixed: the 3.8.6 update lines show in all 6 languages.
+
 ## RdyDeck 3.8.6 (build 239): iPhone layout fixes (24 Dec 2026)
 
 - Fixed: iPhone Date Box and Dropdowns. On iPhone the Log a Match date box ran into Event, and date boxes and dropdowns were a different height and shape from the text boxes. I made them match the text boxes, with my own arrow on dropdowns. The Sparring dropdowns are full height too.

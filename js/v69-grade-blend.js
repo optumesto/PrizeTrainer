@@ -92,9 +92,12 @@ function g68Strength(data) {
   _g68Memo = { data, out };
   return out;
 }
-/** The archetype the grade uses: the player's own pick on the meta section, else the closest match. */
+/** The archetype the grade uses: the player's own pick on the meta section, else the deck the list is
+ *  known to be (3.8.8, mu60Known), else the closest match. */
 function g68Arch(deck, data, ctx) {
   try { const pick = mu60Picks()[deck.id]; const d = pick && data.decks.find(x => x.id === pick); if (d) return { deck: d, score: 1, pick: true }; } catch (_) {}
+  const known = mu60Known(deck, data);
+  if (known) return { deck: known, score: 1, known: true };
   // The grade only borrows results from an archetype whose named Pokemon the deck plays, so an
   // Archaludon list never takes Mega Excadrill's record just because they share support cards.
   const need = g68Plays(deck);
@@ -121,7 +124,7 @@ function g68Plays(deck) {
 function g68Alt(R, deck, m) {
   try {
     const mn = R && R.via && R.via.main && (R.via.main.name || R.via.main.key);
-    if (!mn || !m || m.pick || m.own) return '';
+    if (!mn || !m || m.pick || m.known || m.own) return '';
     const on = ' ' + mu60Norm(mn) + ' ';
     const names = d => g68Named(d.name).some(p => on.includes(' ' + p + ' '));
     if (names(m.deck)) return '';
@@ -382,7 +385,7 @@ function g68Blend(R, deck) {
   R.overall = gR1(card * (1 - w) + st.score * w);
   // v71: wr is the win rate the score was built from (games since the newest set counted three
   // times), and thin follows the share results actually get, not a separate game count.
-  R.res = { id: arch.id, name: arch.name, match: Math.round(m.score * 100) / 100, pick: !!m.pick, own: m.own || '', w, score: st.score, idx: st.idx, wr: st.wrUsed, rawWr: st.wr, games: st.games, curGames: st.curGames, curWr: st.curWr,
+  R.res = { id: arch.id, name: arch.name, match: Math.round(m.score * 100) / 100, pick: !!m.pick, known: !!m.known, own: m.own || '', w, score: st.score, idx: st.idx, wr: st.wrUsed, rawWr: st.wr, games: st.games, curGames: st.curGames, curWr: st.curWr,
     since: mu60Data.from || '', curSet: mu60Data.cur ? mu60Data.cur.since : '', asOf: mu60Data.asOf || '', thin: w < 0.2 && st.n < G68_FULL,   // 3.3: "few games" only when the game count is what kept it low
     alt: g68Alt(R, deck, m), main: R.via && R.via.main ? (R.via.main.name || '') : '' };
   return R;
@@ -398,7 +401,7 @@ function g68Line(R) {
   // Grade vs win rate section shows the plain one, so each says which it is.
   const games = r.games.toLocaleString('en-US'), raw = r.rawWr != null ? (r.rawWr * 100).toFixed(1) + '%' : '';
   const rec = r.curGames && raw ? `${wr} wins with games since the newest set counted three times (${raw} over all ${games} games)` : `${wr} wins over all ${games} games`;
-  return ` ${pct}% of the grade comes from ${esc(r.name)}'s ${typeof mu60SrcWords === 'function' ? mu60SrcWords(null, true) : 'online'} tournament results${r.since ? ' since ' + esc(r.since) : ''}${asOf}: ${rec}. Those results alone score ${r.score.toFixed(1)}, so the list${R.cardOverall.toFixed(1) === R.overall.toFixed(1) ? ` stays at ${R.overall.toFixed(1)}` : `'s ${R.cardOverall.toFixed(1)} becomes ${R.overall.toFixed(1)}`}.${r.thin ? ' There are few games so far, so results count for little.' : ''}${r.own ? ` This list is built around ${esc(r.own)}, which has no tournament results of its own yet, so these results are borrowed from ${esc(r.name)}, the closest deck that has them.` : ''}${r.alt && r.main ? ` This list's cards sit closest to ${esc(r.name)}, so the grade uses its results, not those of ${esc(r.alt)}, the deck built around ${esc(gCap(r.main))}.` : ''}${r.pick ? '' : ' If that is the wrong deck, pick the right one under Against the meta.'}`;
+  return ` ${pct}% of the grade comes from ${esc(r.name)}'s ${typeof mu60SrcWords === 'function' ? mu60SrcWords(null, true) : 'online'} tournament results${r.since ? ' since ' + esc(r.since) : ''}${asOf}: ${rec}. Those results alone score ${r.score.toFixed(1)}, so the list${R.cardOverall.toFixed(1) === R.overall.toFixed(1) ? ` stays at ${R.overall.toFixed(1)}` : `'s ${R.cardOverall.toFixed(1)} becomes ${R.overall.toFixed(1)}`}.${r.thin ? ' There are few games so far, so results count for little.' : ''}${r.own ? ` This list is built around ${esc(r.own)}, which has no tournament results of its own yet, so these results are borrowed from ${esc(r.name)}, the closest deck that has them.` : ''}${r.alt && r.main ? ` This list's cards sit closest to ${esc(r.name)}, so the grade uses its results, not those of ${esc(r.alt)}, the deck built around ${esc(gCap(r.main))}.` : ''}${r.pick || r.known ? '' : ' If that is the wrong deck, pick the right one under Against the meta.'}`;
 }
 (function () {
   const _grade = gradeDeck;

@@ -112,6 +112,8 @@ const mu60Norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').t
 
 /** The open deck's closest archetype, by the Pokemon it plays. */
 function mu60Match(deck, data) {
+  const known = mu60Known(deck, data);
+  if (known) return known;
   const best = mu60Best(deck, data);
   return best && best.score >= MU60_CLOSE ? best.deck : null;
 }
@@ -189,6 +191,23 @@ function mu61Same(deck, data) {
   let best = null;
   for (const d of data.decks) for (const x of d.tops || []) if (x[0] === code && (!best || x[1] < best.place)) best = { deck: d, place: x[1], event: x[2], day: x[3] };
   return best;
+}
+/**
+ * 3.8.8: the archetype a list is known to be, so I don't have to guess it from its Pokemon:
+ *   - a list that placed, card for card, is the deck the event recorded it as (mu61Same).
+ *   - a top list added to Your Decks and then edited stays that deck while it still plays the
+ *     Pokemon the deck is built on, so one swapped card never moves it to another deck's results.
+ * Null for every other list, which keeps the closest match. Before this, 12 of the 97 top lists
+ * were graded with another deck's results or with none.
+ */
+function mu60Known(deck, data) {
+  try {
+    if (!deck || !data || deck.format === 'expanded' || deck.format === 'prerelease') return null;
+    const same = mu61Same(deck, data);
+    if (same && same.deck.id !== 'other') return same.deck;
+    const d = deck.topList && deck.topList !== 'other' && data.decks.find(x => x.id === deck.topList);
+    return d && g68Plays(deck)(d) ? d : null;
+  } catch (_) { return null; }
 }
 const mu61Nth = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 

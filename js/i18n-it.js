@@ -4197,3 +4197,8 @@ I18N_MORE.it.pat.unshift([/^Taken a game, (\d+(?:[.,]\d+)?) given$/, "Presi a pa
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+// 3.8.8: What's New, with the 3.8.6 lines that had no translations.
+I18N_MORE.it.dict['Top List Grades Bug Fixed'] = 'Bug nel voto delle liste top corretto';
+I18N_MORE.it.dict["iPhone Date Box and Dropdown Layout Bug Fixed"] = "Bug dell'aspetto della data e dei menu a tendina su iPhone corretto";
+I18N_MORE.it.dict["iPhone Save Bar Gap Bug Fixed"] = "Bug dello spazio sotto la barra Salva su iPhone corretto";
+I18N_MORE.it.dict["iPhone Deck Tabs Under the Status Bar Bug Fixed"] = "Bug delle schede del mazzo sotto la barra di stato su iPhone corretto";

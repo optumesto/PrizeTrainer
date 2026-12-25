@@ -9494,6 +9494,16 @@ I18N_PAT.unshift(
 // 3.8.5: the Tournament Log's Prizes tile ("Taken a game, 5.0 given") was English in every language.
 I18N_PAT.unshift([/^Taken a game, (\d+(?:[.,]\d+)?) given$/, 'Tomados por partida, $1 cedidos', 'Pegos por partida, $1 cedidos']);
 
+// 3.8.8: What's New, with the 3.8.6 lines that had no translations.
+I18N_ES['Top List Grades Bug Fixed'] = 'Error de la calificación de las listas top corregido';
+I18N_PT['Top List Grades Bug Fixed'] = 'Erro da nota das listas top corrigido';
+I18N_ES["iPhone Date Box and Dropdown Layout Bug Fixed"] = "Error del diseño de la fecha y las listas desplegables en iPhone corregido";
+I18N_PT["iPhone Date Box and Dropdown Layout Bug Fixed"] = "Erro do layout da data e das listas suspensas no iPhone corrigido";
+I18N_ES["iPhone Save Bar Gap Bug Fixed"] = "Error del hueco bajo la barra Guardar en iPhone corregido";
+I18N_PT["iPhone Save Bar Gap Bug Fixed"] = "Erro do espaço sob a barra Salvar no iPhone corrigido";
+I18N_ES["iPhone Deck Tabs Under the Status Bar Bug Fixed"] = "Error de las pestañas de la baraja bajo la barra de estado en iPhone corregido";
+I18N_PT["iPhone Deck Tabs Under the Status Bar Bug Fixed"] = "Erro das abas do deck sob a barra de status no iPhone corrigido";
+
 const rdI18n = (function () {
   const DICT = { es: I18N_ES, pt: I18N_PT };
   const PAT = { es: I18N_PAT.map(p => [p[0], p[1]]), pt: I18N_PAT.map(p => [p[0], p[2]]) };
