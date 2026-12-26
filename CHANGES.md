@@ -2,11 +2,17 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
-## RdyDeck 3.8.7 (build 240): Playing Tips and Matchup Notes in every deck guide (24 Dec 2026)
+## RdyDeck 3.8.7 (build 240): Playing Tips and Matchup Notes in every deck guide (26 Dec 2026)
 
 - Added: Playing Tips and Matchup Notes in Every Deck Guide. I wrote Playing Tips for the 11 guides that had none and Matchup Notes for the 16 that had none. Top Cut Prep and Best and Worst Matchups show the new notes too.
 - Fixed: two old guide lines. The Ogerpon Meganium Arboliva guide named an attack from a Dolliv that current lists don't play, and the Dhelmise guide had an old Lillie's Clefairy ex count.
 - Fixed: the 3.8.6 update lines now show in Spanish, Portuguese, French, German and Italian.
+
+## Pages only, after 3.8.6: pages built from data stay out of ads review (25 Dec 2026)
+
+- Changed: the 15 deck list pages (core cards, flex slots and matchups, with no written guide yet) are out of search and the sitemap until they get a guide. They stay up and linked.
+- Changed: robots.txt keeps AdSense's crawler off the card guides and the deck list pages, which will carry no ads. Search crawlers are not affected.
+- Changed: card guides no longer show a byline, since their text is built from card and tournament data.
 
 ## RdyDeck 3.8.6 (build 239): iPhone layout fixes (24 Dec 2026)
 

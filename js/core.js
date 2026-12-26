@@ -9652,7 +9652,7 @@ function handleDailyHash() {
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
   version: 'v3.8.7',
-  date: 'Dec 24, 2026',
+  date: 'Dec 26, 2026',
   kind: 'small',
   items: [
     { t: 'Added: Playing Tips and Matchup Notes in Every Deck Guide' }

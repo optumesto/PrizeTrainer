@@ -32,7 +32,10 @@ for (const f of files) {
   // (build-pages.mjs marks those noindex, follow). A noindex page must be a card guide and out of the sitemap.
   const noindexHere = /name="robots"[^>]*noindex/i.test(home);
   const outOfSearch = noindexHere;
-  if (noindexHere && !/^cards\/(?!index\.html)/.test(f)) fail(`${f}: noindex on rdydeck.com, and only thin card guides may be`);
+  // Dec 2026: deck list pages (numbers only, no written guide) are kept out of search too; robots.txt names each
+  // one for AdSense's crawler, so a noindex deck page must be listed there.
+  const listPage = /^deck-[a-z0-9-]+\.html$/.test(f) && readFileSync(path.join(ROOT, 'robots.txt'), 'utf8').includes(`Disallow: /${f}\n`);
+  if (noindexHere && !/^cards\/(?!index\.html)/.test(f) && !listPage) fail(`${f}: noindex on rdydeck.com, and only card guides and deck list pages may be`);
   const loc = `<loc>https://rdydeck.com/${f.replace(/(^|\/)index\.html$/, '$1')}</loc>`;
   if (outOfSearch && SITEMAP.includes(loc)) fail(`${f}: card guide is in sitemap.xml`);
   if (!outOfSearch && !SITEMAP.includes(loc)) fail(`${f}: not in sitemap.xml`);
