@@ -2,6 +2,24 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.9.0 (build 241): Rogue Decks and top list grades (26 Dec 2026)
+
+- Added: Rogue Decks. I added a screen, opened from the home page (under Learn on a phone, under More on a computer), for decks few players bring that still made a Top 8: in under 0.5% of lists over the last 4 weeks, with a Top 8 at an event of 64 or more players. Each row shows the deck's best finish, how many Top 8s it made, its share of lists and the list's grade. Tap one for the 60 cards, its other Top 8s and one tap to add it to Your Decks. It updates weekly from the tournaments RdyDeck already reads, and rdydeck.com/#rogue opens it.
+- Fixed: Top List Grades. I grade a tournament list with the results of the deck its event recorded it as. Before, 12 of the 97 top lists used another deck's results or showed N/A, like the Flareon list, which used Mega Rayquaza's. The top list screen, Deck Compare and your saved copy show the same grade.
+- Fixed: Edited Top Lists. A top list you add and edit stays the same deck while it still plays the Pokémon that deck is built on, so I no longer move it to another deck's results after a small change.
+
+## RdyDeck 3.8.7 (build 240): Playing Tips and Matchup Notes in every deck guide (26 Dec 2026)
+
+- Added: Playing Tips and Matchup Notes in Every Deck Guide. I wrote Playing Tips for the 11 guides that had none and Matchup Notes for the 16 that had none. Top Cut Prep and Best and Worst Matchups show the new notes too.
+- Fixed: two old guide lines. The Ogerpon Meganium Arboliva guide named an attack from a Dolliv that current lists don't play, and the Dhelmise guide had an old Lillie's Clefairy ex count.
+- Fixed: the 3.8.6 update lines now show in Spanish, Portuguese, French, German and Italian.
+
+## Pages only, after 3.8.6: pages built from data stay out of ads review (25 Dec 2026)
+
+- Changed: the 15 deck list pages (core cards, flex slots and matchups, with no written guide yet) are out of search and the sitemap until they get a guide. They stay up and linked.
+- Changed: robots.txt keeps AdSense's crawler off the card guides and the deck list pages, which will carry no ads. Search crawlers are not affected.
+- Changed: card guides no longer show a byline, since their text is built from card and tournament data.
+
 ## RdyDeck 3.8.6 (build 239): iPhone layout fixes (24 Dec 2026)
 
 - Fixed: iPhone Date Box and Dropdowns. On iPhone the Log a Match date box ran into Event, and date boxes and dropdowns were a different height and shape from the text boxes. I made them match the text boxes, with my own arrow on dropdowns. The Sparring dropdowns are full height too.

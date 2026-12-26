@@ -1,7 +1,7 @@
 {
   "name": "rdydeck-ios",
   "private": true,
-  "version": "3.8.6",
+  "version": "3.9.0",
   "description": "The RdyDeck iOS app: a Capacitor shell around the RdyDeck web app in this repo.",
   "scripts": {
     "copy": "node copy-web.mjs",

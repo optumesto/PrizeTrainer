@@ -3894,7 +3894,11 @@ I18N_MORE.de.pat.unshift(
   "Deck Compare Mode Label Bug Fixed": "Fehler bei der Modusanzeige im Deck-Vergleich behoben",
   "Language Switch Bug Fixed": "Fehler beim Sprachwechsel behoben",
   "Footer Disclaimer Layout Bug Fixed": "Fehler beim Layout des Hinweises in der Fußzeile behoben",
-  "Clearer Wording in Odds, Guides and Sharing": "Klarere Texte bei Chancen, Guides und Teilen"
+  "Clearer Wording in Odds, Guides and Sharing": "Klarere Texte bei Chancen, Guides und Teilen",
+  "Added: Playing Tips and Matchup Notes in Every Deck Guide": "Neu: Spieltipps und Matchup-Notizen in allen Deck-Guides",
+  "iPhone Date Box and Dropdown Layout Bug Fixed": "Fehler beim Layout von Datumsfeld und Auswahllisten auf dem iPhone behoben",
+  "iPhone Save Bar Gap Bug Fixed": "Fehler mit der Lücke unter der Speichern-Leiste auf dem iPhone behoben",
+  "iPhone Deck Tabs Under the Status Bar Bug Fixed": "Fehler mit den Deck-Tabs unter der Statusleiste auf dem iPhone behoben"
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
@@ -4266,3 +4270,34 @@ I18N_MORE.de.pat.unshift([/^Taken a game, (\d+(?:[.,]\d+)?) given$/, "Pro Spiel 
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+// 3.9.0: What's New.
+I18N_MORE.de.dict['Top List Grades Bug Fixed'] = 'Fehler bei der Note der Top-Listen behoben';
+// 3.9.0: Rogue Decks.
+(function () {
+  const d = I18N_MORE.de.dict;
+  const o = {
+    "Rogue Decks": "Rogue-Decks",
+    "Rogue Deck": "Rogue-Deck",
+    "Added: Rogue Decks": "Neu: Rogue-Decks",
+    "Rarely played decks that made Top 8 in the last 4 weeks.": "Selten gespielte Decks, die in den letzten 4 Wochen die Top 8 erreicht haben.",
+    "Best Finish": "Beste Platzierung",
+    "Newest": "Neueste",
+    "Other Top 8s": "Weitere Top 8",
+    "No rogue deck made Top 8 lately. Check back after the next weekly update.": "Zuletzt hat kein Rogue-Deck die Top 8 erreicht. Schau nach dem nächsten wöchentlichen Update wieder vorbei.",
+    "Rogue Decks did not load. Check your connection.": "Die Rogue-Decks wurden nicht geladen. Prüfe deine Verbindung.",
+    "Something went wrong drawing this screen.": "Beim Anzeigen dieser Ansicht ist etwas schiefgelaufen.",
+    "Each deck is in under 0.5% of lists and made Top 8 at an event with 64 or more players.": "Jedes Deck macht weniger als 0,5 % der Listen aus und hat bei einem Turnier mit 64 oder mehr Spielern die Top 8 erreicht.",
+    "A finish is one event, and the grade is for that list.": "Eine Platzierung ist ein einzelnes Turnier, und die Note gilt für diese Liste.",
+    "This deck's best finish in the last 4 weeks. Updated weekly.": "Die beste Platzierung dieses Decks in den letzten 4 Wochen. Wöchentlich aktualisiert.",
+    "Data: Limitless TCG, {a} to {b}. Updated weekly.": "Daten: Limitless TCG, {a} bis {b}. Wöchentlich aktualisiert."
+     };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.de.pat.unshift(
+  [/^(\d+)(?:st|nd|rd|th) of ([\d,]+) players$/, (m, n, p) => n + '. von ' + p.replace(/,/g, '.') + ' Spielern'],
+  [/^1 Top 8$/, '1 Top 8'],
+  [/^(\d+) Top 8s$/, '$1 Top 8'],
+  [/^([\d.]+)% of lists$/, '$1 % der Listen'],
+  [/^Under 0\.1% of lists$/, 'Unter 0,1 % der Listen'],
+  [/^Rogue lists make Top 8 ([\d.]+)% of the time, against ([\d.]+)% for other decks\.$/, 'Rogue-Listen erreichen in $1 % der Fälle die Top 8, andere Decks in $2 %.']
+);

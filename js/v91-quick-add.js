@@ -63,29 +63,32 @@ function td91Cards(list) {
   }).join('');
 }
 
-function td91Scores(id) {
-  const g = _td91Grade.get(id);
+const td91Scores = id => td91Tiles(_td91Grade.get(id));
+/** The three grade tiles for { o, c, t }, or what is shown before a grade ('x': it could not be read). */
+function td91Tiles(g) {
   if (!g) return `<div class="td91-sc td91-wait" aria-live="polite"><span>Grading the list…</span></div>`;
   if (g === 'x') return `<div class="td91-sc td91-wait"><span>The grade shows once card data loads. Add the list to see it.</span></div>`;
   const tile = (v, k, main) => `<div class="td91-t${main ? ' td91-main' : ''}"><b>${v == null ? 'N/A' : v.toFixed(1)}</b><span>${k}</span></div>`;
   return `<div class="td91-sc">${tile(g.o, 'Overall', true)}${tile(g.c, 'Card Strength')}${tile(g.t, 'Tournament Strength')}</div>`;
 }
-/** Grade the list on this device, without saving it. */
-async function td91GradeOf(id) {
-  if (_td91Grade.has(id)) return;
-  const t = td91Deck(id);
-  if (!t) return;
-  if (typeof os325Offline === 'function' && os325Offline()) { _td91Grade.set(id, 'x'); return; }
+/** Grade a tournament list on this device, without saving it: { o, c, t }, or 'x'. arch: the deck its event recorded. */
+async function td91GradeList(key, name, list, arch) {
+  if (typeof os325Offline === 'function' && os325Offline()) return 'x';
   try {
-    const fetched = await Promise.all(parseDeckList(t.list).map(c => fetchCardImage(c)));
+    const fetched = await Promise.all(parseDeckList(list).map(c => fetchCardImage(c)));
     const cov = await enrichDeckCards(fetched);
     // A few cards not read yet still grade, as an import does; most of the list unread does not.
-    if (!cov || (cov.total && cov.resolved / cov.total < 0.9)) { _td91Grade.set(id, 'x'); return; }
-    const R = gradeDeck({ id: 'td91-' + id, name: t.name, cards: fetched, history: [], format: 'standard', coverage: cov, enrichVer: ENRICH_VER });
+    if (!cov || (cov.total && cov.resolved / cov.total < 0.9)) return 'x';
+    const R = gradeDeck({ id: key, name, cards: fetched, history: [], format: 'standard', coverage: cov, enrichVer: ENRICH_VER, topList: arch });
     const S = typeof g338Split === 'function' ? g338Split(R) : null;
     const r1 = v => (typeof gR1 === 'function' ? gR1(v) : Math.round(v * 10) / 10);
-    _td91Grade.set(id, { o: r1(R.overall), c: S ? S.deck : null, t: S ? S.tour : null });
-  } catch (e) { console.warn('[top list grade]', e); _td91Grade.set(id, 'x'); }
+    return { o: r1(R.overall), c: S ? S.deck : null, t: S ? S.tour : null };
+  } catch (e) { console.warn('[top list grade]', e); return 'x'; }
+}
+async function td91GradeOf(id) {
+  const t = td91Deck(id);
+  if (!t || _td91Grade.has(id)) return;
+  _td91Grade.set(id, await td91GradeList('td91-' + id, t.name, t.list, id));
 }
 
 let _td91Open = null;
@@ -130,10 +133,16 @@ let _td91Busy = false;
 async function td91Add(id) {
   if (_td91Busy) return;
   _td91Busy = true;
+  let t = null;
+  try { await td91Load(); t = td91Deck(id); } finally { _td91Busy = false; }
+  if (!t) { showToast(td91Data ? 'No top list for this deck yet. Check back after the next weekly update.' : 'Top lists did not load. Check your connection.'); return; }
+  await td91AddList(id, t);
+}
+/** Adds one tournament list ({ name, list, date }) of a deck to Your decks and opens its grade. */
+async function td91AddList(id, t) {
+  if (_td91Busy) return;
+  _td91Busy = true;
   try {
-    await td91Load();
-    const t = td91Deck(id);
-    if (!t) { showToast(td91Data ? 'No top list for this deck yet. Check back after the next weekly update.' : 'Top lists did not load. Check your connection.'); return; }
     const have = td91Have(t);
     if (have) { closeSheet(); showScreen('home'); openReview(have.id); try { showReviewTab('grade'); } catch (_) {} showToast(`You already have this list as "${have.name}".`); return; }
     if (typeof os325Offline === 'function' && os325Offline()) { showToast("You're offline. The top list can be added once you're back online."); return; }

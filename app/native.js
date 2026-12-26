@@ -106,7 +106,7 @@
   if (P.App) P.App.addListener('pause', function () { writeBackup(); });
 
   // ── 4. Fresh weekly data from rdydeck.com ──
-  var LIVE = /^(data|matchups|top-lists|accuracy|meta-stats|top-cut|meta-cards|builder|calendar)\.json$/;
+  var LIVE = /^(data|matchups|top-lists|accuracy|meta-stats|top-cut|meta-cards|builder|calendar|rogue-lists)\.json$/;
   var HTTP = P.CapacitorHttp;
   var fetchWas = window.fetch;
   function liveName(input) {
@@ -216,7 +216,7 @@
   // ── 7. rdydeck:// links ──
   // rdydeck://open/<page>#<hash> opens that page of the app, like a link to rdydeck.com would.
   // rdydeck://screen/<name> opens one of a few home screen sections. Nothing else is accepted.
-  var SCREENS = ['home', 'puzzle', 'stats', 'calendar', 'basics', 'tier', 'compare', 'topcut'];
+  var SCREENS = ['home', 'puzzle', 'stats', 'calendar', 'basics', 'tier', 'compare', 'topcut', 'rogue'];
   function openLink(raw) {
     var u;
     try { u = new URL(raw); } catch (_) { return; }

@@ -9651,18 +9651,25 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.8.6',
-  date: 'Dec 24, 2026',
-  kind: 'small',
+  version: 'v3.9.0',
+  date: 'Dec 26, 2026',
+  kind: 'feature',
   items: [
-    { t: 'iPhone Date Box and Dropdown Layout Bug Fixed' },
-    { t: 'iPhone Save Bar Gap Bug Fixed' },
-    { t: 'iPhone Deck Tabs Under the Status Bar Bug Fixed' }
+    { t: 'Added: Rogue Decks', go: 'rogue' },
+    { t: 'Top List Grades Bug Fixed' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.8.7', date: 'Dec 26, 2026', kind: 'small', items: [
+    { t: 'Added: Playing Tips and Matchup Notes in Every Deck Guide' }
+  ] },
+  { version: 'v3.8.6', date: 'Dec 24, 2026', kind: 'small', items: [
+    { t: 'iPhone Date Box and Dropdown Layout Bug Fixed' },
+    { t: 'iPhone Save Bar Gap Bug Fixed' },
+    { t: 'iPhone Deck Tabs Under the Status Bar Bug Fixed' }
+  ] },
   { version: 'v3.8.5', date: 'Dec 23, 2026', kind: 'small', items: [
     { t: 'Added: Cancel When a Pasted List Grades Itself' },
     { t: 'Added: Take Back a Card in Sparring Before You Discard' },
@@ -9918,7 +9925,7 @@ function wnList(w) {
     `<li><b>${wnGoBtn(i)}</b>${full && i.d ? `<span>${esc(i.d)}</span>` : ''}</li>`).join('') + '</ul>';
 }
 // 3.7.1 (Mason: "Add all three"): an item with go opens that screen with one tap, from the home card and What's new.
-const WN_GO = { topcut: () => { if (typeof openTopCut === 'function') openTopCut(); }, tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); }, kit: () => { if (typeof openEventKit === 'function') openEventKit(); }, prizemap: () => { if (typeof openPrizeMap === 'function') openPrizeMap(); }, brew: () => { if (typeof openBrewFinder === 'function') openBrewFinder(); }, calendar: () => { if (typeof openEventCalendar === 'function') openEventCalendar(); }, table: () => { if (typeof openTableTools === 'function') openTableTools(); }, basics: () => { if (typeof openTournamentBasics === 'function') openTournamentBasics(); } };
+const WN_GO = { rogue: () => { if (typeof openRogueDecks === 'function') openRogueDecks(); }, topcut: () => { if (typeof openTopCut === 'function') openTopCut(); }, tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); }, kit: () => { if (typeof openEventKit === 'function') openEventKit(); }, prizemap: () => { if (typeof openPrizeMap === 'function') openPrizeMap(); }, brew: () => { if (typeof openBrewFinder === 'function') openBrewFinder(); }, calendar: () => { if (typeof openEventCalendar === 'function') openEventCalendar(); }, table: () => { if (typeof openTableTools === 'function') openTableTools(); }, basics: () => { if (typeof openTournamentBasics === 'function') openTournamentBasics(); } };
 function wnGoBtn(i) { return i.go && WN_GO[i.go] ? `<button type="button" class="wn-go" onclick="wnGo('${i.go}')">${esc(i.t)}</button>` : esc(i.t); }
 function wnGo(k) { try { closeSheet(); } catch (_) {} if (WN_GO[k]) WN_GO[k](); }
 /** One version's heading (name and date) and its list. */
@@ -12809,7 +12816,7 @@ async function restoreBackup() {
 // ═══════════ SCREENS ═══════════
 function showScreen(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', compare: 'screen-compare', kit: 'screen-kit', puzzle: 'screen-puzzle', prizemap: 'screen-prizemap', calendar: 'screen-calendar', table: 'screen-table', brew: 'screen-brew', basics: 'screen-basics' };
+  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', compare: 'screen-compare', kit: 'screen-kit', puzzle: 'screen-puzzle', prizemap: 'screen-prizemap', calendar: 'screen-calendar', table: 'screen-table', brew: 'screen-brew', basics: 'screen-basics', rogue: 'screen-rogue' };
   document.getElementById(map[name]).classList.add('active');
   window.scrollTo(0, 0);
 }
@@ -12998,8 +13005,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.8.6';
-const PT_BUILD = 239;
+const PT_VERSION = 'v3.9.0';
+const PT_BUILD = 241;
 // The store a copy of the app came from, for version lines: ' (App Store)' in the iOS app
 // (PT_IOS, from js/native.js, which only the iOS build loads), ' (Google Play)' in the Play app.
 function ptStoreTag() { return typeof PT_IOS !== 'undefined' && PT_IOS ? ' (App Store)' : PT_PLAY ? ' (Google Play)' : ''; }

@@ -6,7 +6,7 @@
   var C = window.Capacitor;
   if (!C || !C.registerPlugin || window.top !== window) return;
   var FS = C.registerPlugin('Filesystem');
-  var LAST = 12;
+  var LAST = 13;
   // The last step opens another page (copy-web adds this file there too): say it is ready from there.
   if (/opponent\/play\.html$/.test(location.pathname)) {
     // Step LAST is the Sparring menu (its dropdowns); step LAST + 1 is a game at Take it back.
@@ -31,6 +31,7 @@
     ['prize-trainer', function () { startGameFromReview(); }],
     ['quickest-win', function () { showScreen('home'); openPuzzle(); }, 12000],
     ['meta-stats', function () { showScreen('home'); openMetaStats(); }],
+    ['rogue-decks', function () { showScreen('home'); openRogueDecks(); }, 8000],
     ['settings', function () { showScreen('home'); openSettings(); }],
     ['strategy-scout', function () {
       closeSheet(); showScreen('home'); openGtd();

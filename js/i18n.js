@@ -8836,7 +8836,11 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
   "Deck Compare Mode Label Bug Fixed": "Error de la etiqueta de modo en Comparar barajas corregido",
   "Language Switch Bug Fixed": "Error al cambiar de idioma corregido",
   "Footer Disclaimer Layout Bug Fixed": "Error del diseño del aviso al pie de página corregido",
-  "Clearer Wording in Odds, Guides and Sharing": "Textos más claros en Probabilidades, guías y compartir"
+  "Clearer Wording in Odds, Guides and Sharing": "Textos más claros en Probabilidades, guías y compartir",
+  "Added: Playing Tips and Matchup Notes in Every Deck Guide": "Novedad: consejos de juego y notas de enfrentamientos en todas las guías de barajas",
+  "iPhone Date Box and Dropdown Layout Bug Fixed": "Error del diseño de la fecha y las listas desplegables en iPhone corregido",
+  "iPhone Save Bar Gap Bug Fixed": "Error del hueco bajo la barra Guardar en iPhone corregido",
+  "iPhone Deck Tabs Under the Status Bar Bug Fixed": "Error de las pestañas de la baraja bajo la barra de estado en iPhone corregido"
   });
   add(I18N_PT, {
   "Shuffled": "Embaralhadas",
@@ -8874,7 +8878,11 @@ I18N_SCOPED['Psychic'][0] += ', .bf96-chip, #bf96-ty option, #bf96-wk option';
   "Deck Compare Mode Label Bug Fixed": "Erro do rótulo de modo em Comparar decks corrigido",
   "Language Switch Bug Fixed": "Erro ao trocar de idioma corrigido",
   "Footer Disclaimer Layout Bug Fixed": "Erro do layout do aviso no rodapé corrigido",
-  "Clearer Wording in Odds, Guides and Sharing": "Textos mais claros em Chances, guias e compartilhamento"
+  "Clearer Wording in Odds, Guides and Sharing": "Textos mais claros em Chances, guias e compartilhamento",
+  "Added: Playing Tips and Matchup Notes in Every Deck Guide": "Novidade: dicas de jogo e notas de confrontos em todos os guias de decks",
+  "iPhone Date Box and Dropdown Layout Bug Fixed": "Erro do layout da data e das listas suspensas no iPhone corrigido",
+  "iPhone Save Bar Gap Bug Fixed": "Erro do espaço sob a barra Salvar no iPhone corrigido",
+  "iPhone Deck Tabs Under the Status Bar Bug Fixed": "Erro das abas do deck sob a barra de status no iPhone corrigido"
   });
 })();
 I18N_PAT.unshift(
@@ -9493,6 +9501,54 @@ I18N_PAT.unshift(
 })();
 // 3.8.5: the Tournament Log's Prizes tile ("Taken a game, 5.0 given") was English in every language.
 I18N_PAT.unshift([/^Taken a game, (\d+(?:[.,]\d+)?) given$/, 'Tomados por partida, $1 cedidos', 'Pegos por partida, $1 cedidos']);
+
+// 3.9.0: What's New.
+I18N_ES['Top List Grades Bug Fixed'] = 'Error de la calificación de las listas top corregido';
+I18N_PT['Top List Grades Bug Fixed'] = 'Erro da nota das listas top corrigido';
+// 3.9.0: Rogue Decks.
+(function () {
+  const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };
+  add(I18N_ES, {
+    "Rogue Decks": "Barajas rogue",
+    "Rogue Deck": "Baraja rogue",
+    "Added: Rogue Decks": "Novedad: Barajas rogue",
+    "Rarely played decks that made Top 8 in the last 4 weeks.": "Barajas poco jugadas que llegaron al Top 8 en las últimas 4 semanas.",
+    "Best Finish": "Mejor resultado",
+    "Newest": "Más recientes",
+    "Other Top 8s": "Otros Top 8",
+    "No rogue deck made Top 8 lately. Check back after the next weekly update.": "Ninguna baraja rogue llegó al Top 8 últimamente. Vuelve después de la próxima actualización semanal.",
+    "Rogue Decks did not load. Check your connection.": "Las barajas rogue no se cargaron. Revisa tu conexión.",
+    "Something went wrong drawing this screen.": "Algo salió mal al mostrar esta pantalla.",
+    "Each deck is in under 0.5% of lists and made Top 8 at an event with 64 or more players.": "Cada baraja aparece en menos del 0,5% de las listas y llegó al Top 8 en un evento de 64 jugadores o más.",
+    "A finish is one event, and the grade is for that list.": "Un resultado es un solo evento, y la calificación es de esa lista.",
+    "This deck's best finish in the last 4 weeks. Updated weekly.": "El mejor resultado de esta baraja en las últimas 4 semanas. Se actualiza cada semana.",
+    "Data: Limitless TCG, {a} to {b}. Updated weekly.": "Datos: Limitless TCG, del {a} al {b}. Se actualiza cada semana."
+     });
+  add(I18N_PT, {
+    "Rogue Decks": "Decks rogue",
+    "Rogue Deck": "Deck rogue",
+    "Added: Rogue Decks": "Novidade: Decks rogue",
+    "Rarely played decks that made Top 8 in the last 4 weeks.": "Decks pouco jogados que chegaram ao Top 8 nas últimas 4 semanas.",
+    "Best Finish": "Melhor resultado",
+    "Newest": "Mais recentes",
+    "Other Top 8s": "Outros Top 8",
+    "No rogue deck made Top 8 lately. Check back after the next weekly update.": "Nenhum deck rogue chegou ao Top 8 ultimamente. Volte depois da próxima atualização semanal.",
+    "Rogue Decks did not load. Check your connection.": "Os decks rogue não carregaram. Verifique sua conexão.",
+    "Something went wrong drawing this screen.": "Algo deu errado ao mostrar esta tela.",
+    "Each deck is in under 0.5% of lists and made Top 8 at an event with 64 or more players.": "Cada deck aparece em menos de 0,5% das listas e chegou ao Top 8 em um evento com 64 jogadores ou mais.",
+    "A finish is one event, and the grade is for that list.": "Um resultado é um único evento, e a nota é dessa lista.",
+    "This deck's best finish in the last 4 weeks. Updated weekly.": "O melhor resultado deste deck nas últimas 4 semanas. Atualizado toda semana.",
+    "Data: Limitless TCG, {a} to {b}. Updated weekly.": "Dados: Limitless TCG, de {a} a {b}. Atualizado toda semana."
+     });
+})();
+I18N_PAT.unshift(
+  [/^(\d+)(?:st|nd|rd|th) of ([\d,]+) players$/, 'Puesto $1 de $2 jugadores', '$1º de $2 jogadores'],
+  [/^1 Top 8$/, '1 Top 8', '1 Top 8'],
+  [/^(\d+) Top 8s$/, '$1 Top 8', '$1 Top 8'],
+  [/^([\d.]+%) of lists$/, '$1 de las listas', '$1 das listas'],
+  [/^Under 0\.1% of lists$/, 'Menos del 0,1% de las listas', 'Menos de 0,1% das listas'],
+  [/^Rogue lists make Top 8 ([\d.]+%) of the time, against ([\d.]+%) for other decks\.$/, 'Las listas rogue llegan al Top 8 el $1 de las veces, frente al $2 de las demás barajas.', 'As listas rogue chegam ao Top 8 em $1 das vezes, contra $2 dos outros decks.']
+);
 
 const rdI18n = (function () {
   const DICT = { es: I18N_ES, pt: I18N_PT };
