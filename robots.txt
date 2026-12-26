@@ -18,4 +18,27 @@ User-agent: DuckAssistBot
 User-agent: MistralAI-User
 Allow: /
 
+# AdSense crawler: begin
+# Pages built from tournament data with no written guide carry no ads, so AdSense's crawler skips them.
+User-agent: Mediapartners-Google
+Allow: /
+Allow: /cards/$
+Disallow: /cards/
+Disallow: /deck-mega-greninja.html
+Disallow: /deck-ethans-typhlosion.html
+Disallow: /deck-mega-venusaur.html
+Disallow: /deck-toucannon.html
+Disallow: /deck-beedrill.html
+Disallow: /deck-mega-starmie.html
+Disallow: /deck-rockets-mewtwo.html
+Disallow: /deck-mew-box.html
+Disallow: /deck-igglybuff.html
+Disallow: /deck-starmie-froslass.html
+Disallow: /deck-absol-audino.html
+Disallow: /deck-raging-bolt-ogerpon.html
+Disallow: /deck-seaking-festival-lead.html
+Disallow: /deck-ceruledge.html
+Disallow: /deck-hops-trevenant.html
+# AdSense crawler: end
+
 Sitemap: https://rdydeck.com/sitemap.xml

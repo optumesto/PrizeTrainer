@@ -724,6 +724,10 @@ ${guides.decks.map(x => `  <li><a href="deck-${x.slug}.html">${esc(x.title)}</a>
     kicker: 'Deck list',
     h1: `${esc(g.title)} Deck List`,
     body,
+    // AdSense, Dec 2026 (third "Low value content"): a list page is numbers only, with no game plan written for
+    // it, so I keep it out of search (noindex, follow, out of the sitemap) and out of AdSense's crawler (robots.txt
+    // below) until it gets a written guide. It stays up and linked for players.
+    index: false,
   });
 }
 
@@ -1325,7 +1329,7 @@ ${rules.map(r => `  <dt><a href="${up}rulings.html#${esc(r.id)}">${esc(r.q)}</a>
   ];
   const desc = descs.find(d => [...d].length <= 155) || descs[descs.length - 1];
   return page({
-    file, desc, updated: mc.asOf, crumb: ['Card guides', 'cards/'], kicker: 'Card guide', h1: esc(c.name), body, index: CARD_GUIDES_IN_SEARCH && !thin, by: true,
+    file, desc, updated: mc.asOf, crumb: ['Card guides', 'cards/'], kicker: 'Card guide', h1: esc(c.name), body, index: CARD_GUIDES_IN_SEARCH && !thin, by: false,
     og: 'og/card-guide.png', ogAlt: `RdyDeck. ${c.name} card guide.`,
     // 3.6.22 (SEO): titles lead with the words searchers type (the card name, Pokémon Card, what it does).
     title: [`${c.name} Pokémon Card: What It Does and Decks | RdyDeck`, `${c.name} Pokémon Card: What It Does | RdyDeck`, `${c.name} Pokémon Card Guide | RdyDeck`, `${c.name} Card Guide | RdyDeck`].find(t => [...t].length <= 60) || `${c.name} | RdyDeck`,
@@ -1402,6 +1406,27 @@ for (const e of out) if (e[0].endsWith('.html')) e[1] = capsHtml(e[1]);
 }
 const missing = guides.decks.filter(g => !mcById[g.id]).map(g => g.title);
 if (missing.length) console.warn('No card data for: ' + missing.join(', ') + '. Their pages were not rebuilt.');
+// AdSense, Dec 2026 (third "Low value content"): AdSense's crawler (Mediapartners-Google) is kept off the pages
+// built from data with no writing of their own: the card guides (the cards/ list itself stays open) and the
+// deck list pages. Those pages carry no ads, so the site is judged on the pages that do have writing. Search
+// crawlers are not affected; they follow the noindex on each page. The block is rewritten on each full build.
+{
+  const rp = path.join(ROOT, 'robots.txt');
+  const begin = '# AdSense crawler: begin', end = '# AdSense crawler: end';
+  const block = [begin,
+    '# Pages built from tournament data with no written guide carry no ads, so AdSense\'s crawler skips them.',
+    'User-agent: Mediapartners-Google',
+    'Allow: /',
+    'Allow: /cards/$',
+    'Disallow: /cards/',
+    ...LISTS.map(x => `Disallow: /deck-${x.slug}.html`),
+    end].join('\n');
+  let txt = readFileSync(rp, 'utf8');
+  const at = txt.indexOf(begin), to = txt.indexOf(end);
+  txt = at >= 0 && to > at ? txt.slice(0, at) + block + txt.slice(to + end.length)
+    : txt.replace(/\n*(Sitemap:)/, `\n\n${block}\n\n$1`);
+  out.push(['robots.txt', txt]);
+}
 // Nov 24 2026: --guides keeps a run to the pages that list or link deck guides.
 const guidePage = f => f === 'meta-decks.html' || f === 'js/v90-top-decks.js' || /^deck-[a-z0-9-]+\.html$/.test(f) || /^cards\/(?!index\.html$)[a-z0-9-]+\.html$/.test(f);
 const inScope = f => (!ONLY || f === ONLY) && (!GUIDES || guidePage(f));

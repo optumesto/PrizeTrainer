@@ -2,6 +2,12 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## Pages only, after 3.9.0: pages built from data stay out of ads review (held)
+
+- Changed: the 15 deck list pages (core cards, flex slots and matchups, with no written guide yet) are out of search and the sitemap until they get a guide. They stay up and linked.
+- Changed: robots.txt keeps AdSense's crawler off the card guides and the deck list pages, which will carry no ads. Search crawlers are not affected.
+- Changed: card guides no longer show a byline, since their text is built from card and tournament data.
+
 ## RdyDeck 3.8.6 (build 239): iPhone layout fixes (24 Dec 2026)
 
 - Fixed: iPhone Date Box and Dropdowns. On iPhone the Log a Match date box ran into Event, and date boxes and dropdowns were a different height and shape from the text boxes. I made them match the text boxes, with my own arrow on dropdowns. The Sparring dropdowns are full height too.
