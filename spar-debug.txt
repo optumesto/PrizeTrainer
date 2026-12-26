@@ -1,0 +1,102 @@
+start capacitor://localhost/opponent/play.html?deck=1798309439111 P=true go=true
+1 sgo
+2 do End your turn
+3 none
+4 none
+5 none
+6 none
+7 none
+8 none
+9 
+10 do End your turn
+11 none
+12 none
+13 none
+14 none
+15 none
+16 none
+17 none
+18 none
+19 
+20 do End your turn
+21 none
+22 none
+23 none
+24 none
+25 none
+26 none
+27 none
+28 none
+29 
+30 do End your turn
+31 none
+32 none
+33 none
+34 none
+35 none
+36 
+37 do End your turn
+38 none
+39 none
+40 none
+41 none
+42 none
+44 sgo
+45 do End your turn
+46 none
+47 none
+48 none
+49 none
+50 none
+51 none
+52 none
+53 none
+54 
+55 do End your turn
+56 none
+57 none
+58 none
+59 
+60 do End your turn
+61 none
+62 
+63 do End your turn
+64 none
+65 
+66 do End your turn
+67 none
+68 none
+69 none
+71 sgo
+72 do End your turn
+73 none
+74 none
+75 none
+76 none
+77 none
+78 none
+79 none
+80 none
+81 none
+82 none
+83 none
+84 none
+85 none
+86 none
+87 none
+88 
+89 do End your turn
+90 none
+91 none
+92 none
+93 none
+94 none
+95 none
+96 none
+97 none
+98 none
+99 none
+100 
+101 do Play Ultra Ball
+---
+ Your turn 3 of 5 · Easy · No Stadium Opponent 6 Prize cards left Active Dreepy Dreepy 70 of 70 HP D P Petty Grudge 10 Needs other Energy R P Bite 40 Needs 1 more Energy Retreat C Bench 5 of 5 Dreepy Dreepy Bench 1 70 of 70 HP No Energy P Petty Grudge 10 Needs 1 more Energy R P Bite 40 Needs 2 more Energy Budew Budew 30 of 30 HP D R No Energy Itchy Pollen 10 Dreepy Dreepy Bench 3 70 of 70 HP No Energy P Petty Grudge 10 Needs 1 more Energy R P Bite 40 Needs 2 more Energy Dreepy Dreepy Bench 4 70 of 70 HP No Energy P Petty Grudge 10 Needs 1 more Energy R P Bite 40 Needs 2 more Energy Dunsparce Dunsparce 60 of 60 HP No Energy C Gnaw 10 Needs 1 more Energy C C Dig 30 Needs 2 more Energy Hand 5 · Deck 36 · In play 9 · Discard pile 4 You 6 Prize cards left Active Dunsparce Dunsparce 60 of 60 HP No Energy C Gnaw 10 Needs 1 more Energy C C Dig 30 Needs 2 more Energy Weakness F ×2 Retreat None Bench 0 of 5 Empty Deck 44 · In play 1 · Discard pile 0 Your hand 9 Fire Energy Fire Energy Buddy-Buddy Poffin Buddy-Buddy Poffin Moltres Moltres Dragapult ex Dragapult ex Lillie's Determination Lillie's Determination Poké Pad Poké Pad Unfair Stamp Unfair Stamp Crushing Hammer Crushing Hammer Ultra Ball Ultra Ball Your Move From your hand Play Buddy-Buddy Poffin Bench Moltres Play Lillie's Determination Play Poké Pad Play Crushing Hammer Play Ultra Ball Attach Energy Fire Energy to Dunsparce End your turn Can't do right now (3) Play Unfair Stamp None of your Pokémon were Knocked Out last turn. G

@@ -1,0 +1,5 @@
+tl-day h=51.4 top=118.7 left=21.0 w=194.2
+tl-event h=51.4 top=118.7 left=224.8 w=194.2
+tl-round h=51.4 top=211.5 left=21.0 w=398.0
+tl-deck h=51.4 top=304.3 left=21.0 w=398.0
+tl-opp h=51.4 top=405.1 left=21.0 w=398.0
