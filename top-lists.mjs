@@ -20,6 +20,7 @@
 // 30 seconds, about 30 requests per 15 minutes), and a 429 answer stops the run. A deck whose list is
 // not read yet keeps last week's pick until it is.
 import { readFile, writeFile } from 'node:fs/promises';
+import { clean, slug, listText, legalCheck } from './list-tools.mjs';
 
 const OUT = process.argv[2] || 'top-lists.json';
 const CACHE = process.argv[3] || '.github/top-lists-cache.json';
@@ -44,36 +45,7 @@ async function getJSON(url) {
   if (!r.ok) return null;
   return r.json();
 }
-const clean = (v, max) => String(v == null ? '' : v).replace(/[<>`\u0000-\u001f]/g, '').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().slice(0, max);
-const slug = v => clean(v, 60).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50);
 const readJSON = async (f, fb) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch (_) { return fb; } };
-const BASIC_E = /^(?:basic\s+)?(grass|fire|water|lightning|psychic|fighting|darkness|metal)\s+energy$/i;
-const nameKey = n => { const m = String(n).match(BASIC_E); return m ? m[1].toLowerCase() + ' energy' : clean(n, 60).toLowerCase(); };
-
-/** A Limitless decklist as list text the app reads, or null when it is not 60 cards. */
-function listText(dl) {
-  if (!dl || typeof dl !== 'object') return null;
-  const parts = [];
-  let total = 0;
-  for (const [key, label] of [['pokemon', 'Pokémon'], ['trainer', 'Trainer'], ['energy', 'Energy']]) {
-    const cards = Array.isArray(dl[key]) ? dl[key] : [];
-    if (!cards.length) continue;
-    const lines = [];
-    let n = 0;
-    for (const c of cards) {
-      const count = Number(c && c.count);
-      const name = clean(c && c.name, 60);
-      if (!Number.isInteger(count) || count < 1 || count > 60 || !name) return null;
-      const set = /^[A-Za-z0-9]{2,5}$/.test(String(c.set || '')) ? String(c.set).toUpperCase() : '';
-      const num = /^[A-Za-z0-9]{1,8}$/.test(String(c.number || '')) ? String(c.number) : '';
-      lines.push([count, name, set, set && num].filter(Boolean).join(' '));
-      n += count;
-    }
-    parts.push(`${label}: ${n}\n${lines.join('\n')}`);
-    total += n;
-  }
-  return total === 60 ? parts.join('\n\n') : null;
-}
 
 const now = Date.now();
 const mcache = await readJSON(MCACHE, { events: [] });
@@ -83,35 +55,7 @@ const cache = await readJSON(CACHE, { schema: 1, events: {} });
 const old = await readJSON(OUT, null);
 if (!mu || !Array.isArray(mu.decks)) { console.log('top lists: no matchups.json, nothing done'); process.exit(0); }
 
-// Standard legal names today, and the ACE SPEC ones.
-const legal = new Set(), ace = new Set();
-for (const c of cardsFile.cards || []) {
-  if (!c || !c.n) continue;
-  legal.add(nameKey(c.n));
-  if (c.ace) ace.add(nameKey(c.n));
-}
-/** Why a list cannot be used, or '' when it can. */
-function problem(text) {
-  if (!legal.size) return 'no card list';
-  const count = new Map();
-  let total = 0;
-  for (const line of text.split('\n')) {
-    const m = /^(\d+) (.+?)(?: [A-Z0-9]{2,5} [A-Za-z0-9]{1,8})?$/.exec(line);
-    if (!m) continue;
-    const k = nameKey(m[2]), n = Number(m[1]);
-    total += n;
-    count.set(k, (count.get(k) || 0) + n);
-  }
-  if (total !== 60) return `${total} cards`;
-  let aces = 0;
-  for (const [k, n] of count) {
-    if (!legal.has(k)) return `${k} is not Standard legal`;
-    if (n > 4 && !/ energy$/.test(k)) return `${n} copies of ${k}`;
-    if (n > 4 && / energy$/.test(k) && !BASIC_E.test(k)) return `${n} copies of ${k}`;
-    if (ace.has(k)) aces += n;
-  }
-  return aces > 1 ? `${aces} ACE SPEC cards` : '';
-}
+const problem = legalCheck(cardsFile);
 
 const since = mu.since || '';
 const newest = (mu.cur && mu.cur.since) || '';

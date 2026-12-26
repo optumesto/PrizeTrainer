@@ -4228,3 +4228,34 @@ I18N_MORE.fr.pat.unshift([/^Taken a game, (\d+(?:[.,]\d+)?) given$/, "Prises par
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+// 3.9.0: What's New.
+I18N_MORE.fr.dict['Top List Grades Bug Fixed'] = 'Bug de la note des listes top corrigé';
+// 3.9.0: Rogue Decks.
+(function () {
+  const d = I18N_MORE.fr.dict;
+  const o = {
+    "Rogue Decks": "Decks rogue",
+    "Rogue Deck": "Deck rogue",
+    "Added: Rogue Decks": "Nouveau : Decks rogue",
+    "Rarely played decks that made Top 8 in the last 4 weeks.": "Des decks peu joués qui ont fini dans le Top 8 ces 4 dernières semaines.",
+    "Best Finish": "Meilleur classement",
+    "Newest": "Plus récents",
+    "Other Top 8s": "Autres Top 8",
+    "No rogue deck made Top 8 lately. Check back after the next weekly update.": "Aucun deck rogue n'a fini dans le Top 8 récemment. Revenez après la prochaine mise à jour hebdomadaire.",
+    "Rogue Decks did not load. Check your connection.": "Les decks rogue n'ont pas pu être chargés. Vérifiez votre connexion.",
+    "Something went wrong drawing this screen.": "Un problème est survenu lors de l'affichage de cet écran.",
+    "Each deck is in under 0.5% of lists and made Top 8 at an event with 64 or more players.": "Chaque deck représente moins de 0,5 % des listes et a fini dans le Top 8 d'un tournoi de 64 joueurs ou plus.",
+    "A finish is one event, and the grade is for that list.": "Un classement correspond à un seul tournoi, et la note est celle de cette liste.",
+    "This deck's best finish in the last 4 weeks. Updated weekly.": "Le meilleur classement de ce deck ces 4 dernières semaines. Mis à jour chaque semaine.",
+    "Data: Limitless TCG, {a} to {b}. Updated weekly.": "Données : Limitless TCG, du {a} au {b}. Mis à jour chaque semaine."
+     };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+I18N_MORE.fr.pat.unshift(
+  [/^(\d+)(?:st|nd|rd|th) of ([\d,]+) players$/, (m, n, p) => (n === '1' ? '1er' : n + 'e') + ' sur ' + p.replace(/,/g, ' ') + ' joueurs'],
+  [/^1 Top 8$/, '1 Top 8'],
+  [/^(\d+) Top 8s$/, '$1 Top 8'],
+  [/^([\d.]+)% of lists$/, '$1 % des listes'],
+  [/^Under 0\.1% of lists$/, 'Moins de 0,1 % des listes'],
+  [/^Rogue lists make Top 8 ([\d.]+)% of the time, against ([\d.]+)% for other decks\.$/, 'Taux de Top 8 : $1 % pour les listes rogue, $2 % pour les autres decks.']
+);

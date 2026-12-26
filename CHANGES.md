@@ -2,6 +2,12 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.9.0 (build 241): Rogue Decks and top list grades (26 Dec 2026)
+
+- Added: Rogue Decks. I added a screen, under More on the home page, for decks few players bring that still made a Top 8: in under 0.5% of lists over the last 4 weeks, with a Top 8 at an event of 64 or more players. Each row shows the deck's best finish, how many Top 8s it made, its share of lists and the list's grade. Tap one for the 60 cards, its other Top 8s and one tap to add it to Your Decks. It updates weekly from the tournaments RdyDeck already reads, and rdydeck.com/#rogue opens it.
+- Fixed: Top List Grades. I grade a tournament list with the results of the deck its event recorded it as. Before, 12 of the 97 top lists used another deck's results or showed N/A, like the Flareon list, which used Mega Rayquaza's. The top list screen, Deck Compare and your saved copy show the same grade.
+- Fixed: Edited Top Lists. A top list you add and edit stays the same deck while it still plays the Pokémon that deck is built on, so I no longer move it to another deck's results after a small change.
+
 ## RdyDeck 3.8.7 (build 240): Playing Tips and Matchup Notes in every deck guide (26 Dec 2026)
 
 - Added: Playing Tips and Matchup Notes in Every Deck Guide. I wrote Playing Tips for the 11 guides that had none and Matchup Notes for the 16 that had none. Top Cut Prep and Best and Worst Matchups show the new notes too.
