@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RdyDeck lessons preview</title>
+<meta name="claude:search" content="A private, playable preview of RdyDeck's Pokémon TCG lessons. Pick a deck, play short lessons on Prize cards, turn order and reading the other deck, and get a score out of 10. Also: Pokémon card game training quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="app.css">
+<style>.ln-spr{display:block;width:100%;height:100%;background-repeat:no-repeat}.pv{max-width:720px;margin:0 auto;padding:.6rem 1rem 0;font-size:var(--fs-sm);color:var(--text-2)}.ln-ph{display:grid;place-items:center;height:100%;font-size:11px;text-align:center;padding:3px;color:var(--text-2)}
+#pv-m{position:fixed;inset:0;z-index:90;background:var(--scrim);display:none;align-items:flex-end;justify-content:center}#pv-m.on{display:flex}#pv-m>div{background:var(--bg);border:1px solid var(--line-2);width:100%;max-width:560px;max-height:86vh;overflow:auto;border-radius:16px 16px 0 0;padding:1rem}</style></head>
+<body data-theme="dark"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol></svg>
+<div id="screen-learn" class="screen active"><div class="ws-header"><button class="icon-btn" onclick="ln101Back()" aria-label="Back" title="Back"><svg class="ic"><use href="#i-back"/></svg></button><div class="bar-titles"><div class="bar-eyebrow">Lessons</div><div class="ws-title">Learn</div></div></div>
+<p class="pv" id="pv-note">Preview, not live. It starts on N's Zoroark. In the real app your own decks are in the list too.</p><div class="scrollable" id="learn-body"></div></div>
+<div id="pv-m" onclick="if(event.target===this)closeSheet()"><div role="dialog" aria-modal="true" id="pv-s"></div></div>
+<script>
+const mem={};
+const safeLocalGet=k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},safeLocalSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rdFile=f=>f,showScreen=()=>{},renderHome=()=>{};
+const deckListText=()=>'';const state={decks:[]};
+function openSheet(h){document.getElementById('pv-s').innerHTML=h+'<div class="modal-actions" style="margin-top:1rem"><button class="btn" onclick="closeSheet()">Close</button></div>';document.getElementById('pv-m').classList.add('on')}
+function closeSheet(){document.getElementById('pv-m').classList.remove('on')}
+const td91Load=()=>fetch('top-lists.json').then(r=>r.json()),pm96SparLoad=async()=>window.RdyOppDecks.cards;
+let ART=null;
+function gtdImg(c){const i=ART&&ART.at[c.n];if(i==null)return `<span class="ln-ph">${esc(c.n)}</span>`;const s=Math.floor(i/ART.per),k=i%ART.per,x=k%ART.cols,y=Math.floor(k/ART.cols);return `<span class="ln-spr" role="img" aria-label="${esc(c.n)}" style="background-image:url(art-${s}.jpg);background-size:${ART.cols*100}% ${ART.rows*100}%;background-position:${x/(ART.cols-1)*100}% ${y/(ART.rows-1)*100}%"></span>`}
+const th=()=>{const t=document.documentElement.dataset.theme;document.body.dataset.theme=t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'};th();new MutationObserver(th).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script><script src="decks.js"></script><script src="v101-learn.js"></script>
+<script>
+(async()=>{try{ART=await fetch('art.json').then(r=>r.json())}catch(e){}
+const s=ln101Store();if(!s.deck){s.deck='n-zoroark';ln101Save(s)}await openLearn((/^#learn-([a-z]+)$/.exec(location.hash)||[])[1])})();
+</script></body></html>
