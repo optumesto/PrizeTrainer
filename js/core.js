@@ -9632,6 +9632,8 @@ function dailyAfterReveal(score, elapsed) {
   b.id = 'daily-banner'; b.className = 'dc-banner';
   b.innerHTML = `<div><b>${first ? `Prize Check #${dailyNumber(key)} scored` : 'Practice replay'}</b><span>${first ? `${score} of 6 in ${formatTime(elapsed)}. Your first try is the one that counts.` : `Today's score stays ${r.score} of 6 in ${formatTime(r.time)}.`}</span>${typeof dgStreak === 'function' && dgStreak() ? `<span class="rp-streak">${dgStreakText(dgStreak())}</span>` : ''}</div>
     <button class="btn btn-sm btn-primary" onclick="shareDaily('${key}')">${ic23('share')}Share score</button>`;
+  // The lesson that goes with this game (js/v101-learn.js).
+  if (typeof ln101More === 'function') b.insertAdjacentHTML('beforeend', ln101More('daily'));
   area.parentElement.insertBefore(b, area);
 }
 function handleDailyHash() {
@@ -9925,7 +9927,7 @@ function wnList(w) {
     `<li><b>${wnGoBtn(i)}</b>${full && i.d ? `<span>${esc(i.d)}</span>` : ''}</li>`).join('') + '</ul>';
 }
 // 3.7.1 (Mason: "Add all three"): an item with go opens that screen with one tap, from the home card and What's new.
-const WN_GO = { rogue: () => { if (typeof openRogueDecks === 'function') openRogueDecks(); }, topcut: () => { if (typeof openTopCut === 'function') openTopCut(); }, tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); }, kit: () => { if (typeof openEventKit === 'function') openEventKit(); }, prizemap: () => { if (typeof openPrizeMap === 'function') openPrizeMap(); }, brew: () => { if (typeof openBrewFinder === 'function') openBrewFinder(); }, calendar: () => { if (typeof openEventCalendar === 'function') openEventCalendar(); }, table: () => { if (typeof openTableTools === 'function') openTableTools(); }, basics: () => { if (typeof openTournamentBasics === 'function') openTournamentBasics(); } };
+const WN_GO = { learn: () => { if (typeof openLearn === 'function') openLearn(); }, rogue: () => { if (typeof openRogueDecks === 'function') openRogueDecks(); }, topcut: () => { if (typeof openTopCut === 'function') openTopCut(); }, tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); }, kit: () => { if (typeof openEventKit === 'function') openEventKit(); }, prizemap: () => { if (typeof openPrizeMap === 'function') openPrizeMap(); }, brew: () => { if (typeof openBrewFinder === 'function') openBrewFinder(); }, calendar: () => { if (typeof openEventCalendar === 'function') openEventCalendar(); }, table: () => { if (typeof openTableTools === 'function') openTableTools(); }, basics: () => { if (typeof openTournamentBasics === 'function') openTournamentBasics(); } };
 function wnGoBtn(i) { return i.go && WN_GO[i.go] ? `<button type="button" class="wn-go" onclick="wnGo('${i.go}')">${esc(i.t)}</button>` : esc(i.t); }
 function wnGo(k) { try { closeSheet(); } catch (_) {} if (WN_GO[k]) WN_GO[k](); }
 /** One version's heading (name and date) and its list. */
@@ -10356,7 +10358,7 @@ function pzResult() {
   const saved = pzS.first ? 'Your first try is the one that counts.' : r ? (r.won ? `Today's result stays a win in ${r.moves} play${r.moves === 1 ? '' : 's'}.` : r.peek ? 'Practice replay: you looked at the answer today.' : 'Practice replay: today\'s result stays no win.') : '';
   return `<div class="dc-banner pz-res ${won ? 'win' : 'loss'}"><div><b>${won ? `You won in ${pzS.plays} play${pzS.plays === 1 ? '' : 's'}` : 'No win this time'}</b>
     <span>${won ? (pzS.plays <= p.moves ? 'That is the shortest win.' : `The shortest win takes ${p.moves}.`) : esc(why)} ${saved} ${pzTally()}</span></div>
-    ${r ? `<button class="btn btn-sm btn-primary" onclick="sharePuzzle('${dailyOkKey(pzS.key)}')">${ic23('share')}Share</button>` : ''}</div>`;
+    ${r ? `<button class="btn btn-sm btn-primary" onclick="sharePuzzle('${dailyOkKey(pzS.key)}')">${ic23('share')}Share</button>` : ''}${typeof ln101More === 'function' ? ln101More('puzzle') : ''}</div>`;
 }
 function pzTally() {
   const st = puzzleStats(), runs = puzzleStreakText(st);
@@ -12816,7 +12818,7 @@ async function restoreBackup() {
 // ═══════════ SCREENS ═══════════
 function showScreen(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', compare: 'screen-compare', kit: 'screen-kit', puzzle: 'screen-puzzle', prizemap: 'screen-prizemap', calendar: 'screen-calendar', table: 'screen-table', brew: 'screen-brew', basics: 'screen-basics', rogue: 'screen-rogue' };
+  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', compare: 'screen-compare', kit: 'screen-kit', puzzle: 'screen-puzzle', prizemap: 'screen-prizemap', calendar: 'screen-calendar', table: 'screen-table', brew: 'screen-brew', basics: 'screen-basics', rogue: 'screen-rogue', learn: 'screen-learn' };
   document.getElementById(map[name]).classList.add('active');
   window.scrollTo(0, 0);
 }

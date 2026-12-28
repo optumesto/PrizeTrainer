@@ -4676,6 +4676,7 @@ document.documentElement.classList.add('rd-boot');
       <div class="home-actions">
         <button class="home-action" onclick="openTlog()"><span class="ha-ic"><svg class="ic"><use href="#i-trophy"/></svg></span>Tournament Log</button>
         <button class="home-action" onclick="openTierList()"><span class="ha-ic"><svg class="ic"><use href="#i-grid"/></svg></span>Tier List Maker<span class="new93">New</span></button>
+        <button class="home-action" onclick="openLearn()"><span class="ha-ic"><svg class="ic"><use href="#i-target"/></svg></span>Lessons<span class="new93">New</span></button>
         <button class="home-action" onclick="openRogueDecks()"><span class="ha-ic"><svg class="ic"><use href="#i-bolt"/></svg></span>Rogue Decks<span class="new93">New</span></button>
         <button class="home-action" onclick="openDeckCompare()"><span class="ha-ic"><svg class="ic"><use href="#i-compare"/></svg></span>Deck Compare<span class="new93">New</span></button>
         <button class="home-action" onclick="openTopCut()"><span class="ha-ic"><svg class="ic"><use href="#i-trophy"/></svg></span>Top Cut Prep<span class="new93">New</span></button>
@@ -4709,6 +4710,7 @@ document.documentElement.classList.add('rd-boot');
       </div>
       <h2 class="section-title">Learn</h2>
       <div class="home-actions">
+        <button type="button" class="home-action" onclick="openLearn()">Lessons</button>
         <a class="home-action" href="meta-decks.html">Deck Guides</a>
         <button type="button" class="home-action xp94" onclick="openMetaStats()">Meta Stats</button>
         <button type="button" class="home-action" onclick="openRogueDecks()">Rogue Decks</button>
@@ -4974,6 +4976,17 @@ document.documentElement.classList.add('rd-boot');
     </div>
   </div>
   <div class="scrollable" id="stats-body"></div>
+</div>
+<!-- ═══════════════════════════ LEARN SCREEN -->
+<div id="screen-learn" class="screen">
+  <div class="ws-header">
+    <button class="icon-btn" onclick="ln101Back()" aria-label="Back" title="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+    <div class="bar-titles">
+      <div class="bar-eyebrow">Lessons</div>
+      <div class="ws-title">Learn</div>
+    </div>
+  </div>
+  <div class="scrollable" id="learn-body"></div>
 </div>
 <!-- ═══════════════════════════ ROGUE DECKS SCREEN -->
 <div id="screen-rogue" class="screen">
@@ -5458,7 +5471,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/report-errors.js?v=8883917e"></script>
 <script id="tcg-enrich-inline" src="js/tcg-enrich.js?v=306ba4b0"></script>
 
-<script src="js/core.js?v=f702210a"></script>
+<script src="js/core.js?v=a2b677a9"></script>
 
 <!-- SHARE MODAL -->
 <div class="modal-overlay" id="share-modal-overlay">
@@ -5590,7 +5603,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/creator-kit.js?v=d61e3a23"></script>
 <script src="js/offline-starters.js?v=51e73c16"></script>
 <script src="js/gtg.js?v=06817801"></script>
-<script src="js/gtd.js?v=426ef780"></script>
+<script src="js/gtd.js?v=944f26fc"></script>
 <script src="js/daily-games.js?v=c0b8ad61"></script>
 <script src="js/dg-look.js?v=ac23a6e1"></script>
 <script src="js/anon-counts.js?v=03919950"></script>
@@ -5617,6 +5630,7 @@ document.documentElement.classList.add('rd-boot');
 <script src="js/v99-matchup-overview.js?v=a3d2a4a8"></script>
 <script src="js/v99-battle-log.js?v=6e40032d"></script>
 <script src="js/v100-rogue.js?v=bcf8441a"></script>
+<script src="js/v101-learn.js?v=517c6980"></script>
 <script src="js/i18n.js?v=80bc1ac2"></script>
 <!-- 3.0.2: more languages, downloaded only when picked (js/i18n.js loads them). -->
 <template id="i18n-files"><script src="js/i18n-fr.js?v=ed0c63d9"></script><script src="js/i18n-de.js?v=147059ef"></script><script src="js/i18n-it.js?v=5645244c"></script></template>
