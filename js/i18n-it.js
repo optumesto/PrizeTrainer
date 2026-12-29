@@ -4232,3 +4232,16 @@ I18N_MORE.it.pat.unshift(
   [/^Under 0\.1% of lists$/, 'Meno dello 0,1% delle liste'],
   [/^Rogue lists make Top 8 ([\d.]+)% of the time, against ([\d.]+)% for other decks\.$/, 'Tasso di Top 8: liste rogue $1%, altri mazzi $2%.']
 );
+// 3.10.0: Lessons. The words inside a lesson are in learn-text-it.json (js/v101-learn.js); these are the rest.
+(function () {
+  const d = I18N_MORE.it.dict;
+  const o = {
+    "Lessons": "Lezioni",
+    "Would you like to learn more?": "Vuoi saperne di più?",
+    "Play the Lesson": "Gioca la lezione",
+    "Lessons did not load. Check your connection.": "Le lezioni non si sono caricate. Controlla la connessione.",
+    "Added: Lessons for the Deck You Pick": "Novità: Lezioni per il mazzo che scegli",
+    "Added: Lesson Links After Daily Games": "Novità: Link alle lezioni dopo i giochi del giorno"
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();

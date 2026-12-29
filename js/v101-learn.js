@@ -23,6 +23,44 @@ let ln101Cards = null;           // card name -> Sparring card record
 let ln101Guides = null;          // deck id -> matchup notes ([[deck name, note]])
 let ln101 = { deck: null, run: null, find: '', busy: false };
 
+// ─── The words, in six languages ───
+// Questions are built in English. A line with a card, a deck or a number in it is made by ln101S from a template
+// ("{card} has {hp} HP."), which remembers the template behind the finished line. When a line is drawn, ln101T finds
+// that template in learn-text-<language>.json and fills in the same cards and numbers. Card, attack, Ability and
+// deck names stay English, as printed on the cards players use. tests/learn-check.mjs fails on a line with no translation.
+let ln101Text = null;            // English -> the player's language, null for English
+let ln101TextLang = 'en';
+const ln101Said = new Map();     // finished English line -> [template, values], or [null, lines] for several in a row
+const ln101Fill = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => k in v ? String(v[k]) : m);
+function ln101S(en, v) { const s = ln101Fill(en, v); if (!ln101Said.has(s)) ln101Said.set(s, [en, v]); return s; }
+/** Several finished lines in a row. */
+function ln101J() { const a = [].slice.call(arguments).filter(Boolean), s = a.join(' '); if (a.length > 1 && !ln101Said.has(s)) ln101Said.set(s, [null, a]); return s; }
+function ln101T(s) {
+  if (!ln101Text || s == null) return s;
+  s = String(s);
+  const r = ln101Said.get(s);
+  if (r && r[0] === null) return r[1].map(ln101T).join(' ');
+  const t = ln101Text[r ? r[0] : s];
+  if (t == null) return /^[\d.,]+%?$/.test(s) ? ln101Num(s) : s;
+  if (!r) return t;
+  const v = {};
+  for (const k in r[1]) { const x = r[1][k]; v[k] = typeof x === 'string' && (ln101Said.has(x) || Object.prototype.hasOwnProperty.call(ln101Text, x)) ? ln101T(x) : typeof x === 'string' && /^[\d.]+$/.test(x) ? ln101Num(x) : x; }
+  return ln101Fill(t, v);
+}
+const ln101E = s => esc(ln101T(s));
+/** A line that can show before the lesson words are in: the app's own dictionary has it. */
+const ln101App = s => typeof rdI18n === 'object' && rdI18n.t ? rdI18n.t(s) : s;
+const ln101Num = s => typeof rdI18n === 'object' && rdI18n.nums ? rdI18n.nums(String(s)) : String(s);
+/** Read the words for the language the app is in. With no connection the lessons stay in English. */
+async function ln101Lang() {
+  try { if (typeof rdI18n === 'object' && rdI18n.ready) await rdI18n.ready; } catch (_) {}
+  const l = typeof rdI18n === 'object' && rdI18n.lang || 'en';
+  if (l === ln101TextLang) return;
+  let t = null;
+  if (l !== 'en') { t = await fetch(rdFile(`learn-text-${l}.json`), { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null); if (!t) return; }
+  ln101Text = t && t.text; ln101TextLang = l;
+}
+
 // ─── Small helpers (pure) ───
 const ln101Norm = s => String(s || '').toLowerCase().replace(/[\u2018\u2019`]/g, "'").replace(/\u00e9/g, 'e').replace(/\s+/g, ' ').trim();
 function ln101Shuf(a, rnd) { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
@@ -71,14 +109,14 @@ function ln101Prizes(d, rnd) {
   if (!A || !B) return null;
   const which = (D, counts, extra) => {
     const hit = D.gone[0], opts = ln101Shuf([hit].concat(D.safe.slice(0, 3)), rnd), sees = left(D, hit);
-    return { t: 'pick', q: 'Which card is in your Prize cards?', sub: extra, view: D.view, opts: opts.map(c => ({ l: c.n, c, x: counts ? `Your list plays ${c.c}` : '' })), a: opts.indexOf(hit),
-      why: `Your list plays ${hit.c} ${hit.n}. You can see ${sees}, so ${hit.c - sees === 1 ? '1 is' : (hit.c - sees) + ' are'} in your Prize cards.` };
+    return { t: 'pick', q: 'Which card is in your Prize cards?', sub: extra, view: D.view, opts: opts.map(c => ({ l: c.n, c, x: counts ? ln101S('Your list plays {n}', { n: c.c }) : '' })), a: opts.indexOf(hit),
+      why: ln101S(hit.c - sees === 1 ? 'Your list plays {c} {card}. You can see {s}, so 1 is in your Prize cards.' : 'Your list plays {c} {card}. You can see {s}, so {n} are in your Prize cards.', { c: hit.c, card: hit.n, s: sees, n: hit.c - sees }) };
   };
   const many = (D, sub) => {
     const hit = D.gone[1], sees = left(D, hit), n = hit.c - sees;
     const nums = []; for (let i = 0; i <= Math.max(3, hit.c); i++) nums.push(i);
-    return { t: 'pick', q: `How many ${hit.n} are in your Prize cards?`, sub, view: D.view, opts: nums.map(i => ({ l: String(i) })), a: n, row: true,
-      why: `Your list plays ${hit.c}. You can see ${sees} between your hand and your deck, so ${n} ${n === 1 ? 'is' : 'are'} missing.` };
+    return { t: 'pick', q: ln101S('How many {card} are in your Prize cards?', { card: hit.n }), sub, view: D.view, opts: nums.map(i => ({ l: String(i) })), a: n, row: true,
+      why: ln101S(n === 1 ? 'Your list plays {c}. You can see {s} between your hand and your deck, so 1 is missing.' : 'Your list plays {c}. You can see {s} between your hand and your deck, so {n} are missing.', { c: hit.c, s: sees, n }) };
   };
   const order = d.cards.map(c => c);
   A.view = { hand: A.hand, deck: A.deck.slice().sort((x, y) => order.indexOf(x) - order.indexOf(y)) };
@@ -90,9 +128,9 @@ function ln101Prizes(d, rnd) {
     many(A, 'Same game. Count the ones you can see, then take that from what your list plays.'),
     which(B, false, 'A new game. Your deck is shuffled this time, and you have to know your own counts.'),
     many(B, 'Same game as the last question.'),
-    { t: 'pick', q: `Your list plays ${odds.c} ${odds.n}. How often does at least 1 start in your Prize cards?`, show: [odds], opts: vals.map(v => ({ l: v })), a: vals.indexOf(ln101Pct(p)), row: true,
+    { t: 'pick', q: ln101S('Your list plays {c} {card}. How often does at least 1 start in your Prize cards?', { c: odds.c, card: odds.n }), show: [odds], opts: vals.map(v => ({ l: v })), a: vals.indexOf(ln101Pct(p)), row: true,
       why: odds.c === 1 ? 'Six of your 60 cards are Prize cards, so any single card starts there in 1 game out of 10. If your plan needs it, check for it on your first search.'
-        : `More copies means one of them is in your Prize cards more often, but you rarely lose them all. That is why a card you must have is played in more than one copy.` },
+        : 'More copies means one of them is in your Prize cards more often, but you rarely lose them all. That is why a card you must have is played in more than one copy.' },
   ];
 }
 
@@ -108,7 +146,7 @@ function ln101Board(d, rnd) {
 }
 const LN101_SPECIAL = [
   { need: ['Dusknoir'], make: () => ({ q: 'You and your opponent each have 4 Prize cards left. You use Dusknoir\'s Cursed Blast and it Knocks Out nothing. How many does your opponent have left?', a: 3, o: [2, 3, 4, 5], why: 'Cursed Blast Knocks Out the Pokémon that uses it, so your opponent takes a Prize card. Spend it when the Knock Out you get back is worth more than the one you give.', src: ['Dusknoir'], show: ['Dusknoir'] }) },
-  { need: ['Legacy Energy'], make: (d, rnd) => { const c = ln101Pick(d.cards.filter(x => x.cat === 'pokemon'), rnd), v = ln101Prize(c.n); return { q: `Your ${c.n} has Legacy Energy attached and is Knocked Out by an attack, the first time this game. How many Prize cards does your opponent take?`, a: v - 1, o: [0, 1, 2, 3], why: `${c.n} is worth ${v}, and Legacy Energy takes 1 off, once a game.`, src: ['Legacy Energy'], show: [c.n, 'Legacy Energy'] }; } },
+  { need: ['Legacy Energy'], make: (d, rnd) => { const c = ln101Pick(d.cards.filter(x => x.cat === 'pokemon'), rnd), v = ln101Prize(c.n); return { q: ln101S('Your {card} has Legacy Energy attached and is Knocked Out by an attack, the first time this game. How many Prize cards does your opponent take?', { card: c.n }), a: v - 1, o: [0, 1, 2, 3], why: ln101S('{card} is worth {n}, and Legacy Energy takes 1 off, once a game.', { card: c.n, n: v }), src: ['Legacy Energy'], show: [c.n, 'Legacy Energy'] }; } },
   { need: ['Briar', 'Teal Mask Ogerpon ex'], make: () => ({ q: 'Your opponent has exactly 2 Prize cards left. You play Briar, then Teal Mask Ogerpon ex\'s attack Knocks Out their Active Pokémon ex. How many Prize cards do you take?', a: 3, o: [1, 2, 3, 4], why: 'A Pokémon ex is 2, and Briar adds 1 because Teal Mask Ogerpon ex is a Tera Pokémon.', src: ['Briar'], show: ['Briar', 'Teal Mask Ogerpon ex'] }) },
   { need: ['Crustle'], make: () => ({ q: 'Every attacker your opponent has is a Pokémon ex. How many of their attacks does it take to Knock Out your Crustle with damage?', a: 3, o: ['One', 'Two', 'Three', 'They can\'t'], why: 'Mysterious Rock Inn prevents all damage from the attacks of Pokémon ex. They need a single Prize attacker, an Ability, or a way to turn yours off, so watch for those instead of racing.', src: ['Crustle'], show: ['Crustle'], idx: true }) },
 ];
@@ -119,20 +157,21 @@ function ln101Six(d, opps, rnd) {
     for (let i = 0; i < 80; i++) {
       const o = ln101Pick(mix, rnd), b = ln101Board(o, rnd), v = b.map(c => ln101Prize(c.n)), best = ln101Fewest(v, need);
       if (b.length < 6 || best < 2 || new Set(v).size < 2) continue;
-      return { t: 'route', q: `Pick the fewest Knock Outs that take ${need} Prize cards.`, sub: `${o.name}'s board. You have ${need} Prize cards left.${badge ? '' : ' No numbers this time, so read the names.'}`, targets: b, vals: v, need, best, badge,
-        why: `${best} Knock Outs is the fewest here. A Mega Evolution Pokémon ex is worth 3, any other Pokémon ex is worth 2, and everything else is worth 1. This counts Prize cards only: pick your route first, then work out the damage for it.` };
+      return { t: 'route', q: ln101S('Pick the fewest Knock Outs that take {n} Prize cards.', { n: need }), sub: ln101J(ln101S("{deck}'s board. You have {n} Prize cards left.", { deck: o.name, n: need }), badge ? '' : 'No numbers this time, so read the names.'), targets: b, vals: v, need, best, badge,
+        why: ln101J(ln101S('{n} Knock Outs is the fewest here.', { n: best }), 'A Mega Evolution Pokémon ex is worth 3, any other Pokémon ex is worth 2, and everything else is worth 1.', 'This counts Prize cards only: pick your route first, then work out the damage for it.') };
     }
     return null;
   };
   const vals = d.cards.filter(c => c.cat === 'pokemon').map(c => ln101Prize(c.n)), top = Math.max(...vals);
   const opp = ln101Pick(mix, rnd), big = ln101Pick(opp.cards.filter(c => c.cat === 'pokemon' && ln101Prize(c.n) > 1), rnd);
-  const read = { t: 'pick', q: `You Knock Out ${big.n}. How many Prize cards do you take?`, show: [big], opts: [1, 2, 3].map(n => ({ l: String(n) })), a: ln101Prize(big.n) - 1, row: true,
+  const read = { t: 'pick', q: ln101S('You Knock Out {card}. How many Prize cards do you take?', { card: big.n }), show: [big], opts: [1, 2, 3].map(n => ({ l: String(n) })), a: ln101Prize(big.n) - 1, row: true,
     why: 'The name tells you. A Mega Evolution Pokémon ex gives 3, any other Pokémon ex gives 2, and a Pokémon with no ex gives 1.' };
   let mine = null;
   for (let i = 0; i < 60 && !mine; i++) { const b = ln101Board(d, rnd), v = b.map(c => ln101Prize(c.n)), f = ln101Fewest(v, 6); if (b.length === 6 && f) mine = { b, f }; }
   const own = mine ? { t: 'pick', q: 'Now flip it. What is the fewest Knock Outs your opponent needs against your board?', sub: 'They have 6 Prize cards left.', show: mine.b, opts: [2, 3, 4, 5, 6].map(n => ({ l: String(n) })), a: mine.f - 2, row: true,
-    why: top === 1 ? `Every Pokémon in this list is worth 1, so they need 6 Knock Outs. That is a real edge: you can lose a Pokémon each turn and still be ahead against a deck of Pokémon ex.`
-      : `They go for the biggest ones first. Each ${top === 3 ? 'Mega Evolution Pokémon ex' : 'Pokémon ex'} you bench shortens their route, so only bench the ones your plan needs.` } : route(6, true);
+    why: top === 1 ? 'Every Pokémon in this list is worth 1, so they need 6 Knock Outs. That is a real edge: you can lose a Pokémon each turn and still be ahead against a deck of Pokémon ex.'
+      : top === 3 ? 'They go for the biggest ones first. Each Mega Evolution Pokémon ex you bench shortens their route, so only bench the ones your plan needs.'
+        : 'They go for the biggest ones first. Each Pokémon ex you bench shortens their route, so only bench the ones your plan needs.' } : route(6, true);
   const sp = LN101_SPECIAL.filter(x => x.need.every(d.has));
   let last = null;
   if (sp.length) { const m = ln101Pick(sp, rnd).make(d, rnd); last = { t: 'pick', q: m.q, show: m.show.map(n => ln101Card(d, n)), opts: m.o.map(l => ({ l: String(l) })), a: m.idx ? m.a : m.o.indexOf(m.a), row: !m.idx, why: m.why, src: m.src }; }
@@ -335,8 +374,8 @@ function ln101Read(d, opps, notes, rnd) {
     const opts = ln101Shuf([o].concat(others), rnd), key = show[0];
     const no = others.map(x => { const miss = show.filter(c => !x.has(c.n)); return miss.length ? x.name : ''; }).filter(Boolean);
     const note = vs.get(ln101Norm(o.name));
-    qs.push({ t: 'pick', q: 'What deck is your opponent playing?', sub: `They have shown ${n} cards so far.`, show: ln101Shuf(show, rnd), opts: opts.map(x => ({ l: x.name })), a: opts.indexOf(o),
-      why: `${key.n} is the giveaway: of these four, ${others.every(x => !x.has(key.n)) ? 'only ' + o.name + "'s top list plays it" : o.name + ' is the only one whose top list plays every card shown'}.`, note: note ? { h: `Playing ${d.name} into ${o.name}`, t: note } : null });
+    qs.push({ t: 'pick', q: 'What deck is your opponent playing?', sub: ln101S('They have shown {n} cards so far.', { n }), show: ln101Shuf(show, rnd), opts: opts.map(x => ({ l: x.name })), a: opts.indexOf(o),
+      why: ln101S(others.every(x => !x.has(key.n)) ? "{card} is the giveaway: of these four, only {deck}'s top list plays it." : '{card} is the giveaway: of these four, {deck} is the only one whose top list plays every card shown.', { card: key.n, deck: o.name }), note: note ? { h: ln101S('Playing {a} into {b}', { a: d.name, b: o.name }), t: note } : null });
     used.add(o.id);
   }
   return qs.length === LN101_QS ? qs : null;
@@ -370,10 +409,15 @@ function ln101Joker(d, rnd) {
   for (let i = 0; picks.length < LN101_QS && i < 40; i++) { const g = by[order[i % order.length]], t = g.length ? g.splice(Math.floor(rnd() * g.length), 1)[0] : null; if (t) picks.push(t); }
   return picks.map(t => {
     const b = ln101JokerBest(atks, boosts, t), weak = t.weak && t.weak.type === 'darkness';
-    const say = b ? `${atks[b.i].l} (${atks[b.i].n})${b.on.length ? ' with ' + b.on.map(i => boosts[i].l).join(' and ') : ''} does ${ln101JokerHit(atks[b.i].n, b.on.map(i => boosts[i]), t)}${weak ? ', doubled because N\'s Zoroark ex is a Darkness Pokémon and ' + t.name + ' is weak to Darkness' : ''}. ${t.name} has ${t.hp} HP.${atks[b.i].lock ? ' Zoroark can\'t attack next turn after copying it, so have a second one ready.' : ' Zoroark can attack again next turn too.'}`
+    const extra = b && b.on.length ? (b.on.length > 1 ? ln101S('{a} and {b}', { a: boosts[b.on[0]].l, b: boosts[b.on[1]].l }) : boosts[b.on[0]].l) : '';
+    const say = b ? ln101J(
+      ln101S(extra ? '{attack} ({n}) with {extra} does {d}.' : '{attack} ({n}) does {d}.', { attack: atks[b.i].l, n: atks[b.i].n, extra, d: ln101JokerHit(atks[b.i].n, b.on.map(i => boosts[i]), t) }),
+      weak ? ln101S("That is doubled, because N's Zoroark ex is a Darkness Pokémon and {card} is weak to Darkness.", { card: t.name }) : '',
+      ln101S('{card} has {hp} HP.', { card: t.name, hp: t.hp }),
+      atks[b.i].lock ? "Zoroark can't attack next turn after copying it, so have a second one ready." : 'Zoroark can attack again next turn too.')
       : t.name === 'Crustle' ? "Mysterious Rock Inn prevents all damage from the attacks of Pokémon ex, and the attacker is N's Zoroark ex. Shred goes through it for 70, but that isn't enough for 150 HP. Look for a single Prize attacker or a way to turn the Ability off."
-        : `Your biggest hit does ${ln101JokerHit(250, boosts, t)}, and ${t.name} has ${t.hp} HP. Put damage on it first, or go for a different Pokémon this turn.`;
-    return { t: 'hit', q: `Knock Out ${t.name} with the fewest extra cards.`, sub: "N's Zoroark ex attacks with Night Joker. If two ways use the same number of extra cards, pick the attack that lets Zoroark attack again next turn.", target: t, atks, boosts, best: b, why: say, src: t.name === 'Crustle' ? ['Crustle'] : ["N's Zoroark ex"].concat(b && atks[b.i].lock ? ["N's Zekrom"] : []) };
+        : ln101S('Your biggest hit does {n}, and {card} has {hp} HP. Put damage on it first, or go for a different Pokémon this turn.', { n: ln101JokerHit(250, boosts, t), card: t.name, hp: t.hp });
+    return { t: 'hit', q: ln101S('Knock Out {card} with the fewest extra cards.', { card: t.name }), sub: "N's Zoroark ex attacks with Night Joker. If two ways use the same number of extra cards, pick the attack that lets Zoroark attack again next turn.", target: t, atks, boosts, best: b, why: say, src: t.name === 'Crustle' ? ['Crustle'] : ["N's Zoroark ex"].concat(b && atks[b.i].lock ? ["N's Zekrom"] : []) };
   });
 }
 
@@ -387,26 +431,26 @@ function ln101Discard(d, rnd) {
   const bag = (set, n) => { const p = []; set.forEach(c => { for (let i = 0; i < c.c; i++) p.push(c); }); return ln101Shuf(p, rnd).slice(0, n); };
   const mons = other.filter(c => c.cat === 'pokemon'), pile = k => ln101Shuf(bag(hs, k).concat(bag(mons, 1 + Math.floor(rnd() * 2)), bag(other.filter(c => c.cat === 'trainer'), 2 + Math.floor(rnd() * 3))), rnd);
   const dmg = k => k >= 4 ? 170 : 30, qs = [];
-  const now = k => ({ t: 'pick', q: 'How much does Vengeful Anchor do right now?', sub: 'This is your discard pile.', show: pile(k), opts: ['30', '140', '170'].map(l => ({ l })), a: k >= 4 ? 2 : 0, row: true, why: `${k} of those have Hide 'n' Sneak. ${k >= 4 ? 'At 4 or more it adds 140 to the 30.' : 'It needs 4 before it adds 140, and other Pokémon don\'t count.'}`, src: ['Dhelmise', hs[0].n] });
+  const now = k => ({ t: 'pick', q: 'How much does Vengeful Anchor do right now?', sub: 'This is your discard pile.', show: pile(k), opts: ['30', '140', '170'].map(l => ({ l })), a: k >= 4 ? 2 : 0, row: true, why: ln101J(ln101S("{n} of those have Hide 'n' Sneak.", { n: k }), k >= 4 ? 'At 4 or more it adds 140 to the 30.' : "It needs 4 before it adds 140, and other Pokémon don't count."), src: ['Dhelmise', hs[0].n] });
   const ks = ln101Shuf([3, 4, 5], rnd);
   qs.push(now(ks[0]));
   const k2 = 1 + Math.floor(rnd() * 3);
-  qs.push({ t: 'pick', q: 'How many more do you need before Vengeful Anchor does 170?', sub: 'This is your discard pile.', show: pile(k2), opts: [0, 1, 2, 3].map(l => ({ l: String(l) })), a: 4 - k2, row: true, why: `You have ${k2}, and the attack wants 4 Pokémon with Hide 'n' Sneak. Know this number before you spend a card.`, src: ['Dhelmise'] });
+  qs.push({ t: 'pick', q: 'How many more do you need before Vengeful Anchor does 170?', sub: 'This is your discard pile.', show: pile(k2), opts: [0, 1, 2, 3].map(l => ({ l: String(l) })), a: 4 - k2, row: true, why: ln101S("You have {n}, and the attack wants 4 Pokémon with Hide 'n' Sneak. Know this number before you spend a card.", { n: k2 }), src: ['Dhelmise'] });
   if (d.has('Gwynn') || d.has('Ultra Ball')) {
-    const g = d.has('Gwynn') ? 'Gwynn' : 'Ultra Ball', o = [`Play ${g} and discard 2 Hide 'n' Sneak Pokémon`];
+    const g = d.has('Gwynn') ? 'Gwynn' : 'Ultra Ball', o = [ln101S("Play {card} and discard 2 Hide 'n' Sneak Pokémon", { card: g })];
     if (d.has("Lillie's Determination")) o.push("Play Lillie's Determination");
     if (d.has('Poké Pad')) o.push("Play Poké Pad for another Hide 'n' Sneak Pokémon");
     if (d.has('Night Stretcher')) o.push('Play Night Stretcher');
     const m = ln101Shuf(o.map((l, i) => ({ l, i })), rnd);
-    if (o.length > 2) qs.push({ t: 'pick', q: "Dhelmise is ready to attack, and you hold 2 Hide 'n' Sneak Pokémon. Which play gets you to 170 this turn?", sub: 'This is your discard pile.', show: pile(2), opts: m.map(x => ({ l: x.l })), a: m.findIndex(x => x.i === 0), why: `You have 2 in the discard pile, so you need 2 more there, not in your hand. ${g === 'Gwynn' ? 'Gwynn puts them there and draws 6.' : "Ultra Ball's cost puts them there."}`, src: [g, 'Dhelmise'] });
+    if (o.length > 2) qs.push({ t: 'pick', q: "Dhelmise is ready to attack, and you hold 2 Hide 'n' Sneak Pokémon. Which play gets you to 170 this turn?", sub: 'This is your discard pile.', show: pile(2), opts: m.map(x => ({ l: x.l })), a: m.findIndex(x => x.i === 0), why: ln101J('You have 2 in the discard pile, so you need 2 more there, not in your hand.', g === 'Gwynn' ? 'Gwynn puts them there and draws 6.' : "Ultra Ball's cost puts them there."), src: [g, 'Dhelmise'] });
   }
   if (d.has('Night Stretcher')) {
     const k = ln101Pick([4, 5], rnd);
-    qs.push({ t: 'pick', q: "You take back a Hide 'n' Sneak Pokémon with Night Stretcher, then attack. How much does Vengeful Anchor do?", sub: 'This is your discard pile before Night Stretcher.', show: pile(k), opts: ['30', '140', '170'].map(l => ({ l })), a: dmg(k - 1) === 170 ? 2 : 0, row: true, why: `That leaves ${k - 1}. ${k === 4 ? 'You were right at 4, so the one you took back cost you 140 damage.' : 'You had one to spare, so it still does 170.'}`, src: ['Night Stretcher', 'Dhelmise'] });
+    qs.push({ t: 'pick', q: "You take back a Hide 'n' Sneak Pokémon with Night Stretcher, then attack. How much does Vengeful Anchor do?", sub: 'This is your discard pile before Night Stretcher.', show: pile(k), opts: ['30', '140', '170'].map(l => ({ l })), a: dmg(k - 1) === 170 ? 2 : 0, row: true, why: ln101J(ln101S('That leaves {n}.', { n: k - 1 }), k === 4 ? 'You were right at 4, so the one you took back cost you 140 damage.' : 'You had one to spare, so it still does 170.'), src: ['Night Stretcher', 'Dhelmise'] });
   }
   if (d.has('Sinistcha')) {
     const k = ln101Pick([4, 5, 6, 7], rnd);
-    qs.push({ t: 'pick', q: "How much does Sinistcha's Matcha Spin do to each of your opponent's Pokémon?", sub: 'This is your discard pile.', show: pile(k), opts: ['0', '20', '40'].map(l => ({ l })), a: k >= 6 ? 2 : 0, row: true, why: `${k} of those have Hide 'n' Sneak, and Matcha Spin needs 6. ${k >= 6 ? 'That is 4 damage counters on every one of their Pokémon.' : 'Below that it does nothing, so attack with something else.'}`, src: ['Sinistcha'] });
+    qs.push({ t: 'pick', q: "How much does Sinistcha's Matcha Spin do to each of your opponent's Pokémon?", sub: 'This is your discard pile.', show: pile(k), opts: ['0', '20', '40'].map(l => ({ l })), a: k >= 6 ? 2 : 0, row: true, why: ln101J(ln101S("{n} of those have Hide 'n' Sneak, and Matcha Spin needs 6.", { n: k }), k >= 6 ? 'That is 4 damage counters on every one of their Pokémon.' : 'Below that it does nothing, so attack with something else.'), src: ['Sinistcha'] });
   }
   while (qs.length < LN101_QS) qs.push(now(ks[qs.length % 3]));
   return qs.slice(0, LN101_QS);
@@ -422,8 +466,11 @@ const LN101_LESSONS = [
   { id: 'discard', k: 'deck', t: 'Count the Discard Pile', d: "Know what your Hide 'n' Sneak attacks do before you spend a card.", make: (d, x, r) => ln101Discard(d, r) },
   { id: 'own', k: 'deck', t: 'Turns With This Deck', d: 'The plays this deck makes that others don\'t.', make: (d, x, r) => ln101Turns(d, 'deck', r) },
 ];
-/** The lessons that fit a deck, in order. */
-function ln101For(d, x) { return LN101_LESSONS.filter(L => { try { const q = L.make(d, x, ln101Rng(7)); return !!q && q.length >= 2; } catch (e) { return false; } }); }
+/** The lessons that fit a deck, in order. Worked out once for each deck, since the home of the lessons and the deck list ask often. */
+function ln101For(d, x) {
+  if (!d.fits) d.fits = LN101_LESSONS.filter(L => { try { const q = L.make(d, x, ln101Rng(7)); return !!q && q.length >= 2; } catch (e) { return false; } });
+  return d.fits;
+}
 function ln101Rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 /** Points for one answer: 1, 0.5 (it works but it isn't the best), or 0. */
 function ln101Mark(q, ans) {
@@ -448,29 +495,30 @@ const ln101Best = (d, id) => { const b = ln101Store().best[d.id]; return b && ty
 function ln101Keep(d, id, sc) { const s = ln101Store(); s.deck = d.id; const b = s.best[d.id] = s.best[d.id] || {}; const up = typeof b[id] !== 'number' || sc > b[id]; if (up) b[id] = sc; ln101Save(s); return up; }
 
 // ─── Drawing ───
-const ln101N = n => Number(n).toFixed(1).replace(/\.0$/, '');
+const ln101N = n => ln101Num(Number(n).toFixed(1).replace(/\.0$/, ''));
+const ln101Plain = n => Number(n).toFixed(1).replace(/\.0$/, '');
 const ln101Tile = (c, o) => { o = o || {}; return `<span class="ln-card${o.cls ? ' ' + o.cls : ''}"><span class="ln-img">${ln101Img(c)}</span>${o.badge ? `<b class="ln-bdg">${o.badge}</b>` : ''}${o.name === false ? '' : `<span class="ln-cn" data-no-tr>${esc(c.n)}</span>`}</span>`; };
 function ln101Img(c) { return typeof gtdImg === 'function' ? gtdImg({ n: c.n, s: c.s, no: c.no }) : ''; }
 function ln101Src(q) {
   const rows = (q.src || []).map(n => { const c = ln101Cards && ln101Cards[n]; if (!c) return ''; const t = c.rtext || (c.abil || []).map(a => `${a[0]}: ${a[1]}`).concat((c.attacks || []).filter(a => a.text).map(a => `${a.name}: ${a.text}`)).join(' '); return t ? `<p data-no-tr><b>${esc(n)}</b> ${esc(t.replace(/\s+/g, ' ').trim())}</p>` : ''; }).join('');
   const cite = q.cite ? `<p data-no-tr>${esc(q.cite)}</p>` : '';
-  return rows || cite ? `<details class="ln-src"><summary>Read the Card Text</summary>${rows}${cite}</details>` : '';
+  return rows || cite ? `<details class="ln-src"><summary>${ln101E('Read the Card Text')}</summary>${rows}${cite}</details>` : '';
 }
 function ln101Hub() {
   const d = ln101.deck, x = ln101.ctx, L = ln101For(d, x), rows = k => L.filter(l => l.k === k).map(l => {
     const b = ln101Best(d, l.id);
-    return `<button type="button" class="ln-row" data-l="${l.id}" onclick="ln101Start('${l.id}')"><span class="ln-tx"><b>${l.t}</b><span>${esc(l.d)}</span></span><span class="ln-sc${b == null ? ' ln-new' : b >= 8 ? ' ln-hi' : ''}">${b == null ? 'Play' : `<b>${ln101N(b)}</b><span>of 10</span>`}</span></button>`;
+    return `<button type="button" class="ln-row" data-l="${l.id}" onclick="ln101Start('${l.id}')"><span class="ln-tx"><b>${ln101E(l.t)}</b><span>${ln101E(l.d)}</span></span><span class="ln-sc${b == null ? ' ln-new' : b >= 8 ? ' ln-hi' : ''}">${b == null ? ln101E('Play') : `<b>${ln101N(b)}</b><span>${ln101E('of 10')}</span>`}</span></button>`;
   }).join('');
   const played = L.map(l => ln101Best(d, l.id)).filter(v => v != null), avg = played.length ? played.reduce((a, b) => a + b, 0) / played.length : null, own = rows('deck');
   const face = ln101Face(d);
   return `<div class="ln-wrap">
     <section class="ln-deck"><div class="ln-face">${face.map(c => ln101Tile(c, { name: false })).join('')}</div>
-      <div class="ln-dt"><span class="ln-k">Learning With</span><h2 data-no-tr>${esc(d.name)}</h2>${LN101_ALSO[d.arch] ? `<span class="ln-sub" data-no-tr>${esc(LN101_ALSO[d.arch])}</span>` : ''}<span class="ln-sub">${played.length} of ${L.length} lessons played</span><button type="button" class="btn btn-sm" onclick="ln101Choose()">Change Deck</button></div>
-      <div class="ln-avg"><b>${avg == null ? 'N/A' : ln101N(Math.round(avg * 10) / 10)}</b><span>${avg == null ? 'No score yet' : 'of 10 average'}</span></div></section>
-    ${own ? `<h3 class="ln-h">Lessons for This Deck</h3><div class="ln-list">${own}</div>` : ''}
-    <h3 class="ln-h">Fundamentals</h3><div class="ln-list">${rows('fund')}</div>
-    ${own ? '' : `<p class="ln-note">This deck has no lessons of its own yet. The fundamentals still use its cards.</p>`}
-    <p class="ln-note">Five questions a lesson, new ones each time. Your best scores stay on this device.</p></div>`;
+      <div class="ln-dt"><span class="ln-k">${ln101E('Learning With')}</span><h2 data-no-tr>${esc(d.name)}</h2>${LN101_ALSO[d.arch] ? `<span class="ln-sub" data-no-tr>${esc(LN101_ALSO[d.arch])}</span>` : ''}<span class="ln-sub">${ln101E(ln101S('{a} of {b} lessons played', { a: played.length, b: L.length }))}</span><button type="button" class="btn btn-sm" onclick="ln101Choose()">${ln101E('Change Deck')}</button></div>
+      <div class="ln-avg"><b>${avg == null ? ln101E('N/A') : ln101N(Math.round(avg * 10) / 10)}</b><span>${ln101E(avg == null ? 'No score yet' : 'of 10 average')}</span></div></section>
+    ${own ? `<h3 class="ln-h">${ln101E('Lessons for This Deck')}</h3><div class="ln-list">${own}</div>` : ''}
+    <h3 class="ln-h">${ln101E('Fundamentals')}</h3><div class="ln-list">${rows('fund')}</div>
+    ${own ? '' : `<p class="ln-note">${ln101E('This deck has no lessons of its own yet. The fundamentals still use its cards.')}</p>`}
+    <p class="ln-note">${ln101E('Five questions a lesson, new ones each time. Your best scores stay on this device.')}</p></div>`;
 }
 /** Three cards that say which deck this is: the ones its name names, then its biggest Pokémon. */
 function ln101Face(d) {
@@ -480,47 +528,47 @@ function ln101Face(d) {
 function ln101Q() {
   const R = ln101.run, q = R.qs[R.i], done = R.shown, L = R.lesson;
   const dots = R.qs.map((_, i) => `<i class="${i < R.marks.length ? (R.marks[i] === 1 ? 'ok' : R.marks[i] ? 'half' : 'no') : i === R.i ? 'on' : ''}"></i>`).join('');
-  let h = `<div class="ln-top"><span>${L.t}</span><span class="ln-dots" role="img" aria-label="Question ${R.i + 1} of ${R.qs.length}">${dots}</span></div><h2 class="ln-q">${esc(q.q)}</h2>${q.sub ? `<p class="ln-sub">${esc(q.sub)}</p>` : ''}`;
-  if (q.view) h += `<div class="ln-zone"><span class="ln-k">Your Hand</span><div class="ln-grid ln-hand">${q.view.hand.map(c => ln101Tile(c, { name: false })).join('')}</div></div><div class="ln-zone"><span class="ln-k">Your Deck</span><div class="ln-grid ln-lib">${q.view.deck.map(c => ln101Tile(c, { name: false })).join('')}</div></div>`;
+  let h = `<div class="ln-top"><span>${ln101E(L.t)}</span><span class="ln-dots" role="img" aria-label="${ln101E(ln101S('Question {a} of {b}', { a: R.i + 1, b: R.qs.length }))}">${dots}</span></div><h2 class="ln-q">${ln101E(q.q)}</h2>${q.sub ? `<p class="ln-sub">${ln101E(q.sub)}</p>` : ''}`;
+  if (q.view) h += `<div class="ln-zone"><span class="ln-k">${ln101E('Your Hand')}</span><div class="ln-grid ln-hand">${q.view.hand.map(c => ln101Tile(c, { name: false })).join('')}</div></div><div class="ln-zone"><span class="ln-k">${ln101E('Your Deck')}</span><div class="ln-grid ln-lib">${q.view.deck.map(c => ln101Tile(c, { name: false })).join('')}</div></div>`;
   if (q.show && q.show.length) h += `<div class="ln-show${q.show.length > 4 ? ' ln-many' : ''}">${q.show.map(c => ln101Tile(c)).join('')}</div>`;
-  if (q.t === 'pick') h += `<div class="ln-opts${q.row ? ' ln-inline' : ''}">${q.opts.map((o, i) => `<button type="button" class="ln-opt${done ? (i === q.a ? ' ok' : i === R.ans ? ' no' : '') : ''}"${done ? ' disabled' : ''} onclick="ln101Tap(${i})">${o.c ? ln101Tile(o.c, { name: false }) : ''}<span>${esc(o.l)}${o.x ? `<small>${esc(o.x)}</small>` : ''}</span></button>`).join('')}</div>`;
-  if (q.t === 'order') h += `<p class="ln-sub">Tap them in the order you would do them.</p><div class="ln-opts">${(done ? q.steps.slice().sort((a, b) => a.i - b.i) : q.steps).map(s => { const at = R.ans.indexOf(s.i); return `<button type="button" class="ln-opt ln-step${done ? ' ok' : at >= 0 ? ' on' : ''}"${done ? ' disabled' : ''} onclick="ln101Tap(${s.i})"><b class="ln-num">${done ? s.i + 1 : at >= 0 ? at + 1 : ''}</b>${s.c ? ln101Tile(s.c, { name: false }) : ''}<span>${esc(s.l)}</span></button>`; }).join('')}</div>`;
+  if (q.t === 'pick') h += `<div class="ln-opts${q.row ? ' ln-inline' : ''}">${q.opts.map((o, i) => `<button type="button" class="ln-opt${done ? (i === q.a ? ' ok' : i === R.ans ? ' no' : '') : ''}"${done ? ' disabled' : ''} onclick="ln101Tap(${i})">${o.c ? ln101Tile(o.c, { name: false }) : ''}<span>${o.c ? esc(o.l) : ln101E(o.l)}${o.x ? `<small>${ln101E(o.x)}</small>` : ''}</span></button>`).join('')}</div>`;
+  if (q.t === 'order') h += `<p class="ln-sub">${ln101E('Tap them in the order you would do them.')}</p><div class="ln-opts">${(done ? q.steps.slice().sort((a, b) => a.i - b.i) : q.steps).map(s => { const at = R.ans.indexOf(s.i); return `<button type="button" class="ln-opt ln-step${done ? ' ok' : at >= 0 ? ' on' : ''}"${done ? ' disabled' : ''} onclick="ln101Tap(${s.i})"><b class="ln-num">${done ? s.i + 1 : at >= 0 ? at + 1 : ''}</b>${s.c ? ln101Tile(s.c, { name: false }) : ''}<span>${ln101E(s.l)}</span></button>`; }).join('')}</div>`;
   if (q.t === 'route') {
     const got = R.ans.reduce((a, i) => a + q.vals[i], 0);
     h += `<div class="ln-board">${q.targets.map((c, i) => `<button type="button" class="ln-tgt${R.ans.includes(i) ? ' on' : ''}"${done ? ' disabled' : ''} aria-pressed="${R.ans.includes(i)}" onclick="ln101Tap(${i})">${ln101Tile(c, { badge: q.badge || done ? q.vals[i] : '' })}</button>`).join('')}</div>
-      <div class="ln-pz" role="img" aria-label="${q.need} Prize cards to take">${Array.from({ length: q.need }, (_, i) => `<i class="${(q.badge || done) && i < got ? 'on' : ''}"></i>`).join('')}<span>${R.ans.length} Knock Out${R.ans.length === 1 ? '' : 's'}</span></div>`;
+      <div class="ln-pz" role="img" aria-label="${ln101E(ln101S('{n} Prize cards to take', { n: q.need }))}">${Array.from({ length: q.need }, (_, i) => `<i class="${(q.badge || done) && i < got ? 'on' : ''}"></i>`).join('')}<span>${ln101E(R.ans.length === 1 ? '1 Knock Out' : ln101S('{n} Knock Outs', { n: R.ans.length }))}</span></div>`;
   }
   if (q.t === 'hit') {
     const A = R.ans, on = A.on.map(i => q.boosts[i]), n = A.atk < 0 ? 0 : ln101JokerHit(q.atks[A.atk].n, on, q.target), t = q.target;
     const raw = A.atk < 0 ? 0 : q.atks[A.atk].n + on.reduce((a, b) => a + b.n, 0);
-    h += `<div class="ln-duel">${ln101Tile({ n: t.name, s: t.set, no: t.num })}<div class="ln-hp"><span>${t.hp} HP${t.weak ? `, weak to ${t.weak.type.charAt(0).toUpperCase() + t.weak.type.slice(1)}` : ''}</span><div class="ln-bar"><i style="width:${done ? Math.min(100, n / t.hp * 100) : 0}%"></i></div><b>${done ? (A.none ? 'No attack' : n + ' damage') : A.atk < 0 ? 'Pick an attack to copy' : `${raw} before Weakness`}</b></div></div>
-      <span class="ln-k">Copy an Attack</span><div class="ln-opts ln-inline">${q.atks.map((a, i) => `<button type="button" class="ln-opt${A.atk === i ? ' on' : ''}"${done ? ' disabled' : ''} onclick="ln101Tap('a${i}')">${ln101Tile(a.c, { name: false })}<span>${esc(a.l)}<small>${a.n} damage</small></span></button>`).join('')}</div>
-      ${q.boosts.length ? `<span class="ln-k">Extra Cards</span><div class="ln-opts ln-inline">${q.boosts.map((b, i) => `<button type="button" class="ln-opt${A.on.includes(i) ? ' on' : ''}"${done ? ' disabled' : ''} aria-pressed="${A.on.includes(i)}" onclick="ln101Tap('b${i}')">${ln101Tile(b.c, { name: false })}<span>${esc(b.l)}<small>${b.ex ? '40 more against a Pokémon ex' : '40 more'}</small></span></button>`).join('')}</div>` : ''}
-      <button type="button" class="ln-opt ln-none${A.none ? ' on' : ''}"${done ? ' disabled' : ''} onclick="ln101Tap('n')"><span>I can't Knock it Out this turn</span></button>`;
+    h += `<div class="ln-duel">${ln101Tile({ n: t.name, s: t.set, no: t.num })}<div class="ln-hp"><span>${ln101E(t.weak ? ln101S('{hp} HP, weak to {type}', { hp: t.hp, type: t.weak.type.charAt(0).toUpperCase() + t.weak.type.slice(1) }) : ln101S('{hp} HP', { hp: t.hp }))}</span><div class="ln-bar"><i style="width:${done ? Math.min(100, n / t.hp * 100) : 0}%"></i></div><b>${ln101E(done ? (A.none ? 'No attack' : ln101S('{n} damage', { n })) : A.atk < 0 ? 'Pick an attack to copy' : ln101S('{n} before Weakness', { n: raw }))}</b></div></div>
+      <span class="ln-k">${ln101E('Copy an Attack')}</span><div class="ln-opts ln-inline">${q.atks.map((a, i) => `<button type="button" class="ln-opt${A.atk === i ? ' on' : ''}"${done ? ' disabled' : ''} onclick="ln101Tap('a${i}')">${ln101Tile(a.c, { name: false })}<span>${esc(a.l)}<small>${ln101E(ln101S('{n} damage', { n: a.n }))}</small></span></button>`).join('')}</div>
+      ${q.boosts.length ? `<span class="ln-k">${ln101E('Extra Cards')}</span><div class="ln-opts ln-inline">${q.boosts.map((b, i) => `<button type="button" class="ln-opt${A.on.includes(i) ? ' on' : ''}"${done ? ' disabled' : ''} aria-pressed="${A.on.includes(i)}" onclick="ln101Tap('b${i}')">${ln101Tile(b.c, { name: false })}<span>${ln101E(b.l)}<small>${ln101E(b.ex ? '40 more against a Pokémon ex' : '40 more')}</small></span></button>`).join('')}</div>` : ''}
+      <button type="button" class="ln-opt ln-none${A.none ? ' on' : ''}"${done ? ' disabled' : ''} onclick="ln101Tap('n')"><span>${ln101E("I can't Knock it Out this turn")}</span></button>`;
   }
   if (done) {
     const m = R.marks[R.marks.length - 1];
-    h += `<div class="ln-fb ${m === 1 ? 'ok' : m ? 'half' : 'no'}" id="ln-fb" tabindex="-1"><b>${m === 1 ? 'Right' : m ? 'That works, but there is a shorter way' : 'Not this time'}</b><p>${esc(q.why)}</p>${q.note ? `<div class="ln-vs"><b data-no-tr>${esc(q.note.h)}</b><p>${esc(q.note.t)}</p></div>` : ''}${ln101Src(q)}</div>`;
+    h += `<div class="ln-fb ${m === 1 ? 'ok' : m ? 'half' : 'no'}" id="ln-fb" tabindex="-1"><b>${ln101E(m === 1 ? 'Right' : m ? 'That works, but there is a shorter way' : 'Not this time')}</b><p>${ln101E(q.why)}</p>${q.note ? `<div class="ln-vs"><b>${ln101E(q.note.h)}</b><p>${esc(q.note.t)}</p>${ln101Text ? `<p class="ln-note">${ln101E('Deck guide notes are in English.')}</p>` : ''}</div>` : ''}${ln101Src(q)}</div>`;
   }
   const ready = done || q.t === 'pick' ? done : q.t === 'order' ? R.ans.length === q.steps.length : q.t === 'route' ? R.ans.length > 0 : R.ans.none || R.ans.atk >= 0;
-  h += q.t === 'pick' && !done ? '' : `<div class="ln-foot"><button type="button" class="btn btn-primary" id="ln-go"${ready ? '' : ' disabled'} onclick="${done ? 'ln101Next()' : 'ln101Check()'}">${done ? (R.i + 1 < R.qs.length ? 'Next Question' : 'See Your Score') : 'Check'}</button></div>`;
+  h += q.t === 'pick' && !done ? '' : `<div class="ln-foot"><button type="button" class="btn btn-primary" id="ln-go"${ready ? '' : ' disabled'} onclick="${done ? 'ln101Next()' : 'ln101Check()'}">${ln101E(done ? (R.i + 1 < R.qs.length ? 'Next Question' : 'See Your Score') : 'Check')}</button></div>`;
   return `<div class="ln-wrap ln-play">${h}</div>`;
 }
 function ln101End() {
   const R = ln101.run, sc = R.score, L = R.lesson, d = ln101.deck, miss = R.qs.filter((_, i) => R.marks[i] < 1), all = ln101For(d, ln101.ctx), nx = all.find(l => l.id !== L.id && ln101Best(d, l.id) == null) || all.find(l => l.id !== L.id && ln101Best(d, l.id) < 8);
   const word = sc >= 9 ? 'You have this one' : sc >= 7 ? 'Nearly there' : sc >= 4 ? 'Getting there' : 'Worth another round';
-  return `<div class="ln-wrap ln-end"><span class="ln-k">${L.t}</span><div class="ln-big"><b>${ln101N(sc)}</b><span>of 10</span></div><h2>${word}</h2><p class="ln-sub">${R.up ? (R.had == null ? 'Your first score for this lesson.' : `A new best. It was ${ln101N(R.had)}.`) : `Your best is ${ln101N(ln101Best(d, L.id))}.`}</p>
-    ${miss.length ? `<h3 class="ln-h">Go Over These</h3><ul class="ln-miss">${miss.map(q => `<li><b>${esc(q.q)}</b><span>${esc(q.why)}</span></li>`).join('')}</ul>` : ''}
-    <div class="ln-foot ln-two"><button type="button" class="btn" onclick="ln101Start('${L.id}')">Play Again</button>${nx ? `<button type="button" class="btn btn-primary" onclick="ln101Start('${nx.id}')">Next: ${nx.t}</button>` : `<button type="button" class="btn btn-primary" onclick="ln101Back()">All Lessons</button>`}</div>
-    ${L.more && ln101Go(L.more[1], true) ? `<button type="button" class="btn btn-ghost ln-try" onclick="ln101Go('${L.more[1]}')">${esc(L.more[0])}</button>` : ''}</div>`;
+  return `<div class="ln-wrap ln-end"><span class="ln-k">${ln101E(L.t)}</span><div class="ln-big"><b>${ln101N(sc)}</b><span>${ln101E('of 10')}</span></div><h2>${ln101E(word)}</h2><p class="ln-sub">${ln101E(R.up ? (R.had == null ? 'Your first score for this lesson.' : ln101S('A new best. It was {n}.', { n: ln101Plain(R.had) })) : ln101S('Your best is {n}.', { n: ln101Plain(ln101Best(d, L.id)) }))}</p>
+    ${miss.length ? `<h3 class="ln-h">${ln101E('Go Over These')}</h3><ul class="ln-miss">${miss.map(q => `<li><b>${ln101E(q.q)}</b><span>${ln101E(q.why)}</span></li>`).join('')}</ul>` : ''}
+    <div class="ln-foot ln-two"><button type="button" class="btn" onclick="ln101Start('${L.id}')">${ln101E('Play Again')}</button>${nx ? `<button type="button" class="btn btn-primary" onclick="ln101Start('${nx.id}')">${ln101E(ln101S('Next: {lesson}', { lesson: nx.t }))}</button>` : `<button type="button" class="btn btn-primary" onclick="ln101Back()">${ln101E('All Lessons')}</button>`}</div>
+    ${L.more && ln101Go(L.more[1], true) ? `<button type="button" class="btn btn-ghost ln-try" onclick="ln101Go('${L.more[1]}')">${ln101E(L.more[0])}</button>` : ''}</div>`;
 }
 function ln101Render(focus) {
   const el = document.getElementById('learn-body');
   if (!el) return;
   ln101Style();
   let h;
-  try { h = !ln101.deck ? `<div class="ln-wrap"><p class="ln-note">${ln101.busy ? 'Loading…' : 'Lessons did not load. Check your connection.'}</p></div>` : ln101.run ? (ln101.run.score != null ? ln101End() : ln101Q()) : ln101Hub(); }
-  catch (e) { console.warn('[learn]', e); h = '<div class="ln-wrap"><p class="ln-note">Something went wrong drawing this lesson.</p></div>'; }
+  try { h = !ln101.deck ? `<div class="ln-wrap"><p class="ln-note">${esc(ln101App(ln101.busy ? 'Loading…' : 'Lessons did not load. Check your connection.'))}</p></div>` : ln101.run ? (ln101.run.score != null ? ln101End() : ln101Q()) : ln101Hub(); }
+  catch (e) { console.warn('[learn]', e); h = `<div class="ln-wrap"><p class="ln-note">${ln101E('Something went wrong drawing this lesson.')}</p></div>`; }
   el.innerHTML = h;
   if (focus) { const f = document.getElementById('ln-fb'); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
 }
@@ -583,13 +631,14 @@ function ln101Use(id) {
 const LN101_ALSO = { 'dhelmise-pbl': "Hide 'n' Sneak" };
 function ln101Rows() {
   const q = ln101Norm(ln101.find), hit = d => !q || ln101Norm(d.name + ' ' + (LN101_ALSO[d.arch] || '')).includes(q);
-  const row = d => { const n = ln101For(d, ln101.ctx).filter(l => l.k === 'deck').length; return `<button type="button" class="ln-row" onclick="ln101Use('${esc(d.id)}')"><span class="ln-tx"><b data-no-tr>${esc(d.name)}</b>${LN101_ALSO[d.arch] ? `<span data-no-tr>${esc(LN101_ALSO[d.arch])}</span>` : ''}${n ? `<span>${n === 1 ? '1 lesson of its own' : n + ' lessons of its own'}</span>` : ''}</span></button>`; };
+  const row = d => { const n = ln101For(d, ln101.ctx).filter(l => l.k === 'deck').length; return `<button type="button" class="ln-row" onclick="ln101Use('${esc(d.id)}')"><span class="ln-tx"><b data-no-tr>${esc(d.name)}</b>${LN101_ALSO[d.arch] ? `<span data-no-tr>${esc(LN101_ALSO[d.arch])}</span>` : ''}${n ? `<span>${ln101E(n === 1 ? '1 lesson of its own' : ln101S('{n} lessons of its own', { n }))}</span>` : ''}</span></button>`; };
   const mine = ln101Mine().filter(hit), top = ln101Tops().filter(hit);
-  return `${mine.length ? `<h3 class="ln-h">Your Decks</h3><div class="ln-list">${mine.map(row).join('')}</div>` : ''}${top.length ? `<h3 class="ln-h">Top Decks</h3><div class="ln-list">${top.map(row).join('')}</div>` : ''}${mine.length || top.length ? '' : '<p class="ln-note">No deck matches that search.</p>'}`;
+  return `${mine.length ? `<h3 class="ln-h">${ln101E('Your Decks')}</h3><div class="ln-list">${mine.map(row).join('')}</div>` : ''}${top.length ? `<h3 class="ln-h">${ln101E('Top Decks')}</h3><div class="ln-list">${top.map(row).join('')}</div>` : ''}${mine.length || top.length ? '' : `<p class="ln-note">${ln101E('No deck matches that search.')}</p>`}`;
 }
 function ln101Choose() {
   ln101.find = ''; ln101Style();
-  openSheet(`<div class="modal-title">Choose a Deck to Learn With</div><input type="search" class="ln-find" id="ln-find" placeholder="Search decks" aria-label="Search decks" autocomplete="off" oninput="ln101Find(this.value)"><div id="ln-rows" class="ln-rows">${ln101Rows()}</div>`);
+  const find = ln101E('Search decks');
+  openSheet(`<div class="modal-title" data-no-tr>${ln101E('Choose a Deck to Learn With')}</div><input type="search" class="ln-find" id="ln-find" placeholder="${find}" aria-label="${find}" autocomplete="off" oninput="ln101Find(this.value)"><div id="ln-rows" class="ln-rows" data-no-tr>${ln101Rows()}</div>`);
 }
 function ln101Find(v) { ln101.find = v; const el = document.getElementById('ln-rows'); if (el) el.innerHTML = ln101Rows(); }
 
@@ -612,7 +661,8 @@ async function ln101Load() {
 async function openLearn(id) {
   if (typeof closeSheet === 'function') closeSheet();
   showScreen('learn'); ln101.run = null; ln101.busy = true; ln101Render();
-  if (!await ln101Load()) { ln101Render(); return; }
+  const [ok] = await Promise.all([ln101Load(), ln101Lang()]);
+  if (!ok) { ln101Render(); return; }
   if (!ln101.deck) {
     const s = ln101Store(), all = ln101Mine().concat(ln101Tops()), d = all.find(x => x.id === s.deck) || all[0];
     ln101.deck = d; ln101.ctx.notes = (ln101Guides[d.arch || d.id]) || [];

@@ -9550,6 +9550,27 @@ I18N_PAT.unshift(
   [/^Rogue lists make Top 8 ([\d.]+%) of the time, against ([\d.]+%) for other decks\.$/, 'Las listas rogue llegan al Top 8 el $1 de las veces, frente al $2 de las demás barajas.', 'As listas rogue chegam ao Top 8 em $1 das vezes, contra $2 dos outros decks.']
 );
 
+// 3.10.0: Lessons. The words inside a lesson are in learn-text-es.json and so on (js/v101-learn.js); these are the rest.
+(function () {
+  const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };
+  add(I18N_ES, {
+    "Lessons": "Lecciones",
+    "Would you like to learn more?": "¿Quieres aprender más?",
+    "Play the Lesson": "Jugar la lección",
+    "Lessons did not load. Check your connection.": "Las lecciones no se cargaron. Revisa tu conexión.",
+    "Added: Lessons for the Deck You Pick": "Novedad: Lecciones para la baraja que elijas",
+    "Added: Lesson Links After Daily Games": "Novedad: Enlaces a lecciones tras los juegos diarios"
+  });
+  add(I18N_PT, {
+    "Lessons": "Lições",
+    "Would you like to learn more?": "Quer aprender mais?",
+    "Play the Lesson": "Jogar a lição",
+    "Lessons did not load. Check your connection.": "As lições não carregaram. Verifique sua conexão.",
+    "Added: Lessons for the Deck You Pick": "Novidade: Lições para o deck que você escolher",
+    "Added: Lesson Links After Daily Games": "Novidade: Links para lições depois dos jogos diários"
+  });
+})();
+
 const rdI18n = (function () {
   const DICT = { es: I18N_ES, pt: I18N_PT };
   const PAT = { es: I18N_PAT.map(p => [p[0], p[1]]), pt: I18N_PAT.map(p => [p[0], p[2]]) };
