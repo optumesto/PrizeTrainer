@@ -136,7 +136,8 @@ const g311Score = idx => gClamp(G68_MID + (idx < 100 ? G68_SLOPE_LO : G68_SLOPE)
 /** Tournament Strength for this list: the deck's record, then this week's field, then its own card counts. */
 function g311Tour(st, deck, arch, m) {
   const out = { rec: g311Score(st.idx0 != null ? st.idx0 : st.idx), week: st.score, score: st.score, now: st.now || null, list: null };
-  if (!(m && (m.pick || m.known || m.score >= G88_MATCH)) || !(st.wrUsed > 0)) return out;
+  // A list built around another Pokemon only borrows this deck's results (g68Own), so its counts are not read.
+  if (!(m && !m.own && (m.pick || m.known || m.score >= G88_MATCH)) || !(st.wrUsed > 0)) return out;
   const L = g311List(deck, arch.id);
   if (!L) return out;
   out.list = L;
