@@ -6,7 +6,7 @@
   var C = window.Capacitor;
   if (!C || !C.registerPlugin || window.top !== window) return;
   var FS = C.registerPlugin('Filesystem');
-  var LAST = 13;
+  var LAST = 18;
   // The last step opens another page (copy-web adds this file there too): say it is ready from there.
   if (/opponent\/play\.html$/.test(location.pathname)) {
     // Step LAST is the Sparring menu (its dropdowns); step LAST + 1 is a game at Take it back.
@@ -32,7 +32,12 @@
     ['quickest-win', function () { showScreen('home'); openPuzzle(); }, 12000],
     ['meta-stats', function () { showScreen('home'); openMetaStats(); }],
     ['rogue-decks', function () { showScreen('home'); openRogueDecks(); }, 8000],
-    ['settings', function () { showScreen('home'); openSettings(); }],
+    ['learn', function () { showScreen('home'); openLearn(); }, 7000],
+    ['lesson-question', function () { openLearn('prizes'); }, 7000],
+    ['lesson-score', function () { playLesson('en'); }, 25000],
+    ['lesson-question-de', function () { rdI18n.set('de', true); setTimeout(function () { openLearn('prizes'); }, 2500); }, 10000],
+    ['lesson-score-de', function () { playLesson('de'); }, 25000],
+    ['settings', function () { rdI18n.set('en', true); showScreen('home'); setTimeout(openSettings, 1500); }, 6000],
     ['strategy-scout', function () {
       closeSheet(); showScreen('home'); openGtd();
       setTimeout(function () { var f = document.getElementById('gtd-find'); if (f) { f.value = 'Drag'; gtdFindSet('Drag'); } }, 4000);
@@ -165,6 +170,23 @@
       }
     }
     log('goldfish: no free attack found');
+  }
+  // A lesson, played through by tapping as a player would: the first choice left, then Check, then Next,
+  // until the score screen (no choice, Check or Next left).
+  function playLesson(tag) {
+    var n = 0, did = [];
+    (function step() {
+      var scr = document.getElementById('screen-learn') || document;
+      var q = function (sel) { return Array.prototype.slice.call(scr.querySelectorAll(sel)).filter(function (b) { return !b.disabled; }); };
+      var next = q('[onclick="ln101Next()"]')[0], check = q('[onclick="ln101Check()"]')[0], taps = q('[onclick^="ln101Tap"]');
+      var on = taps.filter(function (b) { return b.getAttribute('aria-pressed') === 'true' || /\bon\b/.test(b.className); });
+      if (next) { next.click(); did.push('next'); }
+      else if (check && (on.length || !taps.length || n % 6 === 5)) { check.click(); did.push('check'); }
+      else if (taps.length) { var t = taps.filter(function (b) { return on.indexOf(b) < 0; })[0] || taps[0]; t.click(); did.push('tap'); }
+      else { did.push('end'); FS.writeFile({ path: 'ci/lesson-' + tag + '.txt', data: did.join(' '), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true }).catch(function () {}); window.scrollTo(0, 0); return; }
+      if (n++ < 300) setTimeout(step, 350);
+      else FS.writeFile({ path: 'ci/lesson-' + tag + '.txt', data: 'gave up: ' + did.join(' '), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true }).catch(function () {});
+    })();
   }
   function log(m) { console.log('[shots] ' + m); }
   function write(name) { return FS.writeFile({ path: 'ci/' + name, data: String(Date.now()), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true }); }

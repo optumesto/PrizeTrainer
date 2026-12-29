@@ -216,7 +216,7 @@
   // ── 7. rdydeck:// links ──
   // rdydeck://open/<page>#<hash> opens that page of the app, like a link to rdydeck.com would.
   // rdydeck://screen/<name> opens one of a few home screen sections. Nothing else is accepted.
-  var SCREENS = ['home', 'puzzle', 'stats', 'calendar', 'basics', 'tier', 'compare', 'topcut', 'rogue'];
+  var SCREENS = ['home', 'puzzle', 'stats', 'calendar', 'basics', 'tier', 'compare', 'topcut', 'rogue', 'learn'];
   function openLink(raw) {
     var u;
     try { u = new URL(raw); } catch (_) { return; }

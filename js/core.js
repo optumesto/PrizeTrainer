@@ -164,7 +164,7 @@ async function clearAllStorage() {
   try { await idbSet(STORAGE_KEY, null); } catch(e) {}
   safeLocalSet(STORAGE_KEY, null);
   // 2.5.1: the deck builder draft and the Against the meta picks go too.
-  try { ['rd_builder_draft_v1', 'pt_mu60_pick', 'pt_mu71_ask', 'rd_deck_seen'].forEach(k => localStorage.removeItem(k)); } catch (_) {}
+  try { ['rd_builder_draft_v1', 'pt_mu60_pick', 'pt_mu71_ask', 'rd_deck_seen', 'rd_learn'].forEach(k => localStorage.removeItem(k)); } catch (_) {}
   try { if (typeof bld !== 'undefined') bld = { rows: [], arch: null, from: null, name: '' }; } catch (_) {}
   state = { decks: [], activeDeckId: null };
   renderHome();
@@ -9632,6 +9632,8 @@ function dailyAfterReveal(score, elapsed) {
   b.id = 'daily-banner'; b.className = 'dc-banner';
   b.innerHTML = `<div><b>${first ? `Prize Check #${dailyNumber(key)} scored` : 'Practice replay'}</b><span>${first ? `${score} of 6 in ${formatTime(elapsed)}. Your first try is the one that counts.` : `Today's score stays ${r.score} of 6 in ${formatTime(r.time)}.`}</span>${typeof dgStreak === 'function' && dgStreak() ? `<span class="rp-streak">${dgStreakText(dgStreak())}</span>` : ''}</div>
     <button class="btn btn-sm btn-primary" onclick="shareDaily('${key}')">${ic23('share')}Share score</button>`;
+  // The lesson that goes with this game (js/v101-learn.js).
+  if (typeof ln101More === 'function') b.insertAdjacentHTML('beforeend', ln101More('daily'));
   area.parentElement.insertBefore(b, area);
 }
 function handleDailyHash() {
@@ -9651,17 +9653,21 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.9.0',
-  date: 'Dec 26, 2026',
+  version: 'v3.10.0',
+  date: 'Dec 29, 2026',
   kind: 'feature',
   items: [
-    { t: 'Added: Rogue Decks', go: 'rogue' },
-    { t: 'Top List Grades Bug Fixed' }
+    { t: 'Added: Lessons for the Deck You Pick', go: 'learn' },
+    { t: 'Added: Lesson Links After Daily Games' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.9.0', date: 'Dec 26, 2026', kind: 'feature', items: [
+    { t: 'Added: Rogue Decks', go: 'rogue' },
+    { t: 'Top List Grades Bug Fixed' }
+  ] },
   { version: 'v3.8.7', date: 'Dec 26, 2026', kind: 'small', items: [
     { t: 'Added: Playing Tips and Matchup Notes in Every Deck Guide' }
   ] },
@@ -9925,7 +9931,7 @@ function wnList(w) {
     `<li><b>${wnGoBtn(i)}</b>${full && i.d ? `<span>${esc(i.d)}</span>` : ''}</li>`).join('') + '</ul>';
 }
 // 3.7.1 (Mason: "Add all three"): an item with go opens that screen with one tap, from the home card and What's new.
-const WN_GO = { rogue: () => { if (typeof openRogueDecks === 'function') openRogueDecks(); }, topcut: () => { if (typeof openTopCut === 'function') openTopCut(); }, tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); }, kit: () => { if (typeof openEventKit === 'function') openEventKit(); }, prizemap: () => { if (typeof openPrizeMap === 'function') openPrizeMap(); }, brew: () => { if (typeof openBrewFinder === 'function') openBrewFinder(); }, calendar: () => { if (typeof openEventCalendar === 'function') openEventCalendar(); }, table: () => { if (typeof openTableTools === 'function') openTableTools(); }, basics: () => { if (typeof openTournamentBasics === 'function') openTournamentBasics(); } };
+const WN_GO = { learn: () => { if (typeof openLearn === 'function') openLearn(); }, rogue: () => { if (typeof openRogueDecks === 'function') openRogueDecks(); }, topcut: () => { if (typeof openTopCut === 'function') openTopCut(); }, tier: () => { if (typeof openTierList === 'function') openTierList(); }, compare: () => { if (typeof openDeckCompare === 'function') openDeckCompare(); }, kit: () => { if (typeof openEventKit === 'function') openEventKit(); }, prizemap: () => { if (typeof openPrizeMap === 'function') openPrizeMap(); }, brew: () => { if (typeof openBrewFinder === 'function') openBrewFinder(); }, calendar: () => { if (typeof openEventCalendar === 'function') openEventCalendar(); }, table: () => { if (typeof openTableTools === 'function') openTableTools(); }, basics: () => { if (typeof openTournamentBasics === 'function') openTournamentBasics(); } };
 function wnGoBtn(i) { return i.go && WN_GO[i.go] ? `<button type="button" class="wn-go" onclick="wnGo('${i.go}')">${esc(i.t)}</button>` : esc(i.t); }
 function wnGo(k) { try { closeSheet(); } catch (_) {} if (WN_GO[k]) WN_GO[k](); }
 /** One version's heading (name and date) and its list. */
@@ -10356,7 +10362,7 @@ function pzResult() {
   const saved = pzS.first ? 'Your first try is the one that counts.' : r ? (r.won ? `Today's result stays a win in ${r.moves} play${r.moves === 1 ? '' : 's'}.` : r.peek ? 'Practice replay: you looked at the answer today.' : 'Practice replay: today\'s result stays no win.') : '';
   return `<div class="dc-banner pz-res ${won ? 'win' : 'loss'}"><div><b>${won ? `You won in ${pzS.plays} play${pzS.plays === 1 ? '' : 's'}` : 'No win this time'}</b>
     <span>${won ? (pzS.plays <= p.moves ? 'That is the shortest win.' : `The shortest win takes ${p.moves}.`) : esc(why)} ${saved} ${pzTally()}</span></div>
-    ${r ? `<button class="btn btn-sm btn-primary" onclick="sharePuzzle('${dailyOkKey(pzS.key)}')">${ic23('share')}Share</button>` : ''}</div>`;
+    ${r ? `<button class="btn btn-sm btn-primary" onclick="sharePuzzle('${dailyOkKey(pzS.key)}')">${ic23('share')}Share</button>` : ''}${typeof ln101More === 'function' ? ln101More('puzzle') : ''}</div>`;
 }
 function pzTally() {
   const st = puzzleStats(), runs = puzzleStreakText(st);
@@ -12816,7 +12822,7 @@ async function restoreBackup() {
 // ═══════════ SCREENS ═══════════
 function showScreen(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', compare: 'screen-compare', kit: 'screen-kit', puzzle: 'screen-puzzle', prizemap: 'screen-prizemap', calendar: 'screen-calendar', table: 'screen-table', brew: 'screen-brew', basics: 'screen-basics', rogue: 'screen-rogue' };
+  const map = { home: 'screen-home', review: 'screen-review', game: 'screen-game', results: 'screen-results', weakspots: 'screen-weakspots', tlog: 'screen-tlog', tier: 'screen-tier', stats: 'screen-stats', compare: 'screen-compare', kit: 'screen-kit', puzzle: 'screen-puzzle', prizemap: 'screen-prizemap', calendar: 'screen-calendar', table: 'screen-table', brew: 'screen-brew', basics: 'screen-basics', rogue: 'screen-rogue', learn: 'screen-learn' };
   document.getElementById(map[name]).classList.add('active');
   window.scrollTo(0, 0);
 }
@@ -13005,8 +13011,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.9.0';
-const PT_BUILD = 241;
+const PT_VERSION = 'v3.10.0';
+const PT_BUILD = 242;
 // The store a copy of the app came from, for version lines: ' (App Store)' in the iOS app
 // (PT_IOS, from js/native.js, which only the iOS build loads), ' (Google Play)' in the Play app.
 function ptStoreTag() { return typeof PT_IOS !== 'undefined' && PT_IOS ? ' (App Store)' : PT_PLAY ? ' (Google Play)' : ''; }

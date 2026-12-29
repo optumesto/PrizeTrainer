@@ -242,7 +242,7 @@ function gtdPlayHtml() {
       <div class="gtd-done-tx"><b>${r.won ? `Got it on turn ${r.g.length} of ${GTD_TURNS}` : 'Not this time'}</b>
         ${streak ? `<span>${streak === 1 ? '1 day streak' : streak + ' day streak'}</span>` : ''}<span>A new deck tomorrow.</span></div>
       ${gtdGuessesHtml(r)}
-      <div class="gtg-acts">${typeof td91Open === 'function' ? `<button class="btn" onclick="gtdList()">${ic23('cards')}See the List</button>` : ''}<button class="btn" onclick="closeSheet()">Done</button><button class="btn btn-primary" onclick="shareGtd()">${ic23('share')}Share</button></div>`;
+      <div class="gtg-acts">${typeof td91Open === 'function' ? `<button class="btn" onclick="gtdList()">${ic23('cards')}See the List</button>` : ''}<button class="btn" onclick="closeSheet()">Done</button><button class="btn btn-primary" onclick="shareGtd()">${ic23('share')}Share</button></div>${typeof ln101More === 'function' ? ln101More('scout') : ''}`;
     return h;
   }
   const t = r.g.length + 1;

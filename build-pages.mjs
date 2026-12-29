@@ -82,7 +82,7 @@ const NAV = [
 const TOOLS = [
   ['deck-grader.html', 'Deck Grader'], ['improve-your-deck.html', 'Improve Your Deck'], ['opening-odds.html', 'Opening Hand Odds'],
   ['rotation.html', 'Rotation Check'], ['prize-trainer.html', 'Prize Trainer'], ['rulings.html', 'Rules and Rulings'],
-  ['cards/', 'Card Guides'], ['first-deck.html', 'Your First Deck'], ['goldfish.html', 'Goldfish Your Deck'], ['daily-games.html', 'Daily Games'],
+  ['cards/', 'Card Guides'], ['first-deck.html', 'Your First Deck'], ['goldfish.html', 'Goldfish Your Deck'], ['daily-games.html', 'Daily Games'], ['learn.html', 'Learn'],
 ];
 const STYLE = `  @font-face { font-family:'RD Body'; font-weight:100 900; font-display:swap; src:url(saira.woff2) format('woff2'); }
   @font-face { font-family:'RD Display'; font-weight:700 900; font-display:swap; src:url(saira-condensed-800.woff2) format('woff2'); }
@@ -1403,6 +1403,8 @@ for (const e of out) if (e[0].endsWith('.html')) e[1] = capsHtml(e[1]);
   if (!m) throw new Error(`${f}: TD90_GUIDES not found`);
   const map = guides.decks.filter(g => mcById[g.id]).map(g => `  '${g.id}': '${g.slug}',`).join('\n');
   out.push([f, src.replace(m[0], `const TD90_GUIDES = {\n${map}\n};\n`)]);
+  // Lessons (js/v101-learn.js) read each deck's Matchup Notes from this small file, not the whole guides file.
+  out.push(['learn-notes.json', JSON.stringify({ note: 'Matchup Notes from deck-guides.json, for Read Their Deck. Written by build-pages.mjs.', vs: Object.fromEntries(guides.decks.filter(g => (g.vs || []).length).map(g => [g.id, g.vs])) }) + '\n']);
 }
 const missing = guides.decks.filter(g => !mcById[g.id]).map(g => g.title);
 if (missing.length) console.warn('No card data for: ' + missing.join(', ') + '. Their pages were not rebuilt.');

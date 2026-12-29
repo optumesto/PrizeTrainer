@@ -28,6 +28,7 @@ PrizeTrainer/
   manifest.json                        name and icons for Install app
   data.json                            meta, starter decks, rotation, set codes, card fixes
   card-check.md                        the weekly card check report (the job writes it)
+  learn-text-*.json, learn-notes.json  Lessons (js/v101-learn.js): the words in each language, and the deck guides' Matchup Notes (built by build-pages.mjs)
   rogue-lists.json, rogue-lists.mjs    Rogue Decks: rarely played decks that made Top 8 (the job writes the file, tests/rogue-grades.mjs adds the grades)
   matchups.json                        win rates for Against the meta on the Grade tab (the job writes it)
   terms.html, privacy.html             Terms of Service and Privacy Policy
