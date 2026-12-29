@@ -53,7 +53,7 @@ jobs:
         run: node tests/run-checks.mjs --shard=${{ matrix.part }}/3
 
   screens:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Playwright supports a new Ubuntu only some time after it comes out
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
@@ -63,7 +63,7 @@ jobs:
       - name: Install the browsers (not part of the site)
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
-          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.56.1
+          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.66.1
           npx playwright install --with-deps chromium webkit
       - name: Take the pictures
         run: PW_DIR="$RUNNER_TEMP/pw" JOBS=4 node tests/screens/shoot.mjs --out="$RUNNER_TEMP/shots"
