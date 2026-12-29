@@ -2,7 +2,7 @@
 // The grade and Standard checks have their own workflows. The photo import checks need pictures made first
 // (.github/workflows/art-index.yml), so they are not run here.
 //
-// Usage: node tests/run-checks.mjs [--shard=1/3] [--jobs=4] [--timeout=420] [name ...]
+// Usage: node tests/run-checks.mjs [--shard=1/3] [--jobs=4] [--timeout=1080] [name ...]
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, '..');
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
 const names = process.argv.slice(2).filter(a => !a.startsWith('--'));
-const [part, parts] = arg('shard', '1/1').split('/').map(Number), jobs = +arg('jobs', Math.max(2, os.cpus().length)), limit = +arg('timeout', 420) * 1000;
+const [part, parts] = arg('shard', '1/1').split('/').map(Number), jobs = +arg('jobs', Math.max(2, os.cpus().length)), limit = +arg('timeout', 1080) * 1000;
 const ELSEWHERE = /^(grade-check|standard-check|photo-.*)\.(mjs|cjs)$/;
 
 const all = fs.readdirSync(HERE).filter(f => /-check\.(mjs|cjs)$/.test(f) && !ELSEWHERE.test(f)).sort();

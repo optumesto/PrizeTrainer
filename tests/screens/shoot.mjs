@@ -96,6 +96,8 @@ function cardAnswer(url) {
   const hit = saved['GET ' + url]; if (hit) return hit;
   const ids = /pokemontcg\.io\/v2\/cards\?/.test(url) ? [...(new URL(url).searchParams.get('q') || '').matchAll(/id:"?([\w-]+)"?/g)].map(m => m[1]) : [];
   const data = ids.map(i => byId.get(i)).filter(Boolean);
+  // A name search that was not saved finds nothing, so the app stops looking and drops its reading note.
+  if (/tcgdex\.net\/v2\/\w+\/cards\?/.test(url)) return { s: 200, t: 'application/json', b: '[]' };
   return data.length ? { s: 200, t: 'application/json', b: JSON.stringify({ data, page: 1, pageSize: 250, count: data.length, totalCount: data.length }) } : null;
 }
 const CARD_API = /^https:\/\/(api\.pokemontcg\.io|api\.tcgdex\.net)\//;
