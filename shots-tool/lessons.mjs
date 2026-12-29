@@ -22,6 +22,7 @@ const job = async (lang, size, mobile, theme) => {
         await wide(id + i + ' answer'); if (i === 2) await p.screenshot({ path: `${OUT}/${name}-${id}b.png`, fullPage: true });
         await p.click('#ln-go');
       }
+      await p.evaluate(() => { const x = [...document.querySelectorAll('.ln-foot .btn, .ln-opt')].filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.textContent); return x.join(', '); }).then(x => { if (x) log.push(`${name} ${id} button cut: ${x}`); });
       if (id === 'joker') await p.screenshot({ path: `${OUT}/${name}-end.png`, fullPage: true });
     }
     await p.evaluate(() => { ln101Back(); showScreen('home'); renderHome(); }); await p.waitForTimeout(700); await p.screenshot({ path: `${OUT}/${name}-home.png`, fullPage: true }); await wide('home');
