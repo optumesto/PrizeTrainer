@@ -258,7 +258,7 @@ const LN101_TURNS = [
     why: 'Each one adds 30: 270 and 60 is 330. Play them before you attack, since they only last for the turn.', src: ['Mega Lucario ex', 'Premium Power Pro'] },
   { id: 'lo-gale', k: 'deck', need: ['Mega Lopunny ex'], q: 'Mega Lopunny ex starts your turn in the Active Spot, and you have a second one ready on your Bench. How do you get 230 from Gale Thrust?', opts: ['Move the second one up and attack with it', 'Attack with the Active one', 'Attach another Energy, then attack'],
     why: 'Gale Thrust does 60, and 170 more only if that Pokémon moved from the Bench to the Active Spot this turn. Plan your switch before you plan the attack.', src: ['Mega Lopunny ex'] },
-  { id: 'wally', k: 'deck', need: ["Wally's Compassion"], any: ['Mega Lopunny ex', 'Mega Lucario ex'], q: "You will heal your damaged Mega Evolution Pokémon ex with Wally's Compassion, and you haven't attached an Energy this turn. What order?", steps: [["Play Wally's Compassion", "Wally's Compassion"], ['Attach an Energy', ''], ['Attack', '']],
+  { id: 'mega-heal', k: 'deck', need: ["Wally's Compassion"], any: ['Mega Lopunny ex', 'Mega Lucario ex'], q: "You will heal your damaged Mega Evolution Pokémon ex with Wally's Compassion, and you haven't attached an Energy this turn. What order?", steps: [["Play Wally's Compassion", "Wally's Compassion"], ['Attach an Energy', ''], ['Attack', '']],
     why: "Wally's Compassion puts that Pokémon's Energy into your hand. Keep your attachment for after it, so you can attack for one Energy the same turn.", src: ["Wally's Compassion"] },
   { id: 'ex-metang', k: 'deck', need: ['Metang'], q: 'You have a Metang and an Energy in hand. What order?', steps: [['Use Metal Maker', 'Metang'], ['Attach the Energy from your hand', '']],
     why: 'Metal Maker looks at 4 cards and you never know what it finds. See it first, then put your own Energy where it is still needed.', src: ['Metang'] },
@@ -465,7 +465,7 @@ function ln101Hub() {
   const face = ln101Face(d);
   return `<div class="ln-wrap">
     <section class="ln-deck"><div class="ln-face">${face.map(c => ln101Tile(c, { name: false })).join('')}</div>
-      <div class="ln-dt"><span class="ln-k">Learning With</span><h2 data-no-tr>${esc(d.name)}</h2><span class="ln-sub">${played.length} of ${L.length} lessons played</span><button type="button" class="btn btn-sm" onclick="ln101Choose()">Change Deck</button></div>
+      <div class="ln-dt"><span class="ln-k">Learning With</span><h2 data-no-tr>${esc(d.name)}</h2>${LN101_ALSO[d.arch] ? `<span class="ln-sub" data-no-tr>${esc(LN101_ALSO[d.arch])}</span>` : ''}<span class="ln-sub">${played.length} of ${L.length} lessons played</span><button type="button" class="btn btn-sm" onclick="ln101Choose()">Change Deck</button></div>
       <div class="ln-avg"><b>${avg == null ? 'N/A' : ln101N(Math.round(avg * 10) / 10)}</b><span>${avg == null ? 'No score yet' : 'of 10 average'}</span></div></section>
     ${own ? `<h3 class="ln-h">Lessons for This Deck</h3><div class="ln-list">${own}</div>` : ''}
     <h3 class="ln-h">Fundamentals</h3><div class="ln-list">${rows('fund')}</div>
@@ -579,9 +579,11 @@ function ln101Use(id) {
   if (typeof closeSheet === 'function') closeSheet();
   ln101Render();
 }
+/** What players also call a deck, so a search finds it. */
+const LN101_ALSO = { 'dhelmise-pbl': "Hide 'n' Sneak" };
 function ln101Rows() {
-  const q = ln101Norm(ln101.find), hit = d => !q || ln101Norm(d.name).includes(q);
-  const row = d => { const n = ln101For(d, ln101.ctx).filter(l => l.k === 'deck').length; return `<button type="button" class="ln-row" onclick="ln101Use('${esc(d.id)}')"><span class="ln-tx"><b data-no-tr>${esc(d.name)}</b>${n ? `<span>${n === 1 ? '1 lesson of its own' : n + ' lessons of its own'}</span>` : ''}</span></button>`; };
+  const q = ln101Norm(ln101.find), hit = d => !q || ln101Norm(d.name + ' ' + (LN101_ALSO[d.arch] || '')).includes(q);
+  const row = d => { const n = ln101For(d, ln101.ctx).filter(l => l.k === 'deck').length; return `<button type="button" class="ln-row" onclick="ln101Use('${esc(d.id)}')"><span class="ln-tx"><b data-no-tr>${esc(d.name)}</b>${LN101_ALSO[d.arch] ? `<span data-no-tr>${esc(LN101_ALSO[d.arch])}</span>` : ''}${n ? `<span>${n === 1 ? '1 lesson of its own' : n + ' lessons of its own'}</span>` : ''}</span></button>`; };
   const mine = ln101Mine().filter(hit), top = ln101Tops().filter(hit);
   return `${mine.length ? `<h3 class="ln-h">Your Decks</h3><div class="ln-list">${mine.map(row).join('')}</div>` : ''}${top.length ? `<h3 class="ln-h">Top Decks</h3><div class="ln-list">${top.map(row).join('')}</div>` : ''}${mine.length || top.length ? '' : '<p class="ln-note">No deck matches that search.</p>'}`;
 }
@@ -656,7 +658,7 @@ const LN101_CSS = `
 .ln-src{margin-top:.6rem;font-size:var(--fs-sm);color:var(--text-2)} .ln-src summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
 .ln-foot{position:sticky;bottom:0;padding:.7rem 0 calc(.7rem + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%)} .ln-foot .btn{width:100%;min-height:48px;justify-content:center} .ln-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;position:static}
 .ln-end{align-items:stretch;text-align:center} .ln-end h2,.ln-end p{margin:0} .ln-big b{font-family:var(--display);font-size:5rem;line-height:1;color:var(--accent)} .ln-big span{color:var(--text-2);margin-left:.4rem} .ln-miss{list-style:none;margin:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:.5rem} .ln-miss li{background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:.7rem .9rem;display:flex;flex-direction:column;gap:.25rem} .ln-miss span{color:var(--text-2);font-size:var(--fs-md)}
-.ln-find{width:100%;min-height:44px;font-size:16px;margin-bottom:.4rem} .ln-rows{max-height:60vh;overflow:auto}
+.ln-find{width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);border-radius:8px;padding:0 .8rem;min-height:44px;font-size:16px;margin-bottom:.4rem} .ln-rows{max-height:60vh;overflow:auto}
 .ln-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin:.6rem 0;font-size:var(--fs-sm);color:var(--text-2)}
 @media(max-width:460px){.ln-deck{grid-template-columns:auto minmax(0,1fr)}.ln-avg{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:.4rem;justify-content:center}.ln-face{width:104px}.ln-face .ln-card{width:64px;margin-right:-44px}}
 @media(prefers-reduced-motion:no-preference){.ln-bar i{transition:width .5s ease-out}}
