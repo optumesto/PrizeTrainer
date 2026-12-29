@@ -64,6 +64,7 @@ const STEPS = [
   { id: 'rogue-decks', js: 'openRogueDecks()' },
   { id: 'learn', js: 'openLearn()' },
   { id: 'lesson', js: "openLearn('prizes')", wait: 1800 },
+  { id: 'match-log', js: 'openTlog(state.decks[0].id)' },
   { id: 'log-a-match', js: 'openTlog(state.decks[0].id); openTlogForm()' },
   { id: 'settings', js: 'openSettings()' },
   { id: 'whats-new', js: 'openWhatsNew()' },
