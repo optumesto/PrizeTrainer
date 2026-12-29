@@ -1,0 +1,13 @@
+de-1280 prize check link true
+it-360 errors: none
+fr-360 errors: none
+pt-360 errors: none
+es-360 errors: none
+de-1280 link opens prizes
+de-1280 errors: none
+en-360 prize check link true
+de-360 prize check link true
+en-360 link opens prizes
+en-360 errors: none
+de-360 link opens prizes
+de-360 errors: none
