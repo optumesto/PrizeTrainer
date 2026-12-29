@@ -1,0 +1,47 @@
+# One-off, on a side branch only: reads card data and event standings for a check of the grade.
+name: Grade research
+on:
+  push:
+    branches: [grade-research]
+permissions:
+  contents: write
+jobs:
+  standings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22' }
+      - run: node tests/research/standings.mjs
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan grade-research-standings
+          git rm -rfq --cached .
+          git add -f research-standings.json.gz
+          git commit -qm "Event standings for a grade check"
+          git push -f origin grade-research-standings
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22' }
+      - run: npm ci --prefix tests --no-audit --no-fund
+      - run: |
+          cp tests/research/lists.json tests/grade-lists.json
+          node tests/grade-check.mjs --record || true
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp tests/grade-cards.json.gz /tmp/research-cards.json.gz
+          git checkout --orphan grade-research-cards
+          git rm -rfq --cached .
+          cp /tmp/research-cards.json.gz .
+          git add -f research-cards.json.gz
+          git commit -qm "Card data for a grade check"
+          git push -f origin grade-research-cards
