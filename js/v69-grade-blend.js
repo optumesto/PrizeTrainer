@@ -82,10 +82,14 @@ function g68Strength(data) {
       } else if (o) idx = o.idx;
       else if (i) { idx = i.idx; ipShare = 1; }
     }
+    // 3.11.0: the deck's win rate against this week's field, in place of its overall one (week-now.mjs has both,
+    // read the same way, so only the change of field moves the index).
+    const now = d.now || null, idx0 = idx;
+    if (now) idx *= Math.pow(now.wr[0] / now.wr[1], G311.week / 2);
     const m = a.n;
     const curR = d.cur ? Object.values(d.cur.rec || {}).reduce((acc, v) => plus(acc, v, 1), [0, 0, 0]) : [0, 0, 0];
     const tot = Object.values(d.rec || {}).reduce((acc, v) => plus(acc, v, 1), [0, 0, 0]);
-    out[id] = { idx, n: m, ipShare, score: gClamp(G68_MID + (idx < 100 ? G68_SLOPE_LO : G68_SLOPE) * (idx - 100), 3, 10), wrUsed: m ? a.r[0] / m : null,
+    out[id] = { idx, idx0, now, n: m, ipShare, score: gClamp(G68_MID + (idx < 100 ? G68_SLOPE_LO : G68_SLOPE) * (idx - 100), 3, 10), wrUsed: m ? a.r[0] / m : null,
       wr: (tot[0] + tot[1] + tot[2]) ? tot[0] / (tot[0] + tot[1] + tot[2]) : null, games: tot[0] + tot[1] + tot[2],
       curGames: curR[0] + curR[1] + curR[2], curWr: (curR[0] + curR[1] + curR[2]) ? curR[0] / (curR[0] + curR[1] + curR[2]) : null };
   }
@@ -186,7 +190,7 @@ function g68Need(d) {
 // most copies that 95% of the archetype's top lists run. Real top lists sometimes swap a few of those
 // copies for another card, so the first G88_FREE copies short are free and only a list short by more
 // than any top list in the grade check is graded down, gently.
-const G88_KEY = 'pt_builds2', G88_TOPS = 20, G88_TOL = 3, G88_TOLF = 0.3, G88_PER = 0.25, G88_CAP = 1.5, G88_FIT = 6, G88_MATCH = 0.6;
+const G88_KEY = 'pt_builds3', G88_TOPS = 20, G88_TOL = 3, G88_TOLF = 0.3, G88_PER = 0.25, G88_CAP = 1.5, G88_FIT = 6, G88_MATCH = 0.6;
 const G88_CORE = 0.95, G88_FREE = 4, G88_CPER = 0.2, G88_CCAP = 1.2, G88_CFIT = 8, G88_ALL = 2;
 let g88Data = null, g88Busy = false, g88Tried = false;
 /** Read meta-cards.json, or the summary saved from it: per archetype, the Energy its top lists run and its core cards. */
@@ -214,7 +218,8 @@ function g88Set(j) {
         for (let k = 1; k <= 4; k++) if (c[6] * c[7].reduce((a, h) => a + (Array.isArray(h) && h[0] >= k ? +h[1] || 0 : 0), 0) >= G88_CORE) k0 = k;
         if (k0) core.push([String(c[0]), k0]);
       }
-      if (n > 0 || core.length) e[d.id] = [Math.round(n * 10) / 10, d.tops, core, run];
+      // 3.11.0: how each count of a card did, for the exact list part of Tournament Strength (g311List).
+      if (n > 0 || core.length) { e[d.id] = [Math.round(n * 10) / 10, d.tops, core, run]; const cc = g311Counts(d); if (cc) e[d.id].push(cc); }
     }
   }
   if (!e || typeof e !== 'object' || Object.keys(e).length < 5) return false;
@@ -358,7 +363,10 @@ function g68Blend(R, deck) {
   // 3.4.38: a list held at the legality cap borrows no results, but its Tourney strength still shows.
   if (R.rawOverall != null) {
     const mc = g68Arch(deck, mu60Data, R), sc = mc && g68Strength(mu60Data)[mc.deck.id];
-    if (sc) R.tour = { name: mc.deck.name, games: sc.games, score: sc.games >= G68_MIN_GAMES ? sc.score : null };
+    if (sc) {
+      const T = g311Tour(sc, deck, mc.deck, mc);
+      R.tour = { name: mc.deck.name, games: sc.games, score: sc.games >= G68_MIN_GAMES ? T.score : null, by: T };
+    }
     return R;
   }
   const m = g68Arch(deck, mu60Data, R);
@@ -371,7 +379,9 @@ function g68Blend(R, deck) {
   if (!st) { R.noRes = true; return R; }
   // 3.4.38: the split scores. Tourney strength is the results score alone, for the archetype this list
   // matches. Under G68_MIN_GAMES games it shows N/A, and the grade takes nothing from those results.
-  R.tour = { name: arch.name, games: st.games, score: st.games >= G68_MIN_GAMES ? st.score : null };
+  // 3.11.0: and it reads this week's field and this list's own card counts (g311Tour).
+  const T = g311Tour(st, deck, arch, m);
+  R.tour = { name: arch.name, games: st.games, score: st.games >= G68_MIN_GAMES ? T.score : null, by: T };
   if (st.games < G68_MIN_GAMES) { R.noRes = true; R.fewRes = st.games; return R; }
   const card = R.overall;
   // 2.7.8: results and cards count evenly once an archetype has enough games (3.4.24: 250, was 500), and the
@@ -382,10 +392,10 @@ function g68Blend(R, deck) {
   if (card < 6) w *= gClamp((card - 4) / 2, 0, 1);
   if (w < 0.01) return R;
   R.cardOverall = card;
-  R.overall = gR1(card * (1 - w) + st.score * w);
+  R.overall = gR1(card * (1 - w) + T.score * w);
   // v71: wr is the win rate the score was built from (games since the newest set counted three
   // times), and thin follows the share results actually get, not a separate game count.
-  R.res = { id: arch.id, name: arch.name, match: Math.round(m.score * 100) / 100, pick: !!m.pick, known: !!m.known, own: m.own || '', w, score: st.score, idx: st.idx, wr: st.wrUsed, rawWr: st.wr, games: st.games, curGames: st.curGames, curWr: st.curWr,
+  R.res = { id: arch.id, name: arch.name, match: Math.round(m.score * 100) / 100, pick: !!m.pick, known: !!m.known, own: m.own || '', w, score: T.score, idx: st.idx, wr: st.wrUsed, rawWr: st.wr, games: st.games, curGames: st.curGames, curWr: st.curWr,
     since: mu60Data.from || '', curSet: mu60Data.cur ? mu60Data.cur.since : '', asOf: mu60Data.asOf || '', thin: w < 0.2 && st.n < G68_FULL,   // 3.3: "few games" only when the game count is what kept it low
     alt: g68Alt(R, deck, m), main: R.via && R.via.main ? (R.via.main.name || '') : '' };
   return R;
@@ -401,7 +411,7 @@ function g68Line(R) {
   // Grade vs win rate section shows the plain one, so each says which it is.
   const games = r.games.toLocaleString('en-US'), raw = r.rawWr != null ? (r.rawWr * 100).toFixed(1) + '%' : '';
   const rec = r.curGames && raw ? `${wr} wins with games since the newest set counted three times (${raw} over all ${games} games)` : `${wr} wins over all ${games} games`;
-  return ` ${pct}% of the grade comes from ${esc(r.name)}'s ${typeof mu60SrcWords === 'function' ? mu60SrcWords(null, true) : 'online'} tournament results${r.since ? ' since ' + esc(r.since) : ''}${asOf}: ${rec}. Those results alone score ${r.score.toFixed(1)}, so the list${R.cardOverall.toFixed(1) === R.overall.toFixed(1) ? ` stays at ${R.overall.toFixed(1)}` : `'s ${R.cardOverall.toFixed(1)} becomes ${R.overall.toFixed(1)}`}.${r.thin ? ' There are few games so far, so results count for little.' : ''}${r.own ? ` This list is built around ${esc(r.own)}, which has no tournament results of its own yet, so these results are borrowed from ${esc(r.name)}, the closest deck that has them.` : ''}${r.alt && r.main ? ` This list's cards sit closest to ${esc(r.name)}, so the grade uses its results, not those of ${esc(r.alt)}, the deck built around ${esc(gCap(r.main))}.` : ''}${r.pick || r.known ? '' : ' If that is the wrong deck, pick the right one under Against the meta.'}`;
+  return ` ${pct}% of the grade comes from ${esc(r.name)}'s ${typeof mu60SrcWords === 'function' ? mu60SrcWords(null, true) : 'online'} tournament results${r.since ? ' since ' + esc(r.since) : ''}${asOf}: ${rec}. With this week's decks and your card counts, that scores ${r.score.toFixed(1)}, so the list${R.cardOverall.toFixed(1) === R.overall.toFixed(1) ? ` stays at ${R.overall.toFixed(1)}` : `'s ${R.cardOverall.toFixed(1)} becomes ${R.overall.toFixed(1)}`}.${r.thin ? ' There are few games so far, so results count for little.' : ''}${r.own ? ` This list is built around ${esc(r.own)}, which has no tournament results of its own yet, so these results are borrowed from ${esc(r.name)}, the closest deck that has them.` : ''}${r.alt && r.main ? ` This list's cards sit closest to ${esc(r.name)}, so the grade uses its results, not those of ${esc(r.alt)}, the deck built around ${esc(gCap(r.main))}.` : ''}${r.pick || r.known ? '' : ' If that is the wrong deck, pick the right one under Against the meta.'}`;
 }
 (function () {
   const _grade = gradeDeck;

@@ -3969,8 +3969,10 @@ function gradeDeck(deck) {
   // 3.5: the card factors kept after testing against results (G351).
   let f351=null; try { f351=g351Factors(deck, via, main); } catch (_) {}
   const adj=g351Adjust(f351);
-  const overall=gR1(gClamp(cohF*viaF*10+adj.sum,0,10));
-  Object.assign(steps, { s2:coh.score, fitF, cohF, viaF, f351:adj.sum });
+  // 3.11.0: Weakness against the decks people play this week (js/v102-grade-criteria.js).
+  let weak=null; try { if (typeof g311Weak==='function') weak=g311Weak(deck, via); } catch (_) {}
+  const overall=gR1(gClamp(cohF*viaF*10+adj.sum+(weak ? weak.d : 0),0,10));
+  Object.assign(steps, { s2:coh.score, fitF, cohF, viaF, f351:adj.sum, weak });
   const unread=entries.filter(e=>!e.card).reduce((a,e)=>a+e.qty,0);
   let plan=[]; try { plan=gPlan(entries, coh, via); } catch (_) {}
   if (trn && trn.ace) plan.push({ link: trn.ace.link, p: trn.ace.p });
@@ -9653,17 +9655,22 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.10.1',
+  version: 'v3.11.0',
   date: 'Dec 29, 2026',
-  kind: 'small',
+  kind: 'feature',
   items: [
-    { t: 'Quickest Win, Prize Check and Match Log Translation Bugs Fixed' },
-    { t: 'Tablet Home Heading Layout Bug Fixed' }
+    { t: 'Added: Your Exact List Counts in Tournament Strength' },
+    { t: 'Added: This Week\'s Matchups in Tournament Strength' },
+    { t: 'Added: Weakness in Card Strength' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.10.1', date: 'Dec 29, 2026', kind: 'small', items: [
+    { t: 'Quickest Win, Prize Check and Match Log Translation Bugs Fixed' },
+    { t: 'Tablet Home Heading Layout Bug Fixed' }
+  ] },
   { version: 'v3.10.0', date: 'Dec 29, 2026', kind: 'feature', items: [
     { t: 'Added: Lessons for the Deck You Pick', go: 'learn' },
     { t: 'Added: Lesson Links After Daily Games' }
@@ -13014,8 +13021,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.10.1';
-const PT_BUILD = 243;
+const PT_VERSION = 'v3.11.0';
+const PT_BUILD = 244;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

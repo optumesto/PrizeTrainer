@@ -344,6 +344,8 @@ async function resultsReport() {
   if (w.eval('typeof g76Set') === 'function') { w.__bld = fs.readFileSync(path.join(ROOT, 'builder.json'), 'utf8'); w.eval('g76Set(JSON.parse(window.__bld))'); }
   if (w.eval('typeof g88Set') === 'function') { w.__mc = fs.readFileSync(path.join(ROOT, 'meta-cards.json'), 'utf8'); w.eval('g88Set(JSON.parse(window.__mc))'); }
   w.__liveData = w.eval('mu60Data');
+  // 3.11.0: the cards alone still see which decks are played, for Weakness, and never their results.
+  if (w.eval('typeof g311Data') !== 'undefined') w.eval('g311Data = window.__liveData');
   const per = {};
   // Test lists (a forced rotated card, an old printing) are not real results, so they stay out.
   const real = lists.filter(l => !l.rotated && !l.oldPrinting);

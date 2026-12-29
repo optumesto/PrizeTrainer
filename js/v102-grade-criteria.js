@@ -1,4 +1,4 @@
-// ═══════════ 3.11.0: four more things the grade looks at ═══════════
+// ═══════════ 3.11.0: three more things the grade looks at ═══════════
 //   Weakness (Card Strength): how often this list's attackers hit the decks people play this week for Weakness, and
 //     how often those decks hit it back. The types and Weaknesses come from the cards; how much each deck is played
 //     comes from this week's events. No win rate is read, so Card Strength stays the cards alone.
@@ -6,8 +6,9 @@
 //     against whoever it happened to meet since the window opened (week-now.mjs works it out, once a week).
 //   Your exact list (Tournament Strength): two lists of one deck no longer score the same. Each card count is read
 //     against how that deck's lists did at that count (meta-cards.json, the numbers behind Copy Count).
-//   Staying power (off): how often the list still attacks on turns 3 to 6 while its attackers are Knocked Out.
-// How much each one counts was set by testing it against results it had not seen: see G311.
+// How much each one counts was set by testing it against results it had not seen: see G311. I also tested staying power
+// (how often a list still attacks on turns 3 to 6 while its attackers are Knocked Out). It did not bring grades closer to
+// results on either set, so it is not here.
 const G311 = {
   // Points per unit of Weakness edge, and the most it can move Card Strength. Weakness decides single matchups, but
   // across a whole field it mostly cancels out, so it moves the grade a little.
@@ -16,9 +17,10 @@ const G311 = {
   week: 1,
   // Exact list: a count's record leans on the deck's own until it has many games (listK), the counts are added up
   // and scaled down (listF), since cards that come together are counted more than once, and the sum stops at listMax.
-  listK: 400, listF: 0.35, listMax: 0.03, listGames: 1000,
-  // Staying power did not bring grades closer to results on either set, so it counts for nothing. Above 0 turns it on.
-  stay: 0,
+  // Set on the events before 8 Dec 2026 and checked on 8,476 lists of 46 decks from the 60 biggest events after it
+  // (42,613 games): the tenth of lists it rated lowest won 5.7 fewer games in 100 than their deck's average (it said
+  // 4.7), and the tenth it rated highest won 3.8 more (it said 4.0). Some of that is better players picking better lists.
+  listK: 400, listF: 0.25, listMax: 0.05, listGames: 300,
 };
 /** The field and matchup data, read from matchups.json. The grade check can set it on its own (cards alone). */
 let g311Data = null;
@@ -92,7 +94,8 @@ function g311Weak(deck, via) {
 }
 
 // ── The exact list ───────────────────────────────────────────────────────
-/** Per card: how each count's record compares with the deck's own, pulled toward it (from a meta-cards.json row). */
+/** Per card: how each count's record compares with the deck's own, pulled toward it, so an average list of the deck
+ *  adds up to 0 (from a meta-cards.json row). Each count is [copies, ten thousandths of a win]. */
 function g311Counts(d) {
   if (!d || !Array.isArray(d.rec) || !Array.isArray(d.cards)) return null;
   const n = d.rec[0] + d.rec[1] + d.rec[2];
@@ -100,8 +103,10 @@ function g311Counts(d) {
   const mu = d.rec[0] / n, out = [];
   for (const c of d.cards) {
     if (!Array.isArray(c) || !Array.isArray(c[8])) continue;
-    const r = c[8].filter(x => Array.isArray(x) && x[2] > 0).map(x => [x[0], Math.round(1e4 * ((x[1] + G311.listK * mu) / (x[2] + G311.listK) - mu)), x[2]]);
-    if (r.some(x => Math.abs(x[1]) >= 10)) out.push([String(c[0]), r]);
+    const r = c[8].filter(x => Array.isArray(x) && x[2] > 0).map(x => [x[0], (x[1] + G311.listK * mu) / (x[2] + G311.listK) - mu, x[2]]);
+    if (r.length < 2) continue;
+    const avg = r.reduce((a, x) => a + x[1] * x[2], 0) / r.reduce((a, x) => a + x[2], 0);
+    out.push([String(c[0]), r.map(x => [x[0], Math.round(1e4 * (x[1] - avg))])]);
   }
   return out.length ? out : null;
 }
@@ -137,4 +142,48 @@ function g311Tour(st, deck, arch, m) {
   out.list = L;
   out.score = g311Score(st.idx * Math.sqrt(Math.max(0.2, 1 + L.d / st.wrUsed)));
   return out;
+}
+
+// ── What the player reads ────────────────────────────────────────────────
+const g311Fmt = d => Math.abs(d) < 0.05 ? '0' : (d > 0 ? '+' : '\u2212') + Math.abs(d).toFixed(1);
+const g311Names = a => a.map(n => `<span data-no-tr>${esc(n)}</span>`).join(', ');
+const g311Pct = v => (v / 10).toFixed(1) + '%';
+const g311Li = (v, cls, body) => `<li><b class="${cls}">${v}</b><span>${body}</span></li>`;
+const g311Cls = d => d <= -0.05 ? 'dn' : d >= 0.05 ? 'up' : '';
+/** The Weakness part of the sum under the grade, in tenths, so the sum adds up as shown. */
+const g311WeakPts = R => { const k = R && R.steps && R.steps.weak; return k ? gR1(k.d) : 0; };
+/** Card Strength: what Weakness did to it, and against which decks. */
+function g311WeakHtml(R) {
+  const k = R && R.steps && R.steps.weak;
+  if (!k) return '';
+  const d = gR1(k.d), side = (x, a, none) => x.names.length
+    ? `<span>${a}</span> ${g311Names(x.names)}. <span>Decks like these make up ${x.share}% of what people play this week.</span>` : `<span>${none}</span>`;
+  return `<details class="g29-fold g67-why" id="g311-weak"><summary><span class="r38-t"><span>Weakness This Week</span><span class="r38-line"><b>${g311Fmt(d)}</b> <span>Card Strength</span></span></span></summary>
+    <p>Weakness doubles an attack's damage. Your cards decide who you hit for it, and this week's events only say how often you meet each deck.</p>
+    <ul>${g311Li('x2', '', side(k.hit, 'You hit for Weakness:', 'Your main attackers hit few of this week\'s decks for Weakness.'))}
+    ${g311Li('x2', '', side(k.hurt, 'You get hit for it by:', 'Few of this week\'s decks hit your main attackers for Weakness.'))}</ul>
+    <p>Most of this evens out over a whole event, so it moves the score by ${G311.weakMax} at most.</p></details>`;
+}
+/** Tournament Strength: the deck's record, this week's field and this list's own counts, with what each one did. */
+function g311TourHtml(R) {
+  const t = R && R.tour, b = t && t.by;
+  if (!b || t.score == null) return '';
+  const rec = gR1(b.rec), week = gR1(gR1(b.week) - rec), all = gR1(b.score), list = gR1(all - rec - week);
+  const L = b.list, rows = [];
+  rows.push(g311Li(rec.toFixed(1), '', `<strong>Record</strong>. <span>Wins and finishes of every list of this deck at events. 8.0 is an average deck.</span>`));
+  if (b.now) {
+    const x = b.now.x.slice().sort((p, q) => q[2] - p[2]), hi = x[0], lo = x[x.length - 1];
+    const nm = r => { const d = g311Src() && g311Src().decks.find(o => o.id === r[0]); return `<span data-no-tr>${esc(d ? d.name : r[0])}</span> <span>${g311Pct(r[2])}</span>`; };
+    rows.push(g311Li(g311Fmt(week), g311Cls(week), `<strong>Current Matchups</strong>. <span>Against the decks people play this week it wins ${g311Pct(b.now.wr[0])}, and ${g311Pct(b.now.wr[1])} over all its games.</span>` +
+      (hi && lo && hi !== lo ? ` <span>Best common matchup:</span> ${nm(hi)}. <span>Worst:</span> ${nm(lo)}.` : '')));
+  }
+  if (L) {
+    const say = a => a.map(r => `<span data-no-tr>${r.q} ${esc(r.name)}</span>`).join(', ');
+    const p = L.d * 100;
+    rows.push(g311Li(g311Fmt(list), g311Cls(list), `<strong>Your Exact List</strong>. <span>${Math.abs(p) < 0.05 ? 'Lists with your card counts win about as often as the rest.' : p > 0 ? `Lists with your card counts win about ${p.toFixed(1)} more games in 100 than the rest.` : `Lists with your card counts win about ${Math.abs(p).toFixed(1)} fewer games in 100 than the rest.`}</span>` +
+      (L.up.length ? ` <span>Helping most:</span> ${say(L.up)}.` : '') + (L.down.length ? ` <span>Costing most:</span> ${say(L.down)}.` : '')));
+  } else rows.push(g311Li('0', '', `<strong>Your Exact List</strong>. <span>Not read: there are too few games for this deck, or your list is too far from it.</span>`));
+  return `<details class="g29-fold g67-why" id="g311-tour"><summary><span class="r38-t"><span>Why Tournament Strength is ${all.toFixed(1)}</span><span class="r38-line"><span>Results for</span> <span data-no-tr>${esc(t.name)}</span></span></span></summary>
+    <p>It starts with the deck's record. This week's decks and your own card counts move it from there.</p>
+    <ul>${rows.join('')}</ul></details>`;
 }

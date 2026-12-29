@@ -34330,5 +34330,891 @@
     }
    }
   }
- ]
+ ],
+ "types": {
+  "dragapult-ex": {
+   "t": {
+    "dragon": 1
+   },
+   "w": {}
+  },
+  "basic-box-m": {
+   "t": {
+    "colorless": 0.38,
+    "grass": 0.32,
+    "psychic": 0.29
+   },
+   "w": {
+    "fighting": 0.38,
+    "fire": 0.32,
+    "darkness": 0.15,
+    "metal": 0.14
+   }
+  },
+  "n-zoroark": {
+   "t": {
+    "darkness": 1
+   },
+   "w": {
+    "grass": 0.87,
+    "fighting": 0.13
+   }
+  },
+  "slowking-scr": {
+   "t": {
+    "colorless": 0.56,
+    "psychic": 0.44
+   },
+   "w": {
+    "fighting": 0.56,
+    "darkness": 0.44
+   }
+  },
+  "mega-excadrill-ex": {
+   "t": {
+    "metal": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "alakazam-dudunsparce": {
+   "t": {
+    "psychic": 0.21
+   },
+   "w": {
+    "darkness": 0.79,
+    "metal": 0.21
+   }
+  },
+  "ogerpon-meganium-hydrapple": {
+   "t": {
+    "grass": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "dhelmise-pbl": {
+   "t": {
+    "psychic": 1
+   },
+   "w": {
+    "darkness": 1
+   }
+  },
+  "mega-rayquaza-ex": {
+   "t": {
+    "colorless": 1
+   },
+   "w": {
+    "fighting": 0.42,
+    "lightning": 0.58
+   }
+  },
+  "dragapult-dusknoir": {
+   "t": {
+    "dragon": 1
+   },
+   "w": {}
+  },
+  "dragapult-blaziken": {
+   "t": {
+    "dragon": 0.67,
+    "fire": 0.33
+   },
+   "w": {
+    "water": 0.33
+   }
+  },
+  "lucario-hariyama": {
+   "t": {
+    "fighting": 1
+   },
+   "w": {
+    "psychic": 1
+   }
+  },
+  "festival-lead": {
+   "t": {
+    "grass": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "crustle-dri": {
+   "t": {
+    "colorless": 1
+   },
+   "w": {
+    "fighting": 1
+   }
+  },
+  "sharpedo-toxtricity": {
+   "t": {
+    "darkness": 0.84,
+    "colorless": 0.16
+   },
+   "w": {
+    "grass": 0.72,
+    "fighting": 0.28
+   }
+  },
+  "lopunny-dudunsparce": {
+   "t": {
+    "colorless": 0.42,
+    "grass": 0.58
+   },
+   "w": {
+    "fighting": 0.42,
+    "fire": 0.58
+   }
+  },
+  "rockets-honchkrow": {
+   "t": {
+    "darkness": 1
+   },
+   "w": {
+    "lightning": 1
+   }
+  },
+  "alakazam-dusknoir": {
+   "t": {
+    "psychic": 0.27
+   },
+   "w": {
+    "darkness": 1
+   }
+  },
+  "mega-lucario-ex": {
+   "t": {
+    "fighting": 1
+   },
+   "w": {
+    "psychic": 1
+   }
+  },
+  "cynthia-garchomp-ex": {
+   "t": {
+    "fighting": 1
+   },
+   "w": {
+    "grass": 1
+   }
+  },
+  "talonflame-dusknoir": {
+   "t": {
+    "colorless": 1
+   },
+   "w": {
+    "fighting": 0.53,
+    "lightning": 0.47
+   }
+  },
+  "greninja-ex": {
+   "t": {
+    "water": 0.37,
+    "fighting": 0.48,
+    "colorless": 0.15
+   },
+   "w": {
+    "lightning": 0.14,
+    "psychic": 0.48,
+    "metal": 0.22,
+    "fighting": 0.15
+   }
+  },
+  "mega-greninja-ex": {
+   "t": {
+    "water": 1
+   },
+   "w": {
+    "lightning": 1
+   }
+  },
+  "dragapult-dudunsparce": {
+   "t": {
+    "dragon": 1
+   },
+   "w": {}
+  },
+  "mega-venusaur-ex": {
+   "t": {
+    "grass": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "lopunny-dusknoir": {
+   "t": {
+    "colorless": 0.34,
+    "psychic": 0.66
+   },
+   "w": {
+    "fighting": 0.34,
+    "darkness": 0.66
+   }
+  },
+  "ethan-typhlosion": {
+   "t": {
+    "fire": 1
+   },
+   "w": {
+    "water": 1
+   }
+  },
+  "grimmsnarl-froslass": {
+   "t": {
+    "darkness": 1
+   },
+   "w": {
+    "grass": 1
+   }
+  },
+  "toucannon-pbl": {
+   "t": {
+    "colorless": 0.7,
+    "psychic": 0.3
+   },
+   "w": {
+    "lightning": 0.51,
+    "fighting": 0.19,
+    "darkness": 0.3
+   }
+  },
+  "beedrill-ex-cri": {
+   "t": {
+    "grass": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "ogerpon-meganium-arboliva": {
+   "t": {
+    "grass": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "mega-starmie-ex": {
+   "t": {
+    "water": 0.62,
+    "psychic": 0.38
+   },
+   "w": {
+    "lightning": 0.25,
+    "metal": 0.36,
+    "darkness": 0.38
+   }
+  },
+  "rocket-mewtwo-ex": {
+   "t": {
+    "grass": 0.72,
+    "psychic": 0.28
+   },
+   "w": {
+    "fire": 0.72,
+    "darkness": 0.28
+   }
+  },
+  "mew-ex-30c": {
+   "t": {
+    "colorless": 0.26,
+    "psychic": 0.74
+   },
+   "w": {
+    "fighting": 0.26,
+    "darkness": 0.74
+   }
+  },
+  "igglybuff-30c": {
+   "t": {
+    "colorless": 1
+   },
+   "w": {
+    "fighting": 1
+   }
+  },
+  "starmie-froslass": {
+   "t": {
+    "water": 1
+   },
+   "w": {
+    "lightning": 0.58,
+    "metal": 0.42
+   }
+  },
+  "raging-bolt-ogerpon": {
+   "t": {
+    "grass": 0.41,
+    "colorless": 0.24,
+    "dragon": 0.23,
+    "psychic": 0.13
+   },
+   "w": {
+    "fire": 0.41,
+    "fighting": 0.24,
+    "darkness": 0.13
+   }
+  },
+  "mega-absol-mega-audino": {
+   "t": {
+    "colorless": 0.28
+   },
+   "w": {
+    "grass": 0.72,
+    "fighting": 0.28
+   }
+  },
+  "seaking-pre": {
+   "t": {
+    "water": 1
+   },
+   "w": {
+    "lightning": 1
+   }
+  },
+  "mega-golisopod-ex": {
+   "t": {
+    "grass": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "mega-charizard-y-ex": {
+   "t": {
+    "fire": 0.59,
+    "colorless": 0.41
+   },
+   "w": {
+    "water": 0.59,
+    "fighting": 0.41
+   }
+  },
+  "ceruledge-ex": {
+   "t": {
+    "fire": 1
+   },
+   "w": {
+    "water": 1
+   }
+  },
+  "iron-thorns-ex": {
+   "t": {
+    "lightning": 1
+   },
+   "w": {
+    "fighting": 1
+   }
+  },
+  "manectric-eelektrik": {
+   "t": {
+    "lightning": 1
+   },
+   "w": {
+    "fighting": 1
+   }
+  },
+  "kangaskhan-bouffalant": {
+   "t": {
+    "colorless": 1
+   },
+   "w": {
+    "fighting": 1
+   }
+  },
+  "mega-malamar-ex": {
+   "t": {
+    "colorless": 0.55,
+    "darkness": 0.45
+   },
+   "w": {
+    "fighting": 0.38,
+    "grass": 0.45,
+    "lightning": 0.17
+   }
+  },
+  "starmie-dusknoir": {
+   "t": {
+    "colorless": 0.2,
+    "water": 0.8
+   },
+   "w": {
+    "fighting": 0.2,
+    "metal": 0.5,
+    "lightning": 0.3
+   }
+  },
+  "okidogi-barbaracle": {
+   "t": {
+    "fighting": 1
+   },
+   "w": {
+    "psychic": 0.85,
+    "grass": 0.15
+   }
+  },
+  "toxtricity-box": {
+   "t": {},
+   "w": {
+    "grass": 1
+   }
+  },
+  "mega-camerupt-ex": {
+   "t": {
+    "colorless": 0.5,
+    "fire": 0.5
+   },
+   "w": {
+    "fighting": 0.37,
+    "water": 0.5,
+    "lightning": 0.13
+   }
+  },
+  "cinccino-ex": {
+   "t": {
+    "colorless": 1
+   },
+   "w": {
+    "fighting": 1
+   }
+  },
+  "mega-chandelure-ex": {
+   "t": {
+    "psychic": 1
+   },
+   "w": {
+    "darkness": 1
+   }
+  },
+  "hops-trevenant": {
+   "t": {
+    "psychic": 0.74,
+    "colorless": 0.26
+   },
+   "w": {
+    "darkness": 0.74,
+    "fighting": 0.26
+   }
+  },
+  "metagross-cri": {
+   "t": {
+    "metal": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "mega-charizard-x-ex": {
+   "t": {
+    "fire": 1
+   },
+   "w": {
+    "water": 1
+   }
+  },
+  "iono-bellibolt": {
+   "t": {
+    "lightning": 1
+   },
+   "w": {
+    "fighting": 1
+   }
+  },
+  "hydreigon-ex": {
+   "t": {
+    "darkness": 1
+   },
+   "w": {
+    "grass": 1
+   }
+  },
+  "mega-darkrai-ex": {
+   "t": {
+    "colorless": 0.36,
+    "darkness": 0.64
+   },
+   "w": {
+    "fighting": 0.36,
+    "grass": 0.64
+   }
+  },
+  "gengar-ex": {
+   "t": {
+    "darkness": 0.7
+   },
+   "w": {
+    "fighting": 1
+   }
+  },
+  "froslass-munkidori": {
+   "t": {
+    "water": 1
+   },
+   "w": {
+    "metal": 1
+   }
+  },
+  "doublade-por": {
+   "t": {
+    "metal": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "mega-absol-box": {
+   "t": {
+    "colorless": 0.27
+   },
+   "w": {
+    "grass": 0.73,
+    "fighting": 0.27
+   }
+  },
+  "flareon-noctowl": {
+   "t": {
+    "colorless": 0.27,
+    "fire": 0.73
+   },
+   "w": {
+    "fighting": 0.27,
+    "water": 0.73
+   }
+  },
+  "joltik-box": {
+   "t": {
+    "colorless": 0.26,
+    "lightning": 0.74
+   },
+   "w": {
+    "fighting": 1
+   }
+  },
+  "stevens-metagross": {
+   "t": {
+    "metal": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "mega-dragonite-ex": {
+   "t": {
+    "dragon": 0.69,
+    "fire": 0.31
+   },
+   "w": {
+    "water": 0.31
+   }
+  },
+  "hop-zacian": {
+   "t": {
+    "psychic": 0.65,
+    "colorless": 0.23,
+    "metal": 0.12
+   },
+   "w": {
+    "darkness": 0.65,
+    "fighting": 0.23,
+    "fire": 0.12
+   }
+  },
+  "toxtricity-pfl": {
+   "t": {
+    "darkness": 1
+   },
+   "w": {
+    "fighting": 0.21,
+    "grass": 0.79
+   }
+  },
+  "mega-manectric-ex-meg": {
+   "t": {
+    "lightning": 1
+   },
+   "w": {
+    "fighting": 1
+   }
+  },
+  "mega-zygarde-ex": {
+   "t": {
+    "colorless": 0.61,
+    "fighting": 0.39
+   },
+   "w": {
+    "fighting": 0.61,
+    "grass": 0.39
+   }
+  },
+  "mega-froslass-ex": {
+   "t": {
+    "fire": 0.34,
+    "water": 0.66
+   },
+   "w": {
+    "water": 0.34,
+    "metal": 0.66
+   }
+  },
+  "yanmega-ex": {
+   "t": {
+    "grass": 0.64,
+    "dragon": 0.36
+   },
+   "w": {
+    "lightning": 0.64
+   }
+  },
+  "flareon-ex": {
+   "t": {
+    "colorless": 1
+   },
+   "w": {
+    "lightning": 0.74,
+    "fighting": 0.26
+   }
+  },
+  "ogerpon-meganium": {
+   "t": {
+    "grass": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "mamoswine-ex": {
+   "t": {
+    "fighting": 0.66,
+    "colorless": 0.34
+   },
+   "w": {
+    "grass": 0.66,
+    "fighting": 0.34
+   }
+  },
+  "mega-lopunny-ex": {
+   "t": {
+    "colorless": 0.84,
+    "psychic": 0.16
+   },
+   "w": {
+    "lightning": 0.38,
+    "fighting": 0.47,
+    "darkness": 0.16
+   }
+  },
+  "decidueye-ex": {
+   "t": {
+    "grass": 0.58,
+    "colorless": 0.42
+   },
+   "w": {
+    "fire": 0.58,
+    "fighting": 0.3,
+    "lightning": 0.12
+   }
+  },
+  "palafin-ex": {
+   "t": {
+    "water": 0.84,
+    "colorless": 0.16
+   },
+   "w": {
+    "lightning": 0.84,
+    "fighting": 0.16
+   }
+  },
+  "mega-froslass-dudunsparce": {
+   "t": {
+    "water": 0.69,
+    "colorless": 0.31
+   },
+   "w": {
+    "metal": 0.69,
+    "fighting": 0.31
+   }
+  },
+  "raging-bolt-ex": {
+   "t": {
+    "dragon": 1
+   },
+   "w": {}
+  },
+  "archaludon-ex": {
+   "t": {
+    "metal": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "slaking-ex": {
+   "t": {
+    "colorless": 1
+   },
+   "w": {
+    "fighting": 0.84,
+    "lightning": 0.16
+   }
+  },
+  "lillie-clefairy": {
+   "t": {
+    "psychic": 1
+   },
+   "w": {
+    "metal": 0.84,
+    "darkness": 0.16
+   }
+  },
+  "blaziken-ex-jtg": {
+   "t": {
+    "fire": 0.62,
+    "colorless": 0.38
+   },
+   "w": {
+    "water": 0.62,
+    "fighting": 0.38
+   }
+  },
+  "archaludon-dudunsparce": {
+   "t": {
+    "metal": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "misty-gyarados": {
+   "t": {
+    "water": 1
+   },
+   "w": {
+    "lightning": 1
+   }
+  },
+  "sinistcha-ogerpon": {
+   "t": {
+    "grass": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "zygarde-barbaracle": {
+   "t": {
+    "fighting": 1
+   },
+   "w": {
+    "grass": 1
+   }
+  },
+  "mega-gengar-ex": {
+   "t": {
+    "darkness": 1
+   },
+   "w": {
+    "fighting": 1
+   }
+  },
+  "dragapult-froslass": {
+   "t": {
+    "dragon": 1
+   },
+   "w": {}
+  },
+  "eelektrik-blk": {
+   "t": {
+    "dragon": 1
+   },
+   "w": {}
+  },
+  "marnie-grimmsnarl-ex": {
+   "t": {
+    "darkness": 0.8,
+    "colorless": 0.2
+   },
+   "w": {
+    "grass": 0.8,
+    "fighting": 0.2
+   }
+  },
+  "dragapult-iron-thorns": {
+   "t": {
+    "dragon": 0.56,
+    "lightning": 0.44
+   },
+   "w": {
+    "fighting": 0.44
+   }
+  },
+  "dragapult-alakazam": {
+   "t": {
+    "dragon": 0.23
+   },
+   "w": {
+    "darkness": 0.77
+   }
+  },
+  "archaludon-zoroark": {
+   "t": {
+    "metal": 1
+   },
+   "w": {
+    "fire": 1
+   }
+  },
+  "rocket-spidops": {
+   "t": {
+    "colorless": 1
+   },
+   "w": {
+    "fighting": 0.56,
+    "lightning": 0.44
+   }
+  },
+  "ursaluna-lunatone": {
+   "t": {
+    "colorless": 0.27,
+    "fighting": 0.73
+   },
+   "w": {
+    "fighting": 0.27,
+    "grass": 0.73
+   }
+  },
+  "tapu-koko-spread": {
+   "t": {
+    "fire": 1
+   },
+   "w": {
+    "water": 1
+   }
+  },
+  "alakazam-meg": {
+   "t": {
+    "fighting": 0.66,
+    "fire": 0.13
+   },
+   "w": {
+    "grass": 0.66,
+    "darkness": 0.21,
+    "water": 0.13
+   }
+  },
+  "terapagos-noctowl": {
+   "t": {
+    "colorless": 1
+   },
+   "w": {
+    "lightning": 0.38,
+    "fighting": 0.62
+   }
+  }
+ }
 }

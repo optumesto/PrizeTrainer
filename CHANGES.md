@@ -2,6 +2,15 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.11.0 (build 244): Three new parts in the grade (29 Dec 2026)
+
+- Added: Your Exact List. Two lists of the same deck no longer get the same Tournament Strength. I compare each card count in a list with how other lists of that deck did with that count. The Grade tab names the counts that help most and the ones that cost most.
+- Added: This Week's Matchups. Tournament Strength now uses a deck's win rate against the decks people play this week, not only its overall record. The Grade tab shows both win rates and the best and worst common matchup.
+- Added: Weakness. Card Strength now counts how often a deck's main attackers hit this week's decks for Weakness, and how often those decks hit back. It moves the score by 0.5 at most.
+- Added: Why Tournament Strength and Weakness This Week, two new folds under How this grade was worked out, in all six languages.
+- Added: How Grading Works, the Deck Grader page and the questions page explain the new parts.
+- Added: tests/grade-weeks.mjs, which checks this week's matchups against 11 past weeks, and tests/field-types.mjs, which reads what each meta deck attacks with once a week.
+
 ## RdyDeck 3.10.1 (build 243): Translation and tablet fixes (29 Dec 2026)
 
 - Fixed: Quickest Win Intro. When one Prize card is left, the line that says how to win now shows in Spanish, Portuguese, French, German and Italian.
