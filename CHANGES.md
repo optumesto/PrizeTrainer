@@ -2,6 +2,14 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.10.0 (build 242): Lessons (29 Dec 2026)
+
+- Added: Lessons for the Deck You Pick. I added Lessons to the home page (under Learn on a phone, under More on a computer). Pick one of your decks or a top deck, then play five questions a lesson for a score out of 10. Four fundamentals use your own list: Find Your Prizes, Count to Six, Order Your Turn and Read Their Deck. Lessons for one deck cover what it does its own way: Night Joker Math for N's Zoroark, Count the Discard Pile for Hide 'n' Sneak, and Turns With This Deck for 29 decks. A question only shows when your list plays the cards it is about. Every answer shows why, with the card text. Best scores stay on the device, there are no ads in a lesson, and rdydeck.com/#learn opens them.
+- Added: Lesson Links After Daily Games. Prize Check, Quickest Win and Strategy Scout end with a link to the lesson that goes with them.
+- Added: Learn page (learn.html), a guide to the four fundamentals and the decks that break the usual rules.
+- Added: all of it in Spanish, Portuguese, French, German and Italian. Card names and card text stay in English. The Learn page is in English.
+- Changed: the Privacy Policy lists lesson scores with the other things kept on your device.
+
 ## RdyDeck 3.9.0 (build 241): Rogue Decks and top list grades (26 Dec 2026)
 
 - Added: Rogue Decks. I added a screen, opened from the home page (under Learn on a phone, under More on a computer), for decks few players bring that still made a Top 8: in under 0.5% of lists over the last 4 weeks, with a Top 8 at an event of 64 or more players. Each row shows the deck's best finish, how many Top 8s it made, its share of lists and the list's grade. Tap one for the 60 cards, its other Top 8s and one tap to add it to Your Decks. It updates weekly from the tournaments RdyDeck already reads, and rdydeck.com/#rogue opens it.

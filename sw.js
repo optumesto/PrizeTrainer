@@ -1,6 +1,6 @@
 // RdyDeck service worker (cache names keep the old prize-trainer prefix)
 // Bump CACHE_NAME on every deploy so clients pull fresh files.
-const CACHE_NAME = 'prize-trainer-v241';
+const CACHE_NAME = 'prize-trainer-v242';
 // How long a page open waits for the network before using the saved copy.
 const HTML_WAIT = 3000;
 
@@ -60,6 +60,8 @@ const CORE_ASSETS = [
   './rulings.json',
   // 3.8.0: the deck guide notes Top Cut Prep reads (top-cut-data.mjs).
   './top-cut.json',
+  // 3.10.0: the same notes for the lessons (js/v101-learn.js). A language's words are saved when first used.
+  './learn-notes.json',
   './rulings.html',
   // 3.4.35: which cards have a guide, for the card details' Read the guide link.
   './card-guides.json',
