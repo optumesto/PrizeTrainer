@@ -64,7 +64,10 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
           npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.66.1
-          npx playwright install --with-deps chromium webkit
+          # A download now and then hangs, so each try gets a time limit.
+          again() { for try in 1 2 3; do timeout -k 10 "$@" && return 0; echo "Try $try stopped."; sudo pkill -x apt-get || true; sleep 5; done; return 1; }
+          again 240 npx playwright install-deps chromium webkit
+          again 150 npx playwright install chromium webkit
       - name: Take the pictures
         run: PW_DIR="$RUNNER_TEMP/pw" JOBS=4 node tests/screens/shoot.mjs --out="$RUNNER_TEMP/shots"
       - name: Show the report
