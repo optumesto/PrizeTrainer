@@ -53,6 +53,9 @@ PrizeTrainer/
   tests/anon-counts-check.mjs          anonymous usage counts: only listed fields, rdydeck.com only, online only, the Worker's checks and daily totals
   tests/seo-check.mjs                  search checks: github.io copy noindexed, titles, descriptions, breadcrumbs, tool links, cache times
   tests/rare-pull-art-check.mjs        Rare Pull: every answer shows the printing the top lists run (set and number), not another card of that name
+  .github/workflows/screen-check.yml   on every push that changes the app: the checks in tests/ and pictures of the main screens (saved on the screen-shots branch)
+  tests/run-checks.mjs                 runs the checks in tests/ together and says which failed
+  tests/screens/shoot.mjs              the pictures: phone, tablet and computer, dark and light, six languages, Chrome and Safari's engine
   tests/package.json, package-lock.json   jsdom, which the check needs to run the app outside a browser
   CHANGES.md, README.md, LICENSE
 ```
