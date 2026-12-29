@@ -2,6 +2,14 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.10.1 (build 243): Translation and tablet fixes (29 Dec 2026)
+
+- Fixed: Quickest Win Intro. When one Prize card is left, the line that says how to win now shows in Spanish, Portuguese, French, German and Italian.
+- Fixed: Prize Check Start Box. I translated its lines into the same five languages.
+- Fixed: Match Log. The text for a deck with no matches yet now shows in Spanish, French, German and Italian too.
+- Fixed: Tablet Home Heading. On a first visit, Your Decks sits below the intro text on a tablet, not beside it.
+- Added: a screen check for the code. On every push, GitHub runs the checks in tests/ and takes pictures of the main screens on phone, tablet and computer sizes in all six languages.
+
 ## RdyDeck 3.10.0 (build 242): Lessons (29 Dec 2026)
 
 - Added: Lessons for the Deck You Pick. I added Lessons to the home page (under Learn on a phone, under More on a computer). Pick one of your decks or a top deck, then play five questions a lesson for a score out of 10. Four fundamentals use your own list: Find Your Prizes, Count to Six, Order Your Turn and Read Their Deck. Lessons for one deck cover what it does its own way: Night Joker Math for N's Zoroark, Count the Discard Pile for Hide 'n' Sneak, and Turns With This Deck for 29 decks. A question only shows when your list plays the cards it is about. Every answer shows why, with the card text. Best scores stay on the device, there are no ads in a lesson, and rdydeck.com/#learn opens them.

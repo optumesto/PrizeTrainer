@@ -342,6 +342,7 @@ const SCREENS = [
   ['prize results', async w => { await w.revealPrizes(true); await tick(500); }],
   ['progress', async w => { shut(w); w.openWeakSpots(id0(w)); await tick(200); }],
   ['tournament log', async w => { shut(w); w.showScreen('home'); w.openTlog(); await tick(300); }],
+  ['tournament log: one deck', async w => { shut(w); w.openTlog(id0(w)); await tick(300); }],
   ['log a match', async w => { w.openTlogForm(); await tick(100); }],
   // 3.8.4: Paste a Battle Log: the open box, a short log read into the form, and the match's Battle Log sheet.
   ['log a match: paste a battle log', async w => { w.bl99Toggle(true); await tick(50); }],
@@ -458,6 +459,11 @@ const SCREENS = [
   ['daily challenge: prizes face down', async w => { await w.dailyBegin(); await tick(500); await w.revealPrizes(true); await tick(600); }],
   ['daily challenge: share picture', async w => { await w.shareDaily(); await tick(200); }],
   ['puzzle', async w => { shut(w); await w.openPuzzle(); await tick(300); }],
+  // 3.10.1: lines that show only on some days or for some decks.
+  ['puzzle: one or more Prize cards left', async w => {
+    w.openSheet(['Prize card', '1 Prize card', '3 Prize cards'].map(x => `<div class="modal-hint">Take your last ${x} before your turn ends. Tap any card to read it.</div>`).join('')); await tick(50);
+  }],
+  ['prize check: start box', async w => { shut(w); w.history.replaceState(null, '', '#daily'); w.handleDailyHash(); await tick(100); }],
   ['puzzle: winning line', async w => {
     w.eval(`(() => { pzS.line = ['Bench', 'Evolve', 'Energy', 'Tool', 'Stadium', 'Trainer', 'Ability', 'Retreat', 'Attack'].map(x => ({ c: { name: 'Pikachu', img: '' }, w: x })); })()`);
     w.openSheet(w.dgPzLine()); await tick(100);

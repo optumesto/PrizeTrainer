@@ -56,6 +56,7 @@ const STEPS = [
   { id: 'cards', js: review('cards') },
   { id: 'odds', js: review('odds'), wait: 3000 },
   { id: 'hand', js: review('hand') },
+  { id: 'prize-check-start', js: "location.hash = '#daily'; handleDailyHash()" },
   { id: 'prize-check', js: 'startDaily()', wait: 1800 },
   { id: 'quickest-win', js: 'openPuzzle()', until: "document.querySelector('#screen-puzzle.active')" },
   { id: 'strategy-scout', js: 'openGtd()', wait: 2500 },

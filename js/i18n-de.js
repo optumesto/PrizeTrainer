@@ -1687,6 +1687,7 @@ I18N_MORE.de = {
     [/^Prize (\d+)$/, 'Preiskarte $1'],
     [/^Prize Check #(\d+)$/, 'Preiskarten-Check #$1'],
     [/^Your puzzle #(\d+)$/, 'Dein Puzzle #$1'],
+    [/^Everyone gets the same (.+?) list and the same shuffle today\.$/, "Heute bekommen alle dieselbe Liste ($1), gleich gemischt."],
     [/^Today's deck: (.+?)\. Same shuffle for everyone$/, 'Deck des Tages: $1. Für alle gleich gemischt'],
     [/^Today's deck: (.+)$/, 'Deck des Tages: $1'],
     [/^(.+), (\d+(?:st|nd|rd|th)) place on (.+), graded in one tap$/, (m, d, p, e) => d + ', ' + deI18nOrd(p) + ' Platz am ' + e + ', mit einem Fingertipp bewertet'],
@@ -1782,7 +1783,7 @@ I18N_MORE.de = {
     [/^Discard pile: (\d+)$/, 'Ablagestapel: $1'],
     [/^Can't do right now \((\d+)\)$/, 'Gerade nicht möglich ($1)'],
     [/^Lists: (.+) against (.+), from (.+)\.$/, 'Listen: $1 gegen $2, aus $3.'],
-    [/^Take your last (\d+) Prize cards? before your turn ends\. Tap any card to read it\.$/, (m, n) => (n === '1' ? 'Nimm deine letzte Preiskarte' : 'Nimm deine letzten ' + n + ' Preiskarten') + ', bevor dein Zug endet. Tippe auf eine Karte, um sie zu lesen.'],
+    [/^Take your last (?:(\d+) )?Prize cards? before your turn ends\. Tap any card to read it\.$/, (m, n) => (!n || n === '1' ? 'Nimm deine letzte Preiskarte' : 'Nimm deine letzten ' + n + ' Preiskarten') + ', bevor dein Zug endet. Tippe auf eine Karte, um sie zu lesen.'],
     [/^You won in (\d+) plays?\.?$/, (m, n) => 'Du hast in ' + n + (n === '1' ? ' Aktion' : ' Aktionen') + ' gewonnen.'],
     [/^over ([\d,]+) games, against ([\d.]+%) for all decks in these results\.$/, 'über $1 Spiele, gegenüber $2 für alle Decks in diesen Ergebnissen.'],
     [/^, against ([\d.]+) for a typical top tournament list\.$/, ', gegenüber $1 für eine typische Top-Turnierliste.'],
@@ -4311,6 +4312,17 @@ I18N_MORE.de.pat.unshift(
     "Lessons did not load. Check your connection.": "Die Lektionen wurden nicht geladen. Prüfe deine Verbindung.",
     "Added: Lessons for the Deck You Pick": "Neu: Lektionen für das Deck deiner Wahl",
     "Added: Lesson Links After Daily Games": "Neu: Links zu Lektionen nach den täglichen Spielen"
+  };
+  for (const k in o) if (!(k in d)) d[k] = o[k];
+})();
+// 3.10.1: lines the screen check found still in English, and What's New for the release.
+(function () {
+  const d = I18N_MORE.de.dict;
+  const o = {
+    "No matches logged for this deck yet. Log each round at your next event: who you played, the result and how many prizes each of you took.": "Noch keine Matches für dieses Deck eingetragen. Trag bei deinem nächsten Event jede Runde ein: gegen wen du gespielt hast, das Ergebnis und wie viele Preiskarten jeder genommen hat.",
+    "Find the six prizes as fast as you can.": "Finde die sechs Preiskarten so schnell, wie du kannst.",
+    "Quickest Win, Prize Check and Match Log Translation Bugs Fixed": "Übersetzungsfehler in Blitzsieg, Preiskarten-Check und bei den eingetragenen Matches behoben",
+    "Tablet Home Heading Layout Bug Fixed": "Fehler beim Layout der Überschrift auf der Startseite auf Tablets behoben"
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();

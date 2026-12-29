@@ -2568,6 +2568,7 @@ const I18N_PAT = [
   [/^Prize (\d+)$/, 'Premio $1', 'Prêmio $1'],
   [/^Prize Check #(\d+)$/, 'Revisión de Premios #$1', 'Checagem de Prêmios #$1'],
   [/^Your puzzle #(\d+)$/, 'Tu puzzle #$1', 'Seu puzzle #$1'],
+  [/^Everyone gets the same (.+?) list and the same shuffle today\.$/, "Hoy todos reciben la misma lista de $1 y la misma mezcla.", "Hoje todos recebem a mesma lista de $1 e o mesmo embaralhamento."],
   [/^Today's deck: (.+?)\. Same shuffle for everyone$/, 'Baraja de hoy: $1. La misma mezcla para todos', 'Deck de hoje: $1. O mesmo embaralhamento para todos'],
   [/^Today's deck: (.+)$/, 'Baraja de hoy: $1', 'Deck de hoje: $1'],
   [/^(.+), (\d+(?:st|nd|rd|th)) place on (.+), graded in one tap$/, '$1, $2 lugar el $3, calificada con un toque', '$1, $2 lugar em $3, avaliado com um toque'],
@@ -2663,7 +2664,7 @@ const I18N_PAT = [
   [/^Discard pile: (\d+)$/, 'Pila de descartes: $1', 'Pilha de descarte: $1'],
   [/^Can't do right now \((\d+)\)$/, 'No se puede ahora ($1)', 'Não dá agora ($1)'],
   [/^Lists: (.+) against (.+), from (.+)\.$/, 'Listas: $1 contra $2, de $3.', 'Listas: $1 contra $2, de $3.'],
-  [/^Take your last (\d+) Prize cards? before your turn ends\. Tap any card to read it\.$/, (m, n) => (n === '1' ? 'Toma tu última carta de Premio' : 'Toma tus últimas ' + n + ' cartas de Premio') + ' antes de que termine tu turno. Toca cualquier carta para leerla.', (m, n) => (n === '1' ? 'Pegue sua última carta de Prêmio' : 'Pegue suas últimas ' + n + ' cartas de Prêmio') + ' antes do seu turno acabar. Toque em qualquer carta para ler.'],
+  [/^Take your last (?:(\d+) )?Prize cards? before your turn ends\. Tap any card to read it\.$/, (m, n) => (!n || n === '1' ? 'Toma tu última carta de Premio' : 'Toma tus últimas ' + n + ' cartas de Premio') + ' antes de que termine tu turno. Toca cualquier carta para leerla.', (m, n) => (!n || n === '1' ? 'Pegue sua última carta de Prêmio' : 'Pegue suas últimas ' + n + ' cartas de Prêmio') + ' antes do seu turno acabar. Toque em qualquer carta para ler.'],
   [/^You won in (\d+) plays?\.?$/, (m, n) => 'Ganaste en ' + n + (n === '1' ? ' jugada.' : ' jugadas.'), (m, n) => 'Você venceu em ' + n + (n === '1' ? ' jogada' : ' jogadas') + (m.endsWith('.') ? '.' : '')],
   [/^over ([\d,]+) games, against ([\d.]+%) for all decks in these results\.$/, 'en $1 partidas, contra $2 de todas las barajas en estos resultados.', 'em $1 partidas, contra $2 de todos os decks nestes resultados.'],
   [/^, against ([\d.]+) for a typical top tournament list\.$/, ', contra $1 de una lista típica top de torneo.', ', contra $1 de uma lista típica top de torneio.'],
@@ -9568,6 +9569,22 @@ I18N_PAT.unshift(
     "Lessons did not load. Check your connection.": "As lições não carregaram. Verifique sua conexão.",
     "Added: Lessons for the Deck You Pick": "Novidade: Lições para o deck que você escolher",
     "Added: Lesson Links After Daily Games": "Novidade: Links para lições depois dos jogos diários"
+  });
+})();
+
+// 3.10.1: lines the screen check found still in English, and What's New for the release.
+(function () {
+  const add = (d, o) => { for (const k in o) if (!(k in d)) d[k] = o[k]; };
+  add(I18N_ES, {
+    "No matches logged for this deck yet. Log each round at your next event: who you played, the result and how many prizes each of you took.": "Todavía no hay partidas anotadas para esta baraja. Anota cada ronda en tu próximo evento: contra quién jugaste, el resultado y cuántos Premios tomó cada uno.",
+    "Find the six prizes as fast as you can.": "Encuentra las seis cartas de Premio lo más rápido que puedas.",
+    "Quickest Win, Prize Check and Match Log Translation Bugs Fixed": "Errores de traducción en Victoria relámpago, Revisión de Premios y el registro de partidas corregidos",
+    "Tablet Home Heading Layout Bug Fixed": "Error del diseño del título del inicio en tabletas corregido"
+  });
+  add(I18N_PT, {
+    "Find the six prizes as fast as you can.": "Encontre as seis cartas de Prêmio o mais rápido que puder.",
+    "Quickest Win, Prize Check and Match Log Translation Bugs Fixed": "Erros de tradução em Vitória relâmpago, Checagem de Prêmios e no registro de partidas corrigidos",
+    "Tablet Home Heading Layout Bug Fixed": "Erro do layout do título da tela inicial em tablets corrigido"
   });
 })();
 

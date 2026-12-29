@@ -9653,17 +9653,21 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.10.0',
+  version: 'v3.10.1',
   date: 'Dec 29, 2026',
-  kind: 'feature',
+  kind: 'small',
   items: [
-    { t: 'Added: Lessons for the Deck You Pick', go: 'learn' },
-    { t: 'Added: Lesson Links After Daily Games' }
+    { t: 'Quickest Win, Prize Check and Match Log Translation Bugs Fixed' },
+    { t: 'Tablet Home Heading Layout Bug Fixed' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.10.0', date: 'Dec 29, 2026', kind: 'feature', items: [
+    { t: 'Added: Lessons for the Deck You Pick', go: 'learn' },
+    { t: 'Added: Lesson Links After Daily Games' }
+  ] },
   { version: 'v3.9.0', date: 'Dec 26, 2026', kind: 'feature', items: [
     { t: 'Added: Rogue Decks', go: 'rogue' },
     { t: 'Top List Grades Bug Fixed' }
@@ -13010,8 +13014,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.10.0';
-const PT_BUILD = 242;
+const PT_VERSION = 'v3.10.1';
+const PT_BUILD = 243;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.
