@@ -9666,8 +9666,8 @@ I18N_PAT.unshift(
   I18N_PT["User Reported Bug Fixed: Adventure Lantern in Sparring"] = "Erro relatado por usuários corrigido: Adventure Lantern no Sparring";
   I18N_ES["User Reported Bug Fixed: Attack Effects and Damage in Goldfish"] = "Error reportado por usuarios corregido: efectos y daño de los ataques en Goldfish";
   I18N_PT["User Reported Bug Fixed: Attack Effects and Damage in Goldfish"] = "Erro relatado por usuários corrigido: efeitos e dano dos ataques no Goldfish";
-  I18N_ES["User Reported Bug Fixed: Discard Pile Needs in Turn 1 Line"] = "Error reportado por usuarios corregido: lo que pide la pila de descartes en Jugada del turno 1";
-  I18N_PT["User Reported Bug Fixed: Discard Pile Needs in Turn 1 Line"] = "Erro relatado por usuários corrigido: o que a pilha de descarte precisa ter na Jogada do turno 1";
+  I18N_ES["User Reported Bug Fixed: Discard Pile Needs in Turn 1 Line"] = "Error reportado por usuarios corregido: cartas necesarias en la pila de descartes en Jugada del turno 1";
+  I18N_PT["User Reported Bug Fixed: Discard Pile Needs in Turn 1 Line"] = "Erro relatado por usuários corrigido: cartas necessárias na pilha de descarte na Jogada do turno 1";
 })();
 
 const rdI18n = (function () {
