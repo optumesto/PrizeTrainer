@@ -10028,7 +10028,7 @@ const WHATS_NEW = {
 const WHATS_PREV = [
   { version: 'v3.11.0', date: 'Jan 1, 2027', kind: 'feature', items: [
     { t: 'Added: Your Exact List Counts in Tournament Strength' },
-    { t: 'Added: This Week\'s Matchups in Tournament Strength' },
+    { t: "Added: This Week's Matchups in Tournament Strength" },
     { t: 'Added: Weakness in Card Strength' }
   ] },
   { version: 'v3.10.2', date: 'Jan 1, 2027', kind: 'small', items: [
