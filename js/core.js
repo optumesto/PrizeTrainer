@@ -9656,7 +9656,7 @@ function handleDailyHash() {
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
   version: 'v3.11.0',
-  date: 'Dec 29, 2026',
+  date: 'Jan 1, 2027',
   kind: 'feature',
   items: [
     { t: 'Added: Your Exact List Counts in Tournament Strength' },
@@ -9667,6 +9667,9 @@ const WHATS_NEW = {
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.10.2', date: 'Jan 1, 2027', kind: 'small', items: [
+    { t: 'User Reported Bug Fixed: Adventure Lantern in Sparring' }
+  ] },
   { version: 'v3.10.1', date: 'Dec 29, 2026', kind: 'small', items: [
     { t: 'Quickest Win, Prize Check and Match Log Translation Bugs Fixed' },
     { t: 'Tablet Home Heading Layout Bug Fixed' }
@@ -13022,7 +13025,7 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
 const PT_VERSION = 'v3.11.0';
-const PT_BUILD = 244;
+const PT_BUILD = 245;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

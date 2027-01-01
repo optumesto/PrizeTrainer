@@ -4287,3 +4287,6 @@ I18N_MORE.it.pat.unshift(
   };
   for (const k in o) if (!(k in d)) d[k] = o[k];
 })();
+
+// 3.10.2: What's New for the release.
+I18N_MORE.it.dict["User Reported Bug Fixed: Adventure Lantern in Sparring"] = "Bug segnalato dagli utenti corretto: Adventure Lantern in Sparring";

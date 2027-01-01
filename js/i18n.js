@@ -9641,6 +9641,12 @@ I18N_PAT.unshift(
   });
 })();
 
+// 3.10.2: What's New for the release.
+(function () {
+  I18N_ES["User Reported Bug Fixed: Adventure Lantern in Sparring"] = "Error reportado por usuarios corregido: Adventure Lantern en Sparring";
+  I18N_PT["User Reported Bug Fixed: Adventure Lantern in Sparring"] = "Erro relatado por usuários corrigido: Adventure Lantern no Sparring";
+})();
+
 const rdI18n = (function () {
   const DICT = { es: I18N_ES, pt: I18N_PT };
   const PAT = { es: I18N_PAT.map(p => [p[0], p[1]]), pt: I18N_PAT.map(p => [p[0], p[2]]) };

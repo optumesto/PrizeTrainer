@@ -47,7 +47,7 @@
 {"n":"Acro Bike","k":"T","tk":"I","s":"CES","no":"123"},
 {"n":"Adaman","k":"T","tk":"S","s":"ASR","no":"135"},
 {"n":"Adventure Bag","k":"T","tk":"I","s":"LOT","no":"167"},
-{"n":"Adventure Lantern","k":"T","tk":"O","s":"DLR","no":"90"},
+{"n":"Adventure Lantern","k":"T","tk":"I","s":"DLR","no":"90"},
 {"n":"Adventurer's Discovery","k":"T","tk":"S","s":"FST","no":"224"},
 {"n":"Adversity Policy","k":"T","tk":"O","s":"CRI","no":"74"},
 {"n":"Aegislash","k":"P","st":2,"hp":140,"w":"Painful Sword, Megaton Slash","s":"BKP","no":"62"},

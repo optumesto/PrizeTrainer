@@ -1109,7 +1109,10 @@ function cardKind(c) {
     return `${stage === 'MEGA' ? 'Mega Evolution' : stage} ${(c.types || []).join(' and ')} Pokémon${sub.includes('ex') ? ' ex' : ''}${sub.includes('Tera') ? ' (Tera)' : ''}`;
   }
   if (c.supertype === 'Energy') return sub.includes('Special') ? 'Special Energy' : 'Energy';
-  const kind = ['Supporter', 'Stadium', 'Pokémon Tool', 'Item'].find(x => sub.includes(x)) || 'Trainer';
+  let kind = ['Supporter', 'Stadium', 'Pokémon Tool', 'Item'].find(x => sub.includes(x)) || 'Trainer';
+  // A "Tool" whose text never attaches it is an Item (pokemon-tcg-data lists Adventure Lantern as a Tool).
+  const txt = (c.rules || []).join(' ').trim();
+  if (kind === 'Pokémon Tool' && txt && !/\battach/i.test(txt)) kind = 'Item';
   return (sub.includes('ACE SPEC') ? 'ACE SPEC ' : '') + kind;
 }
 // Which rulings.json rules apply, the same way the app picks them when you tap a card (js/card-details.js).

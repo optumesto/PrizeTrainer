@@ -1125,6 +1125,9 @@ function cardFromApi(c, opts) {
   } else if (cat === 'trainer') {
     out.kind = sub.includes('supporter') ? 'supporter' : sub.includes('stadium') ? 'stadium' : sub.some(x => /tool/.test(x)) ? 'tool' : 'item';
     out.rtext = rules.filter(r => !BOILER.test(r.replace(/[\u2018\u2019]/g, "'"))).join(' ').replace(/\s+/g, ' ').trim();
+    // 3.10.2: a card listed as a Pokemon Tool whose own text never attaches it is an Item (pokemontcg.io lists
+    // Adventure Lantern so), the same rule the grader uses (js/tcg-enrich.js fix37Card).
+    if (out.kind === 'tool' && out.rtext && !/\battach/i.test(out.rtext)) { out.kind = 'item'; out.sub = sub.map(x => /tool/.test(x) ? 'item' : x); }
     out.ace = sub.includes('ace spec');
   } else {
     out.rtext = sub.includes('special') ? rules.join(' ') : '';

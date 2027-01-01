@@ -18,9 +18,10 @@ const G311 = {
   // Exact list: a count's record leans on the deck's own until it has many games (listK), the counts are added up
   // and scaled down (listF), since cards that come together are counted more than once, and the sum stops at listMax.
   // Set on the events before 8 Dec 2026 and checked on 8,476 lists of 46 decks from the 60 biggest events after it
-  // (42,613 games): the tenth of lists it rated lowest won 5.7 fewer games in 100 than their deck's average (it said
-  // 4.7), and the tenth it rated highest won 3.8 more (it said 4.0). Some of that is better players picking better lists.
-  listK: 400, listF: 0.25, listMax: 0.05, listGames: 300,
+  // (42,613 games). Read in full, the tenth of lists it rated highest won 9.5 more games in 100 than the tenth it rated
+  // lowest. About half of that was the players: with each pilot's other results taken into account, half of it was left.
+  // So listF and listMax are half of what the lists alone called for (0.25 and 0.05).
+  listK: 400, listF: 0.125, listMax: 0.025, listGames: 300,
 };
 /** The field and matchup data, read from matchups.json. The grade check can set it on its own (cards alone). */
 let g311Data = null;
@@ -180,7 +181,7 @@ function g311TourHtml(R) {
   }
   if (L) {
     const say = a => a.map(r => `<span data-no-tr>${r.q} ${esc(r.name)}</span>`).join(', ');
-    const p = L.d * 100;
+    const p = L.d * 200; // what those lists won by: the grade counts half of it (see listF)
     rows.push(g311Li(g311Fmt(list), g311Cls(list), `<strong>Your Exact List</strong>. <span>${Math.abs(p) < 0.05 ? 'Lists with your card counts win about as often as the rest.' : p > 0 ? `Lists with your card counts win about ${p.toFixed(1)} more games in 100 than the rest.` : `Lists with your card counts win about ${Math.abs(p).toFixed(1)} fewer games in 100 than the rest.`}</span>` +
       (L.up.length ? ` <span>Helping most:</span> ${say(L.up)}.` : '') + (L.down.length ? ` <span>Costing most:</span> ${say(L.down)}.` : '')));
   } else rows.push(g311Li('0', '', `<strong>Your Exact List</strong>. <span>Not read: there are too few games for this deck, or your list is too far from it.</span>`));

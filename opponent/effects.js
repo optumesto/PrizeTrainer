@@ -755,7 +755,6 @@ S.bolt = { run(s, st, c, P) { const pool = st.self ? [self(s, c)].filter(Boolean
 /* Rules on the board */
 H.passive.push(
   /^each player's grass pokemon can evolve into grass pokemon during the turn they play those pokemon, except during their first turn$/,
-  /^search your deck for a basic \w+ energy card and a basic \w+ energy card, reveal them, and put them into your hand/, // Adventure Lantern: read as "when you attach this card"
   /^this pokemon can use the attacks of any of your benched pokemon$/,
   /^each of your evolved pokemon can use any attack from its previous evolutions$/,
   /^if festival grounds is in play, this pokemon may use an attack it has twice/,
@@ -785,12 +784,6 @@ H.passive.push(
 // Team Rocket's Energy: 2 Energy, each Psychic or Darkness, on a Team Rocket's Pokemon only.
 H.provides.push(ref => /provides 2 in any combination of psychic energy and darkness energy/.test(I.ptext(ref)) ? ['psychic|darkness', 'psychic|darkness'] : null);
 H.onEnergy.push((s, x, m) => { if (!/can only be attached to a team rocket's pokemon/.test(I.ptext(x)) || isTR(topOf(m))) return null; const P = s.players[s.cur]; P.discard.push(I.take(m.energy, x.uid)); I.log(s, x.card.name + ' was discarded'); return null; });
-// Adventure Lantern: when attached, the two Energy into the hand.
-H.onEnergy.length; // (Tools have no attach hook in the engine; see G.HOOKS_STEP below.)
-G.HOOKS_STEP.push((s0, s) => { const P = s.players[s.cur], P0 = s0.players[s.cur];
-  mons(P).forEach(m => { if (!m.tool || !/^search your deck for a basic (\w+) energy card and a basic (\w+) energy card/.test(I.ptext(m.tool))) return;
-    const m0 = mons(P0).find(z => z.id === m.id); if (m0 && m0.tool && m0.tool.uid === m.tool.uid) return;
-    const r = I.ptext(m.tool).match(/a basic (\w+) energy card and a basic (\w+) energy card/); [r[1], r[2]].forEach(t => { const y = P.deck.find(z => T.gfEType(z) === t); if (y) P.hand.push(I.take(P.deck, y.uid)); }); I.reshuffle(s, P); }); });
 G.HOOKS_START.push(s => { s.startAct = s.players.map(P => P.active && P.active.id); });
 
 const trName = (m, w) => nmL(m).startsWith(w + "'s ");
