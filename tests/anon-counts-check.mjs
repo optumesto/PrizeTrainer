@@ -71,7 +71,8 @@ const keys = p => Object.keys(p).sort().join(',');
 }
 {
   const { posts, beacons, fetches, w } = page({ beacon: true });
-  w.rdCount('grade'); await sleep(20);
+  w.rdCount('grade');
+  for (let i = 0; i < 100 && !posts[0]; i++) await sleep(20);   // the sent body is read a moment later, longer on a busy machine
   ok(beacons.length === 1 && beacons[0] === '/api/report application/json' && !fetches.length && posts[0] && posts[0].event === 'grade', 'sendBeacon is used when there is one');
 }
 {
