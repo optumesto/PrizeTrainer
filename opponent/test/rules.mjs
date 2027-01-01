@@ -183,6 +183,9 @@ for (const k of [0, 1]) { const who = k ? 'the opponent' : 'you', L = [{ active:
 // Sinistcha's Matcha Spin with 6 Hide 'n' Sneak Pokemon in the discard pile.
 { let s = board([{ active: ['Sinistcha', ['Psychic Energy']], discard: Array(6).fill('Shuppet') }, { active: ['Dusknoir'], bench: ['Mega Lopunny ex'] }]);
   s = play(s, attackNamed(s, 'Matcha Spin')); ok(s.players[1].active.dmg === 40 && s.players[1].bench[0].dmg === 40, 'Matcha Spin: 4 counters on each'); }
+// Dhelmise's Vengeful Anchor: 30, or 170 with 4 Hide 'n' Sneak Pokemon in the discard pile.
+for (const [n, d] of [[3, 30], [4, 170]]) { let s = board([{ active: ['Dhelmise', ['Psychic Energy']], discard: Array(n).fill('Shuppet').concat('Dhelmise') }, { active: ['Dragapult ex'] }]);
+  s = play(s, attackNamed(s, 'Vengeful Anchor')); ok(s.players[1].active.dmg === d, 'Vengeful Anchor with ' + n + " Hide 'n' Sneak in the discard pile does " + d + ': ' + s.players[1].active.dmg); }
 
 // 3.4.9: Lucky Helmet draws 2 and moves no Energy (it used to be read as Handheld Fan); Handheld Fan moves 1 Energy.
 { let s = board([{ active: ['Dragapult ex', ['Psychic Energy', 'Fire Energy']], bench: ['Shuppet'] }, { active: 'Dusknoir', tool: 'Lucky Helmet' }]);

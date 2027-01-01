@@ -5469,6 +5469,18 @@ function hpNoEnergyLine(hand) {
   return `<div class="g-sec-i hp-noe"><b>No Energy card in this hand.</b> ${get.length ? esc(get.join(' or ')) + ' can get you one.' : 'Nothing in it gets you one either.'}</div>`;
 }
 
+/** 3.11.1: an attack whose full damage needs Pokemon in your discard pile (Dhelmise's Vengeful Anchor needs 4 with
+ *  Hide 'n' Sneak) says so beside the odds, which count the Pokemon in play only, as the Odds tab does. Before, a hand
+ *  read "100% to be ready" with nothing said of the discard pile. */
+function hpPileNote(deck, g) {
+  if (!g) return '';
+  const c = (deck.cards || []).find(x => String(x.name || '').toLowerCase() === g.key);
+  return ((c && c.attacks) || []).map(a => {
+    const m = a.pd && gfNorm(a.text).match(/if you have (\d+) or more Pokemon that have the (.+?) Ability in your discard pile/i);
+    return m ? `<div class="g-sec-i hp-pile">${esc(a.name)} at full damage also needs ${m[1]} Pokémon with ${esc(m[2])} in your discard pile, which this does not count.</div>` : '';
+  }).join('');
+}
+
 function handIsBasic(groups, g) { return groups[g] && groups[g].basic; }
 
 /** Deal a fresh opening hand, redealing hands with no Basic like a real game. */
@@ -5622,7 +5634,7 @@ function renderHand() {
     <div class="o-tile" style="--tone:${tone(pick.o.s3, 0.7, 0.5)}"><div class="ol">This hand by T3</div><div class="ov">${oPct(pick.o.s3)}</div><div class="os">This opening hand only, with search</div></div>
     <div class="o-tile" style="--tone:${toneBad(pick.o.lock, 0.02, 0.06)}"><div class="ol">Locked in prizes</div><div class="ov">${oPct(pick.o.lock)}</div><div class="os">A piece fully prized</div></div>
   </div>
-  <div class="o-meta">${HAND_TRIALS.toLocaleString('en-US')} shuffles of the other ${rest.length} cards for each line. Same hand, same numbers.</div>`;
+  <div class="o-meta">${HAND_TRIALS.toLocaleString('en-US')} shuffles of the other ${rest.length} cards for each line. Same hand, same numbers.</div>${hpPileNote(deck, groups[pick.l.top >= 0 ? pick.l.top : pick.l.basic])}`;
 
   const gap = sc(best) - sc(pick);
   const turnW = tH === 3 ? 'third' : 'second';
@@ -6387,6 +6399,8 @@ function gfFit(x, F) {
     if (F.mega && !gfIsMega(x)) return false;
     if (F.tera && !gfSubs(x).includes('tera')) return false;
     if (F.owner && !gfKey(x).startsWith(F.owner)) return false;
+    if (F.nameIs && !F.nameIs.includes(gfNorm(gfKey(x)).toLowerCase())) return false;
+    if (F.evoSelf) { const u = gf.run && gfMon(gf.run.mon); if (!u || String(c.evolvesFrom || '').toLowerCase() !== gfKey(gfTop(u))) return false; }
     if (F.type && !gfTypes(x).includes(F.type)) return false;
     if (F.maxHp && (c.hp || 0) > F.maxHp) return false;
     return !(F.noRule && gfRuleBox(x));
@@ -6475,7 +6489,7 @@ function gfStadiumText(t) {
  * sentence is one the app cannot follow (then the card text is shown and the
  * player does it by hand). Nothing is guessed: every number is the card's.
  */
-function gfParseBody(sents) {
+function gfParseBody(sents, atk) {
   const steps = [];
   let opp = false, heads = false;
   const last = () => steps[steps.length - 1];
@@ -6483,6 +6497,12 @@ function gfParseBody(sents) {
     let s = sents[i], m;
     if (/^if heads, /.test(s) && steps.some(z => z.t === 'coin')) { heads = true; s = s.slice(10); }
     const push = st => { if (heads) st.ifHeads = true; steps.push(st); };
+    if (atk) {
+      const A = gfAtkSent(s);
+      if (A) { if (A === 'opp') opp = true; else A.forEach(push); continue; }
+      // An effect on your own side in the same sentence as one on your opponent is never passed over.
+      if (/\b(?:discard|shuffle|put|move|attach|heal|switch|do)\b.*\b(?:this pokemon|itself|your benched|your pokemon)\b/.test(s.replace(/your opponent's [a-z ]*pokemon/g, '')) && /opponent/.test(s)) return null;
+    }
     if (/^(then, )?shuffle your deck$/.test(s) || /^reveal (it|them)$/.test(s)) continue;
     if ((m = s.match(/^(?:you may )?draw (a|an|\d+) cards?$/))) { push({ t: 'draw', n: /^an?$/.test(m[1]) ? 1 : +m[1] }); continue; }
     if ((m = s.match(/^(?:you may )?draw cards until you have (\d+) cards in your hand$/))) { push({ t: 'drawTo', n: +m[1] }); continue; }
@@ -7159,13 +7179,13 @@ function gfSwitch(id) {
   const old = gf.active, c = gfRetreatCost(old) || 0;
   const paid = old.energy.splice(old.energy.length - c, c); paid.forEach(e => gf.discard.push(e));
   // 3.6.25: an attack's "can't attack next turn" ends when the Pokémon goes to the Bench (Pokémon TCG Rulebook).
-  const m = gf.bench[i]; old.lock = null; gf.bench[i] = old; gf.active = m; gf.used.retreat = true;
+  const m = gf.bench[i]; old.lock = null; gf.bench[i] = old; gf.active = m; m.movedTurn = gf.turn; gf.used.retreat = true;
   gfLog('Retreated ' + gfMonNm(old) + (c ? ', discarding ' + paid.map(gfNm).join(', ') : ' for free') + '. ' + gfMonNm(m) + ' is now Active');
   gf.selMon = null; renderHand();
 }
 function gfPromote(id) {
   const i = gf.bench.findIndex(z => z.id === id); if (i < 0) return;
-  gf.active = gf.bench.splice(i, 1)[0]; gf.needActive = false;
+  gf.active = gf.bench.splice(i, 1)[0]; gf.active.movedTurn = gf.turn; gf.needActive = false;
   gfLog('Moved ' + gfMonNm(gf.active) + ' into the Active Spot');
   gf.selMon = null; gfGo();
 }
@@ -7205,7 +7225,7 @@ function gfUseStadium() {
 // gf.run = { name, text, steps, i, card, mon, ...counters }. Steps that need a
 // choice stop the run (gf.run.wait) until the player picks, then gfGo() goes on.
 function gfStart(R) {
-  R.i = 0; R.drew = 0; R.attached = 0; R.heads = null;
+  R.i = R.i || 0; R.drew = 0; R.attached = 0; R.heads = null; R.nHeads = 0; R.paid = 0; R.paidOK = false; R.milled = [];
   gfClearOffer(); gf.run = R;
   if (!R.steps) { gfLog(esc(R.name) + ': do what the card says with Draw, Search and Discard'); }
   else if (!R.steps.length && !R.atk) { gfLog(esc(R.name) + (R.opp ? ' only affects your opponent, so nothing happens here' : ' has no effect here')); }
@@ -7225,7 +7245,7 @@ function gfGo() {
   if (!R.steps) { R.wait = { t: 'manual' }; renderHand(); return; }
   while (R.i < R.steps.length) {
     const s = R.steps[R.i];
-    if ((s.ifHeads && !R.heads) || (s.ifAttached && !R.attached) || (s.ifDrew && !R.drew) || (s.ifSwitched && !R.switched) || (s.ifHealed && !R.healed)) { R.i++; continue; }
+    if ((s.ifHeads && !R.heads) || (s.ifTails && R.heads) || (s.ifAttached && !R.attached) || (s.ifDrew && !R.drew) || (s.ifSwitched && !R.switched) || (s.ifHealed && !R.healed)) { R.i++; continue; }
     R.i++;
     R.wait = null;
     switch (s.t) {
@@ -7273,6 +7293,7 @@ function gfGo() {
       // 3.4: damage on your own Pokemon.
       case 'heal': {
         if (s.who === 'each') { gfMons().forEach(m => gfHeal(m, s.all ? m.dmg : s.n)); break; }
+        if (s.who === 'eachBench') { gf.bench.forEach(m => gfHeal(m, s.n)); break; }
         if (['self', 'target', 'active'].includes(s.who)) {
           const one = s.who === 'self' ? gfMon(R.mon) : s.who === 'target' ? gfMon(R.target) : gf.active;
           if (one && gfHeal(one, gfHealN(s, one))) R.healed = one.id;
@@ -7323,7 +7344,7 @@ function gfGo() {
         if (!gfMons().some(m => !s.basic || gfIsBasic(gfTop(m)))) break;
         R.wait = s; renderHand(); return;
       case 'attach': {
-        s.left = s.n; s.target = null;
+        s.left = s.n; s.target = null; s.done = null;
         if (!gfAttachChoices(s).length) { gfLog('Nothing to attach'); break; }
         R.wait = s; renderHand(); return;
       }
@@ -7332,7 +7353,61 @@ function gfGo() {
         if (pool.length < s.n) { gfLog('Not enough cards to discard'); R.i = R.steps.length; break; }
         R.wait = s; renderHand(); gfSheetCost(s); return;
       }
-      case 'search': R.wait = s; renderHand(); gfSheetSearch(s); return;
+      case 'search': {
+        let st = s;
+        if (s.perHeads) { if (!R.nHeads) break; st = Object.assign({}, s, { spec: { alts: s.spec.alts.map(a => a.map(o => ({ n: o.n * R.nHeads, F: o.F }))) } }); }
+        if (s.to && !gfPoolTargets(s).length) { gfLog('Nothing to attach to'); break; }
+        R.wait = st; renderHand(); gfSheetSearch(st); return;
+      }
+      // 3.11.1: the rest of what attacks do to your own side (gfAtkSent).
+      case 'dmg': gfDmgStep(R); if (R.nothing) R.i = R.steps.length; break;
+      case 'coins': {
+        if (s.until) { while (Math.random() < 0.5) R.nHeads++; } else for (let k = 0; k < s.n; k++) if (Math.random() < 0.5) R.nHeads++;
+        R.heads = R.nHeads > 0;
+        gfLog(s.n === 1 ? 'Coin flip: ' + (R.heads ? 'heads' : 'tails') : 'Coin flips: ' + R.nHeads + ' heads'); break;
+      }
+      case 'lockSelf': { const m = gfMon(R.mon); if (m) m.lock = { turn: gf.turn + 1, what: 'all' }; break; }
+      case 'selfToHand': {
+        const m = gfMon(R.mon); if (!m) break;
+        if (gf.active === m) { gf.active = null; if (gf.bench.length) gf.needActive = true; } else gf.bench = gf.bench.filter(z => z !== m);
+        gfLog('Put ' + gfMonNm(m) + ' and its cards into your hand');
+        m.stack.concat(m.energy, m.tool ? [m.tool] : []).forEach(y => gf.hand.push(y));
+        if (!gfMons().length) gfLog('You have no Pokémon left in play, so this game would be lost');
+        if (gf.needActive) { renderHand(); return; }
+        break;
+      }
+      case 'payEnergy': {
+        s.left = s.n; s.got = 0;
+        const pool = gfPayPool(s), units = pool.reduce((a, o) => a + gfEProv(o.e, o.m).length, 0);
+        if (!pool.length || (s.may && s.exact && units < (s.all ? 1 : s.n))) { if (!s.may) gfLog('No Energy to ' + (s.to === 'discard' ? 'discard' : 'move') + ' from ' + (gfMon(R.mon) ? gfMonNm(gfMon(R.mon)) : 'it')); break; }
+        if (s.exact && !s.may && (units <= s.n || new Set(pool.map(o => gfKey(o.e))).size === 1)) { while (s.left > 0 && gfPayPool(s).length) gfPayOne(s, gfPayPool(s)[0]); gfPayDone(s); break; }
+        R.wait = s; renderHand(); return;
+      }
+      case 'moveOut': {
+        const m = gfMon(R.mon); s.left = s.n; s.target = null;
+        if (!m || !m.energy.length || !gf.bench.length) { gfLog('No Energy to move'); break; }
+        R.wait = s; renderHand(); return;
+      }
+      case 'attachPool':
+        if (!(R.pool || []).length) break;
+        s.target = null;
+        if (s.to === 'self') { while (R.pool.length) gfPoolPut(R.pool[0].uid, R.mon); break; }
+        R.wait = s; renderHand(); return;
+      case 'handPay':
+        if (!gf.hand.some(y => gfFit(y, s.F))) break;
+        R.wait = s; renderHand(); gfSheetHandPay(s); return;
+      case 'reveal': { const got = gf.hand.filter(y => gfFit(y, s.F)); R.paid += got.length; if (got.length) gfLog('Revealed ' + got.map(gfNm).join(', ')); break; }
+      case 'mill': {
+        R.milled = gf.deck.splice(0, s.n); R.milled.forEach(y => gf.discard.push(y));
+        if (R.milled.length) gfLog('Discarded ' + R.milled.map(gfNm).join(', ') + ' from the top of the deck'); break;
+      }
+      case 'trashStadium': if (gf.stadium) { R.wait = { t: 'discardStadium' }; gfDoStadiumDiscard(); return; } break;
+      case 'benchDmg': gf.bench.slice().forEach(m => gfAddDmg(m, s.d, esc(R.name))); break;
+      case 'copy': {
+        R.copies = gfCopyList(s);
+        if (!R.copies.length) { gfLog(esc(R.name) + ' found no attack to use'); break; }
+        R.wait = s; renderHand(); return;
+      }
       case 'look': R.wait = s; renderHand(); gfSheetLook(s); return;
       case 'recover': R.wait = s; renderHand(); gfSheetRecover(s); return;
       case 'topFromHand':
@@ -7346,6 +7421,7 @@ function gfGo() {
 function gfResume() {
   const R = gf.run; if (!R || !R.wait) return;
   const s = R.wait;
+  if (s.t === 'handPay') gfSheetHandPay(s);
   if (s.t === 'cost') gfSheetCost(s); else if (s.t === 'search') gfSheetSearch(s); else if (s.t === 'look') gfSheetLook(s);
   else if (s.t === 'recover') gfSheetRecover(s); else if (s.t === 'topFromHand') gfSheetTop(s);
 }
@@ -7376,14 +7452,14 @@ function gfDoAttach(uid, id) {
   m.energy.push(x); R.attached++; R.target = id;
   gfLog('Attached ' + gfNm(x) + (s.from === 'discard' ? ' from the discard pile' : '') + ' to ' + gfMonNm(m));
   s.left--;
-  if (s.each) { s.done = (s.done || []).concat(id); } else s.target = id;
+  if (s.each) { s.done = (s.done || []).concat(id); } else if (!s.free) s.target = id;
   if (s.left > 0 && gfAttachChoices(s).length) { renderHand(); return; }
   gfGo();
 }
 function gfDoSwitch(id) {
   const R = gf.run; if (!R || !R.wait || R.wait.t !== 'switch') return;
   const i = gf.bench.findIndex(z => z.id === id); if (i < 0) return;
-  const m = gf.bench[i]; if (gf.active) gf.active.lock = null; gf.bench[i] = gf.active; gf.active = m;
+  const m = gf.bench[i]; if (gf.active) gf.active.lock = null; gf.bench[i] = gf.active; gf.active = m; m.movedTurn = gf.turn;
   gfLog('Switched ' + gfMonNm(m) + ' into the Active Spot');
   gfGo();
 }
@@ -7398,7 +7474,7 @@ function gfDoSwitchSelf(yes) {
   const R = gf.run; if (!R || !R.wait || R.wait.t !== 'switchSelf') return;
   const m = gfMon(R.mon);
   if (yes && m && gf.active && gf.active !== m) {
-    const i = gf.bench.indexOf(m); gf.active.lock = null; gf.bench[i] = gf.active; gf.active = m; R.switched = true;
+    const i = gf.bench.indexOf(m); gf.active.lock = null; gf.bench[i] = gf.active; gf.active = m; m.movedTurn = gf.turn; R.switched = true;
     gfLog('Switched ' + gfMonNm(m) + ' into the Active Spot');
   }
   gfGo();
@@ -7479,32 +7555,288 @@ function gfCostMet(energy, cost, m) {
   return pool.length >= need.filter(c => c === 'colorless').length;
 }
 function gfCap(w) { w = String(w || ''); return w ? w[0].toUpperCase() + w.slice(1) : w; }
-/** What an attack does to your own side, read from its text. Damage to your opponent is only counted. */
+/* 3.11.1: what an attack's text does, read in two parts. gfAtkDmg reads the damage that grows or depends on a
+ * condition ("If you have 4 or more Pokemon that have the Hide 'n' Sneak Ability in your discard pile, this attack does
+ * 140 more damage"), counted from your own board, hand and discard pile. gfAtkSent reads what the attack does to your
+ * own side. Before, the damage sentences were passed over, so Vengeful Anchor always read "30+", and a discard in the
+ * same sentence ("Discard 3 Energy from this Pokemon, and this attack does ...") went with them without a word. */
+const gfUnits = (m, ty) => m.energy.reduce((n, e) => n + gfEProv(e, m).filter(u => !ty || u === 'any' || ty.some(t => u.split('|').includes(t))).length, 0);
+const gfSum = (list, f) => list.reduce((n, x) => n + f(x), 0);
+const gfOwned = (m, o) => gfNorm(gfKey(gfTop(m))).toLowerCase().startsWith(o);
+/** Who "all of your Pokemon", "your Benched Cynthia's Pokemon"... are: a function that lists them, or null. */
+function gfWho(w, m0) {
+  const m = w.match(/^(?:all )?(?:of )?(?:your )?(benched )?(?:([a-z' ]+?'s) )?(basic )?pokemon(?: in play)?$/);
+  return m ? () => (m[1] ? gf.bench : gfMons()).filter(x => (!m[2] || gfOwned(x, m[2])) && (!m[3] || gfIsBasic(gfTop(x)))) : null;
+}
+/** "for each ...": { f: (mon, run) => number, part, opp, heads, paid }. part: some of it is on your opponent's side. null when unread. */
+function gfCount(c) {
+  let m, w;
+  const TY = '(?:' + GF_TY + ')';
+  if (c === 'heads') return { heads: true, f: (x, R) => R ? R.nHeads : 0 };
+  if (/^card you (?:discarded|revealed) in this way$/.test(c)) return { paid: true, f: (x, R) => R ? R.paid : 0 };
+  if ((m = c.match(/^(.+?) that you discarded in this way$/))) { const F = gfPhrase(m[1]); return F && { paid: true, f: (x, R) => R ? R.milled.filter(y => gfFit(y, F)).length : 0 }; }
+  if (c === 'card in your hand') return { f: () => gf.hand.length };
+  // Nobody takes Prize cards in Goldfish (gfNeedWhy reads your opponent's the same way).
+  if (/^prize card (?:your opponent has|you have) taken$/.test(c)) return { f: () => 0 };
+  if (c === 'benched pokemon on both sides') return { part: true, f: () => gf.bench.length };
+  if ((m = c.match(new RegExp('^((?:' + TY + ' )?)energy(?: and each (' + TY + ') energy)? attached to (.+)$')))) {
+    const ty = m[1] ? [m[1].trim()].concat(m[2] || []) : null;
+    if (m[3] === 'this pokemon') return { f: x => gfUnits(x, ty) };
+    if (m[3] === 'both active pokemon') return { part: true, f: x => gfUnits(x, ty) };
+    if (m[3] === 'all pokemon') return { part: true, f: () => gfSum(gfMons(), x => gfUnits(x, ty)) };
+    if (/opponent/.test(m[3])) return { opp: true };
+    w = gfWho(m[3]); return w && { f: () => gfSum(w(), x => gfUnits(x, ty)) };
+  }
+  if (/opponent|their|that pokemon/.test(c)) return { opp: true };
+  if ((m = c.match(/^damage counter on (.+)$/))) {
+    const n = x => Math.round((x.dmg || 0) / 10);
+    if (m[1] === 'this pokemon') return { f: n };
+    w = gfWho(m[1]); return w && { f: () => gfSum(w(), n) };
+  }
+  if ((m = c.match(/^of your benched pokemon that has a maximum hp of (\d+)$/))) return { f: () => gf.bench.filter(x => gfHp(x) === +m[1]).length };
+  if ((m = c.match(/^(basic|stage 1|stage 2|evolution) pokemon on your bench$/))) { const F = gfPhrase(m[1] + ' pokemon'); return { f: () => gf.bench.filter(x => gfFit(gfTop(x), F)).length }; }
+  if ((m = c.match(/^(.+?) in your discard pile$/))) {
+    const F = gfPhrase(m[1]) || ((w = m[1].match(/^(.+) card$/)) && { any: true, name: w[1] });
+    return F && { f: () => gf.discard.filter(y => F.name ? gfNorm(gfKey(y)).toLowerCase() === F.name : gfFit(y, F)).length };
+  }
+  if ((w = gfWho(c))) return { f: () => w().length };
+  if ((m = c.match(/^of your (.+?) in play$/))) { const ns = m[1].split(/,? and |, /); return { f: () => gfMons().filter(x => ns.includes(gfNorm(gfKey(gfTop(x))).toLowerCase())).length }; }
+  return null;
+}
+/** "if ...": { f: (mon, run) => true or false, need: [how many, (mon) => how many now], opp, heads, paid }. null when unread. */
+function gfCond(c, a) {
+  c = c.trim();
+  let m;
+  const have = (n, f) => ({ need: [n, f], f: x => f(x) >= n });
+  if (c === 'you do') return { paid: true, f: (x, R) => !!(R && R.paidOK) };
+  if (/^(?:heads|either of them is heads)$/.test(c)) return { heads: true, f: (x, R) => !!R && R.nHeads > 0 };
+  if (c === 'both of them are heads') return { heads: true, f: (x, R) => !!R && R.nHeads > 1 };
+  if (c === 'tails') return { heads: true, f: (x, R) => !!R && !R.nHeads };
+  if ((m = c.match(/^you have (\d+) or more pokemon that have the (.+?) ability in your discard pile$/)))
+    return have(+m[1], () => gf.discard.filter(y => cardCategory(y.card) === 'pokemon' && gfInfo(y.card).abil.some(b => gfNorm(b.name).toLowerCase() === m[2])).length);
+  if ((m = c.match(/^you have (\d+) or more (.+?) in your discard pile$/))) { const F = gfPhrase(m[2]); return F && have(+m[1], () => gf.discard.filter(y => gfFit(y, F)).length); }
+  if ((m = c.match(/^this pokemon has any ([a-z' ]+?'s) energy attache[ds]$/))) return { f: x => x.energy.some(e => gfNorm(gfKey(e)).toLowerCase().startsWith(m[1])) };
+  if ((m = c.match(new RegExp('^this pokemon has (?:any|(\\d+) or more|at least (\\d+)) (?:(' + GF_TY + ') )?energy attache[ds]$')))) { const n = +(m[1] || m[2] || 1), ty = m[3] ? [m[3]] : null; return n > 1 ? have(n, x => gfUnits(x, ty)) : { f: x => gfUnits(x, ty) > 0 }; }
+  if ((m = c.match(/^this pokemon has at least (\d+) extra energy attached$/))) return have(+m[1] + (a.cost || []).length, x => gfUnits(x));
+  if ((m = c.match(new RegExp('^you have at least (\\d+) (' + GF_TY + ') energy in play$')))) return have(+m[1], () => gfSum(gfMons(), x => gfUnits(x, [m[2]])));
+  if ((m = c.match(/^this pokemon has (?:any|(\d+) or more) damage counters on it$/))) { const n = +(m[1] || 1), f = x => Math.round((x.dmg || 0) / 10); return n > 1 ? have(n, f) : { f: x => f(x) > 0 }; }
+  if (c === 'your benched pokemon have any damage counters on them') return { f: () => gf.bench.some(x => x.dmg > 0) };
+  if (/^(?:a stadium is|you have a stadium) in play$/.test(c)) return { f: () => !!gf.stadium };
+  if (c === 'there is no stadium in play') return { f: () => !gf.stadium };
+  if (c === 'this pokemon moved from your bench to the active spot this turn') return { f: x => x.movedTurn === gf.turn };
+  if ((m = c.match(/^this pokemon evolved from (.+?) during this turn$/))) return { f: x => x.evoTurn === gf.turn && x.stack.length > 1 && gfNorm(gfKey(x.stack[x.stack.length - 2])).toLowerCase() === m[1] };
+  if ((m = c.match(/^you don't have (.+?) on your bench$/))) return { f: () => !gf.bench.some(x => gfNorm(gfKey(gfTop(x))).toLowerCase() === m[1]) };
+  // Nothing of yours is Knocked Out by an attack in Goldfish, and your opponent still has all 6 Prize cards.
+  if (/^any of your (?:.+ )?pokemon were knocked out by damage from an attack during your opponent's last turn$/.test(c)) return { f: () => false };
+  if ((m = c.match(/^your opponent doesn't have exactly ([\d or]+) prize cards remaining$/))) return { f: () => !m[1].split(' or ').includes('6') };
+  return /opponent/.test(c) ? { opp: true } : null;
+}
+/** One damage sentence into D. Returns false when it is not about damage, and sets D.unk when it is and cannot be read. */
+function gfAtkDmgSent(s, D, a) {
+  let m, k;
+  if ((m = s.match(/^(?:if you do, )?this attack does (\d+) (more )?damage (to 1 of your opponent's pokemon )?for each (.+)$/))) {
+    k = gfCount(m[4]); if (!k) { D.unk = true; return true; }
+    if (m[3]) { D.to = "1 of your opponent's pokemon"; D.base = 0; }
+    D.terms.push({ per: +m[1], k }); return true;
+  }
+  if ((m = s.match(/^place (\d+) damage counters? on your opponent's active pokemon for each (.+)$/)) && (k = gfCount(m[2]))) { D.ctr = true; D.base = 0; D.terms.push({ per: +m[1], k }); return true; }
+  if ((m = s.match(/^this attack does (\d+) damage to ((?:each of )?\d+ of your opponent's (?:benched )?pokemon(?: ex)?)$/)) && !D.printed) { D.to = m[2]; D.base = +m[1]; return true; }
+  if ((m = s.match(/^if (.+?), this attack does (\d+) more damage$/))) { k = gfCond(m[1], a); if (k) D.terms.push({ add: +m[2], k }); else D.unk = true; return true; }
+  if ((m = s.match(/^if (.+?), this attack does nothing$/))) { k = gfCond(m[1], a); if (k) D.none.push(k); else D.unk = true; return true; }
+  // "If you have 6 or more ... in your discard pile, place 4 damage counters on each of your opponent's Pokemon."
+  if ((m = s.match(/^if (you have .+?), (?:place|put|choose) .*opponent's pokemon/)) && (k = gfCond(m[1], a)) && k.need) { D.gate = k; return true; }
+  if (/^this attack also does \d+ damage to each of your benched pokemon$/.test(s)) return false;
+  return /this attack does|this attack's (?:base )?damage|this attack also does|^this damage isn't affected/.test(s);
+}
+/** What an attack does to your own side, read from its text, with its damage. */
 const _gfAtk = new Map();
 function gfAttackPlan(a) {
   if (a.text == null) return { steps: null, lock: null, noText: true };
-  const k = a.name + '|' + a.text;
+  const k = [a.name, a.pd, (a.cost || []).length, a.text].join('|');
   if (_gfAtk.has(k)) return _gfAtk.get(k);
-  let lock = null;
-  const dmgOnly = /this attack does|this attack's damage|^for each heads|^if (?:heads|tails|either of them is heads|both of them are heads), this attack does|^flip (?:\d+|a) coins?(?: until you get tails)?(?:, and)?(?: this attack does .*)?$/;
-  let sents = gfSentences(a.text).filter(x => {
+  const P = { steps: null, opp: false, lock: null, first: false, noFirst: false, notAfter: '', dmg: null };
+  const pd = String(a.pd || '').trim().match(/^(\d+)\s*([+x\u00d7])?$/), times = !!(pd && pd[2] && pd[2] !== '+');
+  const D = { base: pd && !times ? +pd[1] : 0, printed: !!pd, terms: [], none: [], gate: null, to: '', ctr: false, unk: !pd && !!String(a.pd || '').trim() };
+  // One sentence that does two things is read as two.
+  const text = gfNorm(a.text).replace(/\(both yours and your opponent's\)/gi, 'on both sides')
+    .replace(/^(you may .+?) and have this attack do (\d+) more damage/i, '$1. If you do, this attack does $2 more damage')
+    .replace(/,? and (this attack does \d+)/gi, '. $1')
+    .replace(/(energy from this pokemon),? and (?:make )?(your opponent's active pokemon)/i, '$1. $2');
+  const body = [];
+  let at = 0;
+  for (const s of gfSentences(text)) {
     let m;
-    if ((m = x.match(/^during your next turn, this pokemon can't (?:use (.+)|attack|use attacks)$/))) { lock = m[1] ? m[1].trim() : 'all'; return false; }
-    return !(dmgOnly.test(x) && !/^flip a coin$/.test(x));
-  });
-  // A coin flip that only changes the damage changes nothing here.
-  if (!sents.some(x => /^if (?:heads|tails)/.test(x))) sents = sents.filter(x => !/^flip a coin$/.test(x));
-  const b = gfParseBody(sents);
-  const P = { steps: b ? b.steps : null, opp: b ? b.opp : false, lock };
+    if ((m = s.match(/^during your next turn, this pokemon can't (?:use (.+)|attack)$/))) { P.lock = m[1] && m[1].trim() !== 'attacks' ? m[1].trim() : 'all'; continue; }
+    if (/^if you go first, you can use this attack during your first turn$/.test(s)) { P.first = true; continue; }
+    if (/^if you go second, you can't use this attack during your first turn$/.test(s)) { P.noFirst = true; continue; }
+    if ((m = s.match(/^if 1 of your pokemon used (.+?) during your last turn, this attack can't be used$/))) { P.notAfter = m[1]; continue; }
+    const n0 = D.terms.length + D.none.length;
+    if (gfAtkDmgSent(s, D, a)) {
+      // Damage that counts heads or discards waits for them: it is done where the text says it.
+      const t = D.terms.concat(D.none).slice(n0);
+      if (t.some(x => { const q = x.k || x; return q.heads || q.paid; })) at = body.length;
+      continue;
+    }
+    body.push(s);
+  }
+  if (D.terms.length || D.none.length || D.gate || D.unk || D.to || D.printed) { body.splice(at, 0, 'rdy damage here'); P.dmg = D; }
+  const b = gfParseBody(body, true);
+  P.steps = b ? b.steps : null; P.opp = b ? b.opp : false;
   _gfAtk.set(k, P);
   return P;
+}
+/** One sentence of an attack that Trainers and Abilities do not print: play steps, 'opp' when it is all on your opponent's side, or null. */
+function gfAtkSent(s) {
+  const num = w => /^(?:all|any amount of|any number of)$/.test(w) ? 99 : /^an?$/.test(w) ? 1 : +w.replace('up to ', '');
+  const named = w => { const F = gfPhrase(w); return F || (/\b(?:card|energy|pokemon)s?\b/.test(w) ? null : { cat: 'pokemon', nameIs: w.split(/,? and |, /) }); };
+  let m, F;
+  if (s === 'rdy damage here') return [{ t: 'dmg' }];
+  if ((m = s.match(/^flip (a|\d+) coins?( until you get tails)?$/))) return [m[2] ? { t: 'coins', until: true } : { t: 'coins', n: m[1] === 'a' ? 1 : +m[1] }];
+  if (/^if tails, during your next turn, this pokemon can't (?:attack|use attacks)$/.test(s)) return [{ t: 'lockSelf', ifTails: true }];
+  if (s === 'put this pokemon and all attached cards into your hand') return [{ t: 'selfToHand' }];
+  if ((m = s.match(/^(you may )?switch this pokemon with 1 of your benched pokemon$/))) return [{ t: 'switch', may: !!m[1] }];
+  if ((m = s.match(new RegExp('^(you may )?(discard|shuffle|put) (all|any amount of|up to \\d+|an?|\\d+) (basic )?(?:(' + GF_TY + ') )?energy (?:cards? )?(?:from |attached to )(this pokemon|(?:from )?(?:among )?your pokemon|your benched pokemon)(?: into your (?:hand|deck))?$')))) {
+    const all = m[3] === 'all', n = num(m[3]);
+    return [{ t: 'payEnergy', may: !!m[1], to: m[2] === 'put' ? 'hand' : m[2] === 'shuffle' ? 'deck' : 'discard', n, all, exact: all || /^(?:an?|\d+)$/.test(m[3]), basic: !!m[4], etype: m[5] || '',
+      who: m[6] === 'this pokemon' ? 'self' : /benched/.test(m[6]) ? 'bench' : 'all' }];
+  }
+  if ((m = s.match(/^move (an?|\d+|all) energy from this pokemon to 1 of your benched pokemon$/))) return [{ t: 'moveOut', n: num(m[1]) }];
+  if ((m = s.match(/^put (up to \d+|an?|\d+) (.+?) from your discard pile onto your bench$/)) && (F = named(m[2]))) return [{ t: 'recover', spec: { alts: [[{ n: num(m[1]), F }]] }, dest: 'bench' }];
+  if ((m = s.match(/^search your deck for (up to \d+|an?|\d+) (.+?) and put (?:it|them) onto your bench$/)) && (F = named(m[2]))) return [{ t: 'search', spec: { alts: [[{ n: num(m[1]), F }]] }, dest: 'bench' }];
+  if ((m = s.match(/^(for each heads, )?(?:you may )?search your deck for (.+?) and attach (?:it|them) to (1 of your benched pokemon|1 of your pokemon|your pokemon in any way you like|this pokemon)$/)) && (F = gfThings(m[2])))
+    return [{ t: 'search', spec: F, dest: 'energy', to: { '1': /benched/.test(m[3]) ? 'bench' : 'any', y: 'free', t: 'self' }[m[3][0]], perHeads: !!m[1] }];
+  if ((m = s.match(new RegExp('^attach (up to \\d+|an?|\\d+) basic (?:(' + GF_TY + ') )?energy cards? from your discard pile to (?:(this pokemon)|your (benched )?pokemon in any way you like)$'))))
+    return [{ t: 'attach', from: 'discard', n: num(m[1]), etype: m[2] || '', to: m[3] ? 'self' : m[4] ? 'bench' : 'any', free: true, owner: '', mtype: '', mstage: '' }];
+  if ((m = s.match(/^heal (\d+) damage from each of your benched pokemon$/))) return [{ t: 'heal', n: +m[1], who: 'eachBench' }];
+  if (s === 'both active pokemon are knocked out') return [{ t: 'koSelf' }];
+  if ((m = s.match(/^each player draws (\d+) cards$/))) return [{ t: 'draw', n: +m[1] }];
+  if (s === 'discard a card from your hand') return [{ t: 'handPay', n: 1, F: { any: true } }];
+  if ((m = s.match(/^(?:you may )?discard any number of (.+?) from your hand$/)) && (F = gfPhrase(m[1].replace(/ in their name$/, ' in its name').replace(/ that have /, ' that has ')))) return [{ t: 'handPay', n: 99, F }];
+  if ((m = s.match(/^reveal any number of (.+?) from your hand$/)) && (F = named(m[1]))) return [{ t: 'reveal', F }];
+  if ((m = s.match(/^discard the top (?:(\d+) )?cards? of your deck$/))) return [{ t: 'mill', n: +(m[1] || 1) }];
+  if (s === 'discard that stadium') return [{ t: 'trashStadium' }];
+  if ((m = s.match(/^this attack also does (\d+) damage to each of your benched pokemon$/))) return [{ t: 'benchDmg', d: +m[1] }];
+  if (s === 'search your deck for a card that evolves from this pokemon and put it onto this pokemon to evolve it') return [{ t: 'search', spec: { alts: [[{ n: 1, F: { cat: 'pokemon', evoSelf: true } }]] }, dest: 'evolve' }];
+  if ((m = s.match(/^choose 1 of your benched ([a-z' ]+'s) pokemon's attacks and use it as this attack$/))) return [{ t: 'copy', owner: m[1] }];
+  if (s === "discard the top card of your deck, and if that card is a pokemon that doesn't have a rule box, choose 1 of its attacks and use it as this attack") return [{ t: 'mill', n: 1 }, { t: 'copy', milled: true }];
+  if (/^choose 1 of your opponent's pokemon \d+ times$|^for each time you chose a pokemon, do \d+ damage to it$|^during your next turn, the defending pokemon takes \d+ more damage from attacks$/.test(s)) return 'opp';
+  return null;
+}
+/** The damage now: { n, plus, none, need, coin, pay, part }, or null when the printed damage is all there is to say. R is the run, when the attack is being used. */
+function gfDmgNow(m, a, R) {
+  const P = gfAttackPlan(a), D = P.dmg;
+  if (!D || D.unk || (!D.terms.length && !D.none.length && !D.gate && !D.to)) return null;
+  const o = { n: D.base, plus: false, none: false, need: null, coin: false, pay: false, part: false };
+  const all = D.terms.map(t => t.k).concat(D.none, D.gate || []);
+  // Nothing of it is yours to count: the printed damage says it.
+  if (all.length && all.every(k => k.opp)) return null;
+  for (const k of D.none) { if (k.heads && !R) { o.coin = true; continue; } if (!k.opp && k.f(m, R)) o.none = true; }
+  for (const t of D.terms) {
+    if (t.k.opp || t.k.part) { o.part = o.plus = true; if (t.k.opp) continue; }
+    if (!R && t.k.heads) o.coin = true;
+    if (!R && t.k.paid) o.pay = true;
+    o.n += t.per ? t.per * t.k.f(m, R) : t.k.f(m, R) ? t.add : 0;
+  }
+  const nd = D.gate || (D.terms.find(t => t.k.need) || {}).k;
+  if (nd && nd.need) { o.need = [nd.need[0], nd.need[1](m)]; if (D.gate && o.need[1] < o.need[0]) o.none = true; }
+  o.ctr = D.ctr; o.to = D.to; o.gate = !!D.gate;
+  return o;
+}
+/** The damage as the log says it. Sets R.nothing when the attack does nothing. */
+function gfDmgSay(m, a, R) {
+  // Without its steps, damage that waits for coins or discards can't be counted.
+  const P = gfAttackPlan(a), wait = !P.steps && P.dmg && P.dmg.terms.map(t => t.k).concat(P.dmg.none).some(k => k.heads || k.paid);
+  const pd = String(a.pd || '').trim(), o = wait ? null : gfDmgNow(m, a, R), act = " your opponent's Active Pok\u00e9mon";
+  if (!o) return pd ? esc(pd) + ' damage to' + act : '';
+  if (o.none) { R.nothing = true; return 'which did nothing' + (o.need ? '. It needs ' + o.need[0] + ' and you have ' + o.need[1] : ''); }
+  if (o.gate) return '';
+  const n = o.n + (o.plus ? '+' : '');
+  return o.ctr ? n + ' damage counter' + (n === '1' ? '' : 's') + ' on' + act : n + ' damage to' + (o.to ? ' ' + o.to.replace('pokemon', 'Pok\u00e9mon').replace('benched', 'Benched') : act);
+}
+function gfDmgStep(R) {
+  const m = gfMon(R.mon), hit = m ? gfDmgSay(m, R.a, R) : '';
+  if (hit) gfLog(esc(R.a.name) + (R.nothing ? ' did nothing' : ' did ' + hit));
+}
+/** Under the Active Pokemon's attack: what its text comes to on this board. */
+function gfDmgNowHTML(m, a) {
+  const o = gfDmgNow(m, a, null); if (!o || (o.to && !gfAttackPlan(a).dmg.terms.length)) return '';
+  const out = [];
+  if (o.none) out.push('It would do nothing right now.');
+  else if (!o.gate && !(o.pay && !o.n)) out.push(o.ctr ? `Its text puts ${o.n} damage counters right now.` : `Its text does ${o.n} damage right now.`);
+  if (o.need) out.push(`It needs ${o.need[0]} and you have ${o.need[1]}.`);
+  if (o.coin) out.push('Its coin flips are not counted yet.');
+  if (o.pay) out.push('What you discard for it adds to the damage.');
+  if (o.part) out.push("The part that counts your opponent's side is left out.");
+  return out.length ? `<div class="nt-muted gf-why gf-now">${out.map(x => `<span>${x}</span>`).join(' ')}</div>` : '';
+}
+/* Energy an attack discards, or puts into your hand or deck. */
+function gfPayPool(s) {
+  const me = gfMon(gf.run.mon), ms = s.who === 'self' ? [me].filter(Boolean) : s.who === 'bench' ? gf.bench : gfMons();
+  return [].concat(...ms.map(m => m.energy.filter(e => (!s.basic || gfEType(e)) && gfEIs(e, m, s.etype)).map(e => ({ m, e }))));
+}
+function gfPayOne(s, o) {
+  const R = gf.run, u = gfEProv(o.e, o.m).length;
+  o.m.energy.splice(o.m.energy.indexOf(o.e), 1);
+  if (s.to === 'hand') gf.hand.push(o.e); else if (s.to === 'deck') { gf.deck.push(o.e); shuffle(gf.deck); } else gf.discard.push(o.e);
+  // "For each card you discarded" counts cards. "Discard 2 Energy" counts Energy, and one card can be 2.
+  s.left -= s.exact ? u : 1; s.got++; R.paid++;
+  gfLog(s.to === 'hand' ? 'Put ' + gfNm(o.e) + ' from ' + gfMonNm(o.m) + ' into your hand' : s.to === 'deck' ? 'Shuffled ' + gfNm(o.e) + ' from ' + gfMonNm(o.m) + ' into the deck' : 'Discarded ' + gfNm(o.e) + ' from ' + gfMonNm(o.m));
+}
+function gfPayDone(s) { gf.run.paidOK = s.got > 0; }
+function gfDoPay(id, uid) {
+  const R = gf.run, s = R && R.wait; if (!s || s.t !== 'payEnergy') return;
+  const o = gfPayPool(s).find(z => z.m.id === id && z.e.uid === uid); if (!o) return;
+  gfPayOne(s, o);
+  if (s.left > 0 && gfPayPool(s).length) { renderHand(); return; }
+  gfPayDone(s); gfGo();
+}
+function gfPayEnd() { const R = gf.run, s = R && R.wait; if (!s || s.t !== 'payEnergy') return; gfPayDone(s); gfGo(); }
+function gfDoMoveOut(uid, id) {
+  const R = gf.run, s = R && R.wait; if (!s || s.t !== 'moveOut') return;
+  const a = gfMon(R.mon), b = gfMon(id), i = a ? a.energy.findIndex(e => e.uid === uid) : -1; if (i < 0 || !b) return;
+  const e = a.energy.splice(i, 1)[0]; b.energy.push(e); s.target = id; s.left--;
+  gfLog('Moved ' + gfNm(e) + ' from ' + gfMonNm(a) + ' to ' + gfMonNm(b));
+  if (s.left > 0 && a.energy.length) { renderHand(); return; }
+  gfGo();
+}
+/* Energy found in the deck by an attack, on its way to your Pokemon. */
+function gfPoolTargets(s) { return s.to === 'self' ? [gfMon(gf.run.mon)].filter(Boolean) : (s.to === 'bench' ? gf.bench : gfMons()).filter(m => !s.target || m.id === s.target); }
+function gfPoolPut(uid, id) {
+  const R = gf.run, i = R.pool.findIndex(y => y.uid === uid), m = gfMon(id); if (i < 0 || !m) return false;
+  const e = R.pool.splice(i, 1)[0]; m.energy.push(e); R.attached++;
+  gfLog('Attached ' + gfNm(e) + ' to ' + gfMonNm(m)); return true;
+}
+function gfDoPool(uid, id) {
+  const R = gf.run, s = R && R.wait; if (!s || s.t !== 'attachPool' || !gfPoolPut(uid, id)) return;
+  if (s.to !== 'free') s.target = id;
+  if (R.pool.length) { renderHand(); return; }
+  gfGo();
+}
+/* An attack that uses another attack (Night Joker, Seek Inspiration). */
+function gfCopyList(s) {
+  const xs = s.milled ? (gf.run.milled || []).filter(y => cardCategory(y.card) === 'pokemon' && !gfRuleBox(y)) : gf.bench.filter(m => gfOwned(m, s.owner)).map(gfTop), out = [];
+  xs.forEach(x => (x.card.attacks || []).forEach(a => { if (a.text != null && !/use it as this attack/i.test(a.text) && !out.some(o => o.a.name === a.name && o.a.text === a.text)) out.push({ a }); }));
+  return out;
+}
+function gfDoCopy(k) {
+  const R = gf.run, s = R && R.wait; if (!s || s.t !== 'copy') return;
+  const o = R.copies[k], m = gfMon(R.mon); if (!o || !m) return;
+  const P = gfAttackPlan(o.a);
+  gfLog(esc(R.name) + ' used ' + esc(o.a.name));
+  R.a = o.a; R.text = o.a.text; R.paid = 0; R.nHeads = 0; R.paidOK = false;
+  if (P.lock) m.lock = { turn: gf.turn + 1, what: P.lock };
+  if (P.steps) R.steps.splice(R.i, 0, ...P.steps); else { gfDmgStep(R); R.steps = R.nothing ? [] : null; R.i = 0; }
+  gfGo();
 }
 /** Why the Active Pokemon cannot use this attack now, or ''. */
 function gfAttackWhy(m, a) {
   if (gf.turn === 0) return 'Attacks start on turn 1.';
   if (gf.turnOver) return 'Your turn has ended.';
   if (gf.active !== m) return 'Only your Active Pokémon can attack.';
-  if (gf.turn === 1 && gf.first) return 'The player going first cannot attack on turn 1.';
+  const P = gfAttackPlan(a);
+  if (gf.turn === 1 && gf.first && !P.first) return 'The player going first cannot attack on turn 1.';
+  if (P.noFirst && gf.turn === 1) return 'Not during your first turn.';
+  if (P.notAfter && gf.lastAtk && gf.lastAtk.turn === gf.turn - 1 && gf.lastAtk.name === P.notAfter) return 'It cannot use this attack this turn, because of the attack it used last turn.';
   if (m.lock && m.lock.turn === gf.turn && (m.lock.what === 'all' || m.lock.what === String(a.name || '').toLowerCase())) return 'It cannot use this attack this turn, because of the attack it used last turn.';
   if (!gfCostMet(m.energy, a.cost, m)) return 'Not enough Energy attached.';
   return '';
@@ -7516,11 +7848,12 @@ function gfAttack(i) {
   if (why) { showToast(why); return; }
   const P = gfAttackPlan(a);
   gf.sel = null; gf.selMon = null;
-  const pd = String(a.pd || '').trim();
-  gfLog(gfMonNm(m) + ' used ' + esc(a.name) + (pd ? ', ' + esc(pd) + " damage to your opponent's Active Pokémon" : ''));
-  if (P.lock) m.lock = { turn: gf.turn + 1, what: P.lock };
-  gf.attacked = gf.turn;
-  gfStart({ name: a.name, text: a.text || (P.noText ? 'No attack text read yet. Open this deck online to read it.' : ''), mon: m.id, steps: P.steps, opp: P.opp, endTurn: true, atk: true });
+  // The damage is counted from the text when it can be now, else once the coins are flipped or the discards made ('dmg' step).
+  const now = !P.steps || (P.steps[0] && P.steps[0].t === 'dmg'), R = { a, mon: m.id, nHeads: 0, paid: 0, milled: [] }, hit = now ? gfDmgSay(m, a, R) : '';
+  gfLog(gfMonNm(m) + ' used ' + esc(a.name) + (hit ? ', ' + hit : ''));
+  if (P.lock && !R.nothing) m.lock = { turn: gf.turn + 1, what: P.lock };
+  gf.attacked = gf.turn; gf.lastAtk = { turn: gf.turn, name: String(a.name || '').toLowerCase() };
+  gfStart(Object.assign(R, { name: a.name, text: a.text || (P.noText ? 'No attack text read yet. Open this deck online to read it.' : ''), steps: R.nothing ? [] : P.steps && P.steps.slice(), i: now && P.steps && !R.nothing ? 1 : 0, opp: P.opp, endTurn: true, atk: true }));
 }
 
 /** How much a heal step heals from this Pokemon (Tasty Rice Ball heals more for each copy in your discard pile). */
@@ -7648,16 +7981,26 @@ function gfSheetLook(s) {
   });
 }
 function gfSheetRecover(s) {
-  const R = gf.run;
+  const R = gf.run, max = s.dest === 'bench' ? Math.min(gfMaxOf(s.spec), 5 - gf.bench.length) : gfMaxOf(s.spec);
   gfSheetGrid({
-    title: R.name, hint: `Your discard pile. Pick ${gfCountLbl(gfMaxOf(s.spec))} to ${s.dest === 'deck' ? 'shuffle into your deck' : 'put into your hand'}.${gf.discard.some(y => !gfSpecFits(s.spec, y)) ? ' Cards that do not fit are dimmed.' : ''}`,
-    cards: gf.discard.slice(), fit: y => gfSpecFits(s.spec, y), min: 0, max: gfMaxOf(s.spec), valid: p => gfSlotsOk(s.spec, p), ok: 'Take', none: 'Take nothing',
+    title: R.name, hint: `Your discard pile. Pick ${gfCountLbl(max)} to ${s.dest === 'deck' ? 'shuffle into your deck' : s.dest === 'bench' ? 'put onto your Bench' : 'put into your hand'}.${gf.discard.some(y => !gfSpecFits(s.spec, y)) ? ' Cards that do not fit are dimmed.' : ''}`,
+    cards: gf.discard.slice(), fit: y => gfSpecFits(s.spec, y), min: 0, max, valid: p => gfSlotsOk(s.spec, p), ok: 'Take', none: 'Take nothing',
     onDone: picks => {
       gf.discard = gf.discard.filter(y => !picks.includes(y));
       if (s.dest === 'deck') { gf.deck = gf.deck.concat(picks); shuffle(gf.deck); if (picks.length) gfLog('Shuffled ' + picks.map(gfNm).join(', ') + ' into the deck'); }
+      else if (s.dest === 'bench') { const ms = picks.map(y => { const m = gfNewMon(y); gf.bench.push(m); return m; }); if (ms.length) gfLog('Put ' + picks.map(gfNm).join(', ') + ' from the discard pile onto the Bench'); ms.forEach(gfBenchStadium); }
       else { picks.forEach(y => gf.hand.push(y)); if (picks.length) gfLog('Put ' + picks.map(gfNm).join(', ') + ' into hand'); }
       gfGo();
     },
+  });
+}
+/** 3.11.1: discard cards from your hand as part of an attack ("any number of Supporter cards", "a card"). */
+function gfSheetHandPay(s) {
+  const R = gf.run, fit = y => gfFit(y, s.F), max = Math.min(s.n, gf.hand.filter(fit).length);
+  gfSheetGrid({
+    title: R.name, hint: s.n >= 99 ? 'Pick any number of cards from your hand to discard.' : `Pick ${max} card${max !== 1 ? 's' : ''} from your hand to discard.`,
+    cards: gf.hand.slice(), fit, min: s.may || s.n >= 99 ? 0 : max, max, ok: 'Discard', none: 'Skip',
+    onDone: picks => { picks.forEach(y => { gf.hand.splice(gf.hand.indexOf(y), 1); gf.discard.push(y); }); R.paid += picks.length; if (picks.length) gfLog('Discarded ' + picks.map(gfNm).join(', ')); gfGo(); },
   });
 }
 function gfSheetTop(s) {
@@ -7708,7 +8051,7 @@ function gfRenderSearch() {
     }).join('') : '<div class="nt-empty">Nothing in the deck fits.</div>'}</div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="gfSearchDone(null)">${picks.length ? 'Cancel' : 'Find nothing'}</button>
-      ${st ? `<button class="btn btn-primary" onclick="gfSearchDone('${dest}')" ${picks.length && ok ? '' : 'disabled'}>${dest === 'bench' ? 'To Bench' : dest === 'top' ? 'On top' : 'To hand'}</button>`
+      ${st ? `<button class="btn btn-primary" onclick="gfSearchDone('${dest}')" ${picks.length && ok ? '' : 'disabled'}>${dest === 'bench' ? 'To Bench' : dest === 'top' ? 'On top' : dest === 'energy' ? 'Attach' : dest === 'evolve' ? 'Evolve' : 'To hand'}</button>`
         : `<button class="btn" onclick="gfSearchDone('bench')" ${picks.length && picks.every(gfIsBasic) && picks.length <= benchRoom ? '' : 'disabled'}>To Bench</button>
       <button class="btn btn-primary" onclick="gfSearchDone('hand')" ${picks.length ? '' : 'disabled'}>To hand</button>`}
     </div>`);
@@ -7735,6 +8078,8 @@ function gfSearchDone(dest) {
   const st = S.step;
   if (!got.length) gfLog('Searched and took nothing');
   else if (dest === 'bench') { const ms = got.map(x => { const m = gfNewMon(x); if (!gf.active) gf.active = m; else gf.bench.push(m); return m; }); gfLog('Searched ' + got.map(gfNm).join(', ') + ' onto the Bench'); ms.forEach(gfBenchStadium); }
+  else if (dest === 'energy') { gf.run.pool = got; gfLog('Searched ' + got.map(gfNm).join(', ')); gf.run.steps.splice(gf.run.i, 0, { t: 'attachPool', to: st.to }); }
+  else if (dest === 'evolve') { const m = gfMon(gf.run.mon), under = gfTop(m); m.stack.push(got[0]); m.evoTurn = gf.turn; m.lock = null; gfLog('Evolved ' + gfNm(under) + ' into ' + gfNm(got[0])); }
   else if (dest === 'top') { got.reverse().forEach(x => gf.deck.unshift(x)); gfLog('Put ' + got.map(gfNm).join(', ') + ' on top of the deck'); }
   else { got.forEach(x => gf.hand.push(x)); gfLog('Searched ' + got.map(gfNm).join(', ') + ' into hand'); }
   if (st && st.split && got.length > 1) {
@@ -7848,8 +8193,8 @@ function gfAtkHTML(m) {
   return atks.map((a, i) => {
     const why = live ? gfAttackWhy(m, a) : '', P = gfAttackPlan(a);
     return (live ? `<button class="btn btn-sm btn-primary" onclick="gfAttack(${i})" ${why ? 'disabled' : ''}>Attack with ${esc(a.name)}</button>${why ? `<div class="nt-muted gf-why">${why}</div>` : ''}` : '')
-      + gfAtkLine(a) + (P.noText ? '<div class="nt-muted gf-why">No attack text read yet. Open this deck online to read it.</div>'
-        : live && !P.steps ? '<div class="nt-muted gf-why">The app cannot follow all of this attack yet, so you finish it by hand.</div>' : '');
+      + gfAtkLine(a) + (live ? gfDmgNowHTML(m, a) : '') + (P.noText ? '<div class="nt-muted gf-why">No attack text read yet. Open this deck online to read it.</div>'
+        : live && (!P.steps || (P.dmg && P.dmg.unk)) ? '<div class="nt-muted gf-why">The app cannot follow all of this attack yet, so you finish it by hand.</div>' : '');
   }).join('');
 }
 /** Damage counter buttons, for card text the app cannot follow. */
@@ -7888,7 +8233,7 @@ function gfRunHTML() {
       opts.push(`<button class="btn btn-sm btn-primary" onclick="gfDoMoveToSelf(${a.id},${e.uid})">Move ${gfNm(e)} from ${gfMonNm(a)}</button>`); }); });
     body = `<div class="gf-acts">${opts.slice(0, 12).join('')}<button class="btn btn-sm" onclick="gfSkip()">Done</button></div>`;
   } else if (s && s.t === 'switch') {
-    body = `<div class="gf-acts">${gf.bench.map(m => `<button class="btn btn-sm btn-primary" onclick="gfDoSwitch(${m.id})">Switch in ${gfMonPick(m)}</button>`).join('')}</div>`;
+    body = `<div class="gf-acts">${gf.bench.map(m => `<button class="btn btn-sm btn-primary" onclick="gfDoSwitch(${m.id})">Switch in ${gfMonPick(m)}</button>`).join('')}${s.may ? '<button class="btn btn-sm" onclick="gfSkip()">Skip</button>' : ''}</div>`;
   } else if (s && s.t === 'moveEnergy') {
     const opts = [];
     gfMons().forEach(a => { const seen = new Set(); a.energy.filter(e => gfEType(e)).forEach(e => { if (seen.has(gfKey(e))) return; seen.add(gfKey(e));
@@ -7907,6 +8252,20 @@ function gfRunHTML() {
     const opts = (me ? me.energy : []).filter(e => gfEIs(e, me, s.etype) && !seen.has(gfKey(e)) && seen.add(gfKey(e)))
       .map(e => `<button class="btn btn-sm btn-primary" onclick="gfDoDiscardEnergy(${e.uid})">Discard ${gfNm(e)}</button>`);
     body = `<div class="gf-acts">${opts.join('')}${s.may ? `<button class="btn btn-sm" onclick="gfSkip()">${s.left < Math.min(s.n, 99) ? 'Done' : 'Skip'}</button>` : ''}</div>`;
+  } else if (s && s.t === 'payEnergy') {
+    const seen = new Set(), opts = gfPayPool(s).filter(o => { const k = o.m.id + gfKey(o.e); return !seen.has(k) && seen.add(k); })
+      .map(o => `<button class="btn btn-sm btn-primary" onclick="gfDoPay(${o.m.id},${o.e.uid})">${s.to === 'hand' ? `Put ${gfNm(o.e)} into your hand` : s.to === 'deck' ? `Shuffle ${gfNm(o.e)} into your deck` : s.who === 'self' ? `Discard ${gfNm(o.e)}` : `Discard ${gfNm(o.e)} from ${gfMonNm(o.m)}`}</button>`);
+    body = `<div class="gf-acts">${opts.join('')}${!s.exact || (s.may && !s.got) ? `<button class="btn btn-sm" onclick="gfPayEnd()">${s.got ? 'Done' : 'Skip'}</button>` : ''}</div>`;
+  } else if (s && s.t === 'moveOut') {
+    const me = gfMon(R.mon), seen = new Set(), opts = [];
+    (me ? me.energy : []).forEach(e => { if (seen.has(gfKey(e))) return; seen.add(gfKey(e));
+      gf.bench.filter(b => !s.target || b.id === s.target).forEach(b => opts.push(`<button class="btn btn-sm btn-primary" onclick="gfDoMoveOut(${e.uid},${b.id})">Move ${gfNm(e)} from ${gfMonNm(me)} to ${gfMonNm(b)}</button>`)); });
+    body = `<div class="gf-acts">${opts.slice(0, 12).join('')}</div>`;
+  } else if (s && s.t === 'attachPool') {
+    const seen = new Set();
+    body = `<div class="gf-acts">${(R.pool || []).filter(y => !seen.has(gfKey(y)) && seen.add(gfKey(y))).map(y => gfPoolTargets(s).map(m => `<button class="btn btn-sm btn-primary" onclick="gfDoPool(${y.uid},${m.id})">Attach ${gfNm(y)} to ${gfMonPick(m)}</button>`).join('')).join('')}</div>`;
+  } else if (s && s.t === 'copy') {
+    body = `<div class="gf-acts">${R.copies.map((o, k) => `<button class="btn btn-sm btn-primary" onclick="gfDoCopy(${k})">Use ${esc(o.a.name)}${o.a.pd ? ' ' + esc(o.a.pd) : ''}</button>`).join('')}</div>${R.copies.map(o => gfAtkLine(o.a)).join('')}`;
   } else if (s && s.t === 'discardStadium') {
     body = `<div class="gf-acts"><button class="btn btn-sm btn-primary" onclick="gfDoStadiumDiscard()">Discard ${gfNm(gf.stadium)}</button><button class="btn btn-sm" onclick="gfSkip()">Skip</button></div>`;
   } else if (s) {

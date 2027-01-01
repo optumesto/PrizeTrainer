@@ -4260,3 +4260,22 @@ I18N_MORE.it.pat.unshift(
 
 // 3.10.2: What's New for the release.
 I18N_MORE.it.dict["User Reported Bug Fixed: Adventure Lantern in Sparring"] = "Bug segnalato dagli utenti corretto: Adventure Lantern in Sparring";
+// 3.11.1: what an attack comes to in Goldfish right now, and the choices its text asks for.
+I18N_MORE.it.pat.unshift(
+  [/^Its text does (\d+) damage right now\.$/, "Il suo testo fa $1 danni in questo momento."],
+  [/^Its text puts (\d+) damage counters right now\.$/, "Il suo testo mette $1 segnalini danno in questo momento."],
+  [/^It would do nothing right now\.$/, "In questo momento non farebbe nulla."],
+  [/^It needs (\d+) and you have (\d+)\.$/, "Ne servono $1 e ne hai $2."],
+  [/^Its coin flips are not counted yet\.$/, "I lanci di moneta non sono ancora contati."],
+  [/^What you discard for it adds to the damage\.$/, "Quello che scarti per usarlo aumenta i danni."],
+  [/^The part that counts your opponent's side is left out\.$/, "La parte che conta il campo avversario non è inclusa."],
+  [/^Pick any number of cards from your hand to discard\.$/, "Scegli quante carte vuoi dalla tua mano da scartare."],
+  [/^Pick 1 card from your hand to discard\.$/, "Scegli 1 carta dalla tua mano da scartare."],
+  [/^Pick (\d+) cards from your hand to discard\.$/, "Scegli $1 carte dalla tua mano da scartare."],
+  [/^Your discard pile\. Pick up to (\d+) to put onto your Bench\.( Cards that do not fit are dimmed\.)?$/, (m, n, d) => "La tua pila degli scarti. Scegline fino a $1 da mettere in Panchina.".replace("$1", n) + (d ? " Le carte che non vanno bene sono oscurate." : "")],
+  [/^Discard (.+ Energy) from (?!your |their )(.+)$/, "Scartare $1 da $2"],
+  [/^Discard (.+ Energy)$/, "Scartare $1"],
+  [/^Put (.+ Energy) into your hand$/, "Mettere $1 nella tua mano"],
+  [/^Shuffle (.+ Energy) into your deck$/, "Rimescolare $1 nel tuo mazzo"],
+  [/^Move (.+ Energy) from (?!your |their )(.+?) to (?!your |their )(.+)$/, "Spostare $1 da $2 a $3"],
+);

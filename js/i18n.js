@@ -3566,7 +3566,7 @@ I18N_PAT.push(
 // Words that are also attack or Ability names on real cards ("Skip", "Psychic"). They are
 // translated only inside the elements named here, which never show card data.
 const I18N_SCOPED = {
-  'Skip': ['.tour-skip, button[onclick^="gfSkip"]', 'Saltar', 'Pular'],
+  'Skip': ['.tour-skip, button[onclick^="gfSkip"], button[onclick^="gfPayEnd"]', 'Saltar', 'Pular'],
   // 3.1: the card details label is the noun (Retreat Cost), not the practice button's verb.
   'Retreat': ['.cd31-l', 'Retirada', 'Recuo'],
   'Psychic': ['.energy-quick-btn, .mt-en', 'Psíquica', 'Psíquico'],
@@ -9542,6 +9542,25 @@ I18N_PT['Top List Grades Bug Fixed'] = 'Erro da nota das listas top corrigido';
     "Data: Limitless TCG, {a} to {b}. Updated weekly.": "Dados: Limitless TCG, de {a} a {b}. Atualizado toda semana."
      });
 })();
+// 3.11.1: what an attack comes to in Goldfish right now, and the choices its text asks for.
+I18N_PAT.unshift(
+  [/^Its text does (\d+) damage right now\.$/, "Su texto hace $1 de daño ahora mismo.", "O texto dele causa $1 de dano agora."],
+  [/^Its text puts (\d+) damage counters right now\.$/, "Su texto pone $1 contadores de daño ahora mismo.", "O texto dele coloca $1 contadores de dano agora."],
+  [/^It would do nothing right now\.$/, "Ahora mismo no haría nada.", "Agora ele não faria nada."],
+  [/^It needs (\d+) and you have (\d+)\.$/, "Necesita $1 y tienes $2.", "Precisa de $1 e você tem $2."],
+  [/^Its coin flips are not counted yet\.$/, "Los lanzamientos de moneda aún no se cuentan.", "Os lançamentos de moeda ainda não entram na conta."],
+  [/^What you discard for it adds to the damage\.$/, "Lo que descartes para él suma al daño.", "O que você descartar para ele aumenta o dano."],
+  [/^The part that counts your opponent's side is left out\.$/, "No incluye la parte que cuenta el lado del rival.", "A parte que conta o lado do oponente fica de fora."],
+  [/^Pick any number of cards from your hand to discard\.$/, "Elige cualquier cantidad de cartas de tu mano para descartar.", "Escolha qualquer número de cartas da sua mão para descartar."],
+  [/^Pick 1 card from your hand to discard\.$/, "Elige 1 carta de tu mano para descartar.", "Escolha 1 carta da sua mão para descartar."],
+  [/^Pick (\d+) cards from your hand to discard\.$/, "Elige $1 cartas de tu mano para descartar.", "Escolha $1 cartas da sua mão para descartar."],
+  [/^Your discard pile\. Pick up to (\d+) to put onto your Bench\.( Cards that do not fit are dimmed\.)?$/, (m, n, d) => "Tu pila de descartes. Elige hasta $1 para ponerlos en tu Banca.".replace("$1", n) + (d ? " Las cartas que no valen aparecen atenuadas." : ""), (m, n, d) => "Sua pilha de descarte. Escolha até $1 para colocar no seu Banco.".replace("$1", n) + (d ? " As cartas que não servem aparecem apagadas." : "")],
+  [/^Discard (.+ Energy) from (?!your |their )(.+)$/, "Descartar $1 de $2", "Descartar $1 de $2"],
+  [/^Discard (.+ Energy)$/, "Descartar $1", "Descartar $1"],
+  [/^Put (.+ Energy) into your hand$/, "Poner $1 en tu mano", "Colocar $1 na sua mão"],
+  [/^Shuffle (.+ Energy) into your deck$/, "Barajar $1 en tu baraja", "Embaralhar $1 no seu deck"],
+  [/^Move (.+ Energy) from (?!your |their )(.+?) to (?!your |their )(.+)$/, "Mover $1 de $2 a $3", "Mover $1 de $2 para $3"],
+);
 I18N_PAT.unshift(
   [/^(\d+)(?:st|nd|rd|th) of ([\d,]+) players$/, 'Puesto $1 de $2 jugadores', '$1º de $2 jogadores'],
   [/^1 Top 8$/, '1 Top 8', '1 Top 8'],

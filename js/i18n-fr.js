@@ -4287,3 +4287,22 @@ I18N_MORE.fr.pat.unshift(
 
 // 3.10.2: What's New for the release.
 I18N_MORE.fr.dict["User Reported Bug Fixed: Adventure Lantern in Sparring"] = "Bug signalé par un joueur corrigé : Adventure Lantern en Sparring";
+// 3.11.1: what an attack comes to in Goldfish right now, and the choices its text asks for.
+I18N_MORE.fr.pat.unshift(
+  [/^Its text does (\d+) damage right now\.$/, "Son texte inflige $1 dégâts en ce moment."],
+  [/^Its text puts (\d+) damage counters right now\.$/, "Son texte place $1 marqueurs de dégâts en ce moment."],
+  [/^It would do nothing right now\.$/, "Elle ne ferait rien en ce moment."],
+  [/^It needs (\d+) and you have (\d+)\.$/, "Il en faut $1 et vous en avez $2."],
+  [/^Its coin flips are not counted yet\.$/, "Les lancers de pièce ne sont pas encore comptés."],
+  [/^What you discard for it adds to the damage\.$/, "Ce que vous défaussez pour elle augmente les dégâts."],
+  [/^The part that counts your opponent's side is left out\.$/, "La partie qui compte le côté adverse n'est pas incluse."],
+  [/^Pick any number of cards from your hand to discard\.$/, "Choisissez autant de cartes que vous voulez dans votre main à défausser."],
+  [/^Pick 1 card from your hand to discard\.$/, "Choisissez 1 carte de votre main à défausser."],
+  [/^Pick (\d+) cards from your hand to discard\.$/, "Choisissez $1 cartes de votre main à défausser."],
+  [/^Your discard pile\. Pick up to (\d+) to put onto your Bench\.( Cards that do not fit are dimmed\.)?$/, (m, n, d) => "Votre pile de défausse. Choisissez-en jusqu'à $1 à placer sur votre Banc.".replace("$1", n) + (d ? " Les cartes qui ne conviennent pas sont estompées." : "")],
+  [/^Discard (.+ Energy) from (?!your |their )(.+)$/, "Défausser $1 de $2"],
+  [/^Discard (.+ Energy)$/, "Défausser $1"],
+  [/^Put (.+ Energy) into your hand$/, "Mettre $1 dans votre main"],
+  [/^Shuffle (.+ Energy) into your deck$/, "Mélanger $1 dans votre deck"],
+  [/^Move (.+ Energy) from (?!your |their )(.+?) to (?!your |their )(.+)$/, "Déplacer $1 de $2 sur $3"],
+);
