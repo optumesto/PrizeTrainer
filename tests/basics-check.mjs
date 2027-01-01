@@ -55,7 +55,9 @@ const DASH = /[\u2012\u2013\u2014\u2015]/;
 {
   const { dom, w, d, errors } = await openApp();
   const tile = [...d.querySelectorAll('.home-more .home-action')].find(b => /Tournament Basics/.test(b.textContent));
-  ok(!!tile && !!tile.querySelector('.new93'), 'home tile under More, with the New label');
+  // The New label comes off on Jan 1, 2027 (TL93_NEW_END in js/v93-results-tiers.js).
+  const isNew = Date.now() < w.eval('TL93_NEW_END');
+  ok(!!tile && !!tile.querySelector('.new93') === isNew, 'home tile under More, ' + (isNew ? 'with' : 'without') + ' the New label');
   ok([...d.querySelectorAll('.home42 .home-action')].some(b => b.textContent.trim() === 'Tournament Basics'), 'button in the Learn row (home42)');
   tile.click(); await wait(300);
   const scr = d.getElementById('screen-basics');
