@@ -6400,7 +6400,7 @@ function gfFit(x, F) {
     if (F.tera && !gfSubs(x).includes('tera')) return false;
     if (F.owner && !gfKey(x).startsWith(F.owner)) return false;
     if (F.nameIs && !F.nameIs.includes(gfNorm(gfKey(x)).toLowerCase())) return false;
-    if (F.evoSelf) { const u = gf.run && gfMon(gf.run.mon); if (!u || String(c.evolvesFrom || '').toLowerCase() !== gfKey(gfTop(u))) return false; }
+    if (F.evoFrom && String(c.evolvesFrom || '').toLowerCase() !== F.evoFrom) return false;
     if (F.type && !gfTypes(x).includes(F.type)) return false;
     if (F.maxHp && (c.hp || 0) > F.maxHp) return false;
     return !(F.noRule && gfRuleBox(x));
@@ -7356,6 +7356,7 @@ function gfGo() {
       case 'search': {
         let st = s;
         if (s.perHeads) { if (!R.nHeads) break; st = Object.assign({}, s, { spec: { alts: s.spec.alts.map(a => a.map(o => ({ n: o.n * R.nHeads, F: o.F }))) } }); }
+        if (s.dest === 'evolve') st = Object.assign({}, s, { spec: { alts: [[{ n: 1, F: { cat: 'pokemon', evoFrom: gfKey(gfTop(gfMon(R.mon))) } }]] } });
         if (s.to && !gfPoolTargets(s).length) { gfLog('Nothing to attach to'); break; }
         R.wait = st; renderHand(); gfSheetSearch(st); return;
       }
@@ -7716,7 +7717,7 @@ function gfAtkSent(s) {
   if ((m = s.match(/^discard the top (?:(\d+) )?cards? of your deck$/))) return [{ t: 'mill', n: +(m[1] || 1) }];
   if (s === 'discard that stadium') return [{ t: 'trashStadium' }];
   if ((m = s.match(/^this attack also does (\d+) damage to each of your benched pokemon$/))) return [{ t: 'benchDmg', d: +m[1] }];
-  if (s === 'search your deck for a card that evolves from this pokemon and put it onto this pokemon to evolve it') return [{ t: 'search', spec: { alts: [[{ n: 1, F: { cat: 'pokemon', evoSelf: true } }]] }, dest: 'evolve' }];
+  if (s === 'search your deck for a card that evolves from this pokemon and put it onto this pokemon to evolve it') return [{ t: 'search', dest: 'evolve' }];
   if ((m = s.match(/^choose 1 of your benched ([a-z' ]+'s) pokemon's attacks and use it as this attack$/))) return [{ t: 'copy', owner: m[1] }];
   if (s === "discard the top card of your deck, and if that card is a pokemon that doesn't have a rule box, choose 1 of its attacks and use it as this attack") return [{ t: 'mill', n: 1 }, { t: 'copy', milled: true }];
   if (/^choose 1 of your opponent's pokemon \d+ times$|^for each time you chose a pokemon, do \d+ damage to it$|^during your next turn, the defending pokemon takes \d+ more damage from attacks$/.test(s)) return 'opp';

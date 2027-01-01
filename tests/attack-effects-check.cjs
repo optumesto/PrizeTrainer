@@ -139,6 +139,9 @@ const E = (t, n) => ({ name: 'Basic ' + t + ' Energy', count: n || 6, supertype:
   ok(G().bench[0].energy.length === 2 && G().turnOver, 'Burning Charge attaches 2 from the deck: ' + log());
   const TH = C(key('Iron Thorns ex', 'Volt Cyclone'));
   set({ active: TH, en: [L, L, L], bench: [[DH]] }); use('Volt Cyclone'); ok(press(/^Move .* to Dhelmise/) && G().bench[0].energy.length === 1 && G().active.energy.length === 2, 'Volt Cyclone moves an Energy: ' + log());
+  const DW = C(key('Dwebble', 'Ascension')), CR = C([...cat.keys()].find(k => cat.get(k).n === 'Crustle' && attacksOf(k).some(a => a.name === 'Superb Scissors')));
+  set({ active: DW, en: [P], deck: [CR] }); use('Ascension'); w.eval(`gfSearch.pick['banette'] = 0; gfSearch.pick['crustle'] = 1; gfSearchDone('evolve')`);
+  ok(G().active.stack.length === 2 && G().active.stack[1].card.name === 'Crustle' && G().turnOver, 'Ascension evolves Dwebble from the deck: ' + log());
   // "Can't use attacks" next turn, and attacks that need something in play.
   const NZ = C(key("N's Zekrom", 'Rampaging Thunder'));
   set({ active: NZ, en: [R, L, L, P] }); use('Rampaging Thunder'); w.gfEndTurn();
