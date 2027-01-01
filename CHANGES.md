@@ -2,6 +2,12 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.10.2 (build 244): Adventure Lantern in Sparring (1 Jan 2027)
+
+- User Reported Bug Fixed: Adventure Lantern in Sparring. I made it play as the Item it is: it finds a Basic Fire Energy and a Basic Lightning Energy, puts them into your hand and goes to the discard pile. Before, it was attached to a Pokémon like a Tool. Your opponent plays it the same way now, and cards that stop Items stop it.
+- Fixed: Adventure Lantern's card guide and the Expanded card search call it an Item.
+- Added: a check that every Trainer card in Sparring is the kind its own text says.
+
 ## RdyDeck 3.10.1 (build 243): Translation and tablet fixes (29 Dec 2026)
 
 - Fixed: Quickest Win Intro. When one Prize card is left, the line that says how to win now shows in Spanish, Portuguese, French, German and Italian.
