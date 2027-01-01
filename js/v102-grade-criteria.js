@@ -78,20 +78,21 @@ function g311Weak(deck, via) {
   if (!data || !data.types || deck.format === 'expanded' || deck.format === 'prerelease') return null;
   const own = g311Own(deck, via);
   if (!own) return null;
-  let sum = 0, all = 0; const rows = [];
+  let sum = 0, all = 0, hitS = 0, hurtS = 0; const rows = [];
   for (const d of data.decks) {
     const s = d.now ? d.now.s : 0, f = data.types[d.id];
     if (!s) continue;
     all += s;
     if (!f) continue;
     const hit = g311Hit(own.t, f.w), hurt = g311Hit(f.t, own.w);
-    sum += s * (hit - hurt);
+    sum += s * (hit - hurt); hitS += s * hit; hurtS += s * hurt;
     if (d.id !== 'other') rows.push({ name: d.name, s, hit, hurt });
   }
   if (!all) return null;
   const top = k => rows.filter(r => r[k] >= 0.5 && r[k] > r[k === 'hit' ? 'hurt' : 'hit']).sort((a, b) => b.s * b[k] - a.s * a[k]);
   const list = k => { const r = top(k); return { names: r.slice(0, 3).map(x => x.name), share: Math.round(r.reduce((a, x) => a + x.s, 0) / all * 100) }; };
-  return { d: gClamp(G311.weak * sum / all, -G311.weakMax, G311.weakMax), own, hit: list('hit'), hurt: list('hurt') };
+  return { d: gClamp(G311.weak * sum / all, -G311.weakMax, G311.weakMax), own, hit: list('hit'), hurt: list('hurt'),
+    pc: [Math.round(100 * hitS / all), Math.round(100 * hurtS / all)] };
 }
 
 // ── The exact list ───────────────────────────────────────────────────────
@@ -162,7 +163,8 @@ function g311WeakHtml(R) {
     ? `<span>${a}</span> ${g311Names(x.names)}. <span>Decks like these make up ${x.share}% of what people play this week.</span>` : `<span>${none}</span>`;
   return `<details class="g29-fold g67-why" id="g311-weak"><summary><span class="r38-t"><span>Weakness This Week</span><span class="r38-line"><b>${g311Fmt(d)}</b> <span>Card Strength</span></span></span></summary>
     <p>Weakness doubles an attack's damage. Your cards decide who you hit for it, and this week's events only say how often you meet each deck.</p>
-    <ul>${g311Li('x2', '', side(k.hit, 'You hit for Weakness:', 'Your main attackers hit few of this week\'s decks for Weakness.'))}
+    <ul>${g311Li(g311Fmt(d), g311Cls(d), `<span>Your main attackers hit ${k.pc[0]}% of this week's decks for Weakness, and ${k.pc[1]}% hit them for it. Every 8% between the two is worth 0.1 of Card Strength.</span>`)}
+    ${g311Li('x2', '', side(k.hit, 'You hit for Weakness:', 'Your main attackers hit few of this week\'s decks for Weakness.'))}
     ${g311Li('x2', '', side(k.hurt, 'You get hit for it by:', 'Few of this week\'s decks hit your main attackers for Weakness.'))}</ul>
     <p>Most of this evens out over a whole event, so it moves the score by ${G311.weakMax} at most.</p></details>`;
 }
@@ -176,13 +178,14 @@ function g311TourHtml(R) {
   if (b.now) {
     const x = b.now.x.slice().sort((p, q) => q[2] - p[2]), hi = x[0], lo = x[x.length - 1];
     const nm = r => { const d = g311Src() && g311Src().decks.find(o => o.id === r[0]); return `<span data-no-tr>${esc(d ? d.name : r[0])}</span> <span>${g311Pct(r[2])}</span>`; };
-    rows.push(g311Li(g311Fmt(week), g311Cls(week), `<strong>Current Matchups</strong>. <span>Against the decks people play this week it wins ${g311Pct(b.now.wr[0])}, and ${g311Pct(b.now.wr[1])} over all its games.</span>` +
-      (hi && lo && hi !== lo ? ` <span>Best common matchup:</span> ${nm(hi)}. <span>Worst:</span> ${nm(lo)}.` : '')));
+    rows.push(g311Li(g311Fmt(week), g311Cls(week), `<strong>Current Matchups</strong>. <span>Against the decks people play this week it wins ${g311Pct(b.now.wr[0])}, and ${g311Pct(b.now.wr[1])} against every deck it met.</span>` +
+      (hi && lo && hi !== lo ? ` <span>Best common matchup:</span> ${nm(hi)}. <span>Worst:</span> ${nm(lo)}.` : '') +
+      ` <span>These read online games only, count games since the newest set three times and lean toward 50% while games are few, so they can differ from the other win rates on this page.</span>`));
   }
   if (L) {
     const say = a => a.map(r => `<span data-no-tr>${r.q} ${esc(r.name)}</span>`).join(', ');
     const p = L.d * 200; // what those lists won by: the grade counts half of it (see listF)
-    rows.push(g311Li(g311Fmt(list), g311Cls(list), `<strong>Your Exact List</strong>. <span>${Math.abs(p) < 0.05 ? 'Lists with your card counts win about as often as the rest.' : p > 0 ? `Lists with your card counts win about ${p.toFixed(1)} more games in 100 than the rest.` : `Lists with your card counts win about ${Math.abs(p).toFixed(1)} fewer games in 100 than the rest.`}</span>` +
+    rows.push(g311Li(g311Fmt(list), g311Cls(list), `<strong>Your Exact List</strong>. <span>${Math.abs(p) < 0.05 ? 'Lists with your card counts win about as often as the rest.' : p > 0 ? `Lists with your card counts win about ${p.toFixed(1)} more games in 100 than the rest.` : `Lists with your card counts win about ${Math.abs(p).toFixed(1)} fewer games in 100 than the rest.`}${Math.abs(p) < 0.05 ? '' : ' The grade counts half of that, and a change under 0.05 shows as 0.'}</span>` +
       (L.up.length ? ` <span>Helping most:</span> ${say(L.up)}.` : '') + (L.down.length ? ` <span>Costing most:</span> ${say(L.down)}.` : '')));
   } else rows.push(g311Li('0', '', `<strong>Your Exact List</strong>. <span>Not read: there are too few games for this deck, or your list is too far from it.</span>`));
   return `<details class="g29-fold g67-why" id="g311-tour"><summary><span class="r38-t"><span>Why Tournament Strength is ${all.toFixed(1)}</span><span class="r38-line"><span>Results for</span> <span data-no-tr>${esc(t.name)}</span></span></span></summary>

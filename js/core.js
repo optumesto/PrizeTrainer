@@ -179,6 +179,8 @@ function reviewImgError(img) {
   if (idx < fbs.length) {
     img.dataset.fallbackIdx = idx + 1;
     img.src = fbs[idx];
+  } else if (img.closest('.gf-sheet')) {
+    img.remove();   // a card's sheet keeps its name, buttons and text when the picture does not load
   } else {
     img.parentElement.innerHTML = '<div class="review-placeholder"><i class=ph-card></i></div>';
   }
@@ -2506,7 +2508,7 @@ function gViability(deck, coh, main) {
       if (x.main || (!sideSup(x.r) && x.w >= 0.5 && qtyK(c.key) >= 2)) { lineOf(c).forEach(k => keyK.add(k)); if (c.stage === 'stage2') keyS2 = true; } });
     engs.forEach(e => { if (qtyK(e.card.key) >= 2) lineOf(e.card).forEach(k => keyK.add(k)); });
     if (keyS2) deck.forEach(e => { if (e.card && (e.card.provides || []).includes('evolution_access')) keyK.add(e.card.key); });
-    const all = g80All(deck, rows, [...keyK]);
+    const all = _g80Hold || g80All(deck, rows, [...keyK]);
     if (all) { const t = (all.deck.all.f + all.deck.all.s) / 2, v = g80Clock(t);
       const mrow = all.rows.find(o => o.main) || all.rows[0];
       speed = { ...all, name: mrow.name, atk: mrow.atk, t, v, used: v > clockScore + 0.005 };
@@ -4457,6 +4459,9 @@ function g80Scen(id, base, N, isKey, isSup) {
   _g80Shuf.set(id, out);
   return out;
 }
+// 3.11.2: a setup speed already worked out, used in place of a new one. Only Upgrades sets it, for the quick first
+// look at its swaps (up75Grade, js/upgrades.js); every grade shown is played out in full.
+let _g80Hold = null;
 const G80_SC = ['Best Case', 'Slight Deviation', 'Catastrophic', 'No Supporter', 'Hand Disruption', 'Main Attacker Knocked Out'];
 // 3.6.28: Card Strength's setup speed counts the three prize scenarios as often as they come up, for 7 parts in 10,
 // and No Supporter, Hand Disruption and Main Attacker Knocked Out for 1 part each.
@@ -4605,24 +4610,26 @@ function g80Speed(deck, att, at, board, keep, cpSrc) {
   const fromDeck = deckTy.length ? deckTy : ['colorless'];
   let h = 2166136261; for (let i = 0; i < sig.length; i++) { h ^= sig.charCodeAt(i); h = Math.imul(h, 16777619); }
   const rng = simRng(h >>> 0);
-  const arr = Int32Array.from(ids), DEPTH = Math.min(N, 13 + 3 + 3 * G80_DRAW);
+  let arr = Int32Array.from(ids); const DEPTH = Math.min(N, 13 + 3 + 3 * G80_DRAW);
   // Copies of each line piece in the list, counted once (3.6.28: g80All plays many attackers).
   const lineN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].line === s).length), wlN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].wl === s).length);
   // 3.7.8: the card each step of a line is, for what a search card may find; and the copy source's line pieces.
   const pcAt = f => (K.find(f) || {}).pc, LC = [0, 1, 2].map(s => pcAt(k => k.line === s)), WC = [0, 1, 2].map(s => pcAt(k => k.wl === s)),
     PC = [0, 1, 2].map(s => pcAt(k => k.pl === s)), plN = [0, 1, 2, 3].map(s => ids.filter(i => K[i].pl === s).length);
+  // The cards whose Ability attaches Energy, found once.
+  const AB = []; K.forEach((k, i) => { if (k.ab) AB.push(i); });
   // One game: true when the attack can be paid on turn T.
   // 3.6.28: opt.dis is hand disruption played on you before your second turn (the game's number picks which card, and
   // seeds the shuffle, so every attacker meets the same one); opt.ko is the turn whose end the main attacker is Knocked Out.
   const play = (T, first, opt) => {
-    const hand = Array.from(arr.slice(0, 7)), inPrize = Array.from(arr.slice(7, 13)), gone = [0, 0, 0];
+    const hand = [arr[0], arr[1], arr[2], arr[3], arr[4], arr[5], arr[6]], inPrize = [arr[7], arr[8], arr[9], arr[10], arr[11], arr[12]], gone = [0, 0, 0];
     // 3.6.28: in Main Attacker Knocked Out, a second copy of the main attacker's line goes on the Bench and evolves
     // there (bk), from cards in hand, or a search card once the main attacker is up; it takes over when the first is Knocked Out.
     let bk = [0, 0, 0], bkU = [];
     const bkOn = opt && opt.ko && opt.main;
     let D = arr, lim = opt && opt.ko ? N : DEPTH, pos = 13; const draw = n => { for (let q = 0; q < n && pos < lim; q++) hand.push(D[pos++]); };
-    const take = pred => { const j = hand.findIndex(i => pred(K[i])); return j < 0 ? -1 : hand.splice(j, 1)[0]; };
-    const has = pred => hand.some(i => pred(K[i]));
+    const take = pred => { for (let j = 0; j < hand.length; j++) if (pred(K[hand[j]])) return hand.splice(j, 1)[0]; return -1; };
+    const has = pred => { for (let j = 0; j < hand.length; j++) if (pred(K[hand[j]])) return true; return false; };
     const left = s => { const inDeck = N - hand.length - 6; return inDeck > 0 && lineN[s] > hand.filter(i => K[i].line === s).length + inPrize.filter(i => K[i].line === s).length + gone[s] + (bk[s] ? 1 : 0); };
     // Fetch a line piece: from hand, else with a search card (Basic search finds only Basics).
     // 3.7.8: a search card finds only what its text allows (fkOk), and a Supporter that searches (Cyrano) is the
@@ -4679,9 +4686,9 @@ function g80Speed(deck, att, at, board, keep, cpSrc) {
     const payable = us => { const pool = grow(us).slice(); if (pool.length < cost.length) return false;
       for (const x of ty) { const j = pool.findIndex(u => u.includes(x) || u.includes('any')); if (j < 0) return false; pool.splice(j, 1); } return true; };
     const attachHand = () => { let best = -1, bv = -1;
-      hand.forEach((i, j) => { const e = K[i].en; if (!e || (e.once && curT < T)) return;
+      for (let j = 0; j < hand.length; j++) { const e = K[hand[j]].en; if (!e || (e.once && curT < T)) continue;
         // Energy that leaves at the end of the turn goes on only when it pays for the attack this turn.
-        const v = e.once ? (payable(units.concat(Array(e.n).fill(e.ts))) ? 100 : -1) : e.n * 2 + (e.ts.some(x => ty.includes(x) || x === 'any') ? 1 : 0); if (v > bv) { bv = v; best = j; } });
+        const v = e.once ? (payable(units.concat(Array(e.n).fill(e.ts))) ? 100 : -1) : e.n * 2 + (e.ts.some(x => ty.includes(x) || x === 'any') ? 1 : 0); if (v > bv) { bv = v; best = j; } }
       if (best < 0) return false; const e = K[hand.splice(best, 1)[0]].en; for (let q = 0; q < e.n; q++) units.push(e.dbl ? Object.assign(e.ts.slice(), { dbl: 1 }) : e.ts); return true; };
     const short = () => grow(units).length < cost.length;
     const bkStep = t => { if (!bkOn || t > opt.ko || !placed[0]) return;
@@ -4757,14 +4764,14 @@ function g80Speed(deck, att, at, board, keep, cpSrc) {
       for (let j; short() && disc > 0 && (j = take(k => k.accD && (!k.sup || !supUsed))) >= 0;) { if (K[j].sup) supUsed = true;
         for (let q = 0; q < K[j].accD.n && disc > 0; q++) { disc--; units.push(unit(fromDeck)); } }
       // Pokemon whose Ability attaches Energy: a Basic one in hand goes down; the attacker's own line counts once it is in play.
-      K.forEach((k, i) => { if (!k.ab || !short()) return;
+      for (const i of AB) { const k = K[i]; if (!short()) continue;
         let on = false;
         if (k.line >= 0) on = !!placed[k.line] && (k.ab.when !== 'evolve' || placed[k.line] === t) && (k.ab.when !== 'play' || placed[k.line] === t);
         else if (!k.ab.self && k.basic && hand.includes(i)) { hand.splice(hand.indexOf(i), 1); abUsed.add(i); on = true; if (board > 1) others++; }
         else if (!k.ab.self && k.basic && abUsed.has(i)) on = k.ab.when === 'turn';
-        if (!on || (k.ab.when !== 'turn' && abUsed.has('o' + i))) return;
+        if (!on || (k.ab.when !== 'turn' && abUsed.has('o' + i))) continue;
         if (k.ab.when !== 'turn') abUsed.add('o' + i);
-        for (let q = 0; q < k.ab.n && short(); q++) { if (k.ab.hand) { if (!attachHand()) break; } else units.push(unit(fromDeck)); } });
+        for (let q = 0; q < k.ab.n && short(); q++) { if (k.ab.hand) { if (!attachHand()) break; } else units.push(unit(fromDeck)); } }
       // Ability Pokemon left in hand go to the Bench too once the attacker has its Energy.
       if (board > 1) { benchUp(); for (let j; boardShort() && (j = take(k => k.basic && k.line <= 0)) >= 0;) others++; }
     }
@@ -4778,7 +4785,7 @@ function g80Speed(deck, att, at, board, keep, cpSrc) {
   // shuffles made once for the list, so every attacker meets the same games.
   if (keep && keep.nat) {
     const base = g80Base(dsig, ids, isB), T = keep.turn, bits = [new Uint8Array(G80_BASE), new Uint8Array(G80_BASE)];
-    for (let tr = 0; tr < G80_BASE; tr++) { arr.set(base.subarray(tr * N, (tr + 1) * N)); bits[0][tr] = play(T, true) ? 1 : 0; bits[1][tr] = play(T, false) ? 1 : 0; }
+    for (let tr = 0; tr < G80_BASE; tr++) { arr = base.subarray(tr * N, (tr + 1) * N); bits[0][tr] = play(T, true) ? 1 : 0; bits[1][tr] = play(T, false) ? 1 : 0; }
     const r = { turn: T, bits, base, N };
     _g80Cache.set(sig, r);
     return r; }
@@ -4787,7 +4794,7 @@ function g80Speed(deck, att, at, board, keep, cpSrc) {
     // 3.6.28: scenarios 4 (Hand Disruption) and 5 (Main Attacker Knocked Out, a backup ready 2 turns later) are played on the plain deals.
     const deals = sc.sh.concat([base, base]), turnOf = c => c === 5 ? keep.ko + 2 : T, optOf = (c, tr) => c === 4 ? { dis: tr } : c === 5 ? { ko: keep.ko, main: keep.main } : null;
     const bits = deals.map(() => [new Uint8Array(G80_SCN), new Uint8Array(G80_SCN)]), cnt = deals.map(() => [0, 0]);
-    deals.forEach((sh, c) => { for (let tr = 0; tr < G80_SCN; tr++) { arr.set(sh.subarray(tr * N, (tr + 1) * N));
+    deals.forEach((sh, c) => { for (let tr = 0; tr < G80_SCN; tr++) { arr = sh.subarray(tr * N, (tr + 1) * N);
       const a = play(turnOf(c), true, optOf(c, tr)), b = play(turnOf(c), false, optOf(c, tr));
       bits[c][0][tr] = a ? 1 : 0; bits[c][1][tr] = b ? 1 : 0; if (a) cnt[c][0]++; if (b) cnt[c][1]++; } });
     const r = { turn: T, bits, sc: cnt.map(x => ({ f: x[0] / G80_SCN, s: x[1] / G80_SCN })), n: sc.n, ns: sc.ns };
@@ -5474,12 +5481,15 @@ function hpNoEnergyLine(hand) {
 /** 3.11.1: an attack whose full damage needs Pokemon in your discard pile (Dhelmise's Vengeful Anchor needs 4 with
  *  Hide 'n' Sneak) says so beside the odds, which count the Pokemon in play only, as the Odds tab does. Before, a hand
  *  read "100% to be ready" with nothing said of the discard pile. */
-function hpPileNote(deck, g) {
+function hpPileNote(deck, g, before) {
   if (!g) return '';
   const c = (deck.cards || []).find(x => String(x.name || '').toLowerCase() === g.key);
   return ((c && c.attacks) || []).map(a => {
     const m = a.pd && gfNorm(a.text).match(/if you have (\d+) or more Pokemon that have the (.+?) Ability in your discard pile/i);
-    return m ? `<div class="g-sec-i hp-pile">${esc(a.name)} at full damage also needs ${m[1]} Pokémon with ${esc(m[2])} in your discard pile, which this does not count.</div>` : '';
+    if (!m) return '';
+    // 3.11.2: the line says so before it is picked too, with its other missing pieces.
+    const need = `${esc(a.name)} at full damage also needs ${m[1]} Pokémon with ${esc(m[2])} in your discard pile`;
+    return before ? ` <span>${need}.</span>` : `<div class="g-sec-i hp-pile">${need}, which this does not count.</div>`;
   }).join('');
 }
 
@@ -5594,7 +5604,7 @@ function renderHand() {
     const eTxt = noE ? (need.length ? ' No Energy to attack with in hand either.' : 'Every Pokémon is in your hand, but no Energy to attack with yet.') : '';
     return `${stageTxt(l.stage)}${l.main ? ', main attacker' : l.tool ? `, one of ${l.tool} attackers` : ''}${l.guessed ? ', from ' + nm(l.basic) + ' with Rare Candy' : ''}. ` +
       (inHand.length ? `In hand: <b>${inHand.join(', ')}</b>. ` : '') +
-      (need.length ? `Still need: ${need.join(', ')}.${eTxt}` : eTxt || 'Every piece is in your hand.');
+      (need.length ? `Still need: ${need.join(', ')}.${eTxt}` : eTxt || 'Every piece is in your hand.') + hpPileNote(deck, groups[l.top >= 0 ? l.top : l.basic], true);
   };
 
   h += `<div class="g-sec-t">Your Turn 1 Line</div>
@@ -5635,8 +5645,8 @@ function renderHand() {
     <div class="o-tile" style="--tone:${tone(pick.o.s2, 0.6, 0.4)}"><div class="ol">This hand by T2</div><div class="ov">${oPct(pick.o.s2)}</div><div class="os">${oPct(pick.o.r2)} on raw draws</div></div>
     <div class="o-tile" style="--tone:${tone(pick.o.s3, 0.7, 0.5)}"><div class="ol">This hand by T3</div><div class="ov">${oPct(pick.o.s3)}</div><div class="os">This opening hand only, with search</div></div>
     <div class="o-tile" style="--tone:${toneBad(pick.o.lock, 0.02, 0.06)}"><div class="ol">Locked in prizes</div><div class="ov">${oPct(pick.o.lock)}</div><div class="os">A piece fully prized</div></div>
-  </div>
-  <div class="o-meta">${HAND_TRIALS.toLocaleString('en-US')} shuffles of the other ${rest.length} cards for each line. Same hand, same numbers.</div>${hpPileNote(deck, groups[pick.l.top >= 0 ? pick.l.top : pick.l.basic])}`;
+  </div>${hpPileNote(deck, groups[pick.l.top >= 0 ? pick.l.top : pick.l.basic])}
+  <div class="o-meta">${HAND_TRIALS.toLocaleString('en-US')} shuffles of the other ${rest.length} cards for each line. Same hand, same numbers.</div>`;
 
   const gap = sc(best) - sc(pick);
   const turnW = tH === 3 ? 'third' : 'second';
@@ -6971,6 +6981,31 @@ function gfManDmg(id, d) {
   renderHand();
 }
 function gfCanEvolveOnto(m) { return gf.turn >= 2 && m.turnIn < gf.turn && m.evoTurn !== gf.turn; }
+/** 3.11.2: whether x evolves from this Pokemon: by its own "evolves from", or by an Ability that says so (Eevee ex's
+ *  Rainbow DNA: "can evolve into any Pokemon ex that evolves from Eevee"). */
+function gfEvoFits(m, x) {
+  const from = String(x.card.evolvesFrom || '').toLowerCase();
+  if (!from) return false;
+  if (gfKey(gfTop(m)) === from) return true;
+  return /\bex$/i.test(String(x.card.name || '').trim()) && gfAbilities(gfTop(m)).some(A => {
+    const r = gfNorm(A.text).toLowerCase().match(/^this pokemon can evolve into any pokemon ex that evolves from ([a-z0-9' ]+?)(?: if you play it|[.,]|$)/);
+    return !!r && r[1] === gfNorm(from).toLowerCase(); });
+}
+/** 3.11.2: whether x can go onto this Pokemon now: by the rules, or earlier when a card in play says so (Eevee's Boosted
+ *  Evolution, Karrablast and Shelmet's Stimulated Evolution, Forest of Vitality). Rare Candy keeps its own rule. */
+function gfCanEvolveWith(m, x) {
+  if (gfCanEvolveOnto(m)) return true;
+  if (gf.turn < 1) return false;
+  const S = gf.stadium ? gfNorm(gfInfo(gf.stadium.card).rtext || '').toLowerCase() : '';
+  const g = gf.turn >= 2 && S.match(new RegExp("each player's (" + GF_TY + ") pokemon can evolve into \\1 pokemon during the turn they play those pokemon"));
+  if (g && gfTypes(gfTop(m)).includes(g[1]) && gfTypes(x).includes(g[1])) return true;
+  return m.evoTurn !== gf.turn && gfAbilities(gfTop(m)).some(A => {
+    const t = gfNorm(A.text).toLowerCase();
+    if (!/this pokemon is in the active spot, it can evolve during your first turn or the turn you play it|this pokemon can evolve during your first turn or the turn you play it/.test(t)) return false;
+    if (/^as long as this pokemon is in the active spot/.test(t)) return gf.active === m;
+    const w = t.match(/^if you have ([a-z' ]+?) in play, this pokemon can evolve/);
+    return w ? gfMons().some(z => gfKey(gfTop(z)) === w[1]) : /^this pokemon can evolve/.test(t); });
+}
 function gfBusy() { return !!(gf.run || gf.needActive); }
 function gfManual() { return !!(gf.run && gf.run.wait && gf.run.wait.t === 'manual'); }
 
@@ -6981,7 +7016,7 @@ function gfActions(x) {
   const nm = gfKey(x);
   const cat = cardCategory(x.card);
   // A card text the app cannot follow is done by hand, so its discards are too.
-  if (gfManual()) return [{ label: 'Discard', fn: `gfDiscard(${x.uid})`, ghost: true }];
+  if (gfManual()) return (cat === 'energy' ? mons.map(m => ({ label: 'Attach to ' + gfMonPick(m), fn: `gfManAttach(${x.uid},${m.id})` })) : []).concat({ label: 'Discard', fn: `gfDiscard(${x.uid})`, ghost: true });
   if (gf.turnOver) return [];
   if (gfIsBasic(x)) {
     if (!gf.active) out.push({ label: 'Make Active', fn: `gfPlayBasic(${x.uid},'active')` });
@@ -6996,9 +7031,9 @@ function gfActions(x) {
   }
   if (gfIsEvo(x)) {
     const from = String(x.card.evolvesFrom || '').toLowerCase();
-    const targets = mons.filter(m => gfKey(gfTop(m)) === from);
+    const targets = mons.filter(m => gfEvoFits(m, x));
     if (!targets.length) out.push({ label: 'Evolve', off: true, why: from ? `Needs ${esc(cn23(x.card.evolvesFrom))} in play.` : 'Its card data is missing, so the app cannot tell what it evolves from.' });
-    targets.forEach(m => out.push({ label: 'Evolve ' + gfMonPick(m), fn: `gfEvolve(${x.uid},${m.id})`, off: !gfCanEvolveOnto(m),
+    targets.forEach(m => out.push({ label: 'Evolve ' + gfMonPick(m), fn: `gfEvolve(${x.uid},${m.id})`, off: !gfCanEvolveWith(m, x),
       why: t < 2 ? 'No one can evolve on their first turn.' : m.turnIn >= t ? 'It came into play this turn.' : 'It already evolved this turn.' }));
   }
   if (cat === 'energy') {
@@ -7061,10 +7096,10 @@ function gfHandSheet(uid) {
 function gfSheetHTML(x, mid, close) {
   const c = x.card, inf = gfInfo(c), cat = cardCategory(c);
   const txt = cat === 'trainer' ? gfTextHTML(inf.rtext) : cat === 'pokemon'
-    ? gfAbilities(x).map(A => `<div class="gf-txt"><b>${esc(A.name)}.</b> ${esc(gfShow(A.text))}</div>`).join('') + (c.attacks || []).map(gfAtkLine).join('')
+    ? gfAbilities(x).map(A => `<div class="gf-txt" data-no-tr><b>${esc(A.name)}.</b> ${esc(gfShow(A.text))}</div>`).join('') + (c.attacks || []).map(gfAtkLine).join('')
     : gfTextHTML(c.etext);
   const img = c.imageUrl ? `<img src="${esc(c.imageUrl)}" alt="${gfNm(x)}" data-fallbacks="${esc(JSON.stringify(c.fallbackUrls || []))}" data-fallback-idx="0" onerror="reviewImgError(this)">` : '';
-  return `<div class="pz-card gf-sheet">${img}<div class="pz-ctx"><div class="modal-title">${gfNm(x)}</div>${mid}${txt}</div></div>
+  return `<div class="gf-sheet">${img}<div class="pz-ctx"><div class="modal-title" data-no-tr>${gfNm(x)}</div>${mid}${txt}</div></div>
     <div class="modal-actions"><button class="btn" onclick="${close || 'closeSheet()'}">Close</button></div>`;
 }
 /** 3.4: Turn 1 line: tapping a card in the opening hand opens it; a Basic can go straight into play in Goldfish. */
@@ -7099,7 +7134,7 @@ function gfPlayBasic(uid, where) {
   renderHand();
 }
 function gfEvolve(uid, id) {
-  const m = gfMon(id); if (!m || !gfCanEvolveOnto(m)) return;
+  const m = gfMon(id), y = gf.hand.find(z => z.uid === uid); if (!m || !y || !gfEvoFits(m, y) || !gfCanEvolveWith(m, y)) return;
   const x = gfTake(uid); if (!x) return;
   const under = gfTop(m);
   m.stack.push(x); m.evoTurn = gf.turn; m.evoHandTurn = gf.turn; m.evoUid = x.uid; m.lock = null;
@@ -7126,7 +7161,37 @@ function gfAttach(uid, id) {
   const m = gfMon(id); const x = gfTake(uid); if (!m || !x) return;
   m.energy.push(x); gf.used.energy = true;
   gfLog('Attached ' + gfNm(x) + ' to ' + gfMonNm(m));
+  gf.sel = null;
+  const fx = gfAttachFx(x, m);
+  if (fx) gfStart({ name: lbl23(x.card), text: fx.text, mon: m.id, steps: fx.steps }); else renderHand();
+}
+/** 3.11.2: what a Special Energy does when you attach it from your hand (Telepathic Psychic Energy searches for 2 Basic
+ *  Psychic Pokemon, Enriching Energy draws 4, Jet Energy switches), or null when this Pokemon does not set it off.
+ *  steps is null when the app cannot follow the text, so it is finished by hand. */
+function gfAttachFx(x, m) {
+  if (gfEType(x)) return null;
+  const text = String(x.card.etext || gfInfo(x.card).rtext || '').replace(/\s+/g, ' ');
+  const t = text.replace(/\{([A-Z])\}/g, (q, ch) => ch === 'C' ? 'Colorless' : gfCap(GF_ELET[ch.toLowerCase()] || q));
+  const r = gfNorm(t).match(/When you attach this card from your hand to (an? |1 of your Benched )((?:[A-Z][a-z]+ )?)Pokemon, (.+?)(?= ACE SPEC:|$)/);
+  if (!r) return null;
+  if (/Benched/.test(r[1]) && !gf.bench.includes(m)) return null;
+  const ty = r[2].trim().toLowerCase();
+  if (ty && !gfTypes(gfTop(m)).includes(ty)) return null;
+  const b = gfParseBody(gfSentences(r[3].replace(/\bswitch that Pokemon with your Active Pokemon\b/, 'switch this Pokemon with your Active Pokemon')));
+  return { text, steps: b ? b.steps.map(s => s.t === 'switchSelf' ? Object.assign({}, s, { must: true }) : s) : null };
+}
+/** Card text the app cannot follow is played by hand: Energy goes where the text says, and a Benched Pokemon moves up. */
+function gfManAttach(uid, id) {
+  const m = gfMon(id); if (!gfManual() || !m) return;
+  const x = gfTake(uid); if (!x) return;
+  m.energy.push(x); gfLog('Attached ' + gfNm(x) + ' to ' + gfMonNm(m));
   gf.sel = null; renderHand();
+}
+function gfManActive(id) {
+  const i = gf.bench.findIndex(z => z.id === id); if (!gfManual() || i < 0) return;
+  const m = gf.bench[i]; if (gf.active) { gf.active.lock = null; gf.bench[i] = gf.active; } else gf.bench.splice(i, 1);
+  gf.active = m; m.movedTurn = gf.turn; gf.selMon = null;
+  gfLog('Switched ' + gfMonNm(m) + ' into the Active Spot'); renderHand();
 }
 function gfTool(uid, id) {
   const m = gfMon(id); if (!m || m.tool) return;
@@ -7841,8 +7906,14 @@ function gfAttackWhy(m, a) {
   if (P.noFirst && gf.turn === 1) return 'Not during your first turn.';
   if (P.notAfter && gf.lastAtk && gf.lastAtk.turn === gf.turn - 1 && gf.lastAtk.name === P.notAfter) return 'It cannot use this attack this turn, because of the attack it used last turn.';
   if (m.lock && m.lock.turn === gf.turn && (m.lock.what === 'all' || m.lock.what === String(a.name || '').toLowerCase())) return 'It cannot use this attack this turn, because of the attack it used last turn.';
-  if (!gfCostMet(m.energy, a.cost, m)) return 'Not enough Energy attached.';
+  if (!gfCostMet(m.energy, a.cost, m)) { const ty = gfCostLacks(m, a.cost); return ty ? `It still needs ${gfCap(ty)} Energy attached.` : 'Not enough Energy attached.'; }
   return '';
+}
+/** 3.11.2: the Energy type an attack still lacks when enough Energy is attached but not of the right type, or ''. */
+function gfCostLacks(m, cost) {
+  const need = (cost || []).map(c => String(c).toLowerCase());
+  if (gfUnits(m) < need.length) return '';
+  return need.find((c, i) => c !== 'colorless' && !gfCostMet(m.energy, need.slice(0, i + 1).filter(z => z !== 'colorless'), m)) || '';
 }
 function gfAttack(i) {
   const m = gf.active; if (!m || gfBusy()) return;
@@ -7905,13 +7976,19 @@ function gfSheetGrid(o) {
   gfPickS = Object.assign({ pick: [] }, o);
   gfRenderGrid();
 }
+/** The picks once y is tapped, or null when it cannot be taken. 3.11.2: with every pick made, a tap trades the first one
+ *  for y, so the other cards stay open instead of dimming as if they could not be chosen. */
+function gfGridNext(S, picks, y) {
+  const next = (picks.length < S.max ? picks : picks.slice(1)).concat(y);
+  return S.max > 0 && (!S.valid || S.valid(next)) ? next : null;
+}
 function gfRenderGrid() {
   const S = gfPickS; if (!S) return;
   const picks = S.pick.map(u => S.cards.find(y => y.uid === u)).filter(Boolean);
   const ok = picks.length >= S.min && picks.length <= S.max && (!S.valid || S.valid(picks));
   const cell = y => {
     const on = S.pick.includes(y.uid), fit = S.fit(y);
-    const can = on || (fit && picks.length < S.max && (!S.valid || S.valid(picks.concat(y))));
+    const can = on || (fit && gfGridNext(S, picks, y));
     return `<div class="gf-gcell${fit ? '' : ' no'}">${gfCardHTML(y, on, can ? `onclick="gfGridTap(${y.uid})"` : 'disabled')}</div>`;
   };
   openSheet(`<div class="modal-title">${esc(S.title)}</div>
@@ -7929,8 +8006,9 @@ function gfGridTap(uid) {
   else {
     const y = S.cards.find(c => c.uid === uid);
     const picks = S.pick.map(u => S.cards.find(c => c.uid === u));
-    if (!y || !S.fit(y) || picks.length >= S.max || (S.valid && !S.valid(picks.concat(y)))) return;
-    S.pick.push(uid);
+    const next = y && S.fit(y) && gfGridNext(S, picks, y);
+    if (!next) return;
+    S.pick = next.map(c => c.uid);
   }
   gfRenderGrid();
 }
@@ -8186,7 +8264,7 @@ function mtPrizes(n) { return `<span class="mt-prz" aria-hidden="true">${'<i></i
 /** 3.4: an attack's line: name, printed damage, cost and text. */
 function gfAtkLine(a) {
   const cost = (a.cost || []).length ? `<span class="mt-ens">${mtEnergyHTML(a.cost.map(gfCap))}</span>` : '';
-  return `<div class="gf-txt"><b>${esc(a.name)}${a.pd ? ' ' + esc(a.pd) : ''}.</b> ${cost}${a.text ? ' ' + esc(gfShow(a.text)) : ''}</div>`;
+  return `<div class="gf-txt"><b data-no-tr>${esc(a.name)}${a.pd ? ' ' + esc(a.pd) : ''}.</b> ${cost}${a.text ? ` <span data-no-tr>${esc(gfShow(a.text))}</span>` : ''}</div>`;
 }
 /** The Active Pokemon's attacks, each with its button, or only their text for a Benched Pokemon. */
 function gfAtkHTML(m) {
@@ -8209,7 +8287,7 @@ function gfDmgBtns(m) {
 }
 /** The card's own text, plain, under its buttons. */
 function gfShow(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
-function gfTextHTML(t) { return t ? `<div class="gf-txt">${esc(gfShow(t))}</div>` : ''; }
+function gfTextHTML(t) { return t ? `<div class="gf-txt" data-no-tr>${esc(gfShow(t))}</div>` : ''; }
 
 /** The panel for a card or Ability being played: its text and the choice it waits on. */
 function gfRunHTML() {
@@ -8218,6 +8296,7 @@ function gfRunHTML() {
   let body = '';
   if (s && s.t === 'manual') {
     body = `<div class="nt-muted gf-why">The app cannot follow this card's text yet. Do it with Draw, Search and Discard below, then tap Done.</div>
+      <div class="nt-muted gf-why">Tap an Energy card in your hand to attach it, or a Benched Pokémon to make it Active.</div>
       <div class="gf-acts"><button class="btn btn-sm btn-primary" onclick="gfFinish()">Done</button></div>`;
   } else if (s && s.t === 'attach') {
     const ch = gfAttachChoices(s);
@@ -8229,7 +8308,7 @@ function gfRunHTML() {
   } else if (s && s.t === 'choose') {
     body = `<div class="gf-acts">${s.opts.map((o, k) => `<button class="btn btn-sm${o.steps.length ? ' btn-primary' : ''}" onclick="gfDoChoose(${k})">${esc(o.label[0].toUpperCase() + o.label.slice(1))}</button>`).join('')}</div>`;
   } else if (s && s.t === 'switchSelf') {
-    body = `<div class="gf-acts"><button class="btn btn-sm btn-primary" onclick="gfDoSwitchSelf(true)">Switch it into the Active Spot</button><button class="btn btn-sm" onclick="gfDoSwitchSelf(false)">Skip</button></div>`;
+    body = `<div class="gf-acts"><button class="btn btn-sm btn-primary" onclick="gfDoSwitchSelf(true)">Switch it into the Active Spot</button>${s.must ? '' : '<button class="btn btn-sm" onclick="gfDoSwitchSelf(false)">Skip</button>'}</div>`;
   } else if (s && s.t === 'moveToSelf') {
     const me = gfMon(R.mon), opts = [];
     gfMons().filter(a => a !== me).forEach(a => { const seen = new Set(); a.energy.forEach(e => { if (seen.has(gfKey(e))) return; seen.add(gfKey(e));
@@ -8314,7 +8393,7 @@ function renderGoldfish() {
 
   if (!gf.done && gfManual()) {
     const selM = gfMons().find(m => m.id === gf.selMon);
-    if (selM) h += `<div class="gf-acts gf-hand-acts"><div class="gf-ht">${gfMonNm(selM)}</div>${gfDmgBtns(selM)}</div>`;
+    if (selM) h += `<div class="gf-acts gf-hand-acts"><div class="gf-ht">${gfMonNm(selM)}</div>${gf.bench.includes(selM) ? `<button class="btn btn-sm btn-primary" onclick="gfManActive(${selM.id})">Make Active</button>` : ''}${gfDmgBtns(selM)}</div>`;
   }
   if (!gf.done && !gfBusy()) {
     if (gf.selMon === 'stad' && gf.stadium) {
@@ -8332,7 +8411,7 @@ function renderGoldfish() {
         const why = gfAbilWhy(selM, A);
         return `<button class="btn btn-sm btn-primary" onclick="gfAbility(${selM.id},${i})" ${why ? 'disabled' : ''}>Use ${esc(A.name)}</button>${why ? `<div class="nt-muted gf-why">${why}</div>` : ''}`;
       }).join('');
-      const txt = As.map(A => `<div class="gf-txt"><b>${esc(A.name)}.</b> ${esc(gfShow(A.text))}${A.when !== 'passive' && !A.steps ? ' The app cannot play this one yet, so use the deck buttons below.' : ''}</div>`).join('');
+      const txt = As.map(A => `<div class="gf-txt"><span data-no-tr><b>${esc(A.name)}.</b> ${esc(gfShow(A.text))}</span>${A.when !== 'passive' && !A.steps ? ' The app cannot play this one yet, so use the deck buttons below.' : ''}</div>`).join('');
       h += `<div class="gf-acts gf-hand-acts"><div class="gf-ht">${gfMonNm(selM)}</div>${isBench && gf.active && !gf.turnOver ? (() => { const rw = gfRetreatWhy(), rc = gfRetreatCost(gf.active);
           return `<button class="btn btn-sm" onclick="gfSwitch(${selM.id})" ${rw ? 'disabled' : ''}>Retreat ${gfMonNm(gf.active)} for this one${rc ? ` (discard ${rc} Energy)` : rc === 0 ? ' (free)' : ''}</button>${rw ? `<div class="nt-muted gf-why">${rw}</div>` : ''}`; })() : ''}
         ${btns}${!As.length && !isBench && !(gfTop(selM).card.attacks || []).length ? '<span class="nt-muted">No Ability to use.</span>' : ''}${txt}${gfAtkHTML(selM)}${gfDmgBtns(selM)}</div>`;
@@ -10015,17 +10094,24 @@ function handleDailyHash() {
 // used an older version. A brand new user never sees the home card.
 // Dates are the release day in US Eastern time (3.3 went live Nov 17 at 9:19 PM Eastern, which is Nov 18 in UTC).
 const WHATS_NEW = {
-  version: 'v3.11.1',
+  version: 'v3.11.2',
   date: 'Jan 1, 2027',
   kind: 'small',
   items: [
-    { t: 'User Reported Bug Fixed: Attack Effects and Damage in Goldfish' },
-    { t: 'User Reported Bug Fixed: Discard Pile Needs in Turn 1 Line' }
+    { t: 'Grade Explanation Bugs Fixed' },
+    { t: 'Top Fixes Loading Bug Fixed' },
+    { t: 'Goldfish Evolving, Energy and Translation Bugs Fixed' },
+    { t: 'Rogue Deck Grade Bug Fixed' },
+    { t: 'Lesson Question Bugs Fixed' }
   ]
 };
 // 3.3: What's new shows the two versions before the latest too, each with its date.
 // At each release, move the old WHATS_NEW to the top of this list and keep two.
 const WHATS_PREV = [
+  { version: 'v3.11.1', date: 'Jan 1, 2027', kind: 'small', items: [
+    { t: 'User Reported Bug Fixed: Attack Effects and Damage in Goldfish' },
+    { t: 'User Reported Bug Fixed: Discard Pile Needs in Turn 1 Line' }
+  ] },
   { version: 'v3.11.0', date: 'Jan 1, 2027', kind: 'feature', items: [
     { t: 'Added: Your Exact List Counts in Tournament Strength' },
     { t: "Added: This Week's Matchups in Tournament Strength" },
@@ -13388,8 +13474,8 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 // ═══════════ v24: tour, Practice tab, starter decks, help and feedback ═══════════
 // v2.0: versions people see follow 2.0, 2.1 (feature releases), 2.1.1 (small fixes). 1.x was the PrizeTrainer era.
 // PT_BUILD keeps counting every release and matches the sw.js cache name (prize-trainer-v plus PT_BUILD, so build 93 is prize-trainer-v93); it shows only in feedback mail.
-const PT_VERSION = 'v3.11.1';
-const PT_BUILD = 246;
+const PT_VERSION = 'v3.11.2';
+const PT_BUILD = 247;
 const TOUR_KEY = 'pt_tour_v24';
 // v42: feedback goes by email from the player's own mail app; no public GitHub issues.
 // While this is empty, Send feedback is hidden.

@@ -771,6 +771,7 @@ H.passive.push(
   /^metal pokemon take (\d+) less damage from attacks from the opponent's pokemon$/,
   /^damage counters on each pokemon can't be moved to other pokemon$/,
   /^this pokemon can evolve into any pokemon ex that evolves from (\w+) if you play it from your hand onto this pokemon$/,
+  /^(?:as long as this pokemon is in the active spot, it|if you have [a-z' ]+ in play, this pokemon|if your opponent's active pokemon is a pokemon ex, this pokemon) can evolve during your first turn or the turn you play it$/,
   /^if the pokemon this card is attached to is damaged by an attack from your opponent's (\w+) pokemon, it takes (\d+) less damage/,
   /^attacks used by the (\w+)'s pokemon this card is attached to cost colorless less and do (\d+) more damage/,
   /^attacks used by (\w+)'s pokemon do (\d+) more damage to the opponent's active pokemon$/,
@@ -860,8 +861,14 @@ H.need.push((s, need) => {
   if (/^(?:when )?it is the last card in your hand$/.test(need)) return s.players[s.cur].hand.length === 1 ? '' : 'It has to be the last card in your hand.';
   return null;
 });
-H.evoNow.push((s, m, x) => !!s.stadium && /^each player's grass pokemon can evolve into grass pokemon during the turn they play those pokemon/.test(I.ptext(s.stadium.ref))
+H.evoNow.push((s, m, x) => s.turn >= 2 && !!s.stadium && /^each player's grass pokemon can evolve into grass pokemon during the turn they play those pokemon/.test(I.ptext(s.stadium.ref))
   && typesOf(m).includes('grass') && (x.card.types || []).includes('grass') && m.evoTurn !== s.turn - 1000);
+// Abilities that let a Pokemon evolve on your first turn or the turn you play it: Eevee's Boosted Evolution (in the
+// Active Spot), Karrablast's and Shelmet's Stimulated Evolution (with the other one in play), Luxio's Fighting Roar.
+const EVO_EARLY = /^(?:as long as this pokemon is in the (active spot), it|if you have ([a-z' ]+) in play, this pokemon|if your opponent's active pokemon is a pokemon (ex), this pokemon) can evolve during your first turn or the turn you play it$/;
+H.evoNow.push((s, m) => { const k = ownerOf(s, m); if (k < 0 || m.evoTurn === s.turn || I.abilOff(s, m, k)) return false;
+  return I.abilTexts(m).some(a => { const r = a.t.match(EVO_EARLY); if (!r) return false; const P = s.players[k], D = s.players[1 - k].active;
+    return r[1] ? P.active === m : r[2] ? mons(P).some(z => lc(topOf(z).card.name) === r[2]) : !!D && / ex$/i.test(topOf(D).card.name); }); });
 H.evoFrom.push((s, m, x) => { const k = ownerOf(s, m); const r = I.abilTexts(m).map(a => !I.abilOff(s, m, k) && a.t.match(/^this pokemon can evolve into any pokemon ex that evolves from (\w+) if you play it/)).find(Boolean);
   return !!r && lc(x.card.from) === r[1] && /ex$/i.test(x.card.name); });
 H.attacks.push((s, m) => {

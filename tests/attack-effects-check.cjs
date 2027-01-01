@@ -165,7 +165,56 @@ const E = (t, n) => ({ name: 'Basic ' + t + ' Energy', count: n || 6, supertype:
   for (let i = 0; i < 2; i++) { w.gfTrainer(G().hand[0].uid); press(/^Attach/); }
   ok(G().bench[0].energy.length === 2, 'two Glass Trumpets in a game both attach: ' + log());
 
-  // ── 3. every attack in the lists, used on a full board with any choice it offers, three times ──
+  {
+  // ── 3. evolving, attaching Special Energy and playing by hand (3.11.2) ──
+  const en = (n, k, o) => Object.assign({ name: n, count: 1, supertype: 'Energy', section: 'energy', tx: 1, etext: (text[k] || []).map(l => l[2]).join(' ') }, o);
+  const acts = i => w.eval(`gfActions(gf.hand[${i || 0}])`), evo = () => acts().filter(a => /^Evolve /.test(a.label) && !a.off).length;
+  const turn = (t, o) => { set(o); G().turn = t; if (o.fresh) w.eval('gfMons().forEach(m => m.turnIn = gf.turn)'); };
+  const FL = C('PRE 14'), EX = C('PRE 75'), EV = C('PRE 74'), E2 = C('DLR 78');
+  turn(2, { active: EX, hand: [FL] }); ok(evo() === 1, 'Eevee ex evolves into Flareon ex (Rainbow DNA)');
+  w.eval('gfEvolve(gf.hand[0].uid, gf.active.id)'); ok(G().active.stack.length === 2 && /Evolved Eevee ex into Flareon ex/.test(log()), log());
+  turn(2, { active: EX, hand: [FL], fresh: 1 }); ok(evo() === 0, 'but not the turn it came into play');
+  turn(1, { active: EX, hand: [FL] }); ok(evo() === 0, 'nor on your first turn');
+  turn(2, { active: EX, hand: [C('ASC 159')] }); ok(evo() === 0 && acts()[0].off, 'and not into Drakloak');
+  turn(1, { active: EV, hand: [FL], fresh: 1 }); ok(evo() === 1, 'an Active Eevee with Boosted Evolution evolves on your first turn');
+  turn(1, { active: DH, bench: [[EV, []]], hand: [FL], fresh: 1 }); ok(evo() === 0, 'a Benched one does not');
+  turn(1, { active: E2, hand: [FL], fresh: 1 }); ok(evo() === 0, 'nor does an Eevee without that Ability');
+  turn(1, { active: C('BLK 9'), bench: [[C('JTG 12'), []]], hand: [C('BLK 60')], fresh: 1 }); ok(evo() === 1, 'Karrablast evolves at once with Shelmet in play');
+  turn(1, { active: C('BLK 9'), hand: [C('BLK 60')], fresh: 1 }); ok(evo() === 0, 'and not without it');
+  const FV = { name: 'Forest of Vitality', count: 1, supertype: 'Trainer', section: 'trainer', subtype: 'Stadium', sub: ['Stadium'], tx: 1, rtext: (text['ASC 188'] || []).map(l => l[2]).join(' ') };
+  turn(2, { active: C('MEG 8'), hand: [C('MEG 9')], stadium: FV, fresh: 1 }); ok(evo() === 1, 'Forest of Vitality lets a Grass Pokémon evolve the turn it is played');
+  turn(1, { active: C('MEG 8'), hand: [C('MEG 9')], stadium: FV, fresh: 1 }); ok(evo() === 0, 'but not on your first turn');
+  turn(2, { active: E2, hand: [FL], stadium: FV, fresh: 1 }); ok(evo() === 0, 'and only Grass Pokémon');
+
+  const TP = en('Telepathic Psychic Energy', 'POR 88'), EN = en('Enriching Energy', 'SSP 191'), JE = en('Jet Energy', 'SSP 252');
+  const sheet = () => d.getElementById('x-modal').classList.contains('active');
+  const put = (i, id) => w.eval(`gfAttach(gf.hand[${i}].uid, ${id})`);
+  turn(2, { active: C('PBL 34'), hand: [TP] }); put(0, G().active.id);
+  ok(G().run && G().run.wait.t === 'search' && sheet(), 'Telepathic Psychic Energy on a Psychic Pokémon searches the deck');
+  const add = [...d.querySelectorAll('#x-modal .stp-b:not([disabled])')].pop(); if (add) w.eval('(function(){' + add.getAttribute('onclick') + '})()');
+  const go4 = d.querySelector('#x-modal .modal-actions .btn-primary:not([disabled])'); if (go4) w.eval('(function(){' + go4.getAttribute('onclick') + '})()');
+  ok(!G().run && G().bench.length === 1, 'and the Basic Psychic Pokémon goes on the Bench: ' + log());
+  turn(2, { active: C('DLR 78'), hand: [TP] }); put(0, G().active.id); ok(!G().run && G().active.energy.length === 1, 'on a Colorless Pokémon it only attaches');
+  turn(2, { active: DH, hand: [EN] }); put(0, G().active.id); ok(!G().run && G().hand.length === 4, 'Enriching Energy draws 4: ' + log());
+  turn(2, { active: DH, bench: [[E2, []]], hand: [JE] }); put(0, G().bench[0].id); press(/Switch it into/);
+  ok(!G().run && w.eval('gfNm(gfTop(gf.active))') === 'Eevee' && G().bench.length === 1, 'Jet Energy on a Benched Pokémon switches it in: ' + log());
+  turn(2, { active: DH, bench: [[E2, []]], hand: [JE] }); put(0, G().active.id); ok(!G().run, 'on the Active it only attaches');
+
+  // The reason an attack is off names the type it lacks.
+  const why = () => w.eval('gfAttackWhy(gf.active, gfTop(gf.active).card.attacks.slice(-1)[0])');
+  turn(2, { active: C('DLR 84'), en: [P, P, P, P, P] }); ok(why() === 'It still needs Fire Energy attached.' || why() === 'It still needs Lightning Energy attached.', 'with the wrong type attached: ' + why());
+  turn(2, { active: C('DLR 84'), en: [] }); ok(why() === 'Not enough Energy attached.', 'with none: ' + why());
+
+  // A card the app cannot follow: Energy and the Active Spot can be done by hand.
+  turn(2, { active: DH, bench: [[E2, []]], hand: [P, P] });
+  w.eval(`gfStart({ name: 'By hand', text: 'x', steps: null })`);
+  ok(acts().filter(a => /^Attach to /.test(a.label)).length === 2, 'by hand, an Energy attaches to either Pokémon');
+  w.eval('gfManAttach(gf.hand[0].uid, gf.bench[0].id); gfManAttach(gf.hand[0].uid, gf.bench[0].id); gfSelectMon(gf.bench[0].id)');
+  const mk = [...d.querySelectorAll('#hand-body button')].find(b => b.textContent === 'Make Active'); ok(!!mk, 'a Benched Pokémon can be made Active'); if (mk) mk.click();
+  w.eval('gfFinish()'); ok(G().active.energy.length === 2 && !G().used.energy && w.eval('gfNm(gfTop(gf.active))') === 'Eevee', 'and the turn goes on with your Energy for the turn left: ' + log());
+  }
+
+  // ── 4. every attack in the lists, used on a full board with any choice it offers, three times ──
   const total = () => w.eval(`(() => { const R = gf.run || {}; return gf.hand.length + gf.deck.length + gf.prizes.length + gf.discard.length + gfMons().reduce((n, m) => n + m.stack.length + m.energy.length + (m.tool ? 1 : 0), 0)
     + (gf.stadium ? 1 : 0) + (R.pool || []).length; })()`);
   const odd = []; let played = 0, seed = 7; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };

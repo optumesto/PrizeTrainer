@@ -2,6 +2,26 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.11.2 (build 247): Explanation, Goldfish and lesson fixes (1 Jan 2027)
+
+No grade or grading formula changed.
+
+- Fixed: How This Grade Was Worked Out. I show the cut to Synergy and why it is there, the signed Weakness adjustment with both percentages, how many games this week's results count as, and when an exact list adjustment rounds to 0. The sums on the page now add up to the score. How Grading Works, the questions page and the in-app questions say the same.
+- Fixed: Top Fixes Loading. I made the card swap search faster and it shows what it has while it keeps looking. A list that never finished now shows its first swaps in about 6 seconds.
+- Fixed: a swap that adds a second copy says you already run one.
+- Fixed: Grade History says which scores moved after an edit, next to the cards you changed.
+- Fixed: Evolving in Goldfish and Sparring. Rainbow DNA lets Eevee ex evolve into any Pokémon ex that evolves from Eevee, and effects that let a Pokémon evolve early work. Forest of Vitality no longer lets Rare Candy skip the wait.
+- Fixed: Special Energy in Goldfish. Telepathic Psychic Energy, Enriching Energy and Jet Energy do what they say when you attach them.
+- Fixed: Goldfish says which Energy type an attack still needs, and the hand mode can attach Energy and switch the Active Pokémon.
+- Fixed: the discard picker in Goldfish lets you change your mind. Tapping another card swaps your pick instead of being dimmed.
+- Fixed: Turn 1 Line says an attack also needs Pokémon in your discard pile before you lock in, and next to the odds.
+- Fixed: Goldfish's buttons, reasons and move list now show in Spanish, Portuguese, French, German and Italian. Card text stays as printed.
+- Fixed: Rogue Deck Grades. I regraded all 31 lists, so the row, the sheet and the deck you add agree. The sheet also shows the deck's share of lists and its Top 8 finishes.
+- Fixed: deck guides show the grades the app gives now.
+- Fixed: Lesson Questions. They say what an attack needs, what the turn is for and where the answer comes from. A new language picked with the lessons open shows right away.
+- Added: the Privacy Policy covers Paste a Battle Log and Strategy Scout.
+- Added: checks for evolving and Special Energy in Goldfish, and for rogue grades that fall behind a release.
+
 ## RdyDeck 3.11.1 (build 246): Attack effects in Goldfish (1 Jan 2027)
 
 - User Reported Bug Fixed: Attack Damage in Goldfish. I count damage that grows or has a condition from your own board. Dhelmise's Vengeful Anchor shows 30 until 4 Pokémon with Hide 'n' Sneak are in your discard pile, and 170 after. The Active Pokémon's sheet shows the count before you attack.

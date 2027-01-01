@@ -42,9 +42,9 @@
    ],
    "g": {
     "o": 6.8,
-    "c": 8.3,
-    "t": 5.4,
-    "b": 241
+    "c": 8.2,
+    "t": 5.3,
+    "b": 246
    }
   },
   {
@@ -81,10 +81,10 @@
     ]
    ],
    "g": {
-    "o": 8.6,
+    "o": 8.7,
     "c": 7.4,
-    "t": 9.7,
-    "b": 241
+    "t": 9.9,
+    "b": 246
    }
   },
   {
@@ -116,10 +116,10 @@
     ]
    ],
    "g": {
-    "o": 7.5,
-    "c": 7.6,
-    "t": 7.4,
-    "b": 241
+    "o": 7.7,
+    "c": 7.8,
+    "t": 7.5,
+    "b": 246
    }
   },
   {
@@ -146,10 +146,10 @@
     ]
    ],
    "g": {
-    "o": 9.4,
-    "c": 9.2,
-    "t": 9.6,
-    "b": 241
+    "o": 9.5,
+    "c": 9.3,
+    "t": 9.8,
+    "b": 246
    }
   },
   {
@@ -163,7 +163,13 @@
    "date": "2026-12-22",
    "src": "online",
    "list": "Pokémon: 19\n2 Applin TWM 17\n2 Dipplin TWM 18\n2 Hydrapple ex SCR 14\n2 Chikorita ASC 8\n2 Bayleef MEG 9\n2 Meganium MEG 10\n2 Teal Mask Ogerpon ex TWM 25\n2 Celebi MEG 12\n2 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n\nTrainer: 24\n2 Lillie's Determination MEG 119\n2 Team Rocket's Petrel DRI 176\n2 Boss's Orders MEG 114\n2 Iris's Fighting Spirit JTG 149\n2 Judge POR 76\n1 Lana's Aid TWM 155\n2 Bug Catching Set TWM 143\n2 Ultra Ball MEG 131\n2 Night Stretcher ASC 196\n2 Poké Pad POR 81\n1 Secret Box TWM 163\n2 Air Balloon ASC 181\n2 Forest of Vitality MEG 117\n\nEnergy: 17\n17 Grass Energy MEE 9",
-   "more": []
+   "more": [],
+   "g": {
+    "o": 8.6,
+    "c": 8.4,
+    "t": 9.2,
+    "b": 246
+   }
   },
   {
    "id": "mega-absol-box",
@@ -189,10 +195,10 @@
     ]
    ],
    "g": {
-    "o": 7.5,
-    "c": 8.7,
-    "t": 6.3,
-    "b": 241
+    "o": 7.6,
+    "c": 8.5,
+    "t": 6.8,
+    "b": 246
    }
   },
   {
@@ -225,9 +231,9 @@
    ],
    "g": {
     "o": 6,
-    "c": 5.5,
-    "t": 6.8,
-    "b": 241
+    "c": 5.4,
+    "t": 7,
+    "b": 246
    }
   },
   {
@@ -241,7 +247,13 @@
    "date": "2026-12-07",
    "src": "online",
    "list": "Pokémon: 18\n4 Toxel PFL 67\n4 Toxtricity PFL 68\n3 Munkidori TWM 95\n1 Shaymin DRI 10\n1 Chi-Yu PBL 59\n1 Pecharunt SVP 149\n1 Brute Bonnet TWM 118\n1 Pecharunt ex SFA 39\n1 Fezandipiti ex ASC 142\n1 Mega Absol ex MEG 86\n\nTrainer: 32\n4 Lillie's Determination MEG 119\n3 Boss's Orders MEG 114\n2 Team Rocket's Petrel DRI 176\n1 Judge POR 76\n1 Morty's Conviction TEF 155\n4 Poké Pad POR 81\n2 Energy Switch MEG 115\n2 Energy Recycler DRI 164\n2 Night Stretcher ASC 196\n2 Pokégear 3.0 SVI 186\n1 Secret Box TWM 163\n1 Buddy-Buddy Poffin TEF 144\n1 Ultra Ball MEG 131\n1 Special Red Card CRI 82\n2 Air Balloon ASC 181\n2 Team Rocket's Watchtower DRI 180\n1 Lumiose City POR 77\n\nEnergy: 10\n10 Darkness Energy MEE 15",
-   "more": []
+   "more": [],
+   "g": {
+    "o": 8.2,
+    "c": 8.3,
+    "t": 8.2,
+    "b": 246
+   }
   },
   {
    "id": "decidueye-ex",
@@ -254,7 +266,13 @@
    "date": "2026-12-22",
    "src": "online",
    "list": "Pokémon: 23\n3 Rowlet POR 10\n3 Dartrix POR 11\n3 Decidueye ex POR 12\n3 Mega Kangaskhan ex MEG 104\n2 Scatterbug SSP 5\n2 Spewpa POR 8\n2 Vivillon POR 9\n2 Talonflame ex DLR 88\n2 Latias ex SSP 76\n1 Meowth ex POR 62\n\nTrainer: 29\n4 Hilda WHT 84\n3 Lillie's Determination MEG 119\n2 Dawn PFL 87\n2 Boss's Orders MEG 114\n1 Lana's Aid TWM 155\n1 Judge POR 76\n1 Team Rocket's Petrel DRI 176\n4 Ultra Ball MEG 131\n4 Poké Pad POR 81\n2 Night Stretcher ASC 196\n1 Scoop Up Cyclone TWM 162\n1 Switch MEG 130\n3 Forest of Vitality MEG 117\n\nEnergy: 8\n3 Ignition Energy WHT 86\n3 Grass Energy MEE 9\n2 Growing Grass Energy POR 86",
-   "more": []
+   "more": [],
+   "g": {
+    "o": 6.1,
+    "c": 7.2,
+    "t": 5.1,
+    "b": 246
+   }
   },
   {
    "id": "mew-ex-30c",
@@ -273,7 +291,13 @@
      113,
      "2026-12-07"
     ]
-   ]
+   ],
+   "g": {
+    "o": 7.2,
+    "c": 8.1,
+    "t": 6.2,
+    "b": 246
+   }
   },
   {
    "id": "cinccino-ex",
@@ -299,10 +323,10 @@
     ]
    ],
    "g": {
-    "o": 7.8,
-    "c": 7.4,
+    "o": 7.7,
+    "c": 7.3,
     "t": 8.2,
-    "b": 241
+    "b": 246
    }
   },
   {
@@ -322,7 +346,13 @@
      113,
      "2026-12-07"
     ]
-   ]
+   ],
+   "g": {
+    "o": 8.7,
+    "c": 8.4,
+    "t": 9,
+    "b": 246
+   }
   },
   {
    "id": "hops-trevenant",
@@ -348,10 +378,10 @@
     ]
    ],
    "g": {
-    "o": 8.7,
-    "c": 8.7,
+    "o": 8.3,
+    "c": 7.8,
     "t": 8.7,
-    "b": 241
+    "b": 246
    }
   },
   {
@@ -375,8 +405,8 @@
    "g": {
     "o": 8.3,
     "c": 8.4,
-    "t": 8.1,
-    "b": 241
+    "t": 8.2,
+    "b": 246
    }
   },
   {
@@ -396,7 +426,13 @@
      113,
      "2026-12-14"
     ]
-   ]
+   ],
+   "g": {
+    "o": 7.6,
+    "c": 7.7,
+    "t": 7.6,
+    "b": 246
+   }
   },
   {
    "id": "mega-froslass-ex",
@@ -409,7 +445,13 @@
    "date": "2026-12-23",
    "src": "online",
    "list": "Pokémon: 20\n4 Litwick PBL 36\n1 Lampent TWM 37\n3 Chandelure TWM 38\n3 Snorunt ASC 46\n2 Mega Froslass ex ASC 47\n2 Duskull PRE 35\n1 Dusclops PRE 36\n1 Dusknoir PRE 37\n1 Bloodmoon Ursaluna ex TWM 141\n1 Meowth ex POR 62\n1 Fezandipiti ex ASC 142\n\nTrainer: 33\n4 Hilda WHT 84\n4 Lillie's Determination MEG 119\n2 Boss's Orders MEG 114\n2 Wally's Compassion MEG 132\n1 Team Rocket's Petrel DRI 176\n4 Poké Pad POR 81\n4 Buddy-Buddy Poffin TEF 144\n4 Rare Candy MEG 125\n3 Night Stretcher ASC 196\n2 Ultra Ball MEG 131\n1 Switch MEG 130\n1 Air Balloon ASC 181\n1 Nighttime Mine ASC 197\n\nEnergy: 7\n4 Fire Energy MEE 10\n2 Water Energy MEE 11\n1 Legacy Energy TWM 167",
-   "more": []
+   "more": [],
+   "g": {
+    "o": 6.2,
+    "c": 8.2,
+    "t": 4.3,
+    "b": 246
+   }
   },
   {
    "id": "manectric-eelektrik",
@@ -432,8 +474,8 @@
    "g": {
     "o": 7.1,
     "c": 8.2,
-    "t": 6.1,
-    "b": 241
+    "t": 6,
+    "b": 246
    }
   },
   {
@@ -457,8 +499,8 @@
    "g": {
     "o": 8.3,
     "c": 8.3,
-    "t": 8.4,
-    "b": 241
+    "t": 8.3,
+    "b": 246
    }
   },
   {
@@ -492,8 +534,8 @@
    "g": {
     "o": 6.4,
     "c": 6.6,
-    "t": 6.2,
-    "b": 241
+    "t": 6.1,
+    "b": 246
    }
   },
   {
@@ -507,7 +549,13 @@
    "date": "2026-12-13",
    "src": "online",
    "list": "Pokémon: 22\n4 Gastly POR 48\n3 Haunter POR 49\n3 Gengar ex 30C 90\n1 Mega Gengar ex PFL 56\n2 Toxel PFL 67\n2 Toxtricity PFL 68\n2 Munkidori TWM 95\n1 Togepi SSP 70\n1 Togekiss SSP 72\n1 Pecharunt ex SFA 39\n1 Tatsugiri TWM 131\n1 Fezandipiti ex ASC 142\n\nTrainer: 30\n4 Team Rocket's Petrel DRI 176\n4 Lillie's Determination MEG 119\n2 Dawn PFL 87\n4 Buddy-Buddy Poffin TEF 144\n4 Poké Pad POR 81\n3 Ultra Ball MEG 131\n3 Rare Candy MEG 125\n2 Night Stretcher ASC 196\n1 Energy Recycler DRI 164\n1 Unfair Stamp TWM 165\n1 Air Balloon ASC 181\n1 Team Rocket's Factory DRI 173\n\nEnergy: 8\n8 Darkness Energy MEE 15",
-   "more": []
+   "more": [],
+   "g": {
+    "o": 5.4,
+    "c": 6.7,
+    "t": 4.2,
+    "b": 246
+   }
   },
   {
    "id": "joltik-box",
@@ -520,7 +568,13 @@
    "date": "2026-12-12",
    "src": "online",
    "list": "Pokémon: 17\n2 Joltik SCR 50\n1 Galvantula SFA 2\n2 Wellspring Mask Ogerpon ex TWM 64\n2 Meowth ex POR 62\n2 Latias ex SSP 76\n2 Pikachu ex SSP 57\n1 Bloodmoon Ursaluna ex TWM 141\n1 Fezandipiti ex ASC 142\n1 Mega Kangaskhan ex MEG 104\n1 Iron Leaves ex TEF 25\n1 Patrat CRI 70\n1 Lillie's Clefairy ex JTG 56\n\nTrainer: 30\n4 Team Rocket's Petrel DRI 176\n4 Boss's Orders MEG 114\n4 Crispin SCR 133\n1 Brock's Scouting JTG 146\n1 Aarune DLR 89\n4 Ultra Ball MEG 131\n2 Night Stretcher ASC 196\n1 Precious Trolley SSP 185\n1 Energy Recycler DRI 164\n1 Energy Search POR 72\n1 Special Red Card CRI 82\n1 Light Ball ASC 191\n1 Powerglass SFA 63\n2 Legendary Pyroduct DLR 94\n2 Legendary Pyroduct DLR 95\n\nEnergy: 13\n4 Lightning Energy MEE 12\n4 Grass Energy MEE 9\n2 Metal Energy MEE 16\n2 Water Energy MEE 11\n1 Psychic Energy MEE 13",
-   "more": []
+   "more": [],
+   "g": {
+    "o": 6.9,
+    "c": 7.5,
+    "t": 6.3,
+    "b": 246
+   }
   },
   {
    "id": "dragapult-froslass",
@@ -539,7 +593,13 @@
      138,
      "2026-12-23"
     ]
-   ]
+   ],
+   "g": {
+    "o": 8.8,
+    "c": 9.1,
+    "t": 8.6,
+    "b": 246
+   }
   },
   {
    "id": "rocket-mewtwo-ex",
@@ -558,7 +618,13 @@
      96,
      "2026-12-10"
     ]
-   ]
+   ],
+   "g": {
+    "o": 7.7,
+    "c": 8.8,
+    "t": 6.7,
+    "b": 246
+   }
   },
   {
    "id": "igglybuff-30c",
@@ -571,7 +637,13 @@
    "date": "2026-12-21",
    "src": "online",
    "list": "Pokémon: 12\n4 Igglybuff 30C 120\n4 Team Rocket's Chingling DRI 85\n3 Budew ASC 16\n1 Ethan's Pichu DRI 71\n\nTrainer: 48\n4 Team Rocket's Petrel DRI 176\n4 Lillie's Determination MEG 119\n4 Boss's Orders MEG 114\n3 Team Rocket's Giovanni DRI 174\n1 Team Rocket's Proton DRI 177\n4 Poké Pad POR 81\n4 Pokégear 3.0 SVI 186\n4 Night Stretcher ASC 196\n4 Team Rocket's Transceiver DRI 178\n4 Pokémon Catcher POR 82\n4 Buddy-Buddy Poffin TEF 144\n1 Unfair Stamp TWM 165\n1 Tool Scrapper ASC 212\n2 Brave Bangle WHT 80\n4 Team Rocket's Factory DRI 173",
-   "more": []
+   "more": [],
+   "g": {
+    "o": 5.4,
+    "c": 7.7,
+    "t": 3.2,
+    "b": 246
+   }
   },
   {
    "id": "mega-chandelure-ex",
@@ -595,7 +667,13 @@
      111,
      "2026-12-22"
     ]
-   ]
+   ],
+   "g": {
+    "o": 7.7,
+    "c": 7.3,
+    "t": 8.1,
+    "b": 246
+   }
   },
   {
    "id": "sinistcha-ogerpon",
@@ -610,10 +688,10 @@
    "list": "Pokémon: 15\n4 Teal Mask Ogerpon ex TWM 25\n3 Poltchageist PBL 5\n2 Sinistcha TWM 22\n1 Sinistcha ex TWM 23\n2 Budew ASC 16\n1 Meowth ex POR 62\n1 Maractus JTG 8\n1 Fezandipiti ex ASC 142\n\nTrainer: 26\n4 Boss's Orders MEG 114\n4 Lillie's Determination MEG 119\n4 Poké Pad POR 81\n4 Ultra Ball MEG 131\n4 Bug Catching Set TWM 143\n2 Night Stretcher ASC 196\n1 Special Red Card CRI 82\n1 Max Rod PRE 116\n2 Forest of Vitality MEG 117\n\nEnergy: 19\n19 Grass Energy MEE 9",
    "more": [],
    "g": {
-    "o": 7.3,
-    "c": 8,
-    "t": 6.6,
-    "b": 241
+    "o": 7.4,
+    "c": 8.1,
+    "t": 6.7,
+    "b": 246
    }
   },
   {
@@ -627,7 +705,13 @@
    "date": "2026-12-03",
    "src": "online",
    "list": "Pokémon: 18\n4 Inkay DLR 68\n3 Mega Malamar ex DLR 69\n4 Mega Kangaskhan ex MEG 104\n2 Talonflame ex DLR 88\n1 Toxel PFL 67\n1 Toxtricity PFL 68\n1 Meowth ex POR 62\n1 Pecharunt ex SFA 39\n1 Fezandipiti ex ASC 142\n\nTrainer: 32\n4 Lillie's Determination MEG 119\n3 Boss's Orders MEG 114\n2 Judge POR 76\n2 Janine's Secret Art PRE 112\n2 Hilda WHT 84\n1 Dawn PFL 87\n4 Ultra Ball MEG 131\n4 Accompanying Flute TWM 142\n2 Buddy-Buddy Poffin TEF 144\n2 Poké Pad POR 81\n2 Night Stretcher ASC 196\n2 Switch MEG 130\n1 Special Red Card CRI 82\n1 Hero's Cape TEF 152\n\nEnergy: 10\n7 Darkness Energy MEE 15\n3 Ignition Energy WHT 86",
-   "more": []
+   "more": [],
+   "g": {
+    "o": 6.5,
+    "c": 6.4,
+    "t": 6.6,
+    "b": 246
+   }
   },
   {
    "id": "slaking-ex",
@@ -640,7 +724,13 @@
    "date": "2026-12-24",
    "src": "online",
    "list": "Pokémon: 21\n4 Mega Kangaskhan ex MEG 104\n3 Slakoth SSP 145\n2 Vigoroth SSP 146\n3 Slaking ex SSP 147\n3 Talonflame ex DLR 88\n2 Meowth ex POR 62\n2 Latias ex SSP 76\n1 Fezandipiti ex ASC 142\n1 Bloodmoon Ursaluna ex TWM 141\n\nTrainer: 32\n4 Lillie's Determination MEG 119\n3 Boss's Orders MEG 114\n3 Hilda WHT 84\n2 Cyrano SSP 170\n1 Black Belt's Training JTG 143\n1 Dawn PFL 87\n1 Aarune DLR 89\n4 Ultra Ball MEG 131\n3 Rare Candy MEG 125\n2 Buddy-Buddy Poffin TEF 144\n2 Switch MEG 130\n1 Special Red Card CRI 82\n1 Night Stretcher ASC 196\n2 Legendary Pyroduct DLR 94\n2 Legendary Pyroduct DLR 95\n\nEnergy: 7\n4 Ignition Energy WHT 86\n2 Boomerang Energy TWM 166\n1 Neo Upper Energy TEF 162",
-   "more": []
+   "more": [],
+   "g": {
+    "o": 7,
+    "c": 7.8,
+    "t": 6.1,
+    "b": 246
+   }
   },
   {
    "id": "mega-darkrai-ex",
@@ -653,7 +743,13 @@
    "date": "2026-12-22",
    "src": "online",
    "list": "Pokémon: 15\n2 Volcanion ex JTG 31\n2 Mega Kangaskhan ex MEG 104\n2 Pecharunt ex SFA 39\n2 Fezandipiti ex ASC 142\n2 Mega Darkrai ex PBL 48\n2 Latias ex SSP 76\n2 Meowth ex POR 62\n1 Mega Absol ex MEG 86\n\nTrainer: 34\n2 Boss's Orders MEG 114\n2 Judge POR 76\n2 Lillie's Determination MEG 119\n2 Janine's Secret Art PRE 112\n2 Cyrano SSP 170\n2 Ciphermaniac's Codebreaking TEF 145\n1 Lisia's Appeal SSP 179\n2 Dusk Ball SSP 175\n2 Pokégear 3.0 SVI 186\n2 Night Stretcher ASC 196\n2 Mega Signal MEG 121\n2 Ultra Ball MEG 131\n2 Energy Switch MEG 115\n2 Dark Bell PBL 75\n2 Special Red Card CRI 82\n1 Switch MEG 130\n1 Enhanced Hammer TWM 148\n2 Lively Stadium SSP 180\n1 Risky Ruins MEG 127\n\nEnergy: 11\n10 Darkness Energy MEE 15\n1 Legacy Energy TWM 167",
-   "more": []
+   "more": [],
+   "g": {
+    "o": 4.9,
+    "c": 6.8,
+    "t": 3,
+    "b": 246
+   }
   },
   {
    "id": "flareon-noctowl",
@@ -666,7 +762,13 @@
    "date": "2026-12-13",
    "src": "online",
    "list": "Pokémon: 20\n4 Hoothoot TEF 126\n4 Noctowl SCR 115\n2 Eevee ex PRE 75\n2 Fan Rotom SCR 118\n1 Eevee SSP 143\n2 Flareon ex PRE 14\n1 Leafeon ex PRE 6\n1 Sylveon ex SSP 86\n1 Shaymin DRI 10\n1 Latias ex SSP 76\n1 Wellspring Mask Ogerpon ex TWM 64\n\nTrainer: 32\n4 Lillie's Determination MEG 119\n3 Crispin SCR 133\n3 Boss's Orders MEG 114\n1 Black Belt's Training JTG 143\n1 Eri TEF 146\n4 Ultra Ball MEG 131\n4 Poké Pad POR 81\n3 Buddy-Buddy Poffin TEF 144\n2 Night Stretcher ASC 196\n1 Tera Orb SSP 189\n1 Switch MEG 130\n1 Air Balloon ASC 181\n1 Sparkling Crystal SCR 142\n2 Area Zero Underdepths SCR 131\n1 Battle Cage PFL 85\n\nEnergy: 8\n2 Fire Energy MEE 10\n2 Water Energy MEE 11\n2 Lightning Energy MEE 12\n1 Grass Energy MEE 9\n1 Psychic Energy MEE 13",
-   "more": []
+   "more": [],
+   "g": {
+    "o": 5.4,
+    "c": 5.5,
+    "t": 5.3,
+    "b": 246
+   }
   },
   {
    "id": "archaludon-ex",
@@ -681,10 +783,10 @@
    "list": "Pokémon: 18\n4 Beldum TEF 113\n4 Metang TEF 114\n2 Metagross CRI 61\n2 Duraludon SCR 106\n2 Archaludon ex SSP 130\n2 Genesect ex BLK 67\n1 Meowth ex POR 62\n1 Mega Skarmory ex POR 55\n\nTrainer: 23\n4 Lillie's Determination MEG 119\n3 Team Rocket's Petrel DRI 176\n2 Acerola's Mischief MEG 113\n2 Boss's Orders MEG 114\n2 Philippe CRI 79\n3 Poké Pad POR 81\n2 Ultra Ball MEG 131\n1 Precious Trolley SSP 185\n1 Special Red Card CRI 82\n3 Battle Cage PFL 85\n\nEnergy: 19\n16 Metal Energy MEE 16\n3 Magnetic Metal Energy CRI 85",
    "more": [],
    "g": {
-    "o": 7,
-    "c": 6.9,
-    "t": 7.1,
-    "b": 241
+    "o": 7.2,
+    "c": 7.1,
+    "t": 7.4,
+    "b": 246
    }
   }
  ]

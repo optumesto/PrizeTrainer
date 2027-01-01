@@ -451,12 +451,22 @@ function g67HowLine(R, synV, powV) {
   const wk = raw !== raw0 && typeof g311WeakPts === 'function' ? g311WeakPts(R) : 0;
   const fx = gR1(raw - raw0 - wk);
   const prod = raw0;
-  const fxTxt = fx || wk ? (fx ? ` Draw and search, knockout payoffs, damage cuts and gusts ${fx > 0 ? 'add' : 'take off'} ${Math.abs(fx).toFixed(1)}.` : '') +
-    (wk ? ` Weakness against this week's decks ${wk > 0 ? 'adds' : 'takes off'} ${Math.abs(wk).toFixed(1)}.` : '') + (raw !== raw0 ? ` So the grade is ${raw.toFixed(1)}.` : '') : '';
+  // 3.11.2: this sum is Card Strength, and it says so. Weakness is named even when it rounds to 0.
+  const weakOn = !!(S && S.weak);
+  const fxTxt = (fx ? ` Draw and search, knockout payoffs, damage cuts and gusts ${fx > 0 ? 'add' : 'take off'} ${Math.abs(fx).toFixed(1)}.` : '') +
+    (wk ? ` Weakness against this week's decks ${wk > 0 ? 'adds' : 'takes off'} ${Math.abs(wk).toFixed(1)}.` : weakOn ? " Weakness against this week's decks moves it by less than 0.1." : '') +
+    (raw !== raw0 ? ` So Card Strength is ${raw.toFixed(1)}.` : '');
   const sum = `${f(sU)} times ${f(pU)}, divided by 10, is ${prod.toFixed(1)}.${fxTxt}`;
   // 2.7.3: name both Synergy numbers, so the one the sum uses is not a number seen nowhere else.
-  if (fit) return `The grade is Synergy times Power, divided by 10. Synergy shows ${synV.toFixed(1)} after a cut for how tightly the list fits, but that cut lowers the grade only when the fit is loose, so the grade uses Synergy before the cut, ${f(sU)}: ${sum}${low}`;
-  return `The grade is Synergy times Power, divided by 10, so the weaker one pulls the whole grade down: ${sum}${low}`;
+  // 3.11.2: how big that cut is, and the rule for how much of it reaches the grade (fitF in gradeDeck).
+  const fs = R.coh && R.coh.focus ? Math.round(100 * (1 - R.coh.focus.score)) : 0;
+  if (fit) return `Card Strength is Synergy times Power, divided by 10. Synergy shows ${synV.toFixed(1)} after a cut of ${fs}% for how tightly the list fits. A cut of up to 30% costs no grade, and past that each extra 1% takes off 1.5%. So the grade uses ${f(sU)}: ${sum}${low}`;
+  return `Card Strength is Synergy times Power, divided by 10, so the weaker one pulls it down: ${sum}${low}`;
+}
+/** 3.11.2: the sum for Card Strength in one paragraph, then the results and the sum for Overall in another. */
+function g67HowParts(R, synV, powV) {
+  const all = g67HowLine(R, synV, powV), res = typeof g68Line === 'function' ? g68Line(R) : '';
+  return res && all.endsWith(res) ? `<p>${all.slice(0, -res.length).trim()}</p><p>${res.trim()}</p>` : `<p>${all.trim()}</p>`;
 }
 function g67WhyHtml(R, synV, powV) {
   const fmt = d => Math.abs(d) < 0.05 ? '0' : (d > 0 ? '+' : '−') + Math.abs(d).toFixed(1);
@@ -573,7 +583,7 @@ renderGrade = function () {
   // 3.5.5 (Muse layout brief, Mason 24 Nov 2026): the working out moves out of the top box into its own block,
   // which go37Order puts after Fix first, Upgrades and Watch out for. Each row now says in one line what is inside.
   const proof = `<div class="g-sec go37-proof" id="go37-proof">
-    <details class="g29-fold g67-why" id="g36-how"><summary><span class="r38-t"><span>How this grade was worked out</span>${go37HowSay(R, synV, powV)}</span></summary><div class="g29-how">${g67HowLine(R, synV, powV)}</div></details>
+    <details class="g29-fold g67-why" id="g36-how"><summary><span class="r38-t"><span>How this grade was worked out</span>${go37HowSay(R, synV, powV)}</span></summary><div class="g29-how">${g67HowParts(R, synV, powV)}</div></details>
     ${g67WhyHtml(R, synV, powV)}
   </div>`;
 

@@ -55,12 +55,13 @@ function rg100Rows() {
   return rg100Sort === 'new' ? d.map((x, i) => [x, i]).sort((a, b) => b[0].date.localeCompare(a[0].date) || a[1] - b[1]).map(x => x[0]) : d;
 }
 const rg100Pc = v => (Math.round(v * 1000) / 10).toFixed(1) + '%';
+const rg100Share = d => (d.share < 0.0005 ? 'Under 0.1%' : rg100Pc(d.share)) + ' of lists';
 const rg100N = n => Number(n).toLocaleString('en-US');
 function rg100Row(d) {
   const g = _rg100Live.get(d.id) || d.g;
   return `<div class="td90-row td91-row"><button type="button" class="td91-open" onclick="rg100Show('${esc(d.id)}')">
     <span class="td90-tx"><span class="td90-nm" data-no-tr>${esc(d.name)}</span><span class="rg100-fin"><span>${td91Ord(d.place)} of ${rg100N(d.players)} players</span><span data-no-tr>${esc(ms94Date(d.date))}</span></span>
-      <span class="td90-sub rg100-sub"><span>${d.n === 1 ? '1 Top 8' : d.n + ' Top 8s'}</span><span>${d.share < 0.0005 ? 'Under 0.1%' : rg100Pc(d.share)} of lists</span></span></span>
+      <span class="td90-sub rg100-sub"><span>${d.n === 1 ? '1 Top 8' : d.n + ' Top 8s'}</span><span>${rg100Share(d)}</span></span></span>
     <span class="td90-sc rg100-g"><b>${g ? g.o.toFixed(1) : 'N/A'}</b><span>Grade</span></span></button></div>`;
 }
 function rg100Html() {
@@ -96,7 +97,7 @@ function rg100Sheet(d) {
     `<li><span>${td91Ord(m[0])} of ${rg100N(m[1])} players</span><span data-no-tr>${esc(ms94Date(m[2]))}</span></li>`).join('')}</ul></details>` : '';
   return `<div class="modal-title"><span data-no-tr>${esc(d.name)}</span></div>
     <div class="td91-k">Rogue Deck</div>
-    <div class="td91-res"><span class="td91-best">Best finish: ${td91Ord(d.place)} of ${rg100N(d.players)} players</span>${td91Ev(d.event) ? `<span class="td91-ev" data-no-tr>${esc(td91Ev(d.event))}</span>` : ''}<span class="td91-when"><span>${d.src === 'inperson' ? 'Local in-person event' : 'Online event'}</span><span data-no-tr>${esc(ms94Date(d.date))}</span></span></div>
+    <div class="td91-res"><span class="td91-best">Best finish: ${td91Ord(d.place)} of ${rg100N(d.players)} players</span>${td91Ev(d.event) ? `<span class="td91-ev" data-no-tr>${esc(td91Ev(d.event))}</span>` : ''}<span class="td91-when"><span>${d.src === 'inperson' ? 'Local in-person event' : 'Online event'}</span><span data-no-tr>${esc(ms94Date(d.date))}</span></span><span class="td91-when"><span>${d.n === 1 ? '1 Top 8' : d.n + ' Top 8s'}</span><span>${rg100Share(d)}</span></span></div>
     ${td91Tiles(_rg100Live.get(d.id) || d.g)}
     <details class="td91-list"><summary>See the 60 Cards</summary><div class="td91-grps">${td91Cards(d.list)}</div></details>
     ${more}

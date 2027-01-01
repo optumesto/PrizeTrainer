@@ -76,6 +76,20 @@ const handPlay = (s, name) => acts(s).find(a => a.t === 'trainer' && s.players[s
 { let s = board([{ active: ['Shuppet'], hand: ['Smoliv', 'Dolliv'] }, { active: ['Shuppet'] }], { stadium: 'Forest of Vitality' });
   s = play(s, acts(s).find(a => a.t === 'bench'));
   ok(acts(s).some(a => a.t === 'evolve'), 'Forest of Vitality: Smoliv evolves the turn it is played'); }
+// Abilities that let a Pokemon evolve early, and Rare Candy, which still cannot be used the turn a Pokemon is played.
+{ const api = (name, from, ab, types) => E.cardFromApi({ name, supertype: 'Pokémon', subtypes: [from ? 'Stage 1' : 'Basic'], hp: '70', types: [types || 'Colorless'], evolvesFrom: from || undefined,
+    abilities: ab ? [{ name: 'Early', type: 'Ability', text: ab }] : undefined, attacks: [{ name: 'Tackle', cost: ['Colorless'], damage: '10', text: '' }] }, { base: () => null });
+  const late = 'can evolve during your first turn or the turn you play it.';
+  const EV = api('Eevee', null, 'As long as this Pokémon is in the Active Spot, it ' + late), FL = api('Flareon', 'Eevee'), KA = api('Karrablast', null, 'If you have Shelmet in play, this Pokémon ' + late), ES = api('Escavalier', 'Karrablast'), SH = api('Shelmet'), E2 = api('Eevee');
+  const evo = (side, foe) => acts(board([side, foe || { active: ['Shuppet'] }], { turn: 1 })).filter(a => a.t === 'evolve').length;
+  ok(evo({ active: [EV], hand: [FL] }) === 1, 'Boosted Evolution: an Active Eevee evolves on the first turn');
+  ok(evo({ active: ['Shuppet'], bench: [[EV]], hand: [FL] }) === 0, 'Boosted Evolution: a Benched Eevee does not');
+  ok(evo({ active: [E2], hand: [FL] }) === 0, 'an Eevee without it does not');
+  ok(evo({ active: [KA], bench: [[SH]], hand: [ES] }) === 1, 'Stimulated Evolution with Shelmet in play');
+  ok(evo({ active: [KA], hand: [ES] }) === 0, 'Stimulated Evolution without Shelmet'); }
+{ let s = board([{ active: ['Shuppet'], hand: ['Smoliv', 'Arboliva ex', 'Rare Candy'] }, { active: ['Shuppet'] }], { stadium: 'Forest of Vitality' });
+  s = play(s, acts(s).find(a => a.t === 'bench'));
+  ok(!acts(s).some(a => a.t === 'candy'), 'Forest of Vitality does not let Rare Candy onto a Pokémon played this turn'); }
 { let s = board([{ active: ['Shuppet'], hand: ['Applin', 'Dipplin'] }, { active: ['Shuppet'] }]);
   s = play(s, acts(s).find(a => a.t === 'bench'));
   ok(!acts(s).some(a => a.t === 'evolve'), 'without it, no evolving the turn it is played'); }

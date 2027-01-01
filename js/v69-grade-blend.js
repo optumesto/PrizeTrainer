@@ -354,7 +354,7 @@ function g88Line(R) {
   const why = [];
   if (b.energy) why.push(`runs ${b.energy.raw} Energy${b.energy.srch ? ` (${b.energy.n} with its Energy search)` : ''}, where ${esc(b.name)} top lists run about ${Math.round(b.energy.exp)}`);
   if (b.core) why.push(`is ${b.core.short} copies short of the cards nearly every ${esc(b.name)} top list runs`);
-  return ` The list ${why.join(' and ')}, so the card grade drops ${b.pen.toFixed(1)} to ${b.after.toFixed(1)}${R.res && b.fit < 1 ? ' and leans less on those lists\' results' : ''}.`;
+  return ` The list ${why.join(' and ')}, so Card Strength drops ${b.pen.toFixed(1)} to ${b.after.toFixed(1)}${R.res && b.fit < 1 ? ' and leans less on those lists\' results' : ''}.`;
 }
 function g68Blend(R, deck) {
   if (!R || !deck || !mu60Data) return R;
@@ -395,10 +395,20 @@ function g68Blend(R, deck) {
   R.overall = gR1(card * (1 - w) + T.score * w);
   // v71: wr is the win rate the score was built from (games since the newest set counted three
   // times), and thin follows the share results actually get, not a separate game count.
-  R.res = { id: arch.id, name: arch.name, match: Math.round(m.score * 100) / 100, pick: !!m.pick, known: !!m.known, own: m.own || '', w, score: T.score, idx: st.idx, wr: st.wrUsed, rawWr: st.wr, games: st.games, curGames: st.curGames, curWr: st.curWr,
+  R.res = { id: arch.id, name: arch.name, match: Math.round(m.score * 100) / 100, pick: !!m.pick, known: !!m.known, own: m.own || '', w, score: T.score, idx: st.idx, n: st.n, wr: st.wrUsed, rawWr: st.wr, games: st.games, curGames: st.curGames, curWr: st.curWr,
     since: mu60Data.from || '', curSet: mu60Data.cur ? mu60Data.cur.since : '', asOf: mu60Data.asOf || '', thin: w < 0.2 && st.n < G68_FULL,   // 3.3: "few games" only when the game count is what kept it low
     alt: g68Alt(R, deck, m), main: R.via && R.via.main ? (R.via.main.name || '') : '' };
   return R;
+}
+/** The shares and the Tournament Strength as shown in the sum for Overall: the fewest decimals that add up. */
+function g68Sum(R) {
+  const r = R.res, c = R.cardOverall;
+  for (const pd of [0, 1]) for (const d of [1, 2, 3]) {
+    const tp = +(100 * r.w).toFixed(pd), ts = r.score.toFixed(d), cp = +(100 - tp).toFixed(pd);
+    if (gR1((cp * c + tp * +ts) / 100 + 1e-9) === gR1(R.overall) || gR1((cp * c + tp * +ts) / 100) === gR1(R.overall)) return { tp, cp, ts };
+  }
+  const tp = Math.round(100 * r.w);
+  return { tp, cp: 100 - tp, ts: r.score.toFixed(2) };
 }
 /** One plain sentence on the results part, for under the grade. */
 function g68Line(R) {
@@ -411,7 +421,11 @@ function g68Line(R) {
   // Grade vs win rate section shows the plain one, so each says which it is.
   const games = r.games.toLocaleString('en-US'), raw = r.rawWr != null ? (r.rawWr * 100).toFixed(1) + '%' : '';
   const rec = r.curGames && raw ? `${wr} wins with games since the newest set counted three times (${raw} over all ${games} games)` : `${wr} wins over all ${games} games`;
-  return ` ${pct}% of the grade comes from ${esc(r.name)}'s ${typeof mu60SrcWords === 'function' ? mu60SrcWords(null, true) : 'online'} tournament results${r.since ? ' since ' + esc(r.since) : ''}${asOf}: ${rec}. With this week's decks and your card counts, that scores ${r.score.toFixed(1)}, so the list${R.cardOverall.toFixed(1) === R.overall.toFixed(1) ? ` stays at ${R.overall.toFixed(1)}` : `'s ${R.cardOverall.toFixed(1)} becomes ${R.overall.toFixed(1)}`}.${r.thin ? ' There are few games so far, so results count for little.' : ''}${r.own ? ` This list is built around ${esc(r.own)}, which has no tournament results of its own yet, so these results are borrowed from ${esc(r.name)}, the closest deck that has them.` : ''}${r.alt && r.main ? ` This list's cards sit closest to ${esc(r.name)}, so the grade uses its results, not those of ${esc(r.alt)}, the deck built around ${esc(gCap(r.main))}.` : ''}${r.pick || r.known ? '' : ' If that is the wrong deck, pick the right one under Against the meta.'}`;
+  // 3.11.2: how the share was reached for a deck with fewer than G68_FULL games, and the sum for Overall, with the
+  // decimals it takes to add up as written.
+  const few = r.games < G68_FULL && r.n && r.w >= 0.01 && Math.round(r.n) > r.games ? ` Results count for ${Math.round(100 * G68_WMAX)}% once a deck has ${G68_FULL} games. Games since the newest set count three times, so these ${games} games count as ${Math.round(r.n).toLocaleString('en-US')}.` : '';
+  const x = g68Sum(R);
+  return ` ${pct}% of the grade comes from ${esc(r.name)}'s ${typeof mu60SrcWords === 'function' ? mu60SrcWords(null, true) : 'online'} tournament results${r.since ? ' since ' + esc(r.since) : ''}${asOf}: ${rec}.${few} With this week's decks and your card counts, that scores ${x.ts}, the Tournament Strength. Overall is ${x.cp}% of Card Strength ${R.cardOverall.toFixed(1)} plus ${x.tp}% of Tournament Strength ${x.ts}, which is ${R.overall.toFixed(1)}.${r.thin ? ' There are few games so far, so results count for little.' : ''}${r.own ? ` This list is built around ${esc(r.own)}, which has no tournament results of its own yet, so these results are borrowed from ${esc(r.name)}, the closest deck that has them.` : ''}${r.alt && r.main ? ` This list's cards sit closest to ${esc(r.name)}, so the grade uses its results, not those of ${esc(r.alt)}, the deck built around ${esc(gCap(r.main))}.` : ''}${r.pick || r.known ? '' : ' If that is the wrong deck, pick the right one under Against the meta.'}`;
 }
 (function () {
   const _grade = gradeDeck;

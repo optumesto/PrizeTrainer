@@ -186,9 +186,9 @@ function ln101Six(d, opps, rnd) {
 const LN101_TURNS = [
   { id: 'lillie-last', k: 'fund', need: ["Lillie's Determination"], q: "You hold Lillie's Determination, a Basic Pokémon and an Energy you want in play. What order?", steps: [['Bench the Pokémon and attach the Energy', ''], ["Play Lillie's Determination", "Lillie's Determination"]],
     why: "Lillie's Determination shuffles your hand into your deck. Anything you want on the board goes down first.", src: ["Lillie's Determination"] },
-  { id: 'ultra-lillie', k: 'fund', need: ['Ultra Ball', "Lillie's Determination"], q: "You hold Ultra Ball and Lillie's Determination, and you will play both. What order?", steps: [['Play Ultra Ball', 'Ultra Ball'], ["Play Lillie's Determination", "Lillie's Determination"]],
-    why: "Ultra Ball costs 2 cards from your hand. Pay with cards that were about to be shuffled away, not with the new ones you draw.", src: ['Ultra Ball', "Lillie's Determination"] },
-  { id: 'one-supporter', k: 'fund', need: ["Boss's Orders", "Lillie's Determination"], q: "You hold Boss's Orders and Lillie's Determination. How many of them can you play this turn?", opts: ['One', 'Both', 'Both, if you go second'],
+  { id: 'ultra-lillie', k: 'fund', need: ['Ultra Ball', "Lillie's Determination"], q: "You want a Basic Pokémon on your Bench this turn. You hold Ultra Ball and Lillie's Determination. What order?", steps: [['Play Ultra Ball and bench the Pokémon', 'Ultra Ball'], ["Play Lillie's Determination", "Lillie's Determination"]],
+    why: "Bench the Pokémon before Lillie's Determination shuffles your hand away. The 2 cards Ultra Ball costs were about to go back into the deck too.", src: ['Ultra Ball', "Lillie's Determination"] },
+  { id: 'one-supporter', k: 'fund', need: ["Boss's Orders", "Lillie's Determination"], q: "It is your second turn. You hold Boss's Orders and Lillie's Determination. How many of them can you play?", opts: ['One', 'Both', 'Both, if you go second'],
     why: "They are both Supporters, and you get one a turn. If this is a Boss's Orders turn, draw your cards some other way first.", cite: 'Pokémon TCG Rulebook, p. 12', src: [] , show: ["Boss's Orders", "Lillie's Determination"] },
   { id: 'meowth-boss', k: 'fund', need: ['Meowth ex', "Boss's Orders", "Lillie's Determination"], q: "You need Boss's Orders this turn. You hold Meowth ex and Lillie's Determination. What is the play?", opts: ["Bench Meowth ex and search for Boss's Orders", "Play Lillie's Determination and hope to draw it", 'Play Lillie\'s Determination, then bench Meowth ex'],
     why: "Last-Ditch Catch finds any Supporter, but it can't give you a second Supporter for the turn. Lillie's Determination would use up the one you get.", src: ['Meowth ex'], show: ['Meowth ex', "Boss's Orders"] },
@@ -201,7 +201,7 @@ const LN101_TURNS = [
   { id: 'errand-retreat', k: 'fund', need: ['Mega Kangaskhan ex'], q: 'Mega Kangaskhan ex is Active, but another Pokémon will attack. What order?', steps: [['Use Run Errand', 'Mega Kangaskhan ex'], ['Retreat into your attacker', ''], ['Attack', '']],
     why: 'Run Errand only works while Mega Kangaskhan ex is in the Active Spot, and attacking ends your turn.', src: ['Mega Kangaskhan ex'] },
   { id: 'poffin-first', k: 'fund', need: ['Buddy-Buddy Poffin', "Lillie's Determination"], q: "You hold Buddy-Buddy Poffin and Lillie's Determination, with room on your Bench. What order?", steps: [['Play Buddy-Buddy Poffin', 'Buddy-Buddy Poffin'], ["Play Lillie's Determination", "Lillie's Determination"]],
-    why: "Poffin does its job now, and it takes 2 Basic Pokémon out of the deck you are about to draw from. Left in your hand, it gets shuffled away.", src: ['Buddy-Buddy Poffin', "Lillie's Determination"] },
+    why: "Poffin does its job now, and it takes up to 2 Basic Pokémon with 70 HP or less out of the deck you are about to draw from. Left in your hand, it gets shuffled away.", src: ['Buddy-Buddy Poffin', "Lillie's Determination"] },
   { id: 'judge-last', k: 'fund', need: ['Judge'], q: 'You will play Judge this turn, and you also hold an Item you want to use. What order?', steps: [['Play the Item', ''], ['Play Judge', 'Judge']],
     why: 'Judge shuffles both hands away. Use what you want from yours before it goes.', src: ['Judge'] },
   { id: 'teal-lillie', k: 'fund', need: ['Teal Mask Ogerpon ex', "Lillie's Determination"], q: "You hold a Basic Grass Energy and Lillie's Determination, with Teal Mask Ogerpon ex in play. What order?", steps: [['Use Teal Dance', 'Teal Mask Ogerpon ex'], ["Play Lillie's Determination", "Lillie's Determination"]],
@@ -259,7 +259,7 @@ const LN101_TURNS = [
   // Dragapult
   { id: 'dp-munki', k: 'deck', need: ['Dragapult ex', 'Munkidori'], q: 'You want both Phantom Dive and Adrena-Brain this turn. What order?', steps: [['Use Adrena-Brain', 'Munkidori'], ['Attack with Phantom Dive', 'Dragapult ex']],
     why: 'Attacking ends your turn, so Abilities come first. Work out where the 6 counters will land, then move the 3 that finish the job.', src: ['Munkidori', 'Dragapult ex'] },
-  { id: 'dp-sixty', k: 'deck', need: ['Dragapult ex', 'Munkidori'], q: 'Their Benched Drakloak has 90 HP and no damage. Which plan Knocks it Out this turn?', opts: ["Move 3 counters with Adrena-Brain, then put Phantom Dive's 6 on it", "Put Phantom Dive's 6 counters on it", 'Nothing can reach it this turn'],
+  { id: 'dp-sixty', k: 'deck', need: ['Dragapult ex', 'Munkidori'], q: 'Their Benched Drakloak has 90 HP and no damage. Your Munkidori has a Darkness Energy, and another of your Pokémon has 3 damage counters on it. Which plan Knocks Drakloak Out this turn?', opts: ["Move 3 counters with Adrena-Brain, then put Phantom Dive's 6 on it", "Put Phantom Dive's 6 counters on it", 'Nothing can reach it this turn'],
     why: '3 counters and 6 counters make 90 damage. Phantom Dive alone leaves it on 30 HP.', src: ['Dragapult ex', 'Munkidori'] },
   { id: 'dp-recon', k: 'deck', need: ['Drakloak', "Lillie's Determination"], q: "You have a Drakloak in play and will play Lillie's Determination. What order leaves you the most cards?", steps: [["Play Lillie's Determination", "Lillie's Determination"], ['Use Recon Directive', 'Drakloak']],
     why: "Recon Directive adds a card to your hand. Use it after Lillie's Determination, or that card gets shuffled away.", src: ['Drakloak', "Lillie's Determination"] },
@@ -348,6 +348,8 @@ function ln101Turns(d, k, rnd) {
 }
 
 // ─── Lesson: Read Their Deck ───
+// Under a matchup note that counts on these attacks: what their damage needs (the guide page says it once, higher up).
+const LN101_PILE = "Vengeful Anchor does 170 only with 4 or more Hide 'n' Sneak Pokémon in the discard pile, and 30 without. Matcha Spin needs 6.";
 function ln101Read(d, opps, notes, rnd) {
   const pool = opps.filter(o => o.id !== d.arch && ln101Norm(o.name) !== ln101Norm(d.name));
   if (pool.length < 6) return null;
@@ -374,7 +376,7 @@ function ln101Read(d, opps, notes, rnd) {
     const opts = ln101Shuf([o].concat(others), rnd), key = show[0];
     const no = others.map(x => { const miss = show.filter(c => !x.has(c.n)); return miss.length ? x.name : ''; }).filter(Boolean);
     const note = vs.get(ln101Norm(o.name));
-    qs.push({ t: 'pick', q: 'What deck is your opponent playing?', sub: ln101S('They have shown {n} cards so far.', { n }), show: ln101Shuf(show, rnd), opts: opts.map(x => ({ l: x.name })), a: opts.indexOf(o),
+    qs.push({ t: 'pick', q: 'What deck is your opponent playing?', sub: ln101S("They play one of these decks' top lists and have shown {n} cards so far.", { n }), show: ln101Shuf(show, rnd), opts: opts.map(x => ({ l: x.name })), a: opts.indexOf(o),
       why: ln101S(others.every(x => !x.has(key.n)) ? "{card} is the giveaway: of these four, only {deck}'s top list plays it." : '{card} is the giveaway: of these four, {deck} is the only one whose top list plays every card shown.', { card: key.n, deck: o.name }), note: note ? { h: ln101S('Playing {a} into {b}', { a: d.name, b: o.name }), t: note } : null });
     used.add(o.id);
   }
@@ -518,7 +520,7 @@ function ln101Hub() {
     ${own ? `<h3 class="ln-h">${ln101E('Lessons for This Deck')}</h3><div class="ln-list">${own}</div>` : ''}
     <h3 class="ln-h">${ln101E('Fundamentals')}</h3><div class="ln-list">${rows('fund')}</div>
     ${own ? '' : `<p class="ln-note">${ln101E('This deck has no lessons of its own yet. The fundamentals still use its cards.')}</p>`}
-    <p class="ln-note">${ln101E('Five questions a lesson, new ones each time. Your best scores stay on this device.')}</p></div>`;
+    <p class="ln-note">${ln101E('Up to five questions a lesson, new ones each time. Your best scores stay on this device.')}</p></div>`;
 }
 /** Three cards that say which deck this is: the ones its name names, then its biggest Pokémon. */
 function ln101Face(d) {
@@ -548,7 +550,7 @@ function ln101Q() {
   }
   if (done) {
     const m = R.marks[R.marks.length - 1];
-    h += `<div class="ln-fb ${m === 1 ? 'ok' : m ? 'half' : 'no'}" id="ln-fb" tabindex="-1"><b>${ln101E(m === 1 ? 'Right' : m ? 'That works, but there is a shorter way' : 'Not this time')}</b><p>${ln101E(q.why)}</p>${q.note ? `<div class="ln-vs"><b>${ln101E(q.note.h)}</b><p>${esc(q.note.t)}</p>${ln101Text ? `<p class="ln-note">${ln101E('Deck guide notes are in English.')}</p>` : ''}</div>` : ''}${ln101Src(q)}</div>`;
+    h += `<div class="ln-fb ${m === 1 ? 'ok' : m ? 'half' : 'no'}" id="ln-fb" tabindex="-1"><b>${ln101E(m === 1 ? 'Right' : m ? 'That works, but there is a shorter way' : 'Not this time')}</b><p>${ln101E(q.why)}</p>${q.note ? `<div class="ln-vs"><b>${ln101E(q.note.h)}</b><p>${esc(q.note.t)}</p>${/Vengeful Anchor|Matcha Spin/.test(q.note.t) ? `<p>${ln101E(LN101_PILE)}</p>` : ''}${ln101Text ? `<p class="ln-note">${ln101E('Deck guide notes are in English.')}</p>` : ''}</div>` : ''}${ln101Src(q)}</div>`;
   }
   const ready = done || q.t === 'pick' ? done : q.t === 'order' ? R.ans.length === q.steps.length : q.t === 'route' ? R.ans.length > 0 : R.ans.none || R.ans.atk >= 0;
   h += q.t === 'pick' && !done ? '' : `<div class="ln-foot"><button type="button" class="btn btn-primary" id="ln-go"${ready ? '' : ' disabled'} onclick="${done ? 'ln101Next()' : 'ln101Check()'}">${ln101E(done ? (R.i + 1 < R.qs.length ? 'Next Question' : 'See Your Score') : 'Check')}</button></div>`;
@@ -656,6 +658,12 @@ async function ln101Load() {
   ln101Guides = (g && g.vs) || {};
   ln101.ctx = { opps: Object.keys(top.decks).slice(0, 36).map(id => ln101Deck(id, top.decks[id].name, top.decks[id].list, id)), notes: [] };
   return true;
+}
+/** A new language picked with the lessons open: their words come from their own file, so draw them again. */
+async function ln101Relang() {
+  await ln101Lang();
+  const el = document.getElementById('screen-learn');
+  if (ln101.deck && el && el.classList.contains('active')) ln101Render();
 }
 /** Open the lessons, at one lesson when a daily game sends you here. */
 async function openLearn(id) {

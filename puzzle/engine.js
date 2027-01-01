@@ -327,7 +327,7 @@ function benchMax(s, p) {
 }
 function canEvolve(s, m, x) {
   if (s.turn >= 2 && m.turnIn < s.turn && m.evoTurn !== s.turn) return true;
-  return !!(REAL && x && s.turn >= 2 && HOOKS.evoNow.some(h => h(s, m, x))); // Forest of Vitality
+  return !!(REAL && x && HOOKS.evoNow.some(h => h(s, m, x))); // Forest of Vitality, Boosted Evolution
 }
 /** The Energy types a card provides, or null when the engine cannot read it (most Special Energy). */
 // 3.4.12: m (optional) is the Pokemon the card is attached to, for Special Energy that provides more on some
@@ -829,7 +829,7 @@ function legalActions(s, opts) {
         P.hand.filter(y => y.card.stage === 'stage2').forEach(s2 => {
           // The Basic behind a Stage 2: the puzzle card table records it as `base` (as the grader does).
           ms.filter(m => m.stack.length === 1 && T.gfKey(topOf(m)) === String(s2.card.base || '').toLowerCase())
-            .forEach(m => add({ t: 'candy', uid: x.uid, s2: s2.uid, mon: m.id }, canEvolve(s, m, s2) ? '' : 'It cannot evolve this turn.'));
+            .forEach(m => add({ t: 'candy', uid: x.uid, s2: s2.uid, mon: m.id }, canEvolve(s, m) ? '' : 'It cannot evolve this turn.'));
         });
         continue;
       }
