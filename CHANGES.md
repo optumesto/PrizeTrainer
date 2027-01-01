@@ -2,6 +2,23 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.11.1 (build 246): Attack effects in Goldfish (1 Jan 2027)
+
+- User Reported Bug Fixed: Attack Damage in Goldfish. I count damage that grows or has a condition from your own board. Dhelmise's Vengeful Anchor shows 30 until 4 Pokémon with Hide 'n' Sneak are in your discard pile, and 170 after. The Active Pokémon's sheet shows the count before you attack.
+- User Reported Bug Fixed: Attack Effects in Goldfish. Attacks now play what they do on your own side: switching, moving, attaching and discarding Energy, returning a Pokémon to your hand, and evolving or benching from your deck. Costs, coin flips, "this attack does nothing" and "can't use attacks" next turn count too. A few rare attacks, mostly with Special Conditions, are still finished by hand.
+- User Reported Bug Fixed: Discard Pile Needs in Turn 1 Line. After you lock in a line, it says when the attack also needs Pokémon in your discard pile for full damage.
+- Fixed: Glass Trumpet in Goldfish attaches Energy the second time you play it in a game.
+- Added: a check that reads and plays every attack in the top and rogue lists.
+
+## RdyDeck 3.11.0 (build 245): Three new parts in the grade (1 Jan 2027)
+
+- Added: Your Exact List. Two lists of the same deck no longer get the same Tournament Strength. I compare each card count in a list with how other lists of that deck did with that count. The Grade tab names the counts that help most and the ones that cost most.
+- Added: This Week's Matchups. Tournament Strength now uses a deck's win rate against the decks people play this week, not only its overall record. The Grade tab shows both win rates and the best and worst common matchup.
+- Added: Weakness. Card Strength now counts how often a deck's main attackers hit this week's decks for Weakness, and how often those decks hit back. It moves the score by 0.5 at most.
+- Added: Why Tournament Strength and Weakness This Week, two new folds under How this grade was worked out, in all six languages.
+- Added: How Grading Works, the Deck Grader page and the questions page explain the new parts.
+- Added: tests/grade-weeks.mjs, which checks this week's matchups against 11 past weeks, and tests/field-types.mjs, which reads what each meta deck attacks with once a week.
+
 ## RdyDeck 3.10.2 (build 244): Adventure Lantern in Sparring (1 Jan 2027)
 
 - User Reported Bug Fixed: Adventure Lantern in Sparring. I made it play as the Item it is: it finds a Basic Fire Energy and a Basic Lightning Energy, puts them into your hand and goes to the discard pile. Before, it was attached to a Pokémon like a Tool. Your opponent plays it the same way now, and cards that stop Items stop it.

@@ -94,6 +94,17 @@ jobs:
         continue-on-error: true
         run: node top-lists.mjs top-lists.json .github/top-lists-cache.json .github/matchups-cache.json matchups.json cards.json
 
+      - name: Read what each meta deck attacks with
+        if: ${{ !inputs.cards_only && !inputs.slow }}
+        # 3.11.0: the types and Weaknesses of each deck's attackers ("types" in matchups.json), for the Weakness part
+        # of Card Strength, read from top-lists.json with the app's own code. A list that cannot be read keeps
+        # last week's; it never blocks the refresh.
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          npm ci --prefix tests --no-audit --no-fund
+          node tests/field-types.mjs
+
       - name: Refresh Rogue Decks
         if: ${{ !inputs.cards_only }}
         # 3.9.0: decks in under 0.5% of lists that made Top 8 in the last 4 weeks (rogue-lists.json), from the

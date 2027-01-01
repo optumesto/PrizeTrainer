@@ -447,9 +447,12 @@ function g67HowLine(R, synV, powV) {
   if (S && S.viaF === 0.12) low += ' Power under 1.2 counts as 1.2.';
   // 3.5: the card factors (G351) move the grade after the product, so the sum shows the product and a
   // second sentence says what the factors added or took off (the rounded difference, so it adds up).
-  const fx = gR1(raw - raw0);
+  // 3.11.0: Weakness against this week's decks is its own part of that difference.
+  const wk = raw !== raw0 && typeof g311WeakPts === 'function' ? g311WeakPts(R) : 0;
+  const fx = gR1(raw - raw0 - wk);
   const prod = raw0;
-  const fxTxt = fx ? ` Draw and search, knockout payoffs, damage cuts and gusts ${fx > 0 ? 'add' : 'take off'} ${Math.abs(fx).toFixed(1)}, so the grade is ${raw.toFixed(1)}.` : '';
+  const fxTxt = fx || wk ? (fx ? ` Draw and search, knockout payoffs, damage cuts and gusts ${fx > 0 ? 'add' : 'take off'} ${Math.abs(fx).toFixed(1)}.` : '') +
+    (wk ? ` Weakness against this week's decks ${wk > 0 ? 'adds' : 'takes off'} ${Math.abs(wk).toFixed(1)}.` : '') + (raw !== raw0 ? ` So the grade is ${raw.toFixed(1)}.` : '') : '';
   const sum = `${f(sU)} times ${f(pU)}, divided by 10, is ${prod.toFixed(1)}.${fxTxt}`;
   // 2.7.3: name both Synergy numbers, so the one the sum uses is not a number seen nowhere else.
   if (fit) return `The grade is Synergy times Power, divided by 10. Synergy shows ${synV.toFixed(1)} after a cut for how tightly the list fits, but that cut lowers the grade only when the fit is loose, so the grade uses Synergy before the cut, ${f(sU)}: ${sum}${low}`;
@@ -471,6 +474,8 @@ function g67WhyHtml(R, synV, powV) {
   if (pow.length) h += `<details class="g29-fold g67-why"><summary><span class="r38-t"><span>Why Power is ${powV.toFixed(1)}</span>${powSay}</span></summary>
     <p>Power is damage (half), the prize trade (30%) and setup speed (20%), each out of 10.</p>
     <ul>${pow.map(x => `<li><b>${x.v.toFixed(1)}</b><span><strong>${x.k}</strong> (${x.w}). ${esc(x.t)}</span></li>`).join('')}</ul></details>`;
+  // 3.11.0: Weakness, and what Tournament Strength is made of (js/v102-grade-criteria.js).
+  if (typeof g311WeakHtml === 'function') h += g311WeakHtml(R) + g311TourHtml(R);
   return h;
 }
 
@@ -640,7 +645,7 @@ function g3712Zero(R) {
     const S = typeof g338Split === 'function' ? g338Split(R) : null, st = R && R.steps;
     if (!S || S.deck !== 0 || !st || st.cohF == null || st.viaF == null || !(st.f351 < 0)) return '';
     const prod = st.cohF * st.viaF * 10;
-    if (!(gR1(prod) > 0) || prod + st.f351 > 0) return '';
+    if (!(gR1(prod) > 0) || prod + st.f351 + (st.weak ? st.weak.d : 0) > 0) return '';
     return `Card Strength is 0.0: Synergy times Power, divided by 10, is ${gR1(prod).toFixed(1)}, and draw and search, knockout payoffs, damage cuts and gusts take off ${Math.abs(st.f351).toFixed(1)}, so it stops at 0.`;
   } catch (_) { return ''; }
 }
@@ -671,8 +676,8 @@ const G342_GAP = 1.5;
 function g342Gap(S) {
   if (!S || S.tour == null || Math.abs(S.deck - S.tour) < G342_GAP) return '';
   return `<p class="g342-gap">${S.deck > S.tour
-    ? 'Your cards score higher than decks like this do at events. Card Strength reads only the cards, like how hard they hit and how they trade prizes, not matchups or the field.'
-    : 'Decks like this do better at events than the cards alone show. Card Strength reads only the cards, like how hard they hit and how they trade prizes, not matchups or the field.'}</p>`;
+    ? 'Your cards score higher than decks like this do at events. Card Strength reads the cards, like how hard they hit and how they trade prizes, not results.'
+    : 'Decks like this do better at events than the cards alone show. Card Strength reads the cards, like how hard they hit and how they trade prizes, not results.'}</p>`;
 }
 
 // 3.3.6: How the grade works opens the answer from Questions about RdyDeck (#faq-grade on home),

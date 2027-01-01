@@ -44,6 +44,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { cardDigest, buildMetaCards, CARD_VERSION, COPY_VERSION } from './meta-cards.mjs';
 import { buildMetaStats, writeMetaStats } from './meta-stats.mjs';
 import { topEight } from './list-tools.mjs';
+import { weekNow } from './week-now.mjs';
 
 const OUT = process.argv[2] || 'matchups.json';
 const CACHE = process.argv[3] || '.github/matchups-cache.json';
@@ -305,6 +306,8 @@ function build(events, since, until, from, newest) {
   // Opponents: the decks played most since the newest set came out, once it has enough lists,
   // since those are the decks a player meets today. Before that, the most played in the window.
   const cols = nowTotal >= NOW_MIN ? rows.slice().sort((a, b) => (now[b] || 0) - (now[a] || 0) || lists[b] - lists[a]).slice(0, COLS) : rows.slice(0, COLS);
+  // 3.11.0: how each deck does against what people play right now (see weekNow).
+  const week = weekNow(events, newest);
   const decks = rows.map(id => {
     const rec = {};
     for (const opp of Object.values(vs[id] || {})) for (const [src, r] of Object.entries(opp)) add(rec[src] || (rec[src] = [0, 0, 0]), r);
@@ -318,6 +321,7 @@ function build(events, since, until, from, newest) {
     for (const x of (tops[id] || []).sort((a, b) => a[1] - b[1] || (a[3] < b[3] ? 1 : -1))) if (!best[x[0]]) best[x[0]] = x;
     const top = Object.values(best).slice(0, TOPS_MAX);
     const out = { id, name: names[id], share: Math.round(lists[id] / total * 1000) / 10, lists: lists[id], sig, rec, vs: v, tops: top, place: fin[id] || {} };
+    if (week && week.decks[id]) out.now = week.decks[id];
     if (now[id]) out.cur = { lists: now[id], rec: curRec[id] || {}, place: curFin[id] || {} };
     return out;
   }).filter(d => d.sig.length);
@@ -336,6 +340,8 @@ function build(events, since, until, from, newest) {
     cols: cols.filter(c => decks.some(d => d.id === c)),
     // v68: the same totals for the events since the newest set came out (each deck's cur).
     cur: newest && curEvents ? { since: newest, events: curEvents, matches: curMatches, place: curField } : null,
+    // 3.11.0: the days "now" covers, and how many lists were read in them.
+    now: week ? week.info : null,
     decks,
   };
 }
@@ -485,6 +491,8 @@ notes.push(`requests: ${calls} (rate limit: ${limitSeen})`);
 const use = (cache.events || []).filter(e => !e.skip && Date.parse(e.date) >= since - DAY && (!ONLY_SRC || ONLY_SRC.has(e.src || 'online')));
 const newest = cache.sets.length ? cache.sets[cache.sets.length - 1].release : null;
 const next = build(use, since, null, fromName, newest);
+// 3.11.0: the attackers' types and Weaknesses (tests/field-types.mjs writes them after this) stay until they are read again.
+if (old && old.types) next.types = old.types;
 const ok = next.cols.length >= 3 && next.sources[0].matches >= 200;
 notes.push(ok ? `matchups: ${next.decks.length} decks, ${next.sources.map(s => `${s.id} ${s.events} events, ${s.matches} matches`).join('; ')}` : 'matchups: too little data, kept last copy');
 

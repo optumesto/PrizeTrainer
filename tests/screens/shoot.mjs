@@ -52,6 +52,8 @@ const STEPS = [
   { id: 'home-empty', js: '' },
   { id: 'import', js: `openImportModal(); document.getElementById('import-name').value = ${JSON.stringify(LIST.deckName)}; { const t = document.getElementById('import-list'); t.value = ${JSON.stringify(TEXT)}; t.dispatchEvent(new Event('input')); }` },
   { id: 'grade', js: `if (!state.decks.length) { openImportModal(); document.getElementById('import-name').value = ${JSON.stringify(LIST.deckName)}; document.getElementById('import-list').value = ${JSON.stringify(TEXT)}; await importDeck(); await new Promise(r => setTimeout(r, 600)); } ${review('grade')}`, until: "document.querySelector('#screen-review.active') && /\\d[.,]\\d/.test(document.getElementById('screen-review').innerText)", wait: 2500 },
+  // 3.11.0: how the grade was worked out, with this week's Weakness and the parts of Tournament Strength open.
+  { id: 'grade-why', js: `${review('grade')}; await new Promise(r => setTimeout(r, 1800)); ['g36-how', 'g311-weak', 'g311-tour'].forEach(id => { const d = document.getElementById(id); if (d) d.open = true; }); document.getElementById('g36-how').scrollIntoView()`, wait: 900 },
   { id: 'home', js: '' },
   { id: 'cards', js: review('cards') },
   { id: 'odds', js: review('odds'), wait: 3000 },
