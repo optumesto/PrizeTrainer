@@ -1,0 +1,5 @@
+turn 2
+moved from deck
+attached Psychic Energy
+ultra ball
+picker true

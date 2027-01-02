@@ -1,0 +1,83 @@
+start capacitor://localhost/opponent/play.html?deck=1798852445884 P=true go=true
+1 sgo
+2 none
+3 none
+4 none
+5 none
+6 none
+7 none
+8 
+9 do End your turn
+10 none
+11 none
+12 none
+13 none
+14 none
+15 none
+16 none
+17 none
+18 none
+19 none
+20 none
+21 none
+22 none
+23 none
+24 none
+25 none
+26 none
+27 none
+28 none
+29 none
+30 none
+31 none
+32 none
+33 none
+34 none
+35 none
+36 none
+37 none
+38 none
+39 none
+40 
+41 do End your turn
+42 none
+43 none
+44 none
+45 none
+46 none
+47 none
+48 none
+49 none
+50 none
+51 none
+52 none
+53 none
+54 none
+55 
+56 do End your turn
+57 none
+58 none
+59 none
+60 none
+61 none
+62 none
+63 none
+64 none
+65 
+66 do End your turn
+67 none
+68 none
+69 none
+70 none
+71 none
+72 
+73 do End your turn
+75 sgo
+76 none
+77 none
+78 none
+79 none
+80 none
+81 none
+---
+ Opponent's turn 1 of 5 · Easy · No Stadium Opponent 6 Prize cards left Active Munkidori Munkidori 110 of 110 HP No Energy Ability Adrena-Brain P C Mind Bend 60 Needs 2 more Energy Weakness D ×2 Resistance F -30 Retreat C Bench 1 of 5 Dunsparce Dunsparce 60 of 60 HP No Energy C Gnaw 10 Needs 1 more Energy C C Dig 30 Needs 2 more Energy Hand 6 · Deck 45 · In play 2 · Discard pile 1 You 6 Prize cards left Active Fezandipiti ex Fezandipiti ex 2 Prizes 210 of 210 HP No Energy Ability Flip the Script C C C Cruel Arrow Needs 3 more Energy Weakness F ×2 Retreat C Bench 0 of 5 Empty Deck 47 · In play 1 · Discard pile 0 Your hand 6 Lillie's Determination Lillie's Determination Boss's Orders Boss's Orders Ultra Ball Ultra Ball Dragapult ex Dragapult ex Crushing Hammer Crushing Hammer Poké Pad Poké Pad Opponent is playing… Full game log Your opponent goes first Your Active Pokémon: Fezandipiti ex Your opponent's Active Pokémon: Munkidori Your opponent's turn 1 Your opponent drew a card Played Poké Pad Searched for Dunsparce into their hand Benched Dunsparce 
