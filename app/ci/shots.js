@@ -87,6 +87,10 @@
         gfEndTurn(); did.push('turn ' + gf.turn);
         setTimeout(function () {
           try {
+            // For the picture only: bring an Energy and an Ultra Ball from the deck into the hand if the deal has none.
+            var fromDeck = function (ok) { if (gf.hand.some(ok)) return; var i = gf.deck.findIndex(ok); if (i >= 0) { gf.hand.push(gf.deck.splice(i, 1)[0]); did.push('moved from deck'); } };
+            fromDeck(function (x) { return cardCategory(x.card) === 'energy'; });
+            fromDeck(function (x) { return /Ultra Ball/.test(x.card.name); });
             var e = gf.hand.filter(function (x) { return cardCategory(x.card) === 'energy'; })[0];
             if (e && gf.active) { gfAttach(e.uid, gf.active.id); did.push('attached ' + e.card.name); }
             var ub = gf.hand.filter(function (x) { return /Ultra Ball/.test(x.card.name); })[0];
