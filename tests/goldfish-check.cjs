@@ -216,6 +216,21 @@ const CARDS = [
   ok(G().log.length > 8 && d.querySelectorAll('#hand-body .gf-log li').length === G().log.length, 'the log shows every move so far (' + G().log.length + ')');
   ok(/^Set up Shuppet/.test(d.querySelector('#hand-body .gf-log li') ? d.querySelector('#hand-body .gf-log li').textContent.replace(/^Setup/, '') : ''), 'the log still shows setup');
   w.eval('gfShut && gfShut()');
+  // 14. 3.10.2: Adventure Lantern, read from the card data that lists it as a Pokemon Tool, is played as an Item and
+  // finds its two Energy.
+  w.__lan = { id: 'me6-90', name: 'Adventure Lantern', supertype: 'Trainer', subtypes: ['Pokémon Tool'],
+    rules: ['Search your deck for a Basic Fire Energy card and a Basic Lightning Energy card, reveal them, and put them into your hand. Then, shuffle your deck.'] };
+  w.eval(`(() => { const e = TCGEnrich.enrichCard(window.__lan), sub = e.subtypes.map(x => x.toLowerCase());
+    const card = { name: e.name, count: 1, supertype: e.supertype, section: 'trainer', sub, rtext: e.rtext, tx: 1 }; window.__kind = gfKind({ card });
+    gf.hand.push({ uid: 91e7, card }); gf.deck.push({ uid: 92e7, card: { name: 'Lightning Energy', count: 1, supertype: 'Energy', section: 'energy', tx: 1 } }); gf.turnOver = false; renderHand(); })()`);
+  ok(w.__kind === 'item', 'Goldfish reads Adventure Lantern as an Item: ' + w.__kind);
+  w.gfTrainer(91e7);
+  ok(G().run && G().run.wait && G().run.wait.t === 'search', 'Adventure Lantern searches the deck in Goldfish');
+  const had = G().hand.length;
+  w.eval(`(() => { ['Lightning Energy', 'Basic Fire Energy'].forEach(n => { const x = gf.deck.find(y => y.card.name === n); if (x) gfSearch.pick[gfKey(x)] = 1; }); gfSearchDone('hand'); })()`);
+  ok(G().hand.length === had + 2 && G().hand.slice(-2).map(x => x.card.name).sort().join(',') === 'Basic Fire Energy,Lightning Energy' && G().discard.some(x => x.uid === 91e7),
+    'Adventure Lantern puts 1 Fire and 1 Lightning Energy into the hand: ' + G().hand.slice(had).map(x => x.card.name).join(', '));
+  w.eval('gfShut && gfShut()');
   ok(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' / ') : ''));
   console.log(fails ? fails + ' failed' : 'all passed');
   process.exit(fails ? 1 : 0);

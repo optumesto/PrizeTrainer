@@ -2,6 +2,57 @@
 
 What changed in each release, newest first. Pages only means the site's pages changed but the app did not.
 
+## RdyDeck 3.11.2 (build 247): Explanation, Goldfish and lesson fixes (1 Jan 2027)
+
+No grade or grading formula changed.
+
+- Fixed: How This Grade Was Worked Out. I show the cut to Synergy and why it is there, the signed Weakness adjustment with both percentages, how many games this week's results count as, and when an exact list adjustment rounds to 0. The sums on the page now add up to the score. How Grading Works, the questions page and the in-app questions say the same.
+- Fixed: Top Fixes Loading. I made the card swap search faster and it shows what it has while it keeps looking. A list that never finished now shows its first swaps in about 6 seconds.
+- Fixed: a swap that adds a second copy says you already run one.
+- Fixed: Grade History says which scores moved after an edit, next to the cards you changed.
+- Fixed: Evolving in Goldfish and Sparring. Rainbow DNA lets Eevee ex evolve into any Pokémon ex that evolves from Eevee, and effects that let a Pokémon evolve early work. Forest of Vitality no longer lets Rare Candy skip the wait.
+- Fixed: Special Energy in Goldfish. Telepathic Psychic Energy, Enriching Energy and Jet Energy do what they say when you attach them.
+- Fixed: Goldfish says which Energy type an attack still needs, and the hand mode can attach Energy and switch the Active Pokémon.
+- Fixed: the discard picker in Goldfish lets you change your mind. Tapping another card swaps your pick instead of being dimmed.
+- Fixed: Turn 1 Line says an attack also needs Pokémon in your discard pile before you lock in, and next to the odds.
+- Fixed: Goldfish's buttons, reasons and move list now show in Spanish, Portuguese, French, German and Italian. Card text stays as printed.
+- Fixed: Rogue Deck Grades. I regraded all 31 lists, so the row, the sheet and the deck you add agree. The sheet also shows the deck's share of lists and its Top 8 finishes.
+- Fixed: deck guides show the grades the app gives now.
+- Fixed: Lesson Questions. They say what an attack needs, what the turn is for and where the answer comes from. A new language picked with the lessons open shows right away.
+- Added: the Privacy Policy covers Paste a Battle Log and Strategy Scout.
+- Added: checks for evolving and Special Energy in Goldfish, and for rogue grades that fall behind a release.
+
+## RdyDeck 3.11.1 (build 246): Attack effects in Goldfish (1 Jan 2027)
+
+- User Reported Bug Fixed: Attack Damage in Goldfish. I count damage that grows or has a condition from your own board. Dhelmise's Vengeful Anchor shows 30 until 4 Pokémon with Hide 'n' Sneak are in your discard pile, and 170 after. The Active Pokémon's sheet shows the count before you attack.
+- User Reported Bug Fixed: Attack Effects in Goldfish. Attacks now play what they do on your own side: switching, moving, attaching and discarding Energy, returning a Pokémon to your hand, and evolving or benching from your deck. Costs, coin flips, "this attack does nothing" and "can't use attacks" next turn count too. A few rare attacks, mostly with Special Conditions, are still finished by hand.
+- User Reported Bug Fixed: Discard Pile Needs in Turn 1 Line. After you lock in a line, it says when the attack also needs Pokémon in your discard pile for full damage.
+- Fixed: Glass Trumpet in Goldfish attaches Energy the second time you play it in a game.
+- Added: a check that reads and plays every attack in the top and rogue lists.
+
+## RdyDeck 3.11.0 (build 245): Three new parts in the grade (1 Jan 2027)
+
+- Added: Your Exact List. Two lists of the same deck no longer get the same Tournament Strength. I compare each card count in a list with how other lists of that deck did with that count. The Grade tab names the counts that help most and the ones that cost most.
+- Added: This Week's Matchups. Tournament Strength now uses a deck's win rate against the decks people play this week, not only its overall record. The Grade tab shows both win rates and the best and worst common matchup.
+- Added: Weakness. Card Strength now counts how often a deck's main attackers hit this week's decks for Weakness, and how often those decks hit back. It moves the score by 0.5 at most.
+- Added: Why Tournament Strength and Weakness This Week, two new folds under How this grade was worked out, in all six languages.
+- Added: How Grading Works, the Deck Grader page and the questions page explain the new parts.
+- Added: tests/grade-weeks.mjs, which checks this week's matchups against 11 past weeks, and tests/field-types.mjs, which reads what each meta deck attacks with once a week.
+
+## RdyDeck 3.10.2 (build 244): Adventure Lantern in Sparring (1 Jan 2027)
+
+- User Reported Bug Fixed: Adventure Lantern in Sparring. I made it play as the Item it is: it finds a Basic Fire Energy and a Basic Lightning Energy, puts them into your hand and goes to the discard pile. Before, it was attached to a Pokémon like a Tool. Your opponent plays it the same way now, and cards that stop Items stop it.
+- Fixed: Adventure Lantern's card guide and the Expanded card search call it an Item.
+- Added: a check that every Trainer card in Sparring is the kind its own text says.
+
+## RdyDeck 3.10.1 (build 243): Translation and tablet fixes (29 Dec 2026)
+
+- Fixed: Quickest Win Intro. When one Prize card is left, the line that says how to win now shows in Spanish, Portuguese, French, German and Italian.
+- Fixed: Prize Check Start Box. I translated its lines into the same five languages.
+- Fixed: Match Log. The text for a deck with no matches yet now shows in Spanish, French, German and Italian too.
+- Fixed: Tablet Home Heading. On a first visit, Your Decks sits below the intro text on a tablet, not beside it.
+- Added: a screen check for the code. On every push, GitHub runs the checks in tests/ and takes pictures of the main screens on phone, tablet and computer sizes in all six languages.
+
 ## RdyDeck 3.10.0 (build 242): Lessons (29 Dec 2026)
 
 - Added: Lessons for the Deck You Pick. I added Lessons to the home page (under Learn on a phone, under More on a computer). Pick one of your decks or a top deck, then play five questions a lesson for a score out of 10. Four fundamentals use your own list: Find Your Prizes, Count to Six, Order Your Turn and Read Their Deck. Lessons for one deck cover what it does its own way: Night Joker Math for N's Zoroark, Count the Discard Pile for Hide 'n' Sneak, and Turns With This Deck for 29 decks. A question only shows when your list plays the cards it is about. Every answer shows why, with the card text. Best scores stay on the device, there are no ads in a lesson, and rdydeck.com/#learn opens them.

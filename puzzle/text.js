@@ -51,6 +51,8 @@ function gfFit(x, F) {
     if (F.mega && !gfIsMega(x)) return false;
     if (F.tera && !gfSubs(x).includes('tera')) return false;
     if (F.owner && !gfKey(x).startsWith(F.owner)) return false;
+    if (F.nameIs && !F.nameIs.includes(gfNorm(gfKey(x)).toLowerCase())) return false;
+    if (F.evoFrom && String(c.evolvesFrom || '').toLowerCase() !== F.evoFrom) return false;
     if (F.type && !gfTypes(x).includes(F.type)) return false;
     if (F.maxHp && (c.hp || 0) > F.maxHp) return false;
     return !(F.noRule && gfRuleBox(x));
@@ -125,7 +127,7 @@ function gfStadiumText(t) {
     .replace(/If a player searches your deck in this way, their turn ends/i, 'Your turn ends')
     .replace(/, that player /gi, ', ');
 }
-function gfParseBody(sents) {
+function gfParseBody(sents, atk) {
   const steps = [];
   let opp = false, heads = false;
   const last = () => steps[steps.length - 1];
@@ -133,6 +135,12 @@ function gfParseBody(sents) {
     let s = sents[i], m;
     if (/^if heads, /.test(s) && steps.some(z => z.t === 'coin')) { heads = true; s = s.slice(10); }
     const push = st => { if (heads) st.ifHeads = true; steps.push(st); };
+    if (atk) {
+      const A = gfAtkSent(s);
+      if (A) { if (A === 'opp') opp = true; else A.forEach(push); continue; }
+      // An effect on your own side in the same sentence as one on your opponent is never passed over.
+      if (/\b(?:discard|shuffle|put|move|attach|heal|switch|do)\b.*\b(?:this pokemon|itself|your benched|your pokemon)\b/.test(s.replace(/your opponent's [a-z ]*pokemon/g, '')) && /opponent/.test(s)) return null;
+    }
     if (/^(then, )?shuffle your deck$/.test(s) || /^reveal (it|them)$/.test(s)) continue;
     if ((m = s.match(/^(?:you may )?draw (a|an|\d+) cards?$/))) { push({ t: 'draw', n: /^an?$/.test(m[1]) ? 1 : +m[1] }); continue; }
     if ((m = s.match(/^(?:you may )?draw cards until you have (\d+) cards in your hand$/))) { push({ t: 'drawTo', n: +m[1] }); continue; }

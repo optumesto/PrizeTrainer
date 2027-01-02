@@ -1,7 +1,8 @@
 // Rogue Decks check: node tests/rogue-check.mjs
 //   The pick (rogue-lists.mjs): a deck at or over the share line, in Other, outside the window, below Top 8 or only
 //     placed at a small event never counts, and the best finish is the highest place, then the bigger event.
-//   rogue-lists.json: every deck keeps the rule, holds 60 cards, has its finish, and carries no player names.
+//   rogue-lists.json: every deck keeps the rule, holds 60 cards, has its finish, a grade this build agrees with, and
+//     carries no player names.
 //   The screen: opens from the home tile and #rogue, draws a row per deck, sorts both ways, keeps names
 //     untranslated, opens the list in a sheet, says so when the file does not load, and leaves no English in the
 //     5 other languages.
@@ -40,6 +41,11 @@ const bad = J.decks.filter(d => !(d.share < ROGUE_SHARE + 1e-4) || !(d.players >
   d.list.split('\n').reduce((a, l) => a + (Number((/^(\d+) /.exec(l) || [])[1]) || 0), 0) !== 60);
 ok(!bad.length, 'every deck keeps the rule and holds 60 cards' + (bad.length ? ': ' + bad.map(d => d.name).join(', ') : ''));
 ok(J.decks.every(d => !('by' in d) && !('player' in d)), 'no player names in the file');
+// The build that last moved grades. Raise it with a release that moves them, then run tests/rogue-grades.mjs.
+const MOVED = 245;
+const old = J.decks.filter(d => d.g && !(d.g.b >= MOVED)), none = J.decks.filter(d => !d.g);
+ok(!old.length, 'every stored grade is from a build that grades as this one does' + (old.length ? ': ' + old.map(d => d.name + ' ' + d.g.b).join(', ') : ''));
+ok(none.length <= J.decks.length / 2, `${J.decks.length - none.length} of ${J.decks.length} decks have a stored grade`);
 ok(!DASH.test(read('rogue-lists.json') + read('js/v100-rogue.js') + read('rogue-lists.mjs') + read('tests/rogue-grades.mjs')), 'no em or en dashes');
 
 // ─── The screen ───

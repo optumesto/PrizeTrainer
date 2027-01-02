@@ -221,7 +221,9 @@ function tf265Items(deck) {
   // 3.3.1 (Muse 3.3 retest): the list waits for Upgrades, so it settles once instead of reordering
   // as swaps arrive. Until then the box only says it is checking.
   if (up.wait) return { items: [], wait: true };
-  return { items: out.slice(0, 3), wait: false };
+  // 3.11.2: after a few seconds it shows what is known so far, and says that swaps are still being checked.
+  const part = !!(res && res.part);
+  return { items: out.slice(0, 3), wait: part && !out.length, part };
 }
 function tf265Html(deck) {
   const r = tf265Items(deck);
@@ -234,7 +236,7 @@ function tf265Html(deck) {
     return `<li class="${it.tone || ''}">${tryIt ? `<div class="tf31-r">${main}${tryIt}</div>` : main}</li>`;
   }).join('');
   const h = r.items.length === 1 ? 'Top Fix' : `Top ${r.items.length === 2 ? 'Two' : 'Three'} Fixes`;
-  return `<div class="tf265" id="tf265"><div class="tf265-h">${h}</div><ol>${li}</ol></div>`;
+  return `<div class="tf265" id="tf265"><div class="tf265-h">${h}</div><ol>${li}</ol>${r.part ? `<p class="tf265-wait">Still checking card swaps.</p>` : ''}</div>`;
 }
 function tf265Place() {
   try {

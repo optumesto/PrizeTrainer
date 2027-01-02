@@ -6,7 +6,7 @@
   var C = window.Capacitor;
   if (!C || !C.registerPlugin || window.top !== window) return;
   var FS = C.registerPlugin('Filesystem');
-  var LAST = 18;
+  var LAST = 21;
   // The last step opens another page (copy-web adds this file there too): say it is ready from there.
   if (/opponent\/play\.html$/.test(location.pathname)) {
     // Step LAST is the Sparring menu (its dropdowns); step LAST + 1 is a game at Take it back.
@@ -26,6 +26,13 @@
     ['home', function () {}],
     ['import', function () { openImportModal(); document.getElementById('import-name').value = LIST.name; var ta = document.getElementById('import-list'); ta.value = LIST.list; ta.dispatchEvent(new Event('input')); }],
     ['grade', function () { _v45GradeAfterImport = true; importDeck(); }, 25000],
+    ['grade-explained', function () {
+      // Open How this grade was worked out and the folds under it, and bring it to the top of the screen.
+      var all = Array.prototype.slice.call(document.querySelectorAll('#screen-review details')), top = null;
+      all.forEach(function (d) { var t = d.querySelector('summary'); if (t && /How this grade was worked out/.test(t.textContent)) { d.open = true; top = top || d; } });
+      if (top) { top.querySelectorAll('details').forEach(function (d) { d.open = true; }); window.scrollBy(0, top.getBoundingClientRect().top - 120); }
+      log('grade explained ' + !!top + ' of ' + all.length);
+    }, 4000],
     ['odds', function () { showReviewTab('odds'); }],
     ['cards', function () { showReviewTab('cards'); }],
     ['prize-trainer', function () { startGameFromReview(); }],
@@ -73,6 +80,29 @@
         }, 3500);
       }, 1500);
     }, 9000],
+    ['goldfish-turn2', function () {
+      // Next turn: attach an Energy from the hand to the Active, then play Ultra Ball so its discard picker shows.
+      var did = [];
+      try {
+        gfEndTurn(); did.push('turn ' + gf.turn);
+        setTimeout(function () {
+          try {
+            var e = gf.hand.filter(function (x) { return cardCategory(x.card) === 'energy'; })[0];
+            if (e && gf.active) { gfAttach(e.uid, gf.active.id); did.push('attached ' + e.card.name); }
+            var ub = gf.hand.filter(function (x) { return /Ultra Ball/.test(x.card.name); })[0];
+            if (ub) { gfTrainer(ub.uid); did.push('ultra ball'); } else did.push('no ultra ball in hand');
+          } catch (err) { did.push('error ' + err); }
+          setTimeout(function () {
+            var pick = document.querySelector('#screen-review .gf-helper');
+            var b = pick || document.getElementById('gf-next');
+            if (b) window.scrollBy(0, b.getBoundingClientRect().top - window.innerHeight / 3);
+            did.push('picker ' + !!pick);
+            FS.writeFile({ path: 'ci/goldfish-turn2.txt', data: did.join('\n'), directory: 'DOCUMENTS', encoding: 'utf8', recursive: true }).catch(function () {});
+          }, 1500);
+        }, 1500);
+      } catch (err) { did.push('error ' + err); }
+    }, 8000],
+    ['turn1-line', function () { window.scrollTo(0, 0); setHandMode('line'); }, 5000],
     ['sparring', function () { location.assign('/opponent/play.html?deck=' + encodeURIComponent(String(state.activeDeckId))); }]
   ];
 

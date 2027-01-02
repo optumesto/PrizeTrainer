@@ -76,6 +76,20 @@ const handPlay = (s, name) => acts(s).find(a => a.t === 'trainer' && s.players[s
 { let s = board([{ active: ['Shuppet'], hand: ['Smoliv', 'Dolliv'] }, { active: ['Shuppet'] }], { stadium: 'Forest of Vitality' });
   s = play(s, acts(s).find(a => a.t === 'bench'));
   ok(acts(s).some(a => a.t === 'evolve'), 'Forest of Vitality: Smoliv evolves the turn it is played'); }
+// Abilities that let a Pokemon evolve early, and Rare Candy, which still cannot be used the turn a Pokemon is played.
+{ const api = (name, from, ab, types) => E.cardFromApi({ name, supertype: 'Pokémon', subtypes: [from ? 'Stage 1' : 'Basic'], hp: '70', types: [types || 'Colorless'], evolvesFrom: from || undefined,
+    abilities: ab ? [{ name: 'Early', type: 'Ability', text: ab }] : undefined, attacks: [{ name: 'Tackle', cost: ['Colorless'], damage: '10', text: '' }] }, { base: () => null });
+  const late = 'can evolve during your first turn or the turn you play it.';
+  const EV = api('Eevee', null, 'As long as this Pokémon is in the Active Spot, it ' + late), FL = api('Flareon', 'Eevee'), KA = api('Karrablast', null, 'If you have Shelmet in play, this Pokémon ' + late), ES = api('Escavalier', 'Karrablast'), SH = api('Shelmet'), E2 = api('Eevee');
+  const evo = (side, foe) => acts(board([side, foe || { active: ['Shuppet'] }], { turn: 1 })).filter(a => a.t === 'evolve').length;
+  ok(evo({ active: [EV], hand: [FL] }) === 1, 'Boosted Evolution: an Active Eevee evolves on the first turn');
+  ok(evo({ active: ['Shuppet'], bench: [[EV]], hand: [FL] }) === 0, 'Boosted Evolution: a Benched Eevee does not');
+  ok(evo({ active: [E2], hand: [FL] }) === 0, 'an Eevee without it does not');
+  ok(evo({ active: [KA], bench: [[SH]], hand: [ES] }) === 1, 'Stimulated Evolution with Shelmet in play');
+  ok(evo({ active: [KA], hand: [ES] }) === 0, 'Stimulated Evolution without Shelmet'); }
+{ let s = board([{ active: ['Shuppet'], hand: ['Smoliv', 'Arboliva ex', 'Rare Candy'] }, { active: ['Shuppet'] }], { stadium: 'Forest of Vitality' });
+  s = play(s, acts(s).find(a => a.t === 'bench'));
+  ok(!acts(s).some(a => a.t === 'candy'), 'Forest of Vitality does not let Rare Candy onto a Pokémon played this turn'); }
 { let s = board([{ active: ['Shuppet'], hand: ['Applin', 'Dipplin'] }, { active: ['Shuppet'] }]);
   s = play(s, acts(s).find(a => a.t === 'bench'));
   ok(!acts(s).some(a => a.t === 'evolve'), 'without it, no evolving the turn it is played'); }
@@ -140,10 +154,30 @@ const handPlay = (s, name) => acts(s).find(a => a.t === 'trainer' && s.players[s
   const t = r[0] ? play(s, r[0]) : s; ok(E.topOf(t.players[0].active).card.name !== "N's Zekrom", "N's Castle: the retreat goes through");
   const u = board([{ active: ["N's Zekrom"], bench: ["N's Zorua"] }, { active: ['Dusknoir'] }]);
   ok(E.retreatCost(u, u.players[0].active, 0) === 2 && !acts(u).some(a => a.t === 'retreat' && !a.why), "Without N's Castle, N's Zekrom with no Energy can't retreat"); }
-// Adventure Lantern: attaching it puts a Fire and a Lightning Energy into the hand.
-{ let s = board([{ active: ['Shuppet'], hand: ['Adventure Lantern'], deck: ['Fire Energy', 'Lightning Energy'] }, { active: ['Dusknoir'] }]);
-  s = play(s, acts(s).find(a => a.t === 'tool')); const h = s.players[0].hand.map(y => y.card.name).sort().join(',');
-  ok(h === 'Fire Energy,Lightning Energy', 'Adventure Lantern finds the two Energy (' + h + ')'); }
+// 3.10.2: Adventure Lantern is an Item (the card data lists it as a Pokemon Tool): played from the hand, it finds 1 Basic
+// Fire and 1 Basic Lightning Energy and goes to the discard pile. It is never attached, on either side.
+for (const k of [0, 1]) { const who = k ? 'the opponent' : 'you', L = [{ active: ['Shuppet'], hand: ['Adventure Lantern', "Hero's Cape"], deck: ['Fire Energy', 'Fire Energy', 'Lightning Energy'] }, { active: ['Dusknoir'] }];
+  let s = board(k ? L.reverse() : L); s.cur = k;
+  const nm = a => s.players[k].hand.find(y => y.uid === a.uid).card.name, names = l => l.map(y => y.card.name).sort().join(',');
+  ok(acts(s).filter(a => a.t === 'tool').every(a => nm(a) === "Hero's Cape") && acts(s).some(a => a.t === 'tool'), 'Adventure Lantern is not attached (' + who + ')');
+  const a = handPlay(s, 'Adventure Lantern'); ok(!!a, 'Adventure Lantern is played as an Item (' + who + ')');
+  if (a) { const q = acts(G.step(s, a)).filter(x => x.t === 'pick').map(x => x.v.length);
+    ok(Math.max(...q) === 2 && Math.min(...q) === 0, 'Adventure Lantern takes up to 2 (' + q + ')');
+    s = play(s, a, X => X.filter(x => x.t === 'pick').sort((x, y) => y.v.length - x.v.length)[0]); const P = s.players[k];
+    ok(names(P.hand) === "Fire Energy,Hero's Cape,Lightning Energy", 'Adventure Lantern finds 1 Fire and 1 Lightning Energy for ' + who + ' (' + names(P.hand) + ')');
+    ok(names(P.discard) === 'Adventure Lantern' && !P.active.tool, 'Adventure Lantern goes to the discard pile (' + who + ')'); } }
+// With only one of the two types left, it still takes that one.
+{ let s = board([{ active: ['Shuppet'], hand: ['Adventure Lantern'], deck: ['Fire Energy', 'Fire Energy'] }, { active: ['Dusknoir'] }]);
+  s = play(s, handPlay(s, 'Adventure Lantern'), X => X.filter(x => x.t === 'pick').sort((x, y) => y.v.length - x.v.length)[0]);
+  ok(s.players[0].hand.map(y => y.card.name).join(',') === 'Fire Energy', 'Adventure Lantern takes one Fire Energy, not two'); }
+// It is an Item for the cards that stop Items too: after Budew's Itchy Pollen it can't be played.
+{ let s = board([{ active: ['Budew'] }, { active: ['Shuppet'], hand: ['Adventure Lantern'] }]); ok(!!attackNamed(s, 'Itchy Pollen'), 'Budew can use Itchy Pollen');
+  s = play(s, attackNamed(s, 'Itchy Pollen')); ok(s.cur === 1 && s.players[1].hand.some(y => y.card.name === 'Adventure Lantern') && !handPlay(s, 'Adventure Lantern'), "Itchy Pollen stops Adventure Lantern"); }
+// The card data's kind against each card's own text, for every Trainer in Sparring's card file: a Tool attaches, nothing
+// else does. This is the slip that had Adventure Lantern attached, so a new one fails here.
+{ globalThis.window = globalThis.window || {}; require('../decks.js'); const cs = Object.values(globalThis.window.RdyOppDecks.cards).filter(c => c.cat === 'trainer');
+  const bad = cs.filter(c => (c.kind === 'tool') !== /card is attached to/i.test(c.rtext) || (c.kind === 'tool') !== c.sub.some(x => /tool/.test(x))).map(c => c.name + ' (' + c.kind + ')');
+  ok(cs.length > 100 && !bad.length, 'Every Trainer in opponent/decks.js is the kind its text says: ' + bad.join(', ')); }
 // Mega Chandelure ex: the opponent's Active retreats for 1 more.
 { const s = board([{ active: ['Shuppet'] }, { active: ['Mega Chandelure ex'] }]);
   ok(E.retreatCost(s, s.players[0].active, 0) === E.topOf(s.players[0].active).card.retreat + 1, 'Binding Flame: Retreat Cost 1 more'); }
@@ -163,6 +197,9 @@ const handPlay = (s, name) => acts(s).find(a => a.t === 'trainer' && s.players[s
 // Sinistcha's Matcha Spin with 6 Hide 'n' Sneak Pokemon in the discard pile.
 { let s = board([{ active: ['Sinistcha', ['Psychic Energy']], discard: Array(6).fill('Shuppet') }, { active: ['Dusknoir'], bench: ['Mega Lopunny ex'] }]);
   s = play(s, attackNamed(s, 'Matcha Spin')); ok(s.players[1].active.dmg === 40 && s.players[1].bench[0].dmg === 40, 'Matcha Spin: 4 counters on each'); }
+// Dhelmise's Vengeful Anchor: 30, or 170 with 4 Hide 'n' Sneak Pokemon in the discard pile.
+for (const [n, d] of [[3, 30], [4, 170]]) { let s = board([{ active: ['Dhelmise', ['Psychic Energy']], discard: Array(n).fill('Shuppet').concat('Dhelmise') }, { active: ['Dragapult ex'] }]);
+  s = play(s, attackNamed(s, 'Vengeful Anchor')); ok(s.players[1].active.dmg === d, 'Vengeful Anchor with ' + n + " Hide 'n' Sneak in the discard pile does " + d + ': ' + s.players[1].active.dmg); }
 
 // 3.4.9: Lucky Helmet draws 2 and moves no Energy (it used to be read as Handheld Fan); Handheld Fan moves 1 Energy.
 { let s = board([{ active: ['Dragapult ex', ['Psychic Energy', 'Fire Energy']], bench: ['Shuppet'] }, { active: 'Dusknoir', tool: 'Lucky Helmet' }]);

@@ -12,7 +12,7 @@
    "decks": 32,
    "games": 47816,
    "min": 300,
-   "shown": 0.77,
+   "shown": 0.74,
    "cards": 0.45
   },
   {
@@ -22,8 +22,8 @@
    "decks": 39,
    "games": 54104,
    "min": 100,
-   "shown": 0.74,
-   "cards": 0.47
+   "shown": 0.76,
+   "cards": 0.48
   }
  ]
 }

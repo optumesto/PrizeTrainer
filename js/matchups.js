@@ -68,7 +68,9 @@ function mu60Validate(j) {
       const cur = d.cur && typeof d.cur === 'object' && Number.isInteger(d.cur.lists)
         ? { lists: d.cur.lists, rec: mu60Recs(d.cur.rec) || {}, place: mu64Pls(d.cur.place) } : null;
       return { id: d.id, name: d.name, share: typeof d.share === 'number' ? d.share : 0,
-        lists: Number.isInteger(d.lists) ? d.lists : 0, sig, rec: mu60Recs(d.rec) || {}, vs, tops, place: mu64Pls(d.place), cur };
+        lists: Number.isInteger(d.lists) ? d.lists : 0, sig, rec: mu60Recs(d.rec) || {}, vs, tops, place: mu64Pls(d.place), cur,
+        // 3.11.0: this week's field (js/v102-grade-criteria.js): the deck's share and its win rate against it.
+        now: typeof g311Now === 'function' ? g311Now(d.now) : null };
     }).filter(Boolean);
     const ids = new Set(decks.map(d => d.id));
     const cols = (Array.isArray(j.cols) ? j.cols : []).filter(c => ids.has(c)).slice(0, 12);
@@ -77,7 +79,10 @@ function mu60Validate(j) {
     const from = j.window && d30Str(j.window.from, 40) ? j.window.from : '';
     const cur = j.cur && typeof j.cur === 'object' && d30Day(j.cur.since)
       ? { since: j.cur.since, events: Number.isInteger(j.cur.events) ? j.cur.events : 0, matches: Number.isInteger(j.cur.matches) ? j.cur.matches : 0, place: mu64Pls(j.cur.place) } : null;
-    return { asOf: j.asOf, since: j.since, until: d30Day(j.until) || j.asOf, from, sources, cols, decks, cur };
+    // 3.11.0: the week the "now" rows cover, and what each deck attacks with and is Weak to (tests/field-types.mjs).
+    const now = j.now && d30Day(j.now.from) && d30Day(j.now.until) ? { from: j.now.from, until: j.now.until, lists: Number.isInteger(j.now.lists) ? j.now.lists : 0 } : null;
+    const types = typeof g311TypeRows === 'function' ? g311TypeRows(j.types) : {};
+    return { asOf: j.asOf, since: j.since, until: d30Day(j.until) || j.asOf, from, sources, cols, decks, cur, now, types: Object.keys(types).length ? types : null };
   } catch (_) { return null; }
 }
 

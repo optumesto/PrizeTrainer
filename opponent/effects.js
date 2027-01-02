@@ -755,7 +755,6 @@ S.bolt = { run(s, st, c, P) { const pool = st.self ? [self(s, c)].filter(Boolean
 /* Rules on the board */
 H.passive.push(
   /^each player's grass pokemon can evolve into grass pokemon during the turn they play those pokemon, except during their first turn$/,
-  /^search your deck for a basic \w+ energy card and a basic \w+ energy card, reveal them, and put them into your hand/, // Adventure Lantern: read as "when you attach this card"
   /^this pokemon can use the attacks of any of your benched pokemon$/,
   /^each of your evolved pokemon can use any attack from its previous evolutions$/,
   /^if festival grounds is in play, this pokemon may use an attack it has twice/,
@@ -772,6 +771,7 @@ H.passive.push(
   /^metal pokemon take (\d+) less damage from attacks from the opponent's pokemon$/,
   /^damage counters on each pokemon can't be moved to other pokemon$/,
   /^this pokemon can evolve into any pokemon ex that evolves from (\w+) if you play it from your hand onto this pokemon$/,
+  /^(?:as long as this pokemon is in the active spot, it|if you have [a-z' ]+ in play, this pokemon|if your opponent's active pokemon is a pokemon ex, this pokemon) can evolve during your first turn or the turn you play it$/,
   /^if the pokemon this card is attached to is damaged by an attack from your opponent's (\w+) pokemon, it takes (\d+) less damage/,
   /^attacks used by the (\w+)'s pokemon this card is attached to cost colorless less and do (\d+) more damage/,
   /^attacks used by (\w+)'s pokemon do (\d+) more damage to the opponent's active pokemon$/,
@@ -785,12 +785,6 @@ H.passive.push(
 // Team Rocket's Energy: 2 Energy, each Psychic or Darkness, on a Team Rocket's Pokemon only.
 H.provides.push(ref => /provides 2 in any combination of psychic energy and darkness energy/.test(I.ptext(ref)) ? ['psychic|darkness', 'psychic|darkness'] : null);
 H.onEnergy.push((s, x, m) => { if (!/can only be attached to a team rocket's pokemon/.test(I.ptext(x)) || isTR(topOf(m))) return null; const P = s.players[s.cur]; P.discard.push(I.take(m.energy, x.uid)); I.log(s, x.card.name + ' was discarded'); return null; });
-// Adventure Lantern: when attached, the two Energy into the hand.
-H.onEnergy.length; // (Tools have no attach hook in the engine; see G.HOOKS_STEP below.)
-G.HOOKS_STEP.push((s0, s) => { const P = s.players[s.cur], P0 = s0.players[s.cur];
-  mons(P).forEach(m => { if (!m.tool || !/^search your deck for a basic (\w+) energy card and a basic (\w+) energy card/.test(I.ptext(m.tool))) return;
-    const m0 = mons(P0).find(z => z.id === m.id); if (m0 && m0.tool && m0.tool.uid === m.tool.uid) return;
-    const r = I.ptext(m.tool).match(/a basic (\w+) energy card and a basic (\w+) energy card/); [r[1], r[2]].forEach(t => { const y = P.deck.find(z => T.gfEType(z) === t); if (y) P.hand.push(I.take(P.deck, y.uid)); }); I.reshuffle(s, P); }); });
 G.HOOKS_START.push(s => { s.startAct = s.players.map(P => P.active && P.active.id); });
 
 const trName = (m, w) => nmL(m).startsWith(w + "'s ");
@@ -867,8 +861,14 @@ H.need.push((s, need) => {
   if (/^(?:when )?it is the last card in your hand$/.test(need)) return s.players[s.cur].hand.length === 1 ? '' : 'It has to be the last card in your hand.';
   return null;
 });
-H.evoNow.push((s, m, x) => !!s.stadium && /^each player's grass pokemon can evolve into grass pokemon during the turn they play those pokemon/.test(I.ptext(s.stadium.ref))
+H.evoNow.push((s, m, x) => s.turn >= 2 && !!s.stadium && /^each player's grass pokemon can evolve into grass pokemon during the turn they play those pokemon/.test(I.ptext(s.stadium.ref))
   && typesOf(m).includes('grass') && (x.card.types || []).includes('grass') && m.evoTurn !== s.turn - 1000);
+// Abilities that let a Pokemon evolve on your first turn or the turn you play it: Eevee's Boosted Evolution (in the
+// Active Spot), Karrablast's and Shelmet's Stimulated Evolution (with the other one in play), Luxio's Fighting Roar.
+const EVO_EARLY = /^(?:as long as this pokemon is in the (active spot), it|if you have ([a-z' ]+) in play, this pokemon|if your opponent's active pokemon is a pokemon (ex), this pokemon) can evolve during your first turn or the turn you play it$/;
+H.evoNow.push((s, m) => { const k = ownerOf(s, m); if (k < 0 || m.evoTurn === s.turn || I.abilOff(s, m, k)) return false;
+  return I.abilTexts(m).some(a => { const r = a.t.match(EVO_EARLY); if (!r) return false; const P = s.players[k], D = s.players[1 - k].active;
+    return r[1] ? P.active === m : r[2] ? mons(P).some(z => lc(topOf(z).card.name) === r[2]) : !!D && / ex$/i.test(topOf(D).card.name); }); });
 H.evoFrom.push((s, m, x) => { const k = ownerOf(s, m); const r = I.abilTexts(m).map(a => !I.abilOff(s, m, k) && a.t.match(/^this pokemon can evolve into any pokemon ex that evolves from (\w+) if you play it/)).find(Boolean);
   return !!r && lc(x.card.from) === r[1] && /ex$/i.test(x.card.name); });
 H.attacks.push((s, m) => {

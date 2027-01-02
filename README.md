@@ -29,6 +29,7 @@ PrizeTrainer/
   data.json                            meta, starter decks, rotation, set codes, card fixes
   card-check.md                        the weekly card check report (the job writes it)
   learn-text-*.json, learn-notes.json  Lessons (js/v101-learn.js): the words in each language, and the deck guides' Matchup Notes (built by build-pages.mjs)
+  week-now.mjs, tests/field-types.mjs  the grade's weekly field data in matchups.json: each deck against this week's decks, and what each deck hits for Weakness (js/v102-grade-criteria.js)
   rogue-lists.json, rogue-lists.mjs    Rogue Decks: rarely played decks that made Top 8 (the job writes the file, tests/rogue-grades.mjs adds the grades)
   matchups.json                        win rates for Against the meta on the Grade tab (the job writes it)
   terms.html, privacy.html             Terms of Service and Privacy Policy
@@ -53,6 +54,9 @@ PrizeTrainer/
   tests/anon-counts-check.mjs          anonymous usage counts: only listed fields, rdydeck.com only, online only, the Worker's checks and daily totals
   tests/seo-check.mjs                  search checks: github.io copy noindexed, titles, descriptions, breadcrumbs, tool links, cache times
   tests/rare-pull-art-check.mjs        Rare Pull: every answer shows the printing the top lists run (set and number), not another card of that name
+  .github/workflows/screen-check.yml   on every push that changes the app: the checks in tests/ and pictures of the main screens (saved on the screen-shots branch)
+  tests/run-checks.mjs                 runs the checks in tests/ together and says which failed
+  tests/screens/shoot.mjs              the pictures: phone, tablet and computer, dark and light, six languages, Chrome and Safari's engine
   tests/package.json, package-lock.json   jsdom, which the check needs to run the app outside a browser
   CHANGES.md, README.md, LICENSE
 ```

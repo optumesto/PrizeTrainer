@@ -78,7 +78,9 @@ for (const set of sets) {
       const w = [...(c.abilities || []), ...(c.attacks || [])].map(a => clean(a.name, 40)).filter(Boolean).join(', ');
       if (w) e.w = w;
     } else if (k === 'T') {
-      const t = sub.map(s => TK[s]).find(Boolean);
+      // A "Tool" whose text never attaches it is an Item (Adventure Lantern is listed as a Tool), as in build-cards.mjs.
+      const txt = (c.rules || []).join(' ').trim(), notTool = txt && !/\battach/i.test(txt);
+      const t = sub.map(s => TK[s] === 'O' && notTool ? 'I' : TK[s]).find(Boolean);
       if (t) e.tk = t;
     }
     if (sub.includes('ACE SPEC')) e.ace = 1;

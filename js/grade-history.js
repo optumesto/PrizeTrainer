@@ -166,6 +166,13 @@ function gh72Chart(e) {
     ${lab(hi, Y(hi) - 3)}${lab(lo, Y(lo) - 3)}
     <polyline points="${pts}" class="gh72-line"/>${dots}</svg>`;
 }
+/** 3.11.2: after your own edit, the scores under the grade that moved with it: " Card Strength 9.3 to 9.4, Synergy 8.2 to 8.4." */
+function gh72Moved(x, prev) {
+  if (x.w !== 'e' || !prev) return '';
+  const out = [['Card Strength', gh72Num(prev.c) ? prev.c : null, x.c], ['Synergy', prev.s, x.s], ['Power', prev.p, x.p]]
+    .filter(r => gh72Num(r[1]) && gh72Num(r[2]) && r[1].toFixed(1) !== r[2].toFixed(1)).map(r => `${r[0]} ${r[1].toFixed(1)} to ${r[2].toFixed(1)}`);
+  return out.length ? ' ' + out.join(', ') + '.' : '';
+}
 function gh72Html(deck) {
   const log = gh72Log(deck);
   if (!log) return '';
@@ -180,7 +187,7 @@ function gh72Html(deck) {
     const prev = e[i - 1], mv = prev ? gR1(x.g - prev.g) : 0;
     const chg = !prev ? '' : mv > 0 ? `<span class="gh72-up">+${mv.toFixed(1)}</span>` : mv < 0 ? `<span class="gh72-dn">-${Math.abs(mv).toFixed(1)}</span>` : `<span class="gh72-eq">0.0</span>`;
     return `<li class="gh72-row${gh72Mine(x) ? '' : ' gh72-not'}"><div class="gh72-top"><span class="gh72-w">${esc(gh72When(x.t))}</span><b class="gh72-g">${x.g.toFixed(1)}</b>${chg}</div>
-      <p>${esc(i ? gh72Why(x) : gh72Why({ w: 's' }))}${x.n ? ' Held at this grade until the list is legal.' : ''}</p></li>`;
+      <p>${esc(i ? gh72Why(x) + gh72Moved(x, prev) : gh72Why({ w: 's' }))}${x.n ? ' Held at this grade until the list is legal.' : ''}</p></li>`;
   }).reverse().join('');
   const cut = e.length >= GH72_MAX ? `<p class="gh72-note">The first version and the newest ${GH72_MAX - 1} are kept.</p>` : '';
   return `<details class="g-sec g29-fold" id="gh72-sec"><summary><span class="r38-t"><span class="g36-tr"><span class="g-sec-t">Grade History</span><span class="g29-n">${e.length}</span></span><span class="r38-line">Grade over ${e.length} versions, from ${first.g.toFixed(1)} to ${last.g.toFixed(1)}</span></span></summary>

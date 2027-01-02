@@ -1,0 +1,101 @@
+# Screen check: on every push that changes the app, runs the checks in tests/ and takes a picture of each main
+# screen in real browsers: phone, tablet and computer sizes, dark and light, all six languages, in Chrome and in
+# Safari's engine. The pictures and report.md go on the screen-shots branch, in a folder named after the branch
+# that was checked (the three newest folders are kept), so they can be looked at without downloading anything.
+# Nothing here changes the site. See tests/screens/shoot.mjs and tests/run-checks.mjs.
+name: Screen check
+
+on:
+  push:
+    branches-ignore: [screen-shots, ios-shots]
+    paths:
+      - 'index.html'
+      - 'app.css'
+      - 'js/**'
+      - 'es/**'
+      - 'pt/**'
+      - 'fr/**'
+      - 'de/**'
+      - 'it/**'
+      - 'puzzle/**'
+      - 'opponent/**'
+      - 'worker/**'
+      - 'tests/**'
+      - '*.mjs'
+      - '.github/workflows/screen-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # only to save the pictures on the screen-shots branch
+
+concurrency:
+  group: screen-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # tests/extras-check.mjs reads older versions
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install jsdom
+        run: npm ci --prefix tests --no-audit --no-fund
+      - name: Run the checks
+        run: node tests/run-checks.mjs --shard=${{ matrix.part }}/3
+
+  screens:
+    runs-on: ubuntu-24.04   # Playwright supports a new Ubuntu only some time after it comes out
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install the browsers (not part of the site)
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.66.1
+          # A download now and then hangs, so each try gets a time limit.
+          again() { for try in 1 2 3; do timeout -k 10 "$@" && return 0; echo "Try $try stopped."; sudo pkill -x apt-get || true; sleep 5; done; return 1; }
+          again 240 npx playwright install-deps chromium webkit
+          again 150 npx playwright install chromium webkit
+      - name: Take the pictures
+        run: PW_DIR="$RUNNER_TEMP/pw" JOBS=4 node tests/screens/shoot.mjs --out="$RUNNER_TEMP/shots"
+      - name: Show the report
+        if: always()
+        run: if [ -f "$RUNNER_TEMP/shots/report.md" ]; then cat "$RUNNER_TEMP/shots/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Save the pictures on the screen-shots branch
+        if: always()
+        env:
+          REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          [ -f "$RUNNER_TEMP/shots/report.md" ] || exit 0
+          NAME=$(printf %s "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9._-' '-')
+          for try in 1 2 3 4; do
+            W=$(mktemp -d); cd "$W"
+            git init -q -b screen-shots
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            WAS=$(git ls-remote "$REPO" refs/heads/screen-shots | cut -f1)
+            if [ -n "$WAS" ]; then git fetch -q --depth 1 "$REPO" "$WAS" && git checkout -q FETCH_HEAD -- . ; fi
+            git rm -rq --cached . 2>/dev/null || true
+            if [ -d "$NAME" ]; then find "$NAME" -mindepth 1 -delete; fi
+            mkdir -p "$NAME" && cp -r "$RUNNER_TEMP/shots/." "$NAME/"
+            printf '%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ) ${GITHUB_SHA} ${GITHUB_REF_NAME}" > "$NAME/run.txt"
+            # Keep the three newest folders.
+            for d in $(for f in */run.txt; do echo "$(cut -d' ' -f1 "$f") ${f%/run.txt}"; done | sort -r | tail -n +4 | cut -d' ' -f2); do find "$d" -delete; done
+            printf '# Screen check pictures\n\nOne folder per branch checked, from .github/workflows/screen-check.yml. Read report.md first, then sheets/. Replaced each run.\n' > README.md
+            git add -A && git commit -q -m "Screen check pictures for $NAME ${GITHUB_SHA::7}"
+            if git push -q --force-with-lease=refs/heads/screen-shots:"$WAS" "$REPO" HEAD:refs/heads/screen-shots; then exit 0; fi
+            sleep $((try * 5))
+          done
+          echo "Could not save the pictures." && exit 1

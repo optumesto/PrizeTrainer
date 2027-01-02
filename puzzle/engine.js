@@ -327,7 +327,7 @@ function benchMax(s, p) {
 }
 function canEvolve(s, m, x) {
   if (s.turn >= 2 && m.turnIn < s.turn && m.evoTurn !== s.turn) return true;
-  return !!(REAL && x && s.turn >= 2 && HOOKS.evoNow.some(h => h(s, m, x))); // Forest of Vitality
+  return !!(REAL && x && HOOKS.evoNow.some(h => h(s, m, x))); // Forest of Vitality, Boosted Evolution
 }
 /** The Energy types a card provides, or null when the engine cannot read it (most Special Energy). */
 // 3.4.12: m (optional) is the Pokemon the card is attached to, for Special Energy that provides more on some
@@ -829,7 +829,7 @@ function legalActions(s, opts) {
         P.hand.filter(y => y.card.stage === 'stage2').forEach(s2 => {
           // The Basic behind a Stage 2: the puzzle card table records it as `base` (as the grader does).
           ms.filter(m => m.stack.length === 1 && T.gfKey(topOf(m)) === String(s2.card.base || '').toLowerCase())
-            .forEach(m => add({ t: 'candy', uid: x.uid, s2: s2.uid, mon: m.id }, canEvolve(s, m, s2) ? '' : 'It cannot evolve this turn.'));
+            .forEach(m => add({ t: 'candy', uid: x.uid, s2: s2.uid, mon: m.id }, canEvolve(s, m) ? '' : 'It cannot evolve this turn.'));
         });
         continue;
       }
@@ -1125,6 +1125,9 @@ function cardFromApi(c, opts) {
   } else if (cat === 'trainer') {
     out.kind = sub.includes('supporter') ? 'supporter' : sub.includes('stadium') ? 'stadium' : sub.some(x => /tool/.test(x)) ? 'tool' : 'item';
     out.rtext = rules.filter(r => !BOILER.test(r.replace(/[\u2018\u2019]/g, "'"))).join(' ').replace(/\s+/g, ' ').trim();
+    // 3.10.2: a card listed as a Pokemon Tool whose own text never attaches it is an Item (pokemontcg.io lists
+    // Adventure Lantern so), the same rule the grader uses (js/tcg-enrich.js fix37Card).
+    if (out.kind === 'tool' && out.rtext && !/\battach/i.test(out.rtext)) { out.kind = 'item'; out.sub = sub.map(x => /tool/.test(x) ? 'item' : x); }
     out.ace = sub.includes('ace spec');
   } else {
     out.rtext = sub.includes('special') ? rules.join(' ') : '';

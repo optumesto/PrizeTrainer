@@ -12,6 +12,9 @@ const UP75_ADD = 12;        // most cards tried as adds
 const UP75_OUT = 10;        // most cards tried as cuts
 const UP75_SHOW = 3;        // swaps shown
 const UP75_STEPS = 3;       // swaps made in a row for the "all together" line
+const UP75_FULL = 40;       // 3.11.2: most swaps graded in full for the first swap, best looking first
+const UP75_NEXT = 12;       // and for each swap after it
+const UP75_SOON = 5000;     // ms before what is found so far is shown while the rest are graded
 const UP75_SHARE = 0.25;    // an add must be run by at least this share of the deck's top lists
 const _up75Cache = new Map();   // deck id -> { sig, res } or { sig, busy }
 
@@ -67,10 +70,12 @@ function up75Swap(deck, outKey, add) {
   return d;
 }
 
-/** Grade a changed list. Returns null when it is held at the legality cap or does not grade. */
-function up75Grade(d) {
+/** Grade a changed list. Returns null when it is held at the legality cap or does not grade.
+ *  3.11.2: with hold, its setup speed is taken from another list (see _g80Hold in js/core.js), which is quick. */
+function up75Grade(d, hold) {
   let R = null;
-  try { R = gradeDeck(d); } catch (_) { return null; }
+  _g80Hold = hold || null;
+  try { R = gradeDeck(d); } catch (_) { return null; } finally { _g80Hold = null; }
   if (!R || R.rawOverall != null) return null;
   return R;
 }
@@ -92,8 +97,10 @@ const up75Yield = () => new Promise(r => setTimeout(r, 0));
  * The swaps that raise this deck's grade most. Resolves to
  * { why } when there is nothing to look at, or { base, arch, swaps: [...], all } where each swap is
  * { out, in, from, to, syn: [a, b], pow: [a, b], note } and all is the grade after the best swaps in a row.
+ * 3.11.2: some lists took over a minute, so onPart gets what was found so far ({ ..., part: true }) while the rest
+ * are graded, and the search ends with null once live() says the list is no longer the one on screen.
  */
-async function up75Find(deck) {
+async function up75Find(deck, onPart, live) {
   if (!deck || isDailyChallenge(deck) || deck.format === 'expanded' || deck.format === 'prerelease') return { why: 'format' };
   if (!(deck.cards || []).some(c => c.supertype)) return { why: 'data' };
   if (rules34Breaches(deck).length) return { why: 'rules' };
@@ -116,7 +123,7 @@ async function up75Find(deck) {
     if (share < UP75_SHARE || adds.has(key)) return;
     const have = up75Count(deck, key);
     if (have >= Math.max(1, usual) || have >= 4) return;
-    adds.set(key, { key, name, set, num, part, share, src: 'arch' });
+    adds.set(key, { key, name, set, num, part, share, usual, src: 'arch' });
   });
   // The Trainer swap ideas name staples that do a job the list is short on.
   (tr.fit || []).forEach(r => {
@@ -181,37 +188,50 @@ async function up75Find(deck) {
   const outList = outs.slice(0, UP75_OUT);
   if (!outList.length) return { why: 'none', base: R0.overall, arch: arch && arch.name };
 
-  // Grade every swap.
-  const tryAll = async (d, base, skipOut, skipIn) => {
-    const res = [];
+  // 3.11.2: playing out the setup speed is nearly all the work of a grade. So each swap is first read with the
+  // setup speed of the list it starts from, which is quick and puts the likely ones in order. A swap that lowers
+  // Synergy is out (setup speed has no part in Synergy). The best looking ones are then graded in full, and only
+  // those full grades are ever shown.
+  const order = (x, y) => (y.R.overall - x.R.overall) || ((y.parts[0] + y.parts[1]) - (x.parts[0] + x.parts[1])) ||
+    (y.o.v - x.o.v) || (y.a.share - x.a.share) || (y.raw - x.raw);
+  const gone = () => live && !live();
+  const t0 = Date.now();
+  const tryAll = async (d, base, most, ok, seen) => {
+    const res = [], look = [], hold = base.via && base.via.parts && base.via.parts.speed;
     let t = Date.now();
-    for (const o of outList) {
-      if (skipOut && skipOut.has(o.key)) continue;
-      for (const a of ready) {
-        if (a.key === o.key || (skipIn && skipIn.has(a.key))) continue;
-        const nd = up75Swap(d, o.key, a);
-        if (!nd) continue;
-        const R = up75Grade(nd);
-        if (R && up75Better(R, base)) res.push({ o, a, R, raw: up75Raw(R), parts: up75Parts(R), deck: nd });
-        if (Date.now() - t > 30) { await up75Yield(); t = Date.now(); }
-      }
+    for (const o of outList) for (const a of ready) {
+      if (a.key === o.key || (ok && !ok(o, a))) continue;
+      const nd = up75Swap(d, o.key, a);
+      const R = nd && up75Grade(nd, hold);
+      if (R && up75Parts(R)[0] >= up75Parts(base)[0] - 1e-9) look.push({ o, a, deck: nd, raw: up75Raw(R) });
+      if (Date.now() - t > 30) { await up75Yield(); t = Date.now(); if (gone()) return res; if (seen) seen(res); }
+    }
+    look.sort((x, y) => y.raw - x.raw);
+    for (const s of look.slice(0, most)) {
+      const R = up75Grade(s.deck);
+      if (R && up75Better(R, base)) res.push(Object.assign(s, { R, raw: up75Raw(R), parts: up75Parts(R) }));
+      await up75Yield();
+      if (gone()) return res;
+      if (seen) seen(res);
     }
     // Same numbers shown: cut the card top lists play least, add the one they play most.
-    return res.sort((x, y) => (y.R.overall - x.R.overall) || ((y.parts[0] + y.parts[1]) - (x.parts[0] + x.parts[1])) ||
-      (y.o.v - x.o.v) || (y.a.share - x.a.share) || (y.raw - x.raw));
+    return res.sort(order);
   };
-  const first = await tryAll(deck, R0);
-
   // Shown swaps: the best few, each with its own card out and card in.
-  const usedO = new Set(), usedI = new Set(), pick = [];
-  for (const s of first) {
-    if (pick.length >= UP75_SHOW) break;
-    if (usedO.has(s.o.key) || usedI.has(s.a.key)) continue;
-    usedO.add(s.o.key); usedI.add(s.a.key); pick.push(s);
-  }
+  const best = list => {
+    const usedO = new Set(), usedI = new Set(), pick = [];
+    for (const s of list) {
+      if (pick.length >= UP75_SHOW) break;
+      if (usedO.has(s.o.key) || usedI.has(s.a.key)) continue;
+      usedO.add(s.o.key); usedI.add(s.a.key); pick.push(s);
+    }
+    return pick;
+  };
   const syn = R => gR1(R.coh.score * 10), pow = R => gR1(R.via.score * 10);
   const note = s => {
-    const u = s.a.src === 'arch' ? `${Math.round(s.a.share * 100)}% of ${arch ? arch.name + ' ' : ''}top lists run ${s.a.name}.` : s.a.why ? `Right now ${s.a.why}.` : '';
+    // 3.11.2: a card the list already runs is one more copy, and the note says so.
+    const have = up75Count(deck, s.a.key);
+    const u = s.a.src === 'arch' ? (have ? `You run ${have}. ${arch ? arch.name + ' t' : 'T'}op lists usually run ${s.a.usual}.` : `${Math.round(s.a.share * 100)}% of ${arch ? arch.name + ' ' : ''}top lists run ${s.a.name}.`) : s.a.why ? `Right now ${s.a.why}.` : '';
     const parts = [];
     if (syn(s.R) !== syn(R0)) parts.push(`Synergy ${syn(R0).toFixed(1)} to ${syn(s.R).toFixed(1)}`);
     if (pow(s.R) !== pow(R0)) parts.push(`Power ${pow(R0).toFixed(1)} to ${pow(s.R).toFixed(1)}`);
@@ -222,7 +242,15 @@ async function up75Find(deck) {
   const swapOf = s => ({ out: s.o.name, in: s.a.name, from: R0.overall, to: s.R.overall,
     syn: [syn(R0), syn(s.R)], pow: [pow(R0), pow(s.R)], note: note(s).join(' '), notes: note(s),
     inSet: (s.a.card && s.a.card.set) || s.a.set || '', inNum: (s.a.card && s.a.card.num) || s.a.num || '', inCat: up75Cat(s.a) });
-  const swaps = pick.map(swapOf);
+  const part = list => onPart({ base: R0.overall, arch: arch && arch.name, swaps: best(list).map(swapOf), all: null, more: list.slice(0, 40).map(swapOf), part: true });
+  let told = 0;
+  const first = await tryAll(deck, R0, UP75_FULL, null, res => {
+    if (told > (res.length ? 1 : 0) || !onPart || Date.now() - t0 < UP75_SOON) return;
+    told = res.length ? 2 : 1; part(res.slice().sort(order));
+  });
+  if (gone()) return null;
+  if (onPart && first.length) part(first);
+  const swaps = best(first).map(swapOf);
   // 3.0: more of the swaps that raise the grade, best first, so "Suggest cards I own first" and
   // "Cheapest first" can pick from them. Each keeps its own graded numbers; nothing is graded again.
   const more = first.slice(0, 40).map(swapOf);
@@ -233,7 +261,8 @@ async function up75Find(deck) {
     let cur = first[0], steps = [first[0]];
     const so = new Set([first[0].o.key]), si = new Set([first[0].a.key]);
     while (steps.length < UP75_STEPS) {
-      const next = (await tryAll(cur.deck, cur.R, null, null)).filter(s => !(si.has(s.o.key) || so.has(s.a.key)));
+      const next = await tryAll(cur.deck, cur.R, UP75_NEXT, (o, a) => !(si.has(o.key) || so.has(a.key)));
+      if (gone()) return null;
       if (!next.length) break;
       cur = next[0]; steps.push(cur); so.add(cur.o.key); si.add(cur.a.key);
     }
@@ -261,7 +290,7 @@ function up75Html(res, hasFix) {
   // 3.3.1 (Muse 3.3 retest, section 5 M1): with nothing to list, the section is not a fold. Its one line
   // stays on screen, even where the player once folded Upgrades away (that choice is kept for every deck).
   const line = t => `<div class="g-sec" id="up75-sec"><div class="g-sec-t">Upgrades</div><div class="g-sec-i">${t}</div></div>`;
-  if (!res || res.busy) return line(`Checking which card swaps raise this grade.`);
+  if (!res || res.busy || (res.part && !res.swaps.length)) return line(`Checking which card swaps raise this grade.`);
   // 3.5.7: "need a connection" only when the device is offline; online, the card databases did not answer.
   if (res.why === 'offline') return line(typeof navigator !== 'undefined' && navigator.onLine === false
     ? `Upgrades need a connection the first time, to read the cards to try.`
@@ -288,6 +317,7 @@ function up75Html(res, hasFix) {
     rows.push(`<div class="up75-row all"><div class="up75-h"><span class="up75-n">Best ${res.all.n} swaps together</span>${moved(res.all) ? `<span class="up75-g">${g(res.all.from, res.all.to)}</span>` : ''}</div>
     <p><span>${res.all.swaps.map(s => `${esc(s.out)} for ${esc(s.in)}`).join(', ')}.</span>${parts.length ? ' <span>' + parts.join(', ') + '.</span>' : ''}</p>${try1(res.all.swaps)}</div>`);
   }
+  if (res.part) rows.push(`<div class="g-sec-i">Still checking card swaps.</div>`);
   const any = res.swaps.some(moved) || (res.all && moved(res.all));
   const intro = any ? 'Each number comes from grading the list with that swap made.'
     : 'These raise Synergy or Power. The grade itself stays the same, because Synergy lowers the grade only when a list fits loosely. Each number comes from grading the list with that swap made.';
@@ -322,7 +352,15 @@ function up75Html(res, hasFix) {
       if (hit && hit.sig === sig && !hit.err) { place(el, html(hit.busy ? { busy: true } : hit.res, fixed(el))); return r; }
       _up75Cache.set(deck.id, { sig, busy: true });
       place(el, html({ busy: true }));
-      up75Find(deck).then(res => {
+      const mine = () => { const h = _up75Cache.get(deck.id); return !!h && h.sig === sig; };
+      // 3.11.2: another deck opened meanwhile ends this search, so two never run side by side; it starts again here later.
+      const live = () => mine() && String(state.activeDeckId) === String(deck.id);
+      const onPart = res => { if (!mine()) return;
+        _up75Cache.set(deck.id, { sig, res });
+        const at = document.getElementById('grade-body');
+        if (at && live() && at.querySelector('#g29-fix')) place(at, html(res, fixed(at))); };
+      up75Find(deck, onPart, live).then(res => {
+        if (!res) { if (mine()) _up75Cache.delete(deck.id); return; }
         const h = _up75Cache.get(deck.id);
         if (!h || h.sig !== sig) return;
         // 3.3.2: the Trainer data can arrive while the swaps are worked out; the result is kept under the new key.
